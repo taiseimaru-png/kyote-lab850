@@ -3,19 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>共テ立ち回りラボ 2027</title>
+<title>共テ立ち回りラボ 2027（医学部戦略版）</title>
 <style>
   :root {
     --bg: #0f172a;
     --panel: #1e293b;
-    --panel-light: #334155;
     --text: #f8fafc;
     --muted: #94a3b8;
     --accent: #38bdf8;
-    --accent-dark: #0284c7;
     --green: #22c55e;
     --amber: #f59e0b;
     --red: #ef4444;
+    --purple: #a855f7;
     --border: #334155;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -29,7 +28,7 @@
   header {
     background: #020617;
     border-bottom: 1px solid var(--border);
-    padding: 14px 20px;
+    padding: 12px 18px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -39,116 +38,103 @@
     top: 0;
     z-index: 100;
   }
-  header h1 { font-size: 1.15rem; font-weight: 700; color: var(--accent); letter-spacing: 0.03em; }
-  .nav-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+  header h1 { font-size: 1.1rem; font-weight: 700; color: var(--accent); }
+  .nav-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
   .nav-btn {
     background: var(--panel);
     color: var(--text);
     border: 1px solid var(--border);
-    padding: 7px 14px;
+    padding: 6px 12px;
     border-radius: 8px;
     cursor: pointer;
-    font-size: 0.88rem;
+    font-size: 0.84rem;
     font-weight: 600;
   }
   .nav-btn.active { background: var(--accent); color: #020617; border-color: var(--accent); }
-  .container { max-width: 1120px; margin: 20px auto; padding: 0 16px; }
+  .container { max-width: 1180px; margin: 18px auto; padding: 0 14px; }
   .card {
     background: var(--panel);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 18px;
-    margin-bottom: 18px;
+    padding: 16px;
+    margin-bottom: 16px;
   }
-  .card h2 { font-size: 1.05rem; margin-bottom: 12px; color: #e2e8f0; border-left: 4px solid var(--accent); padding-left: 10px; }
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .card h2 { font-size: 1.02rem; margin-bottom: 12px; color: #e2e8f0; border-left: 4px solid var(--accent); padding-left: 10px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-  @media (max-width: 768px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
-  label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  @media (max-width: 820px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+  label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
   select, input[type="text"], input[type="number"], textarea {
     width: 100%;
     background: #0f172a;
     color: var(--text);
     border: 1px solid var(--border);
     border-radius: 8px;
-    padding: 9px 11px;
-    font-size: 0.95rem;
+    padding: 8px 10px;
+    font-size: 0.9rem;
   }
-  button.primary {
-    background: var(--accent);
-    color: #020617;
-    border: none;
-    border-radius: 8px;
-    padding: 11px 18px;
-    font-weight: 700;
-    font-size: 0.95rem;
-    cursor: pointer;
-  }
-  button.primary:hover { background: #7dd3fc; }
-  button.success { background: var(--green); color: #020617; border: none; border-radius: 8px; padding: 11px 18px; font-weight: 700; cursor: pointer; }
-  button.danger { background: var(--red); color: #fff; border: none; border-radius: 8px; padding: 9px 14px; font-weight: 700; cursor: pointer; }
-  button.ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; cursor: pointer; }
+  button.primary { background: var(--accent); color: #020617; border: none; border-radius: 8px; padding: 10px 16px; font-weight: 700; cursor: pointer; }
+  button.success { background: var(--green); color: #020617; border: none; border-radius: 8px; padding: 10px 16px; font-weight: 700; cursor: pointer; }
+  button.purple { background: var(--purple); color: #fff; border: none; border-radius: 8px; padding: 9px 14px; font-weight: 700; cursor: pointer; }
+  button.ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); border-radius: 8px; padding: 7px 12px; cursor: pointer; }
 
-  /* Timer Hero */
-  .timer-hero {
-    text-align: center;
-    background: #020617;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 20px;
-    margin: 14px 0;
-  }
-  .timer-sub { font-size: 0.85rem; color: var(--muted); }
-  .timer-main { font-size: 3.1rem; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: 0.04em; margin: 4px 0; }
-  .timer-sec { font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--accent); }
+  .timer-hero { text-align: center; background: #020617; border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin: 12px 0; }
+  .timer-main { font-size: 2.9rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .timer-sec { font-size: 1.35rem; font-weight: 700; color: var(--accent); }
   .timer-over { color: var(--red) !important; }
-  .sec-pills { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 14px; }
-  .sec-pill {
-    padding: 8px 12px;
-    border-radius: 8px;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    font-size: 0.85rem;
-    cursor: pointer;
-    min-width: 110px;
-  }
+  .sec-pills { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 12px; }
+  .sec-pill { padding: 7px 11px; border-radius: 8px; background: var(--panel); border: 1px solid var(--border); font-size: 0.82rem; cursor: pointer; min-width: 105px; }
   .sec-pill.current { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(56,189,248,0.3); }
   .sec-pill.done { background: #0f291e; border-color: var(--green); }
   .sec-pill.over { background: #2c1215; border-color: var(--red); }
 
-  /* Tables */
   .table-wrap { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-  th, td { border-bottom: 1px solid var(--border); padding: 9px 8px; text-align: center; white-space: nowrap; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+  th, td { border-bottom: 1px solid var(--border); padding: 8px 7px; text-align: center; white-space: nowrap; }
   th { background: #0f172a; color: var(--muted); font-weight: 600; }
   td.left, th.left { text-align: left; }
-  .badge { display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 0.78rem; font-weight: 700; }
+  .badge { display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 0.76rem; font-weight: 700; }
   .b-good { background: rgba(34,197,94,0.2); color: #4ade80; }
   .b-warn { background: rgba(245,158,11,0.2); color: #fbbf24; }
   .b-bad { background: rgba(239,68,68,0.2); color: #f87171; }
-
+  .b-info { background: rgba(56,189,248,0.2); color: #38bdf8; }
   .hidden { display: none; }
   .status-bar { font-size: 0.8rem; color: var(--muted); margin-top: 6px; }
+  .kpi-box { background: #0f172a; border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+  .kpi-val { font-size: 1.5rem; font-weight: 800; color: var(--accent); }
+  .must-row { background: rgba(239,68,68,0.12); }
 </style>
 </head>
 <body>
 
 <header>
-  <h1>⚡ 共テ立ち回りラボ 2027（9科目1000点）</h1>
+  <h1>⚡ 共テ立ち回りラボ 2027（医学部戦略版）</h1>
   <div class="nav-tabs">
-    <button class="nav-btn active" onclick="switchTab('timer')">⏱ 大問タイマー＆記録</button>
-    <button class="nav-btn" onclick="switchTab('dashboard')">📊 年度別・9科目総合一覧</button>
-    <button class="nav-btn" onclick="switchTab('pacing')">🧭 大問別ペース分析</button>
-    <button class="nav-btn" onclick="switchTab('settings')">⚙️ 目標時間・GAS設定</button>
+    <button class="nav-btn active" onclick="switchTab('timer')">⏱ タイマー＆JSON取込</button>
+    <button class="nav-btn" onclick="switchTab('dashboard')">📊 9科目一覧＆上位%</button>
+    <button class="nav-btn" onclick="switchTab('gap')">🎯 目標点＆必達設問逆算</button>
+    <button class="nav-btn" onclick="switchTab('med')">🏥 医学部判定＆2次必要%</button>
+    <button class="nav-btn" onclick="switchTab('pacing')">🧭 大問ペース</button>
+    <button class="nav-btn" onclick="switchTab('settings')">⚙️ 設定</button>
   </div>
 </header>
 
 <div class="container">
 
-  <!-- TAB 1: TIMER & RECORD -->
+  <!-- TAB 1: TIMER & JSON IMPORT -->
   <section id="tab-timer">
+    <div class="card" style="border-color: var(--purple);">
+      <h2>📋 案B：Gemini採点結果（1行JSON）ワンクリック取込</h2>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <input type="text" id="json-import-box" style="flex:1; min-width:260px;" placeholder='Geminiが出力した {"year":"2026","subject":"数学1A",...} を貼り付け'>
+        <button class="purple" onclick="importGeminiJson()">📥 フォームに反映</button>
+      </div>
+      <div class="status-bar" id="import-status">※Geminiでマークシート採点した1行JSONを貼ると、下の表・失点設問・メモが自動入力されます。</div>
+    </div>
+
     <div class="card">
-      <h2>1. 演習セット選択（2026大問構成ベース）</h2>
+      <h2>1. 演習セット選択＆大問ラップタイマー</h2>
       <div class="grid-3">
         <div>
           <label>年度</label>
@@ -157,8 +143,6 @@
             <option value="2025">2025年度</option>
             <option value="2024">2024年度</option>
             <option value="2023">2023年度</option>
-            <option value="2022">2022年度</option>
-            <option value="2021">2021年度</option>
             <option value="模試・予想">模試・パック予想</option>
           </select>
         </div>
@@ -178,12 +162,12 @@
       </div>
 
       <div class="timer-hero">
-        <div class="timer-sub" id="hero-meta">制限時間: --分 / 満点: --点</div>
+        <div style="font-size:0.84rem; color:var(--muted);" id="hero-meta">制限時間: --分 / 満点: --点</div>
         <div class="timer-main" id="total-clock">00:00</div>
-        <div class="timer-sec" id="sec-clock">現在: 第1問 00:00 / 目標 --:00</div>
-        <div style="margin-top:14px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <div class="timer-sec" id="sec-clock">現在: 第1問 00:00</div>
+        <div style="margin-top:12px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
           <button class="primary" id="btn-start" onclick="toggleTimer()">▶ スタート</button>
-          <button class="success" id="btn-next" onclick="nextSection()">⏭ 次の大問へ（ラップ）</button>
+          <button class="success" onclick="nextSection()">⏭ 次の大問へ（ラップ）</button>
           <button class="ghost" onclick="resetTimer()">↺ リセット</button>
         </div>
         <div class="sec-pills" id="sec-pills"></div>
@@ -191,10 +175,7 @@
     </div>
 
     <div class="card">
-      <h2>2. 演習後の大問別タイム＆得点入力</h2>
-      <p style="font-size:0.83rem; color:var(--muted); margin-bottom:10px;">
-        ※タイマーを使わず手入力で後から記録する場合も、下の表に直接秒数（または分:秒）と点数を入れられます。
-      </p>
+      <h2>2. 大問別タイム・得点・失点設問の記録</h2>
       <div class="table-wrap">
         <table>
           <thead>
@@ -205,34 +186,41 @@
               <th>差分</th>
               <th>満点</th>
               <th>時間内得点</th>
-              <th>時間外(青マーク)</th>
+              <th>時間外(青)</th>
             </tr>
           </thead>
           <tbody id="record-tbody"></tbody>
         </table>
       </div>
-      <div class="grid-2" style="margin-top:14px;">
+      <div class="grid-2" style="margin-top:12px;">
         <div>
-          <label>振り返り・立ち回りメモ（例：第2問で計算詰まり3分ロス、次から15分で見切る）</label>
-          <input type="text" id="input-memo" placeholder="立ち回りの反省や気づきをメモ">
+          <label>失点した解答番号（カンマ区切り・公式正答率と照合用 例: 1-8, 2-15, 4-28）</label>
+          <input type="text" id="input-missed" placeholder="例: 1-8, 2-15 （※大問番号-解答番号）">
         </div>
-        <div style="display:flex; align-items:flex-end; gap:10px;">
-          <button class="primary" style="width:100%;" onclick="submitLog()">☁️ Googleドライブ（スプレッドシート）に保存</button>
+        <div>
+          <label>振り返り・立ち回りメモ</label>
+          <input type="text" id="input-memo" placeholder="時間配分の反省や見切りポイント">
         </div>
+      </div>
+      <div style="margin-top:12px;">
+        <button class="primary" style="width:100%;" onclick="submitLog()">☁️ Googleドライブ（スプレッドシート）に保存</button>
       </div>
       <div class="status-bar" id="save-status"></div>
     </div>
   </section>
 
-  <!-- TAB 2: DASHBOARD -->
+  <!-- TAB 2: DASHBOARD & PERCENTILE -->
   <section id="tab-dashboard" class="hidden">
     <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <h2 style="margin-bottom:0;">年度別・9科目総合点マトリクス（各年度ベスト記録）</h2>
-        <button class="ghost" onclick="loadFromGAS()">🔄 最新データ読込</button>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+        <h2 style="margin-bottom:0;">年度別・9科目総合点 ＆ 2026公式分布基準の全国上位%</h2>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <span id="stats-loaded-badge" class="badge b-warn">公式統計JSON読込中...</span>
+          <button class="ghost" onclick="loadFromGAS()">🔄 最新データ同期</button>
+        </div>
       </div>
-      <p style="font-size:0.83rem; color:var(--muted); margin-bottom:12px;">
-        各年度（本試）における9科目の最新／最高得点（時間内得点）を自動集計し、1000点満点の総合点と得点率を表示します。
+      <p style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;">
+        ※各科目の下に、令和8年度（2026）大学入試センター公式1点刻み分布に基づく「全国上位%・偏差値」を表示します。
       </p>
       <div class="table-wrap">
         <table id="matrix-table"></table>
@@ -249,10 +237,10 @@
               <th>年度</th>
               <th>区分</th>
               <th>科目</th>
-              <th>実測合計</th>
+              <th>実測</th>
               <th>時間内</th>
               <th>時間外</th>
-              <th>合計</th>
+              <th>上位%(2026換算)</th>
               <th class="left">メモ</th>
             </tr>
           </thead>
@@ -262,7 +250,101 @@
     </div>
   </section>
 
-  <!-- TAB 3: PACING -->
+  <!-- TAB 3: GAP & QUESTION REVERSE ANALYSIS -->
+  <section id="tab-gap" class="hidden">
+    <div class="card">
+      <h2>目標点数到達に向けた「必達設問」逆算分析（2026公式設問別正答率ベース）</h2>
+      <div class="grid-3" style="margin-bottom:14px;">
+        <div>
+          <label>分析対象年度のデータ</label>
+          <select id="gap-year" onchange="renderGapAnalysis()">
+            <option value="2026">2026年度</option>
+            <option value="2025">2025年度</option>
+            <option value="2024">2024年度</option>
+          </select>
+        </div>
+        <div>
+          <label>目標総合得点（1000点満点）</label>
+          <input type="number" id="target-total-score" value="850" min="500" max="1000" onchange="renderGapAnalysis()">
+        </div>
+        <div class="kpi-box">
+          <div style="font-size:0.78rem; color:var(--muted);">現在合計 → 目標まであと</div>
+          <div class="kpi-val" id="gap-kpi-text">--点（あと --点）</div>
+        </div>
+      </div>
+      <p style="font-size:0.83rem; color:var(--muted); margin-bottom:10px;">
+        記録された「失点設問」を全教科横断で<strong>全国正答率が高い順</strong>に並べ替え、上から累積して目標点に届く境界（赤い網掛け行＝必達ライン）を表示します。
+      </p>
+      <div class="table-wrap">
+        <table id="gap-table"></table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: MEDICAL SCHOOL SIMULATOR -->
+  <section id="tab-med" class="hidden">
+    <div class="card">
+      <h2>全国国公立（前期・後期）＆ 私立共テ利用 傾斜配点・二次必要得点率</h2>
+      <div class="grid-4" style="margin-bottom:12px;">
+        <div>
+          <label>使用する得点セット（年度）</label>
+          <select id="med-source-year" onchange="syncMedScoresFromYear()">
+            <option value="2026">2026年度 記録を反映</option>
+            <option value="2025">2025年度 記録を反映</option>
+            <option value="2024">2024年度 記録を反映</option>
+            <option value="manual">下の模擬点数で自由シミュレーション</option>
+          </select>
+        </div>
+        <div>
+          <label>入試区分フィルタ</label>
+          <select id="med-cat-filter" onchange="renderMedTable()">
+            <option value="ALL">すべて表示（前期・後期・私立共テ）</option>
+            <option value="国公立前期">国公立 前期のみ</option>
+            <option value="国公立後期">国公立 後期のみ</option>
+            <option value="私立共テ">私立 共テ利用のみ</option>
+          </select>
+        </div>
+        <div>
+          <label>大学名検索</label>
+          <input type="text" id="med-search" placeholder="例: 富山, 新潟, 千葉, 順天堂" oninput="renderMedTable()">
+        </div>
+        <div style="display:flex; align-items:flex-end;">
+          <button class="ghost" style="width:100%;" onclick="toggleCustomMedForm()">＋ 大学・傾斜配点を追加/編集</button>
+        </div>
+      </div>
+
+      <!-- 9科目シミュレーション入力バー -->
+      <div style="background:#0f172a; border:1px solid var(--border); border-radius:10px; padding:10px; margin-bottom:14px;">
+        <div style="font-size:0.78rem; color:var(--muted); margin-bottom:6px;">
+          シミュレーション用9科目素点（数値を直接書き換えると即座に全大学の傾斜得点・2次必要%が再計算されます）
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(95px, 1fr)); gap:8px;" id="med-score-inputs"></div>
+      </div>
+
+      <!-- カスタム大学追加フォーム -->
+      <div id="custom-med-box" class="hidden" style="background:#020617; border:1px solid var(--accent); border-radius:10px; padding:12px; margin-bottom:14px;">
+        <h3 style="font-size:0.92rem; margin-bottom:8px; color:var(--accent);">大学・傾斜配点カスタム登録</h3>
+        <div class="grid-4" style="margin-bottom:8px;">
+          <div><label>大学名</label><input type="text" id="cm-name" placeholder="例: 富山大"></div>
+          <div><label>区分</label><select id="cm-cat"><option>国公立前期</option><option>国公立後期</option><option>私立共テ</option></select></div>
+          <div><label>2次満点(私立単体は0)</label><input type="number" id="cm-sec-max" value="700"></div>
+          <div><label>合格目標総合点(最低点等)</label><input type="number" id="cm-pass-total" value="1156"></div>
+        </div>
+        <div class="grid-4" style="margin-bottom:8px;">
+          <div><label>B判定共テ傾斜目安</label><input type="number" id="cm-b-line" value="810"></div>
+          <div><label>足切りライン(傾斜)</label><input type="number" id="cm-cutoff" value="700"></div>
+          <div><label>傾斜倍率（国,数1,数2,物,化,地,英R,英L,情）</label><input type="text" id="cm-weights" value="1,1,1,1,1,1,1,1,1"></div>
+          <div style="display:flex; align-items:flex-end;"><button class="primary" style="width:100%;" onclick="addCustomMedSchool()">登録する</button></div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="med-table"></table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: PACING -->
   <section id="tab-pacing" class="hidden">
     <div class="card">
       <h2>大問別ペース・時間効率分析</h2>
@@ -270,29 +352,22 @@
         <label>分析する科目を選択</label>
         <select id="pacing-subject" onchange="renderPacing()"></select>
       </div>
-      <div class="table-wrap">
-        <table id="pacing-table"></table>
-      </div>
+      <div class="table-wrap"><table id="pacing-table"></table></div>
     </div>
   </section>
 
-  <!-- TAB 4: SETTINGS -->
+  <!-- TAB 6: SETTINGS -->
   <section id="tab-settings" class="hidden">
     <div class="card">
       <h2>Google Apps Script (GAS) 連携URL設定</h2>
-      <label>デプロイした GAS ウェブアプリの URL（https://script.google.com/macros/s/.../exec）</label>
       <div style="display:flex; gap:10px; margin-bottom:8px;">
         <input type="text" id="gas-url-input" placeholder="https://script.google.com/macros/s/xxxxx/exec">
         <button class="primary" onclick="saveGasUrl()">URL保存＆接続テスト</button>
       </div>
       <div class="status-bar" id="gas-status"></div>
     </div>
-
     <div class="card">
-      <h2>大問別 目標時間カスタマイズ（2026大問構成ベース）</h2>
-      <p style="font-size:0.83rem; color:var(--muted); margin-bottom:12px;">
-        各大問の目標時間（分）を変更して保存すると、スプレッドシートにも同期されタイマーの基準値になります。
-      </p>
+      <h2>大問別 目標時間カスタマイズ</h2>
       <div style="max-width:300px; margin-bottom:12px;">
         <label>設定する科目</label>
         <select id="cfg-subject" onchange="renderTargetEditor()"></select>
@@ -306,114 +381,101 @@
 </div>
 
 <script>
-// 2026年共通テスト大問構成マスター（9科目・1000点満点）
 const SUBJECT_MASTER = {
-  "国語": {
-    maxScore: 200, timeLimitMin: 90,
-    sections: [
-      { name: "第1問(論理的文章)", targetMin: 22, max: 45 },
-      { name: "第2問(文学的文章)", targetMin: 22, max: 45 },
-      { name: "第3問(実用的文章)", targetMin: 12, max: 20 },
-      { name: "第4問(古文)", targetMin: 17, max: 45 },
-      { name: "第5問(漢文)", targetMin: 15, max: 45 }
-    ]
-  },
-  "数学1A": {
-    maxScore: 100, timeLimitMin: 70,
-    sections: [
-      { name: "第1問(数と式・図形と計量)", targetMin: 18, max: 30 },
-      { name: "第2問(2次関数・データ)", targetMin: 18, max: 30 },
-      { name: "第3問(図形の性質)", targetMin: 15, max: 20 },
-      { name: "第4問(場合の数と確率)", targetMin: 15, max: 20 }
-    ]
-  },
-  "数学2BC": {
-    maxScore: 100, timeLimitMin: 70,
-    sections: [
-      { name: "第1問(三角・指数対数)", targetMin: 12, max: 15 },
-      { name: "第2問(微分法・積分法)", targetMin: 15, max: 22 },
-      { name: "第3問(統計的な推測)", targetMin: 10, max: 15 },
-      { name: "第4問(数列)", targetMin: 10, max: 16 },
-      { name: "第5問(ベクトル)", targetMin: 10, max: 16 },
-      { name: "第6問(複素数平面・曲線)", targetMin: 10, max: 16 }
-    ]
-  },
-  "物理": {
-    maxScore: 100, timeLimitMin: 60,
-    sections: [
-      { name: "第1問(小問集合)", targetMin: 12, max: 25 },
-      { name: "第2問(力学)", targetMin: 16, max: 25 },
-      { name: "第3問(熱・波動)", targetMin: 14, max: 25 },
-      { name: "第4問(電磁気・原子)", targetMin: 15, max: 25 }
-    ]
-  },
-  "化学": {
-    maxScore: 100, timeLimitMin: 60,
-    sections: [
-      { name: "第1問(物質の構成・状態)", targetMin: 11, max: 20 },
-      { name: "第2問(物質の変化と平衡)", targetMin: 12, max: 20 },
-      { name: "第3問(無機物質)", targetMin: 11, max: 20 },
-      { name: "第4問(有機・高分子)", targetMin: 12, max: 20 },
-      { name: "第5問(総合問題)", targetMin: 11, max: 20 }
-    ]
-  },
-  "地理": {
-    maxScore: 100, timeLimitMin: 60,
-    sections: [
-      { name: "第1問(自然環境と防災)", targetMin: 11, max: 20 },
-      { name: "第2問(資源と産業)", targetMin: 11, max: 20 },
-      { name: "第3問(生活文化・都市)", targetMin: 11, max: 20 },
-      { name: "第4問(世界の諸地域)", targetMin: 12, max: 20 },
-      { name: "第5問(地域調査)", targetMin: 12, max: 20 }
-    ]
-  },
-  "リーディング": {
-    maxScore: 100, timeLimitMin: 80,
-    sections: [
-      { name: "第1問", targetMin: 5, max: 6 },
-      { name: "第2問", targetMin: 7, max: 10 },
-      { name: "第3問", targetMin: 7, max: 9 },
-      { name: "第4問", targetMin: 9, max: 12 },
-      { name: "第5問", targetMin: 11, max: 15 },
-      { name: "第6問", targetMin: 11, max: 14 },
-      { name: "第7問", targetMin: 13, max: 17 },
-      { name: "第8問", targetMin: 14, max: 17 }
-    ]
-  },
-  "リスニング": {
-    maxScore: 100, timeLimitMin: 30,
-    sections: [
-      { name: "第1問", targetMin: 5, max: 25 },
-      { name: "第2問", targetMin: 4, max: 16 },
-      { name: "第3問", targetMin: 5, max: 18 },
-      { name: "第4問", targetMin: 5, max: 12 },
-      { name: "第5問", targetMin: 5, max: 15 },
-      { name: "第6問", targetMin: 6, max: 14 }
-    ]
-  },
-  "情報": {
-    maxScore: 100, timeLimitMin: 60,
-    sections: [
-      { name: "第1問(情報社会・デザイン)", targetMin: 12, max: 20 },
-      { name: "第2問(コミュニケーション・モデル)", targetMin: 15, max: 30 },
-      { name: "第3問(プログラミング)", targetMin: 18, max: 25 },
-      { name: "第4問(データ活用)", targetMin: 13, max: 25 }
-    ]
-  }
+  "国語": { maxScore: 200, timeLimitMin: 90, sections: [
+    { name: "第1問(論理)", targetMin: 22, max: 45 }, { name: "第2問(文学)", targetMin: 22, max: 45 },
+    { name: "第3問(実用)", targetMin: 12, max: 20 }, { name: "第4問(古文)", targetMin: 17, max: 45 }, { name: "第5問(漢文)", targetMin: 15, max: 45 }
+  ]},
+  "数学1A": { maxScore: 100, timeLimitMin: 70, sections: [
+    { name: "第1問(数式・計量)", targetMin: 18, max: 30 }, { name: "第2問(2次・データ)", targetMin: 18, max: 30 },
+    { name: "第3問(図形)", targetMin: 15, max: 20 }, { name: "第4問(確率)", targetMin: 15, max: 20 }
+  ]},
+  "数学2BC": { maxScore: 100, timeLimitMin: 70, sections: [
+    { name: "第1問(三角・指対)", targetMin: 12, max: 15 }, { name: "第2問(微積)", targetMin: 15, max: 22 },
+    { name: "第3問(統計)", targetMin: 10, max: 15 }, { name: "第4問(数列)", targetMin: 10, max: 16 },
+    { name: "第5問(ベクトル)", targetMin: 10, max: 16 }, { name: "第6問(複素・曲線)", targetMin: 10, max: 16 }
+  ]},
+  "物理": { maxScore: 100, timeLimitMin: 60, sections: [
+    { name: "第1問(小問)", targetMin: 12, max: 25 }, { name: "第2問(力学)", targetMin: 16, max: 25 },
+    { name: "第3問(熱・波動)", targetMin: 14, max: 25 }, { name: "第4問(電磁気・原子)", targetMin: 15, max: 25 }
+  ]},
+  "化学": { maxScore: 100, timeLimitMin: 60, sections: [
+    { name: "第1問(構成・状態)", targetMin: 11, max: 20 }, { name: "第2問(変化・平衡)", targetMin: 12, max: 20 },
+    { name: "第3問(無機)", targetMin: 11, max: 20 }, { name: "第4問(有機・高分子)", targetMin: 12, max: 20 }, { name: "第5問(総合)", targetMin: 11, max: 20 }
+  ]},
+  "地理": { maxScore: 100, timeLimitMin: 60, sections: [
+    { name: "第1問(自然環境)", targetMin: 11, max: 20 }, { name: "第2問(資源産業)", targetMin: 11, max: 20 },
+    { name: "第3問(生活都市)", targetMin: 11, max: 20 }, { name: "第4問(世界地誌)", targetMin: 12, max: 20 }, { name: "第5問(地域調査)", targetMin: 12, max: 20 }
+  ]},
+  "リーディング": { maxScore: 100, timeLimitMin: 80, sections: [
+    { name: "第1問", targetMin: 5, max: 6 }, { name: "第2問", targetMin: 7, max: 10 }, { name: "第3問", targetMin: 7, max: 9 }, { name: "第4問", targetMin: 9, max: 12 },
+    { name: "第5問", targetMin: 11, max: 15 }, { name: "第6問", targetMin: 11, max: 14 }, { name: "第7問", targetMin: 13, max: 17 }, { name: "第8問", targetMin: 14, max: 17 }
+  ]},
+  "リスニング": { maxScore: 100, timeLimitMin: 30, sections: [
+    { name: "第1問", targetMin: 5, max: 25 }, { name: "第2問", targetMin: 4, max: 16 }, { name: "第3問", targetMin: 5, max: 18 },
+    { name: "第4問", targetMin: 5, max: 12 }, { name: "第5問", targetMin: 5, max: 15 }, { name: "第6問", targetMin: 6, max: 14 }
+  ]},
+  "情報": { maxScore: 100, timeLimitMin: 60, sections: [
+    { name: "第1問(情報社会)", targetMin: 12, max: 20 }, { name: "第2問(モデル化)", targetMin: 15, max: 30 },
+    { name: "第3問(プログラミング)", targetMin: 18, max: 25 }, { name: "第4問(データ活用)", targetMin: 13, max: 25 }
+  ]}
 };
+
+// 全国国公立(前期・後期)・私立共テ利用 医学部プリセット（2026実績・2027最新配点ベース）
+// weights順: [国語(200), 数1A(100), 数2BC(100), 物理(100), 化学(100), 地理(100), 英R(100), 英L(100), 情報(100)]
+const DEFAULT_MED_SCHOOLS = [
+  { name: "富山大(医・前)", cat: "国公立前期", w: [1,1,1,1,1,1,1,1,1], secMax: 700, passTotal: 1156.1, note: "2026最低点1156.1", bLine: 815, cutoff: 700 },
+  { name: "新潟大(医・前)", cat: "国公立前期", w: [0.5,1,1,1,1,0.5,1.5,0.5,0], secMax: 1200, passTotal: 1450.0, note: "最低点非公表(合格平均共テ665+2次869基準)", bLine: 665, cutoff: 580 },
+  { name: "金沢大(医・前)", cat: "国公立前期", w: [1,1,1,1,1,1,1,1,0.5], secMax: 2100, passTotal: 2311.5, note: "2026最低点2311.5", bLine: 785, cutoff: 680 },
+  { name: "福井大(医・前)", cat: "国公立前期", w: [1,1,1,1,1,1,1,1,1], secMax: 700, passTotal: 1279.0, note: "2026最低点1279", bLine: 825, cutoff: 730 },
+  { name: "信州大(医・前)", cat: "国公立前期", w: [0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5], secMax: 600, passTotal: 820.7, note: "2026最低点820.7", bLine: 415, cutoff: 360 },
+  { name: "千葉大(医・前)", cat: "国公立前期", w: [0.5,0.5,0.5,0.5,0.5,0.5,0.375,0.375,0.5], secMax: 1000, passTotal: 1039.0, note: "2026最低点1039(共テ475)", bLine: 410, cutoff: 360 },
+  { name: "筑波大(医・前)", cat: "国公立前期", w: [1,1,1,1,1,1,1.6,0.4,0.75], secMax: 1400, passTotal: 1820.0, note: "2027情=25+0.75x / 2026最低1820", bLine: 820, cutoff: 720 },
+  { name: "横浜市立大(医・前)", cat: "国公立前期", w: [1,1,1,1,1,1,1,1,1], secMax: 1400, passTotal: 1775.4, note: "2026最低点1775.4", bLine: 855, cutoff: 757 },
+  { name: "群馬大(医・前)", cat: "国公立前期", w: [0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.25], secMax: 450, passTotal: 684.0, note: "2026最低点684.01", bLine: 395, cutoff: 340 },
+  { name: "弘前大(医・前)", cat: "国公立前期", w: [1,1,1,1.5,1.5,1,1.5,0.5,0.5], secMax: 900, passTotal: 1491.0, note: "2026最低点1491", bLine: 830, cutoff: 720 },
+  { name: "秋田大(医・前)", cat: "国公立前期", w: [0.5,0.5,0.5,1,1,0.5,0.5,0.5,0.5], secMax: 400, passTotal: 786.5, note: "2026最低点786.5", bLine: 485, cutoff: 420 },
+  { name: "山形大(医・前)", cat: "国公立前期", w: [0.5,0.75,0.75,1,1,0.5,1,0.5,0.5], secMax: 950, passTotal: 1246.3, note: "2026最低点1246.3", bLine: 565, cutoff: 490 },
+  { name: "福島県立医大(医・前)", cat: "国公立前期", w: [1,1,1,1,1,1,1,1,1], secMax: 360, passTotal: 943.9, note: "2026最低点943.9", bLine: 810, cutoff: 689 },
+  { name: "浜松医科大(医・前)", cat: "国公立前期", w: [0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.25], secMax: 700, passTotal: 832.8, note: "2026最低点832.75", bLine: 385, cutoff: 340 },
+  { name: "岐阜大(医・前)", cat: "国公立前期", w: [1,1,1,1,1,1,1,1,0.5], secMax: 1200, passTotal: 1599.5, note: "2026最低点1599.5", bLine: 790, cutoff: 690 },
+  { name: "三重大(医・前)", cat: "国公立前期", w: [0.5,0.75,0.75,1,1,0.5,0.75,0.25,0.5], secMax: 700, passTotal: 1049.7, note: "2026最低点1049.67", bLine: 530, cutoff: 460 },
+  { name: "滋賀医科大(医・前)", cat: "国公立前期", w: [0.5,0.75,0.75,1,1,0.5,0.75,0.25,0.5], secMax: 600, passTotal: 885.6, note: "2026最低点885.6", bLine: 530, cutoff: 460 },
+  { name: "京都府立医大(医・前)", cat: "国公立前期", w: [0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5], secMax: 600, passTotal: 750.0, note: "2026最低点750.0", bLine: 425, cutoff: 375 },
+  { name: "奈良県立医大(医・前)", cat: "国公立前期", w: [0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5], secMax: 900, passTotal: 1010.0, note: "最低点非公表(B判定基準ベース)", bLine: 410, cutoff: 360 },
+  { name: "和歌山県立医大(医・前)", cat: "国公立前期", w: [0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5], secMax: 650, passTotal: 810.0, note: "最低点非公表(B判定基準ベース)", bLine: 405, cutoff: 350 },
+  { name: "東京大(理科三類・前)", cat: "国公立前期", w: [0.11,0.11,0.11,0.11,0.11,0.11,0.088,0.022,0.11], secMax: 440, passTotal: 346.1, note: "2026最低点346.09", bLine: 102, cutoff: 79 },
+  { name: "東京科学大(医・前)", cat: "国公立前期", w: [0.2,0.15,0.15,0.2,0.2,0.2,0.16,0.04,0.1], secMax: 360, passTotal: 375.6, note: "2026最低点375.56", bLine: 163, cutoff: 140 },
+  // 国公立後期
+  { name: "福井大(医・後)", cat: "国公立後期", w: [0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5], secMax: 220, passTotal: 573.0, note: "2026最低点573", bLine: 435, cutoff: 390 },
+  { name: "山梨大(医・後)", cat: "国公立後期", w: [1,1,1,1,1,1,1,1,1], secMax: 2200, passTotal: 2220.0, note: "2026共テ最低803+2次平均目安", bLine: 860, cutoff: 803 },
+  { name: "浜松医科大(医・後)", cat: "国公立後期", w: [1,1,1,1,1,1,1,1,0.5], secMax: 350, passTotal: 1069.2, note: "2026最低点1069.17", bLine: 845, cutoff: 796 },
+  { name: "三重大(医・後)", cat: "国公立後期", w: [0.5,0.75,0.75,1,1,0.5,0.75,0.25,0.5], secMax: 300, passTotal: 752.3, note: "2026最低点752.33", bLine: 565, cutoff: 528 },
+  { name: "秋田大(医・後)", cat: "国公立後期", w: [0.75,0.75,0.75,1,1,0.5,0.75,0.75,0.5], secMax: 300, passTotal: 825.3, note: "2026最低点825.3", bLine: 635, cutoff: 581 },
+  { name: "千葉大(医・後)", cat: "国公立後期", w: [0.5,0.5,0.5,0.5,0.5,0.5,0.375,0.375,0.5], secMax: 1000, passTotal: 1071.0, note: "2026最低点1071", bLine: 435, cutoff: 400 },
+  // 私立共テ利用
+  { name: "順天堂大(医・共テ前期)", cat: "私立共テ", w: [1,1,1,1,1,1,1,1,0], secMax: 0, passTotal: 837, note: "900点満点(B判定837)", bLine: 837, cutoff: 800 },
+  { name: "国際医療福祉大(医・共テ)", cat: "私立共テ", w: [1,1,1,1,1,1,1,1,0], secMax: 0, passTotal: 810, note: "900点満点(B判定810)", bLine: 810, cutoff: 774 },
+  { name: "帝京大(医・共テ前期)", cat: "私立共テ", w: [0,0.5,0.5,0.5,0.5,0,0.5,0.5,0], secMax: 0, passTotal: 274.5, note: "300点満点(英数理3教科型)", bLine: 274.5, cutoff: 265.5 },
+  { name: "大阪医科薬科大(医・共テ)", cat: "私立共テ", w: [0.5,1,1,1,1,0,1,1,0], secMax: 0, passTotal: 626.5, note: "700点満点(B判定626.5)", bLine: 626.5, cutoff: 595 },
+  { name: "関西医科大(医・共テ前期)", cat: "私立共テ", w: [0.5,1,1,1,1,0.5,1,1,0], secMax: 0, passTotal: 704, note: "800点満点(B判定704)", bLine: 704, cutoff: 676 },
+  { name: "東邦大(医・共テ)", cat: "私立共テ", w: [0,1,1,1,1,0,1,1,0], secMax: 0, passTotal: 534, note: "600点満点(英数理)", bLine: 534, cutoff: 510 },
+  { name: "杏林大(医・共テ)", cat: "私立共テ", w: [0,1,1,1,1,0,1,1,0], secMax: 0, passTotal: 528, note: "600点満点(英数理)", bLine: 528, cutoff: 504 },
+  { name: "北里大(医・共テ前期)", cat: "私立共テ", w: [0,1,1,1,1,0,1,1,0], secMax: 0, passTotal: 522, note: "600点満点(英数理)", bLine: 522, cutoff: 498 },
+  { name: "東海大(医・共テ)", cat: "私立共テ", w: [0,1,1,1,1,0,1,1,0], secMax: 0, passTotal: 516, note: "600点満点(英数理)", bLine: 516, cutoff: 492 },
+  { name: "東北医科薬科大(医・共テ)", cat: "私立共テ", w: [0.5,1,1,1,1,0,1,1,0], secMax: 0, passTotal: 602, note: "700点満点(B判定602)", bLine: 602, cutoff: 574 }
+];
 
 const SUBJECT_LIST = Object.keys(SUBJECT_MASTER);
 let customTargets = JSON.parse(localStorage.getItem('kyote_custom_targets') || '{}');
 let allLogs = JSON.parse(localStorage.getItem('kyote_logs_cache') || '[]');
 let gasUrl = localStorage.getItem('kyote_gas_url') || '';
+let customMedSchools = JSON.parse(localStorage.getItem('kyote_custom_med') || '[]');
+let statsMaster = null;
+let medSimScores = { "国語": 160, "数学1A": 88, "数学2BC": 88, "物理": 85, "化学": 82, "地理": 80, "リーディング": 88, "リスニング": 85, "情報": 84 };
 
-// Timer State
-let timerInterval = null;
-let isRunning = false;
-let currentSecIdx = 0;
-let secElapsed = [];
-let secScoresIn = [];
-let secScoresOut = [];
+let timerInterval = null, isRunning = false, currentSecIdx = 0;
+let secElapsed = [], secScoresIn = [], secScoresOut = [];
 
 function getSubjectConfig(sub) {
   const base = JSON.parse(JSON.stringify(SUBJECT_MASTER[sub]));
@@ -424,32 +486,59 @@ function getSubjectConfig(sub) {
 }
 
 function fmtTime(sec) {
-  const neg = sec < 0;
-  const s = Math.abs(Math.floor(sec));
-  const m = Math.floor(s / 60);
-  const r = s % 60;
-  return (neg ? '-' : '') + String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+  const neg = sec < 0, s = Math.abs(Math.floor(sec));
+  return (neg ? '-' : '') + String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+}
+
+// 2026公式1点刻み分布から上位%と偏差値を計算
+function calcOfficialRank(sub, score) {
+  if (!statsMaster || !statsMaster["2026"] || !statsMaster["2026"].subjects[sub]) return null;
+  const st = statsMaster["2026"].subjects[sub];
+  const s = Math.max(0, Math.min(st.maxScore, Math.round(score)));
+  let aboveOrEq = 0;
+  for (let i = s; i <= st.maxScore; i++) aboveOrEq += (st.dist[i] || 0);
+  const topPct = ((aboveOrEq / st.examinees) * 100).toFixed(1);
+  const dev = (50 + 10 * ((s - st.mean) / st.sd)).toFixed(1);
+  return { topPct, dev, rank: aboveOrEq, total: st.examinees };
+}
+
+async function loadStatsMaster() {
+  const badge = document.getElementById('stats-loaded-badge');
+  try {
+    const res = await fetch('./stats_master.json?v=' + Date.now());
+    if (!res.ok) throw new Error('not found');
+    statsMaster = await res.json();
+    badge.className = 'badge b-good';
+    badge.textContent = '✅ 2026公式統計JSON接続済';
+    renderDashboard();
+    renderGapAnalysis();
+  } catch (e) {
+    badge.className = 'badge b-warn';
+    badge.textContent = '⚠️ stats_master.json未配置（手順1で生成しGitHubへ追加）';
+  }
 }
 
 function switchTab(tab) {
-  ['timer', 'dashboard', 'pacing', 'settings'].forEach(t => {
+  ['timer', 'dashboard', 'gap', 'med', 'pacing', 'settings'].forEach(t => {
     document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
   });
   document.querySelectorAll('.nav-btn').forEach((b, i) => {
-    const names = ['timer', 'dashboard', 'pacing', 'settings'];
+    const names = ['timer', 'dashboard', 'gap', 'med', 'pacing', 'settings'];
     b.classList.toggle('active', names[i] === tab);
   });
   if (tab === 'dashboard') renderDashboard();
+  if (tab === 'gap') renderGapAnalysis();
+  if (tab === 'med') { syncMedScoresFromYear(); renderMedTable(); }
   if (tab === 'pacing') renderPacing();
   if (tab === 'settings') renderTargetEditor();
 }
 
 function initSelects() {
   ['sel-subject', 'pacing-subject', 'cfg-subject'].forEach(id => {
-    const el = document.getElementById(id);
-    el.innerHTML = SUBJECT_LIST.map(s => `<option value="${s}">${s}</option>`).join('');
+    document.getElementById(id).innerHTML = SUBJECT_LIST.map(s => `<option value="${s}">${s}</option>`).join('');
   });
   document.getElementById('gas-url-input').value = gasUrl;
+  renderMedScoreInputs();
 }
 
 function initSubjectTimer() {
@@ -466,9 +555,8 @@ function initSubjectTimer() {
 }
 
 function toggleTimer() {
-  if (isRunning) {
-    stopTimer();
-  } else {
+  if (isRunning) { stopTimer(); }
+  else {
     isRunning = true;
     document.getElementById('btn-start').textContent = '⏸ 一時停止';
     timerInterval = setInterval(() => {
@@ -486,30 +574,16 @@ function stopTimer() {
 }
 
 function nextSection() {
-  const sub = document.getElementById('sel-subject').value;
-  const cfg = getSubjectConfig(sub);
-  if (currentSecIdx < cfg.sections.length - 1) {
-    currentSecIdx++;
-    renderTimerUI();
-  } else {
-    stopTimer();
-    alert('最終大問まで完了！下の表に得点を入力して保存してな。');
-  }
+  const cfg = getSubjectConfig(document.getElementById('sel-subject').value);
+  if (currentSecIdx < cfg.sections.length - 1) { currentSecIdx++; renderTimerUI(); }
+  else { stopTimer(); alert('最終大問まで完了！得点を入力して保存してな。'); }
 }
 
-function jumpSection(idx) {
-  currentSecIdx = idx;
-  renderTimerUI();
-}
-
-function resetTimer() {
-  if (!confirm('タイマーをリセットする？')) return;
-  initSubjectTimer();
-}
+function jumpSection(idx) { currentSecIdx = idx; renderTimerUI(); }
+function resetTimer() { if (confirm('タイマーをリセットする？')) initSubjectTimer(); }
 
 function renderTimerUI() {
-  const sub = document.getElementById('sel-subject').value;
-  const cfg = getSubjectConfig(sub);
+  const cfg = getSubjectConfig(document.getElementById('sel-subject').value);
   const totalSec = secElapsed.reduce((a, b) => a + b, 0);
   const limitSec = cfg.timeLimitMin * 60;
   const totalClock = document.getElementById('total-clock');
@@ -523,59 +597,71 @@ function renderTimerUI() {
   secClock.textContent = `現在: ${curSec.name}  ${fmtTime(curElap)} / 目標 ${fmtTime(curTargetSec)}`;
   secClock.classList.toggle('timer-over', curElap > curTargetSec);
 
-  const pills = document.getElementById('sec-pills');
-  pills.innerHTML = cfg.sections.map((s, idx) => {
+  document.getElementById('sec-pills').innerHTML = cfg.sections.map((s, idx) => {
     const over = secElapsed[idx] > s.targetMin * 60;
-    const done = idx < currentSecIdx;
-    const cls = ['sec-pill', idx === currentSecIdx ? 'current' : '', done ? 'done' : '', over ? 'over' : ''].join(' ');
-    return `<div class="${cls}" onclick="jumpSection(${idx})">
-      <div style="font-weight:700;">${s.name.split('(')[0]}</div>
-      <div>${fmtTime(secElapsed[idx])} / ${s.targetMin}m</div>
-    </div>`;
+    const cls = ['sec-pill', idx === currentSecIdx ? 'current' : '', idx < currentSecIdx ? 'done' : '', over ? 'over' : ''].join(' ');
+    return `<div class="${cls}" onclick="jumpSection(${idx})"><b>${s.name.split('(')[0]}</b><br>${fmtTime(secElapsed[idx])}/${s.targetMin}m</div>`;
   }).join('');
 }
 
 function renderRecordTable() {
-  const sub = document.getElementById('sel-subject').value;
-  const cfg = getSubjectConfig(sub);
-  const tbody = document.getElementById('record-tbody');
-  tbody.innerHTML = cfg.sections.map((s, idx) => {
+  const cfg = getSubjectConfig(document.getElementById('sel-subject').value);
+  document.getElementById('record-tbody').innerHTML = cfg.sections.map((s, idx) => {
     const diff = secElapsed[idx] - s.targetMin * 60;
-    const diffBadge = diff <= 0
-      ? `<span class="badge b-good">${fmtTime(diff)}</span>`
-      : `<span class="badge b-bad">+${fmtTime(diff)}</span>`;
+    const badge = diff <= 0 ? `<span class="badge b-good">${fmtTime(diff)}</span>` : `<span class="badge b-bad">+${fmtTime(diff)}</span>`;
     return `<tr>
-      <td class="left">${s.name}</td>
-      <td>${s.targetMin}分</td>
-      <td><input type="number" id="in-sec-${idx}" value="${secElapsed[idx]}" min="0" style="width:85px;" onchange="manualSecChange(${idx}, this.value)"></td>
-      <td id="diff-cell-${idx}">${diffBadge}</td>
-      <td>${s.max}</td>
-      <td><input type="number" id="in-score-${idx}" value="${secScoresIn[idx]}" min="0" max="${s.max}" style="width:75px;"></td>
-      <td><input type="number" id="out-score-${idx}" value="${secScoresOut[idx]}" min="0" max="${s.max}" style="width:75px;"></td>
+      <td class="left">${s.name}</td><td>${s.targetMin}分</td>
+      <td><input type="number" id="in-sec-${idx}" value="${secElapsed[idx]}" min="0" style="width:80px;" onchange="manualSecChange(${idx}, this.value)"></td>
+      <td id="diff-cell-${idx}">${badge}</td><td>${s.max}</td>
+      <td><input type="number" id="in-score-${idx}" value="${secScoresIn[idx]}" min="0" max="${s.max}" style="width:72px;"></td>
+      <td><input type="number" id="out-score-${idx}" value="${secScoresOut[idx]}" min="0" max="${s.max}" style="width:72px;"></td>
     </tr>`;
   }).join('');
 }
 
 function updateTableElapsedOnly() {
-  const sub = document.getElementById('sel-subject').value;
-  const cfg = getSubjectConfig(sub);
+  const cfg = getSubjectConfig(document.getElementById('sel-subject').value);
   cfg.sections.forEach((s, idx) => {
     const inp = document.getElementById(`in-sec-${idx}`);
     if (inp) inp.value = secElapsed[idx];
     const diff = secElapsed[idx] - s.targetMin * 60;
     const cell = document.getElementById(`diff-cell-${idx}`);
-    if (cell) {
-      cell.innerHTML = diff <= 0
-        ? `<span class="badge b-good">${fmtTime(diff)}</span>`
-        : `<span class="badge b-bad">+${fmtTime(diff)}</span>`;
-    }
+    if (cell) cell.innerHTML = diff <= 0 ? `<span class="badge b-good">${fmtTime(diff)}</span>` : `<span class="badge b-bad">+${fmtTime(diff)}</span>`;
   });
 }
 
-function manualSecChange(idx, val) {
-  secElapsed[idx] = Math.max(0, Number(val) || 0);
-  renderTimerUI();
-  updateTableElapsedOnly();
+function manualSecChange(idx, val) { secElapsed[idx] = Math.max(0, Number(val) || 0); renderTimerUI(); updateTableElapsedOnly(); }
+
+// 案B: Gemini 1行JSONインポート
+function importGeminiJson() {
+  const raw = document.getElementById('json-import-box').value.trim();
+  const st = document.getElementById('import-status');
+  try {
+    const obj = JSON.parse(raw);
+    if (obj.year) document.getElementById('sel-year').value = String(obj.year);
+    if (obj.examType) document.getElementById('sel-type').value = obj.examType;
+    if (obj.subject && SUBJECT_MASTER[obj.subject]) {
+      document.getElementById('sel-subject').value = obj.subject;
+      initSubjectTimer();
+    }
+    const cfg = getSubjectConfig(document.getElementById('sel-subject').value);
+    if (Array.isArray(obj.inScores)) {
+      obj.inScores.forEach((v, i) => { if (i < cfg.sections.length) document.getElementById(`in-score-${i}`).value = Number(v) || 0; });
+    }
+    if (Array.isArray(obj.outScores)) {
+      obj.outScores.forEach((v, i) => { if (i < cfg.sections.length) document.getElementById(`out-score-${i}`).value = Number(v) || 0; });
+    }
+    if (Array.isArray(obj.elapsedSecs)) {
+      obj.elapsedSecs.forEach((v, i) => { if (i < cfg.sections.length) manualSecChange(i, v); });
+    }
+    if (Array.isArray(obj.missed)) {
+      document.getElementById('input-missed').value = obj.missed.join(', ');
+    }
+    if (obj.memo) document.getElementById('input-memo').value = obj.memo;
+    st.textContent = '✅ フォームに反映しました！内容を確認して下の「Googleドライブに保存」を押してください。';
+  } catch (e) {
+    st.textContent = '❌ JSONの形式が正しくありません。Geminiが出力した { ... } をそのまま貼り付けてください。';
+  }
 }
 
 async function submitLog() {
@@ -584,20 +670,16 @@ async function submitLog() {
   const year = document.getElementById('sel-year').value;
   const examType = document.getElementById('sel-type').value;
   const memo = document.getElementById('input-memo').value;
+  const missedQuestions = document.getElementById('input-missed').value
+    .split(',').map(s => s.trim()).filter(Boolean);
 
-  const sections = cfg.sections.map((s, idx) => {
-    const elapsedSec = Number(document.getElementById(`in-sec-${idx}`).value) || 0;
-    const inScore = Number(document.getElementById(`in-score-${idx}`).value) || 0;
-    const outScore = Number(document.getElementById(`out-score-${idx}`).value) || 0;
-    return {
-      name: s.name,
-      targetMin: s.targetMin,
-      elapsedSec,
-      inScore,
-      outScore,
-      max: s.max
-    };
-  });
+  const sections = cfg.sections.map((s, idx) => ({
+    name: s.name, targetMin: s.targetMin,
+    elapsedSec: Number(document.getElementById(`in-sec-${idx}`).value) || 0,
+    inScore: Number(document.getElementById(`in-score-${idx}`).value) || 0,
+    outScore: Number(document.getElementById(`out-score-${idx}`).value) || 0,
+    max: s.max
+  }));
 
   const totalElapsedSec = sections.reduce((a, b) => a + b.elapsedSec, 0);
   const inTimeScore = sections.reduce((a, b) => a + b.inScore, 0);
@@ -605,31 +687,22 @@ async function submitLog() {
   const totalScore = inTimeScore + overTimeScore;
 
   const payload = {
-    year, examType, subject: sub,
-    timeLimitMin: cfg.timeLimitMin,
+    year, examType, subject: sub, timeLimitMin: cfg.timeLimitMin,
     totalElapsedSec, inTimeScore, overTimeScore, totalScore,
-    maxScore: cfg.maxScore,
-    sections, memo
+    maxScore: cfg.maxScore, sections, memo, missedQuestions
   };
 
-  // ローカルキャッシュにも即反映
   allLogs.push({ id: 'LOCAL_' + Date.now(), date: new Date().toLocaleString('ja-JP'), ...payload });
   localStorage.setItem('kyote_logs_cache', JSON.stringify(allLogs));
 
   const statusEl = document.getElementById('save-status');
   if (!gasUrl) {
-    statusEl.textContent = '⚠️ GAS URLが未設定のためブラウザ内にのみ保存しました。「設定」タブからGAS URLを登録するとGoogleドライブに同期されます。';
+    statusEl.textContent = '⚠️ GAS URL未設定のためブラウザ内にのみ保存しました。';
     return;
   }
-
   statusEl.textContent = '⏳ Googleスプレッドシートへ送信中...';
   try {
-    await fetch(gasUrl, {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'saveLog', data: payload })
-    });
+    await fetch(gasUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'saveLog', data: payload }) });
     statusEl.textContent = `✅ 保存完了！（${year} ${sub}：時間内 ${inTimeScore}点 / 合計 ${totalScore}点）`;
     setTimeout(loadFromGAS, 1200);
   } catch (err) {
@@ -650,85 +723,242 @@ async function loadFromGAS() {
         localStorage.setItem('kyote_custom_targets', JSON.stringify(customTargets));
       }
       renderDashboard();
+      renderGapAnalysis();
       renderPacing();
     }
-  } catch (e) {
-    console.error(e);
-  }
+  } catch (e) { console.error(e); }
+}
+
+function getBestSubjectMap(year) {
+  const map = {};
+  SUBJECT_LIST.forEach(sub => {
+    const matched = allLogs.filter(l => String(l.year) === String(year) && l.subject === sub);
+    if (matched.length > 0) {
+      map[sub] = matched.reduce((a, b) => (b.inTimeScore >= a.inTimeScore ? b : a));
+    }
+  });
+  return map;
 }
 
 function renderDashboard() {
-  const years = ['2026', '2025', '2024', '2023', '2022', '2021'];
-  let html = `<thead><tr><th>年度</th>${SUBJECT_LIST.map(s => `<th>${s}</th>`).join('')}<th>総合点(/1000)</th><th>得点率</th></tr></thead><tbody>`;
-
+  const years = ['2026', '2025', '2024', '2023'];
+  let html = `<thead><tr><th>年度</th>${SUBJECT_LIST.map(s => `<th>${s}</th>`).join('')}<th>総合(/1000)</th><th>得点率</th></tr></thead><tbody>`;
   years.forEach(y => {
-    let sum = 0;
-    let count = 0;
+    const bestMap = getBestSubjectMap(y);
+    let sum = 0, count = 0;
     const cells = SUBJECT_LIST.map(sub => {
-      const matched = allLogs.filter(l => String(l.year) === y && l.subject === sub);
-      if (matched.length === 0) return '<td style="color:var(--muted);">-</td>';
-      const best = matched.reduce((a, b) => (b.inTimeScore >= a.inTimeScore ? b : a));
-      sum += best.inTimeScore;
-      count++;
-      const rate = best.inTimeScore / best.maxScore;
+      const rec = bestMap[sub];
+      if (!rec) return '<td style="color:var(--muted);">-</td>';
+      sum += rec.inTimeScore; count++;
+      const rate = rec.inTimeScore / rec.maxScore;
       const cls = rate >= 0.85 ? 'b-good' : (rate >= 0.7 ? 'b-warn' : 'b-bad');
-      return `<td><span class="badge ${cls}">${best.inTimeScore}</span></td>`;
+      const rk = calcOfficialRank(sub, rec.inTimeScore);
+      const subTxt = rk ? `<div style="font-size:0.7rem; color:var(--muted); margin-top:2px;">上位${rk.topPct}%</div>` : '';
+      return `<td><span class="badge ${cls}">${rec.inTimeScore}</span>${subTxt}</td>`;
     }).join('');
-
-    const totalPct = ((sum / 1000) * 100).toFixed(1);
-    html += `<tr>
-      <td style="font-weight:700;">${y}年</td>
-      ${cells}
+    html += `<tr><td style="font-weight:700;">${y}年</td>${cells}
       <td style="font-weight:800; color:var(--accent);">${count > 0 ? sum + '点' : '-'}</td>
-      <td>${count > 0 ? totalPct + '%' : '-'}</td>
-    </tr>`;
+      <td>${count > 0 ? ((sum / 1000) * 100).toFixed(1) + '%' : '-'}</td></tr>`;
   });
   html += '</tbody>';
   document.getElementById('matrix-table').innerHTML = html;
 
-  // 履歴一覧
-  const hBody = document.getElementById('history-tbody');
-  const sorted = [...allLogs].reverse();
-  hBody.innerHTML = sorted.map(l => `<tr>
-    <td>${l.date}</td>
-    <td>${l.year}</td>
-    <td>${l.examType || '本試'}</td>
-    <td style="font-weight:700;">${l.subject}</td>
-    <td>${fmtTime(l.totalElapsedSec)} / ${l.timeLimitMin}:00</td>
-    <td><span class="badge b-good">${l.inTimeScore}</span></td>
-    <td>${l.overTimeScore > 0 ? '+' + l.overTimeScore : 0}</td>
-    <td style="font-weight:700;">${l.totalScore} / ${l.maxScore}</td>
-    <td class="left">${l.memo || ''}</td>
-  </tr>`).join('');
+  document.getElementById('history-tbody').innerHTML = [...allLogs].reverse().map(l => {
+    const rk = calcOfficialRank(l.subject, l.inTimeScore);
+    const rkBadge = rk ? `<span class="badge b-info">上位${rk.topPct}% (SS ${rk.dev})</span>` : '-';
+    return `<tr>
+      <td>${l.date}</td><td>${l.year}</td><td>${l.examType || '本試'}</td>
+      <td style="font-weight:700;">${l.subject}</td>
+      <td>${fmtTime(l.totalElapsedSec)}</td>
+      <td><span class="badge b-good">${l.inTimeScore}</span></td>
+      <td>${l.overTimeScore > 0 ? '+' + l.overTimeScore : 0}</td>
+      <td>${rkBadge}</td>
+      <td class="left">${l.memo || ''}</td>
+    </tr>`;
+  }).join('');
+}
+
+// 目標点＆必達設問逆算
+function renderGapAnalysis() {
+  const year = document.getElementById('gap-year').value;
+  const targetTotal = Number(document.getElementById('target-total-score').value) || 850;
+  const bestMap = getBestSubjectMap(year);
+  let currentTotal = 0;
+  const missedPool = [];
+
+  SUBJECT_LIST.forEach(sub => {
+    const rec = bestMap[sub];
+    if (!rec) return;
+    currentTotal += rec.inTimeScore;
+    const qList = (statsMaster && statsMaster["2026"] && statsMaster["2026"].subjects[sub])
+      ? statsMaster["2026"].subjects[sub].questions : [];
+    (rec.missedQuestions || []).forEach(code => {
+      const [secStr, qStr] = code.split('-');
+      const found = qList.find(q => String(q.sec) === secStr && String(q.q) === qStr);
+      missedPool.push({
+        sub, code,
+        pt: found ? found.pt : 3,
+        rate: found ? found.rate : null
+      });
+    });
+  });
+
+  const gap = Math.max(0, targetTotal - currentTotal);
+  document.getElementById('gap-kpi-text').textContent = `${currentTotal}点 → あと ${gap}点`;
+
+  // 正答率が高い順にソート
+  missedPool.sort((a, b) => (b.rate || 0) - (a.rate || 0));
+
+  let cum = 0;
+  let html = `<thead><tr><th>優先度</th><th>科目</th><th>失点設問</th><th>配点</th><th>全国正答率(2026基準)</th><th>累積回収点</th><th>判定</th></tr></thead><tbody>`;
+  if (missedPool.length === 0) {
+    html += `<tr><td colspan="7" style="padding:18px; color:var(--muted);">失点設問番号が登録されていません。記録時に「失点した解答番号（例: 1-8, 2-15）」を入れるとここに自動ランキングが出ます。</td></tr>`;
+  } else {
+    missedPool.forEach((m, i) => {
+      const isMust = cum < gap;
+      cum += m.pt;
+      const ratePct = m.rate !== null ? (m.rate * 100).toFixed(1) + '%' : '不明';
+      html += `<tr class="${isMust ? 'must-row' : ''}">
+        <td>#${i + 1}</td><td style="font-weight:700;">${m.sub}</td><td>第${m.code.replace('-', '問 番号')}</td>
+        <td>+${m.pt}点</td><td><b>${ratePct}</b></td><td>+${cum}点</td>
+        <td>${isMust ? '<span class="badge b-bad">必達ライン内</span>' : '<span class="badge b-good">上積み枠</span>'}</td>
+      </tr>`;
+    });
+  }
+  html += '</tbody>';
+  document.getElementById('gap-table').innerHTML = html;
+}
+
+// 医学部判定＆二次必要得点率シミュレーター
+function renderMedScoreInputs() {
+  document.getElementById('med-score-inputs').innerHTML = SUBJECT_LIST.map(sub => `
+    <div>
+      <label>${sub}</label>
+      <input type="number" id="ms-${sub}" value="${medSimScores[sub]}" min="0" max="${SUBJECT_MASTER[sub].maxScore}" oninput="onManualMedInput('${sub}', this.value)">
+    </div>
+  `).join('');
+}
+
+function onManualMedInput(sub, val) {
+  medSimScores[sub] = Number(val) || 0;
+  document.getElementById('med-source-year').value = 'manual';
+  renderMedTable();
+}
+
+function syncMedScoresFromYear() {
+  const mode = document.getElementById('med-source-year').value;
+  if (mode !== 'manual') {
+    const bestMap = getBestSubjectMap(mode);
+    SUBJECT_LIST.forEach(sub => {
+      if (bestMap[sub]) medSimScores[sub] = bestMap[sub].inTimeScore;
+      const inp = document.getElementById(`ms-${sub}`);
+      if (inp) inp.value = medSimScores[sub];
+    });
+  }
+  renderMedTable();
+}
+
+function toggleCustomMedForm() {
+  document.getElementById('custom-med-box').classList.toggle('hidden');
+}
+
+function addCustomMedSchool() {
+  const name = document.getElementById('cm-name').value.trim();
+  const cat = document.getElementById('cm-cat').value;
+  const secMax = Number(document.getElementById('cm-sec-max').value) || 0;
+  const passTotal = Number(document.getElementById('cm-pass-total').value) || 0;
+  const bLine = Number(document.getElementById('cm-b-line').value) || 0;
+  const cutoff = Number(document.getElementById('cm-cutoff').value) || 0;
+  const w = document.getElementById('cm-weights').value.split(',').map(x => Number(x.trim()) || 0);
+  if (!name || w.length !== 9) { alert('大学名と9科目分の倍率（カンマ区切り9個）を正しく入れてな！'); return; }
+  customMedSchools.push({ name, cat, w, secMax, passTotal, note: "カスタム登録", bLine, cutoff });
+  localStorage.setItem('kyote_custom_med', JSON.stringify(customMedSchools));
+  renderMedTable();
+  alert(`${name} を登録したで！`);
+}
+
+function renderMedTable() {
+  const catFilter = document.getElementById('med-cat-filter').value;
+  const kw = document.getElementById('med-search').value.trim();
+  const schools = [...customMedSchools, ...DEFAULT_MED_SCHOOLS].filter(s => {
+    if (catFilter !== 'ALL' && s.cat !== catFilter) return false;
+    if (kw && !s.name.includes(kw)) return false;
+    return true;
+  });
+
+  const baseMaxes = [200, 100, 100, 100, 100, 100, 100, 100, 100];
+  let html = `<thead><tr><th class="left">大学・方式</th><th>区分</th><th>共テ傾斜得点</th><th>得点率</th><th>足切り差</th><th>判定目安</th><th>必要2次得点</th><th>必要2次得点率</th><th class="left">基準メモ</th></tr></thead><tbody>`;
+
+  schools.forEach(s => {
+    let myWeighted = 0, weightedMax = 0;
+    SUBJECT_LIST.forEach((sub, i) => {
+      // 筑波大の情報特別換算（25 + 0.75x）対応
+      if (s.name.includes("筑波大") && sub === "情報") {
+        myWeighted += 25 + 0.75 * medSimScores[sub];
+        weightedMax += 100;
+      } else {
+        myWeighted += medSimScores[sub] * s.w[i];
+        weightedMax += baseMaxes[i] * s.w[i];
+      }
+    });
+    const pct = weightedMax > 0 ? ((myWeighted / weightedMax) * 100).toFixed(1) : '0.0';
+    const cutDiff = myWeighted - s.cutoff;
+    const cutBadge = cutDiff >= 0
+      ? `<span class="badge b-good">+${cutDiff.toFixed(1)}</span>`
+      : `<span class="badge b-bad">${cutDiff.toFixed(1)} (危険)</span>`;
+
+    const diffB = myWeighted - s.bLine;
+    let judge = '<span class="badge b-bad">D〜E</span>';
+    if (diffB >= 15) judge = '<span class="badge b-good">A判定圏</span>';
+    else if (diffB >= 0) judge = '<span class="badge b-good">B判定圏</span>';
+    else if (diffB >= -20) judge = '<span class="badge b-warn">C判定圏</span>';
+
+    let secNeedStr = '-', secPctStr = '-';
+    if (s.secMax > 0) {
+      const needSec = Math.max(0, s.passTotal - myWeighted);
+      const needPct = ((needSec / s.secMax) * 100).toFixed(1);
+      const pCls = needPct <= 60 ? 'b-good' : (needPct <= 72 ? 'b-warn' : 'b-bad');
+      secNeedStr = `${needSec.toFixed(1)} / ${s.secMax}`;
+      secPctStr = `<span class="badge ${pCls}">${needPct}%</span>`;
+    } else {
+      const gapSingle = myWeighted - s.passTotal;
+      secNeedStr = '共テ単独判定';
+      secPctStr = gapSingle >= 0 ? `<span class="badge b-good">突破(+${gapSingle.toFixed(1)})</span>` : `<span class="badge b-bad">あと${Math.abs(gapSingle).toFixed(1)}点</span>`;
+    }
+
+    html += `<tr>
+      <td class="left" style="font-weight:700;">${s.name}</td>
+      <td>${s.cat}</td>
+      <td><b>${myWeighted.toFixed(1)}</b> / ${weightedMax.toFixed(0)}</td>
+      <td>${pct}%</td>
+      <td>${cutBadge}</td>
+      <td>${judge}</td>
+      <td>${secNeedStr}</td>
+      <td>${secPctStr}</td>
+      <td class="left" style="font-size:0.76rem; color:var(--muted);">${s.note}</td>
+    </tr>`;
+  });
+  html += '</tbody>';
+  document.getElementById('med-table').innerHTML = html;
 }
 
 function renderPacing() {
   const sub = document.getElementById('pacing-subject').value;
   const cfg = getSubjectConfig(sub);
   const logs = allLogs.filter(l => l.subject === sub && Array.isArray(l.sections));
-
   if (logs.length === 0) {
     document.getElementById('pacing-table').innerHTML = '<tr><td style="padding:20px; color:var(--muted);">この科目の演習データはまだありません。</td></tr>';
     return;
   }
-
-  let html = `<thead><tr><th class="left">大問</th><th>現在目標</th><th>平均実測</th><th>目標との差</th><th>平均時間内得点</th><th>得点率</th></tr></thead><tbody>`;
+  let html = `<thead><tr><th class="left">大問</th><th>現在目標</th><th>平均実測</th><th>目標差</th><th>平均得点</th></tr></thead><tbody>`;
   cfg.sections.forEach((s, idx) => {
     const valid = logs.filter(l => l.sections[idx]);
     const avgSec = valid.reduce((a, b) => a + b.sections[idx].elapsedSec, 0) / valid.length;
     const avgScore = valid.reduce((a, b) => a + b.sections[idx].inScore, 0) / valid.length;
     const diff = avgSec - s.targetMin * 60;
-    const diffBadge = diff <= 0
-      ? `<span class="badge b-good">${fmtTime(diff)}</span>`
-      : `<span class="badge b-bad">+${fmtTime(diff)}</span>`;
-    html += `<tr>
-      <td class="left">${s.name}</td>
-      <td>${s.targetMin}分</td>
-      <td>${fmtTime(avgSec)}</td>
-      <td>${diffBadge}</td>
-      <td>${avgScore.toFixed(1)} / ${s.max}</td>
-      <td>${((avgScore / s.max) * 100).toFixed(0)}%</td>
-    </tr>`;
+    html += `<tr><td class="left">${s.name}</td><td>${s.targetMin}分</td><td>${fmtTime(avgSec)}</td>
+      <td><span class="badge ${diff <= 0 ? 'b-good' : 'b-bad'}">${diff <= 0 ? fmtTime(diff) : '+' + fmtTime(diff)}</span></td>
+      <td>${avgScore.toFixed(1)} / ${s.max}</td></tr>`;
   });
   html += '</tbody>';
   document.getElementById('pacing-table').innerHTML = html;
@@ -737,22 +967,17 @@ function renderPacing() {
 function saveGasUrl() {
   gasUrl = document.getElementById('gas-url-input').value.trim();
   localStorage.setItem('kyote_gas_url', gasUrl);
-  document.getElementById('gas-status').textContent = 'URLを保存しました。データ同期を試行します...';
-  loadFromGAS().then(() => {
-    document.getElementById('gas-status').textContent = '✅ 接続完了！スプレッドシートと同期しました。';
-  });
+  loadFromGAS().then(() => { document.getElementById('gas-status').textContent = '✅ 接続完了！'; });
 }
 
 function renderTargetEditor() {
   const sub = document.getElementById('cfg-subject').value;
   const cfg = getSubjectConfig(sub);
-  const area = document.getElementById('target-editor-area');
-  area.innerHTML = cfg.sections.map((s, idx) => `
+  document.getElementById('target-editor-area').innerHTML = cfg.sections.map((s, idx) => `
     <div style="display:flex; align-items:center; gap:12px; margin-bottom:8px;">
-      <div style="width:240px; font-size:0.9rem;">${s.name}</div>
-      <input type="number" id="cfg-min-${idx}" value="${s.targetMin}" min="1" max="90" style="width:90px;"> 分
-    </div>
-  `).join('');
+      <div style="width:200px;">${s.name}</div>
+      <input type="number" id="cfg-min-${idx}" value="${s.targetMin}" min="1" max="90" style="width:85px;"> 分
+    </div>`).join('');
 }
 
 async function saveTargetConfig() {
@@ -762,24 +987,15 @@ async function saveTargetConfig() {
   customTargets[sub] = mins;
   localStorage.setItem('kyote_custom_targets', JSON.stringify(customTargets));
   initSubjectTimer();
-
-  const st = document.getElementById('target-status');
   if (gasUrl) {
-    await fetch(gasUrl, {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'saveTarget', subject: sub, targetMinutes: mins })
-    });
-    st.textContent = `✅ ${sub} の目標時間を保存し、スプレッドシートにも同期しました！`;
-  } else {
-    st.textContent = `✅ ${sub} の目標時間を保存しました（GAS未接続のためブラウザ保存）。`;
+    await fetch(gasUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'saveTarget', subject: sub, targetMinutes: mins }) });
   }
+  document.getElementById('target-status').textContent = `✅ ${sub} の目標時間を保存しました！`;
 }
 
-// Init
 initSelects();
 initSubjectTimer();
+loadStatsMaster();
 if (gasUrl) loadFromGAS();
 </script>
 </body>
