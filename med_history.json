@@ -1,0 +1,3307 @@
+{
+  "2026": {
+    "commonFullMax": 1000,
+    "scannedFiles": {
+      "html": [],
+      "pdf": [
+        "2026_R08_共通テスト本試験_03_CSVデータ説明.pdf",
+        "2026_R08_共通テスト本試験_04_設問別正答率グラフ.pdf",
+        "2026_R08_共通テスト本試験_05_科目別得点累積分布グラフ.pdf",
+        "2026_R08_共通テスト本試験_06_実施結果の概要_平均点等一覧.pdf",
+        "2026_データネット_04_国公立_得点度数分布.pdf",
+        "医学部（国公立）の合格最低点ランキング　得点率は何割？（2026年度）｜進学スコープ.pdf"
+      ],
+      "excel": [
+        "2026_R08_共通テスト本試験_01_設問別得点率・正答率.xlsx",
+        "2026_R08_共通テスト本試験_02_科目別成績分布.xlsx",
+        "2026_データネット_01_合格可能性判定基準_全大学.xlsx",
+        "2026_データネット_02_国公立医学系統_判定基準・2次必要偏差値.xlsx",
+        "2026_データネット_03_私立共テ利用医学系統_判定基準.xlsx",
+        "2026_データネット_05_デジタル度数分布ツール.xlsm"
+      ]
+    },
+    "cutoffHtmlRows": [],
+    "schools": [
+      {
+        "id": "2026_0",
+        "year": "2026",
+        "name": "富山大(医・前)",
+        "category": "国公立前期",
+        "commonMax": 1000,
+        "secondaryMax": 700,
+        "weights": {
+          "国語": 1,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 1,
+          "リーディング": 1,
+          "リスニング": 1,
+          "情報": 1
+        },
+        "cutoff": {
+          "score": 700,
+          "sourceFiles": []
+        },
+        "judgementLines": {
+          "B": 815
+        },
+        "passingScore": {
+          "min": 1156.1,
+          "avg": 1235.1,
+          "basis": "2026確定値"
+        }
+      },
+      {
+        "id": "2026_1",
+        "year": "2026",
+        "name": "新潟大(医・前)",
+        "category": "国公立前期",
+        "commonMax": 800,
+        "secondaryMax": 1200,
+        "weights": {
+          "国語": 0.5,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 0.5,
+          "リーディング": 1.5,
+          "リスニング": 0.5,
+          "情報": 0
+        },
+        "cutoff": {
+          "score": 580,
+          "sourceFiles": []
+        },
+        "judgementLines": {
+          "B": 665
+        },
+        "passingScore": {
+          "min": null,
+          "avg": 1534.3,
+          "basis": "2026確定値"
+        }
+      },
+      {
+        "id": "2026_2",
+        "year": "2026",
+        "name": "金沢大(医・前)",
+        "category": "国公立前期",
+        "commonMax": 950,
+        "secondaryMax": 2100,
+        "weights": {
+          "国語": 1,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 1,
+          "リーディング": 1,
+          "リスニング": 1,
+          "情報": 0.5
+        },
+        "cutoff": {
+          "score": 680,
+          "sourceFiles": []
+        },
+        "judgementLines": {
+          "B": 785
+        },
+        "passingScore": {
+          "min": 2311.5,
+          "avg": 2406.7,
+          "basis": "2026確定値"
+        }
+      },
+      {
+        "id": "2026_3",
+        "year": "2026",
+        "name": "福井大(医・前)",
+        "category": "国公立前期",
+        "commonMax": 1000,
+        "secondaryMax": 700,
+        "weights": {
+          "国語": 1,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 1,
+          "リーディング": 1,
+          "リスニング": 1,
+          "情報": 1
+        },
+        "cutoff": {
+          "score": 730,
+          "sourceFiles": []
+        },
+        "judgementLines": {
+          "B": 825
+        },
+        "passingScore": {
+          "min": 1279.0,
+          "avg": null,
+          "basis": "2026確定値"
+        }
+      },
+      {
+        "id": "2026_4",
+        "year": "2026",
+        "name": "信州大(医・前)",
+        "category": "国公立前期",
+        "commonMax": 500,
+        "secondaryMax": 600,
+        "weights": {
+          "国語": 0.5,
+          "数学1A": 0.5,
+          "数学2BC": 0.5,
+          "物理": 0.5,
+          "化学": 0.5,
+          "地理": 0.5,
+          "リーディング": 0.5,
+          "リスニング": 0.5,
+          "情報": 0.5
+        },
+        "cutoff": {
+          "score": 360,
+          "sourceFiles": []
+        },
+        "judgementLines": {
+          "B": 415
+        },
+        "passingScore": {
+          "min": 820.7,
+          "avg": 865.1,
+          "basis": "2026確定値"
+        }
+      },
+      {
+        "id": "2026_5",
+        "year": "2026",
+        "name": "千葉大(医・前)",
+        "category": "国公立前期",
+        "commonMax": 475,
+        "secondaryMax": 1000,
+        "weights": {
+          "国語": 0.5,
+          "数学1A": 0.5,
+          "数学2BC": 0.5,
+          "物理": 0.5,
+          "化学": 0.5,
+          "地理": 0.5,
+          "リーディング": 0.375,
+          "リスニング": 0.375,
+          "情報": 0.5
+        },
+        "cutoff": {
+          "score": 360,
+          "sourceFiles": []
+        },
+        "judgementLines": {
+          "B": 410
+        },
+        "passingScore": {
+          "min": 1039.0,
+          "avg": 1094.0,
+          "basis": "2026確定値"
+        }
+      },
+      {
+        "id": "2026_6",
+        "year": "2026",
+        "name": "筑波大(医・前)",
+        "category": "国公立前期",
+        "commonMax": 950,
+        "secondaryMax": 1400,
+        "weights": {
+          "国語": 1,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 1,
+          "リーディング": 1.6,
+          "リスニング": 0.4,
+          "情報": 0.75
+        },
+        "cutoff": {
+          "score": 720,
+          "sourceFiles": []
+        },
+        "judgementLines": {
+          "B": 820
+        },
+        "passingScore": {
+          "min": 1820.0,
+          "avg": 1881.5,
+          "basis": "2026確定値"
+        }
+      },
+      {
+        "id": "2026_7",
+        "year": "2026",
+        "name": "横浜市立大(医・前)",
+        "category": "国公立前期",
+        "commonMax": 1000,
+        "secondaryMax": 1400,
+        "weights": {
+          "国語": 1,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 1,
+          "リーディング": 1,
+          "リスニング": 1,
+          "情報": 1
+        },
+        "cutoff": {
+          "score": 757,
+          "sourceFiles": []
+        },
+        "judgementLines": {
+          "B": 855
+        },
+        "passingScore": {
+          "min": 1775.4,
+          "avg": null,
+          "basis": "2026確定値"
+        }
+      },
+      {
+        "id": "2026_8",
+        "year": "2026",
+        "name": "浜松医科大(医・後)",
+        "category": "国公立後期",
+        "commonMax": 950,
+        "secondaryMax": 350,
+        "weights": {
+          "国語": 1,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 1,
+          "リーディング": 1,
+          "リスニング": 1,
+          "情報": 0.5
+        },
+        "cutoff": {
+          "score": 796,
+          "sourceFiles": []
+        },
+        "judgementLines": {
+          "B": 845
+        },
+        "passingScore": {
+          "min": 1069.17,
+          "avg": 1110.42,
+          "basis": "2026確定値"
+        }
+      },
+      {
+        "id": "2026_9",
+        "year": "2026",
+        "name": "福井大(医・後)",
+        "category": "国公立後期",
+        "commonMax": 500,
+        "secondaryMax": 220,
+        "weights": {
+          "国語": 0.5,
+          "数学1A": 0.5,
+          "数学2BC": 0.5,
+          "物理": 0.5,
+          "化学": 0.5,
+          "地理": 0.5,
+          "リーディング": 0.5,
+          "リスニング": 0.5,
+          "情報": 0.5
+        },
+        "cutoff": {
+          "score": 390,
+          "sourceFiles": []
+        },
+        "judgementLines": {
+          "B": 435
+        },
+        "passingScore": {
+          "min": 573.0,
+          "avg": null,
+          "basis": "2026確定値"
+        }
+      },
+      {
+        "id": "2026_10",
+        "year": "2026",
+        "name": "順天堂大(医・共テ前期)",
+        "category": "私立共テ",
+        "commonMax": 900,
+        "secondaryMax": 0,
+        "weights": {
+          "国語": 1,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 1,
+          "リーディング": 1,
+          "リスニング": 1,
+          "情報": 0
+        },
+        "cutoff": {
+          "score": 800,
+          "sourceFiles": []
+        },
+        "judgementLines": {
+          "B": 837
+        },
+        "passingScore": {
+          "min": 837,
+          "avg": null,
+          "basis": "2026確定値"
+        }
+      },
+      {
+        "id": "2026_11",
+        "year": "2026",
+        "name": "国際医療福祉大(医・共テ)",
+        "category": "私立共テ",
+        "commonMax": 900,
+        "secondaryMax": 0,
+        "weights": {
+          "国語": 1,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 1,
+          "リーディング": 1,
+          "リスニング": 1,
+          "情報": 0
+        },
+        "cutoff": {
+          "score": 774,
+          "sourceFiles": []
+        },
+        "judgementLines": {
+          "B": 810
+        },
+        "passingScore": {
+          "min": 810,
+          "avg": null,
+          "basis": "2026確定値"
+        }
+      },
+      {
+        "id": "2026_12",
+        "year": "2026",
+        "name": "帝京大(医・共テ前期)",
+        "category": "私立共テ",
+        "commonMax": 300,
+        "secondaryMax": 0,
+        "weights": {
+          "国語": 0,
+          "数学1A": 0.5,
+          "数学2BC": 0.5,
+          "物理": 0.5,
+          "化学": 0.5,
+          "地理": 0,
+          "リーディング": 0.5,
+          "リスニング": 0.5,
+          "情報": 0
+        },
+        "cutoff": {
+          "score": 265.5,
+          "sourceFiles": []
+        },
+        "judgementLines": {
+          "B": 274.5
+        },
+        "passingScore": {
+          "min": 274.5,
+          "avg": null,
+          "basis": "2026確定値"
+        }
+      },
+      {
+        "id": "2026_13",
+        "year": "2026",
+        "name": "関西医科大(医・共テ前期)",
+        "category": "私立共テ",
+        "commonMax": 800,
+        "secondaryMax": 0,
+        "weights": {
+          "国語": 0.5,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 0.5,
+          "リーディング": 1,
+          "リスニング": 1,
+          "情報": 0
+        },
+        "cutoff": {
+          "score": 676,
+          "sourceFiles": []
+        },
+        "judgementLines": {
+          "B": 704
+        },
+        "passingScore": {
+          "min": 704,
+          "avg": null,
+          "basis": "2026確定値"
+        }
+      }
+    ]
+  },
+  "2025": {
+    "commonFullMax": 1000,
+    "scannedFiles": {
+      "html": [],
+      "pdf": [
+        "04__¨_008.pdf",
+        "05__§_038.pdf",
+        "___________´_____§_012.pdf",
+        "データネット全国版冊子.pdf",
+        "med-school-2025-nati_006.pdf"
+      ],
+      "excel": [
+        "2025-dn-hantei-kijyun.xlsx",
+        "2025-DN-koku-ishi.xlsx",
+        "2025-DN-shikyo-ishi.xlsx",
+        "2025-DN-tankyo-hoken.xlsx",
+        "2025-dosubunputool.xlsm"
+      ]
+    },
+    "cutoffHtmlRows": [],
+    "schools": [
+      {
+        "id": "2025_0",
+        "year": "2025",
+        "name": "富山大(医・前)",
+        "category": "国公立前期",
+        "commonMax": 1000,
+        "secondaryMax": 700,
+        "weights": {
+          "国語": 1,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 1,
+          "リーディング": 1,
+          "リスニング": 1,
+          "情報": 1
+        },
+        "cutoff": {
+          "score": 700,
+          "sourceFiles": []
+        },
+        "judgementLines": {
+          "B": 815
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2025年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2025_1",
+        "year": "2025",
+        "name": "新潟大(医・前)",
+        "category": "国公立前期",
+        "commonMax": 800,
+        "secondaryMax": 1200,
+        "weights": {
+          "国語": 0.5,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 0.5,
+          "リーディング": 1.5,
+          "リスニング": 0.5,
+          "情報": 0
+        },
+        "cutoff": {
+          "score": 580,
+          "sourceFiles": []
+        },
+        "judgementLines": {
+          "B": 665
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2025年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2025_2",
+        "year": "2025",
+        "name": "金沢大(医・前)",
+        "category": "国公立前期",
+        "commonMax": 950,
+        "secondaryMax": 2100,
+        "weights": {
+          "国語": 1,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 1,
+          "リーディング": 1,
+          "リスニング": 1,
+          "情報": 0.5
+        },
+        "cutoff": {
+          "score": 680,
+          "sourceFiles": []
+        },
+        "judgementLines": {
+          "B": 785
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2025年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2025_3",
+        "year": "2025",
+        "name": "福井大(医・前)",
+        "category": "国公立前期",
+        "commonMax": 1000,
+        "secondaryMax": 700,
+        "weights": {
+          "国語": 1,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 1,
+          "リーディング": 1,
+          "リスニング": 1,
+          "情報": 1
+        },
+        "cutoff": {
+          "score": 730,
+          "sourceFiles": []
+        },
+        "judgementLines": {
+          "B": 825
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2025年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2025_4",
+        "year": "2025",
+        "name": "信州大(医・前)",
+        "category": "国公立前期",
+        "commonMax": 500,
+        "secondaryMax": 600,
+        "weights": {
+          "国語": 0.5,
+          "数学1A": 0.5,
+          "数学2BC": 0.5,
+          "物理": 0.5,
+          "化学": 0.5,
+          "地理": 0.5,
+          "リーディング": 0.5,
+          "リスニング": 0.5,
+          "情報": 0.5
+        },
+        "cutoff": {
+          "score": 360,
+          "sourceFiles": []
+        },
+        "judgementLines": {
+          "B": 415
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2025年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2025_5",
+        "year": "2025",
+        "name": "千葉大(医・前)",
+        "category": "国公立前期",
+        "commonMax": 475,
+        "secondaryMax": 1000,
+        "weights": {
+          "国語": 0.5,
+          "数学1A": 0.5,
+          "数学2BC": 0.5,
+          "物理": 0.5,
+          "化学": 0.5,
+          "地理": 0.5,
+          "リーディング": 0.375,
+          "リスニング": 0.375,
+          "情報": 0.5
+        },
+        "cutoff": {
+          "score": 360,
+          "sourceFiles": []
+        },
+        "judgementLines": {
+          "B": 410
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2025年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2025_6",
+        "year": "2025",
+        "name": "筑波大(医・前)",
+        "category": "国公立前期",
+        "commonMax": 950,
+        "secondaryMax": 1400,
+        "weights": {
+          "国語": 1,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 1,
+          "リーディング": 1.6,
+          "リスニング": 0.4,
+          "情報": 0.75
+        },
+        "cutoff": {
+          "score": 720,
+          "sourceFiles": []
+        },
+        "judgementLines": {
+          "B": 820
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2025年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2025_7",
+        "year": "2025",
+        "name": "横浜市立大(医・前)",
+        "category": "国公立前期",
+        "commonMax": 1000,
+        "secondaryMax": 1400,
+        "weights": {
+          "国語": 1,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 1,
+          "リーディング": 1,
+          "リスニング": 1,
+          "情報": 1
+        },
+        "cutoff": {
+          "score": 757,
+          "sourceFiles": []
+        },
+        "judgementLines": {
+          "B": 855
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2025年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2025_8",
+        "year": "2025",
+        "name": "浜松医科大(医・後)",
+        "category": "国公立後期",
+        "commonMax": 950,
+        "secondaryMax": 350,
+        "weights": {
+          "国語": 1,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 1,
+          "リーディング": 1,
+          "リスニング": 1,
+          "情報": 0.5
+        },
+        "cutoff": {
+          "score": 796,
+          "sourceFiles": []
+        },
+        "judgementLines": {
+          "B": 845
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2025年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2025_9",
+        "year": "2025",
+        "name": "福井大(医・後)",
+        "category": "国公立後期",
+        "commonMax": 500,
+        "secondaryMax": 220,
+        "weights": {
+          "国語": 0.5,
+          "数学1A": 0.5,
+          "数学2BC": 0.5,
+          "物理": 0.5,
+          "化学": 0.5,
+          "地理": 0.5,
+          "リーディング": 0.5,
+          "リスニング": 0.5,
+          "情報": 0.5
+        },
+        "cutoff": {
+          "score": 390,
+          "sourceFiles": []
+        },
+        "judgementLines": {
+          "B": 435
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2025年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2025_10",
+        "year": "2025",
+        "name": "順天堂大(医・共テ前期)",
+        "category": "私立共テ",
+        "commonMax": 900,
+        "secondaryMax": 0,
+        "weights": {
+          "国語": 1,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 1,
+          "リーディング": 1,
+          "リスニング": 1,
+          "情報": 0
+        },
+        "cutoff": {
+          "score": 800,
+          "sourceFiles": []
+        },
+        "judgementLines": {
+          "B": 837
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2025年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2025_11",
+        "year": "2025",
+        "name": "国際医療福祉大(医・共テ)",
+        "category": "私立共テ",
+        "commonMax": 900,
+        "secondaryMax": 0,
+        "weights": {
+          "国語": 1,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 1,
+          "リーディング": 1,
+          "リスニング": 1,
+          "情報": 0
+        },
+        "cutoff": {
+          "score": 774,
+          "sourceFiles": []
+        },
+        "judgementLines": {
+          "B": 810
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2025年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2025_12",
+        "year": "2025",
+        "name": "帝京大(医・共テ前期)",
+        "category": "私立共テ",
+        "commonMax": 300,
+        "secondaryMax": 0,
+        "weights": {
+          "国語": 0,
+          "数学1A": 0.5,
+          "数学2BC": 0.5,
+          "物理": 0.5,
+          "化学": 0.5,
+          "地理": 0,
+          "リーディング": 0.5,
+          "リスニング": 0.5,
+          "情報": 0
+        },
+        "cutoff": {
+          "score": 265.5,
+          "sourceFiles": []
+        },
+        "judgementLines": {
+          "B": 274.5
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2025年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2025_13",
+        "year": "2025",
+        "name": "関西医科大(医・共テ前期)",
+        "category": "私立共テ",
+        "commonMax": 800,
+        "secondaryMax": 0,
+        "weights": {
+          "国語": 0.5,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 0.5,
+          "リーディング": 1,
+          "リスニング": 1,
+          "情報": 0
+        },
+        "cutoff": {
+          "score": 676,
+          "sourceFiles": []
+        },
+        "judgementLines": {
+          "B": 704
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2025年PDF/HTML参照要"
+        }
+      }
+    ]
+  },
+  "2024": {
+    "commonFullMax": 900,
+    "scannedFiles": {
+      "html": [
+        "2024年国公立医学部足切りライン - 国立医学部受験情報.html"
+      ],
+      "pdf": [
+        "___________´_____§_030.pdf",
+        "医学部得点率一覧 国公立大学｜医学部専門の受験予備校【富士学院】.pdf"
+      ],
+      "excel": []
+    },
+    "cutoffHtmlRows": [],
+    "schools": [
+      {
+        "id": "2024_0",
+        "year": "2024",
+        "name": "富山大(医・前)",
+        "category": "国公立前期",
+        "commonMax": 900,
+        "secondaryMax": 700,
+        "weights": {
+          "国語": 1,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 1,
+          "リーディング": 1,
+          "リスニング": 1,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 700,
+          "sourceFiles": [
+            "2024年国公立医学部足切りライン - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 815
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2024年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2024_1",
+        "year": "2024",
+        "name": "新潟大(医・前)",
+        "category": "国公立前期",
+        "commonMax": 800,
+        "secondaryMax": 1200,
+        "weights": {
+          "国語": 0.5,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 0.5,
+          "リーディング": 1.5,
+          "リスニング": 0.5,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 580,
+          "sourceFiles": [
+            "2024年国公立医学部足切りライン - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 665
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2024年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2024_2",
+        "year": "2024",
+        "name": "金沢大(医・前)",
+        "category": "国公立前期",
+        "commonMax": 950,
+        "secondaryMax": 2100,
+        "weights": {
+          "国語": 1,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 1,
+          "リーディング": 1,
+          "リスニング": 1,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 680,
+          "sourceFiles": [
+            "2024年国公立医学部足切りライン - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 785
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2024年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2024_3",
+        "year": "2024",
+        "name": "福井大(医・前)",
+        "category": "国公立前期",
+        "commonMax": 900,
+        "secondaryMax": 700,
+        "weights": {
+          "国語": 1,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 1,
+          "リーディング": 1,
+          "リスニング": 1,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 730,
+          "sourceFiles": [
+            "2024年国公立医学部足切りライン - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 825
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2024年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2024_4",
+        "year": "2024",
+        "name": "信州大(医・前)",
+        "category": "国公立前期",
+        "commonMax": 500,
+        "secondaryMax": 600,
+        "weights": {
+          "国語": 0.5,
+          "数学1A": 0.5,
+          "数学2BC": 0.5,
+          "物理": 0.5,
+          "化学": 0.5,
+          "地理": 0.5,
+          "リーディング": 0.5,
+          "リスニング": 0.5,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 360,
+          "sourceFiles": [
+            "2024年国公立医学部足切りライン - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 415
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2024年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2024_5",
+        "year": "2024",
+        "name": "千葉大(医・前)",
+        "category": "国公立前期",
+        "commonMax": 475,
+        "secondaryMax": 1000,
+        "weights": {
+          "国語": 0.5,
+          "数学1A": 0.5,
+          "数学2BC": 0.5,
+          "物理": 0.5,
+          "化学": 0.5,
+          "地理": 0.5,
+          "リーディング": 0.375,
+          "リスニング": 0.375,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 360,
+          "sourceFiles": [
+            "2024年国公立医学部足切りライン - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 410
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2024年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2024_6",
+        "year": "2024",
+        "name": "筑波大(医・前)",
+        "category": "国公立前期",
+        "commonMax": 950,
+        "secondaryMax": 1400,
+        "weights": {
+          "国語": 1,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 1,
+          "リーディング": 1.6,
+          "リスニング": 0.4,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 720,
+          "sourceFiles": [
+            "2024年国公立医学部足切りライン - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 820
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2024年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2024_7",
+        "year": "2024",
+        "name": "横浜市立大(医・前)",
+        "category": "国公立前期",
+        "commonMax": 900,
+        "secondaryMax": 1400,
+        "weights": {
+          "国語": 1,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 1,
+          "リーディング": 1,
+          "リスニング": 1,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 757,
+          "sourceFiles": [
+            "2024年国公立医学部足切りライン - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 855
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2024年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2024_8",
+        "year": "2024",
+        "name": "浜松医科大(医・後)",
+        "category": "国公立後期",
+        "commonMax": 950,
+        "secondaryMax": 350,
+        "weights": {
+          "国語": 1,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 1,
+          "リーディング": 1,
+          "リスニング": 1,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 796,
+          "sourceFiles": [
+            "2024年国公立医学部足切りライン - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 845
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2024年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2024_9",
+        "year": "2024",
+        "name": "福井大(医・後)",
+        "category": "国公立後期",
+        "commonMax": 500,
+        "secondaryMax": 220,
+        "weights": {
+          "国語": 0.5,
+          "数学1A": 0.5,
+          "数学2BC": 0.5,
+          "物理": 0.5,
+          "化学": 0.5,
+          "地理": 0.5,
+          "リーディング": 0.5,
+          "リスニング": 0.5,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 390,
+          "sourceFiles": [
+            "2024年国公立医学部足切りライン - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 435
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2024年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2024_10",
+        "year": "2024",
+        "name": "順天堂大(医・共テ前期)",
+        "category": "私立共テ",
+        "commonMax": 900,
+        "secondaryMax": 0,
+        "weights": {
+          "国語": 1,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 1,
+          "リーディング": 1,
+          "リスニング": 1,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 800,
+          "sourceFiles": [
+            "2024年国公立医学部足切りライン - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 837
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2024年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2024_11",
+        "year": "2024",
+        "name": "国際医療福祉大(医・共テ)",
+        "category": "私立共テ",
+        "commonMax": 900,
+        "secondaryMax": 0,
+        "weights": {
+          "国語": 1,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 1,
+          "リーディング": 1,
+          "リスニング": 1,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 774,
+          "sourceFiles": [
+            "2024年国公立医学部足切りライン - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 810
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2024年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2024_12",
+        "year": "2024",
+        "name": "帝京大(医・共テ前期)",
+        "category": "私立共テ",
+        "commonMax": 300,
+        "secondaryMax": 0,
+        "weights": {
+          "国語": 0,
+          "数学1A": 0.5,
+          "数学2BC": 0.5,
+          "物理": 0.5,
+          "化学": 0.5,
+          "地理": 0,
+          "リーディング": 0.5,
+          "リスニング": 0.5,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 265.5,
+          "sourceFiles": [
+            "2024年国公立医学部足切りライン - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 274.5
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2024年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2024_13",
+        "year": "2024",
+        "name": "関西医科大(医・共テ前期)",
+        "category": "私立共テ",
+        "commonMax": 800,
+        "secondaryMax": 0,
+        "weights": {
+          "国語": 0.5,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 0.5,
+          "リーディング": 1,
+          "リスニング": 1,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 676,
+          "sourceFiles": [
+            "2024年国公立医学部足切りライン - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 704
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2024年PDF/HTML参照要"
+        }
+      }
+    ]
+  },
+  "2023": {
+    "commonFullMax": 900,
+    "scannedFiles": {
+      "html": [
+        "2023年国公立医学部足切りライン - 国立医学部受験情報.html"
+      ],
+      "pdf": [
+        "_____________________R5.pdf"
+      ],
+      "excel": []
+    },
+    "cutoffHtmlRows": [],
+    "schools": [
+      {
+        "id": "2023_0",
+        "year": "2023",
+        "name": "富山大(医・前)",
+        "category": "国公立前期",
+        "commonMax": 900,
+        "secondaryMax": 700,
+        "weights": {
+          "国語": 1,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 1,
+          "リーディング": 1,
+          "リスニング": 1,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 700,
+          "sourceFiles": [
+            "2023年国公立医学部足切りライン - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 815
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2023年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2023_1",
+        "year": "2023",
+        "name": "新潟大(医・前)",
+        "category": "国公立前期",
+        "commonMax": 800,
+        "secondaryMax": 1200,
+        "weights": {
+          "国語": 0.5,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 0.5,
+          "リーディング": 1.5,
+          "リスニング": 0.5,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 580,
+          "sourceFiles": [
+            "2023年国公立医学部足切りライン - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 665
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2023年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2023_2",
+        "year": "2023",
+        "name": "金沢大(医・前)",
+        "category": "国公立前期",
+        "commonMax": 950,
+        "secondaryMax": 2100,
+        "weights": {
+          "国語": 1,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 1,
+          "リーディング": 1,
+          "リスニング": 1,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 680,
+          "sourceFiles": [
+            "2023年国公立医学部足切りライン - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 785
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2023年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2023_3",
+        "year": "2023",
+        "name": "福井大(医・前)",
+        "category": "国公立前期",
+        "commonMax": 900,
+        "secondaryMax": 700,
+        "weights": {
+          "国語": 1,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 1,
+          "リーディング": 1,
+          "リスニング": 1,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 730,
+          "sourceFiles": [
+            "2023年国公立医学部足切りライン - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 825
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2023年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2023_4",
+        "year": "2023",
+        "name": "信州大(医・前)",
+        "category": "国公立前期",
+        "commonMax": 500,
+        "secondaryMax": 600,
+        "weights": {
+          "国語": 0.5,
+          "数学1A": 0.5,
+          "数学2BC": 0.5,
+          "物理": 0.5,
+          "化学": 0.5,
+          "地理": 0.5,
+          "リーディング": 0.5,
+          "リスニング": 0.5,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 360,
+          "sourceFiles": [
+            "2023年国公立医学部足切りライン - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 415
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2023年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2023_5",
+        "year": "2023",
+        "name": "千葉大(医・前)",
+        "category": "国公立前期",
+        "commonMax": 475,
+        "secondaryMax": 1000,
+        "weights": {
+          "国語": 0.5,
+          "数学1A": 0.5,
+          "数学2BC": 0.5,
+          "物理": 0.5,
+          "化学": 0.5,
+          "地理": 0.5,
+          "リーディング": 0.375,
+          "リスニング": 0.375,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 360,
+          "sourceFiles": [
+            "2023年国公立医学部足切りライン - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 410
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2023年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2023_6",
+        "year": "2023",
+        "name": "筑波大(医・前)",
+        "category": "国公立前期",
+        "commonMax": 950,
+        "secondaryMax": 1400,
+        "weights": {
+          "国語": 1,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 1,
+          "リーディング": 1.6,
+          "リスニング": 0.4,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 720,
+          "sourceFiles": [
+            "2023年国公立医学部足切りライン - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 820
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2023年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2023_7",
+        "year": "2023",
+        "name": "横浜市立大(医・前)",
+        "category": "国公立前期",
+        "commonMax": 900,
+        "secondaryMax": 1400,
+        "weights": {
+          "国語": 1,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 1,
+          "リーディング": 1,
+          "リスニング": 1,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 757,
+          "sourceFiles": [
+            "2023年国公立医学部足切りライン - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 855
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2023年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2023_8",
+        "year": "2023",
+        "name": "浜松医科大(医・後)",
+        "category": "国公立後期",
+        "commonMax": 950,
+        "secondaryMax": 350,
+        "weights": {
+          "国語": 1,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 1,
+          "リーディング": 1,
+          "リスニング": 1,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 796,
+          "sourceFiles": [
+            "2023年国公立医学部足切りライン - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 845
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2023年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2023_9",
+        "year": "2023",
+        "name": "福井大(医・後)",
+        "category": "国公立後期",
+        "commonMax": 500,
+        "secondaryMax": 220,
+        "weights": {
+          "国語": 0.5,
+          "数学1A": 0.5,
+          "数学2BC": 0.5,
+          "物理": 0.5,
+          "化学": 0.5,
+          "地理": 0.5,
+          "リーディング": 0.5,
+          "リスニング": 0.5,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 390,
+          "sourceFiles": [
+            "2023年国公立医学部足切りライン - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 435
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2023年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2023_10",
+        "year": "2023",
+        "name": "順天堂大(医・共テ前期)",
+        "category": "私立共テ",
+        "commonMax": 900,
+        "secondaryMax": 0,
+        "weights": {
+          "国語": 1,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 1,
+          "リーディング": 1,
+          "リスニング": 1,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 800,
+          "sourceFiles": [
+            "2023年国公立医学部足切りライン - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 837
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2023年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2023_11",
+        "year": "2023",
+        "name": "国際医療福祉大(医・共テ)",
+        "category": "私立共テ",
+        "commonMax": 900,
+        "secondaryMax": 0,
+        "weights": {
+          "国語": 1,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 1,
+          "リーディング": 1,
+          "リスニング": 1,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 774,
+          "sourceFiles": [
+            "2023年国公立医学部足切りライン - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 810
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2023年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2023_12",
+        "year": "2023",
+        "name": "帝京大(医・共テ前期)",
+        "category": "私立共テ",
+        "commonMax": 300,
+        "secondaryMax": 0,
+        "weights": {
+          "国語": 0,
+          "数学1A": 0.5,
+          "数学2BC": 0.5,
+          "物理": 0.5,
+          "化学": 0.5,
+          "地理": 0,
+          "リーディング": 0.5,
+          "リスニング": 0.5,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 265.5,
+          "sourceFiles": [
+            "2023年国公立医学部足切りライン - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 274.5
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2023年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2023_13",
+        "year": "2023",
+        "name": "関西医科大(医・共テ前期)",
+        "category": "私立共テ",
+        "commonMax": 800,
+        "secondaryMax": 0,
+        "weights": {
+          "国語": 0.5,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 0.5,
+          "リーディング": 1,
+          "リスニング": 1,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 676,
+          "sourceFiles": [
+            "2023年国公立医学部足切りライン - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 704
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2023年PDF/HTML参照要"
+        }
+      }
+    ]
+  },
+  "2022": {
+    "commonFullMax": 900,
+    "scannedFiles": {
+      "html": [
+        "2022年国公立医学部足切りライン - 国立医学部受験情報.html"
+      ],
+      "pdf": [
+        "___________´_____§_021.pdf",
+        "2022年度 国公立大学医学部医学科 合格者得点状況 _ 医学部合格への道.pdf"
+      ],
+      "excel": []
+    },
+    "cutoffHtmlRows": [],
+    "schools": [
+      {
+        "id": "2022_0",
+        "year": "2022",
+        "name": "富山大(医・前)",
+        "category": "国公立前期",
+        "commonMax": 900,
+        "secondaryMax": 700,
+        "weights": {
+          "国語": 1,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 1,
+          "リーディング": 1,
+          "リスニング": 1,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 700,
+          "sourceFiles": [
+            "2022年国公立医学部足切りライン - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 815
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2022年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2022_1",
+        "year": "2022",
+        "name": "新潟大(医・前)",
+        "category": "国公立前期",
+        "commonMax": 800,
+        "secondaryMax": 1200,
+        "weights": {
+          "国語": 0.5,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 0.5,
+          "リーディング": 1.5,
+          "リスニング": 0.5,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 580,
+          "sourceFiles": [
+            "2022年国公立医学部足切りライン - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 665
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2022年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2022_2",
+        "year": "2022",
+        "name": "金沢大(医・前)",
+        "category": "国公立前期",
+        "commonMax": 950,
+        "secondaryMax": 2100,
+        "weights": {
+          "国語": 1,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 1,
+          "リーディング": 1,
+          "リスニング": 1,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 680,
+          "sourceFiles": [
+            "2022年国公立医学部足切りライン - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 785
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2022年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2022_3",
+        "year": "2022",
+        "name": "福井大(医・前)",
+        "category": "国公立前期",
+        "commonMax": 900,
+        "secondaryMax": 700,
+        "weights": {
+          "国語": 1,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 1,
+          "リーディング": 1,
+          "リスニング": 1,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 730,
+          "sourceFiles": [
+            "2022年国公立医学部足切りライン - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 825
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2022年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2022_4",
+        "year": "2022",
+        "name": "信州大(医・前)",
+        "category": "国公立前期",
+        "commonMax": 500,
+        "secondaryMax": 600,
+        "weights": {
+          "国語": 0.5,
+          "数学1A": 0.5,
+          "数学2BC": 0.5,
+          "物理": 0.5,
+          "化学": 0.5,
+          "地理": 0.5,
+          "リーディング": 0.5,
+          "リスニング": 0.5,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 360,
+          "sourceFiles": [
+            "2022年国公立医学部足切りライン - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 415
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2022年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2022_5",
+        "year": "2022",
+        "name": "千葉大(医・前)",
+        "category": "国公立前期",
+        "commonMax": 475,
+        "secondaryMax": 1000,
+        "weights": {
+          "国語": 0.5,
+          "数学1A": 0.5,
+          "数学2BC": 0.5,
+          "物理": 0.5,
+          "化学": 0.5,
+          "地理": 0.5,
+          "リーディング": 0.375,
+          "リスニング": 0.375,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 360,
+          "sourceFiles": [
+            "2022年国公立医学部足切りライン - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 410
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2022年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2022_6",
+        "year": "2022",
+        "name": "筑波大(医・前)",
+        "category": "国公立前期",
+        "commonMax": 950,
+        "secondaryMax": 1400,
+        "weights": {
+          "国語": 1,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 1,
+          "リーディング": 1.6,
+          "リスニング": 0.4,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 720,
+          "sourceFiles": [
+            "2022年国公立医学部足切りライン - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 820
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2022年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2022_7",
+        "year": "2022",
+        "name": "横浜市立大(医・前)",
+        "category": "国公立前期",
+        "commonMax": 900,
+        "secondaryMax": 1400,
+        "weights": {
+          "国語": 1,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 1,
+          "リーディング": 1,
+          "リスニング": 1,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 757,
+          "sourceFiles": [
+            "2022年国公立医学部足切りライン - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 855
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2022年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2022_8",
+        "year": "2022",
+        "name": "浜松医科大(医・後)",
+        "category": "国公立後期",
+        "commonMax": 950,
+        "secondaryMax": 350,
+        "weights": {
+          "国語": 1,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 1,
+          "リーディング": 1,
+          "リスニング": 1,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 796,
+          "sourceFiles": [
+            "2022年国公立医学部足切りライン - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 845
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2022年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2022_9",
+        "year": "2022",
+        "name": "福井大(医・後)",
+        "category": "国公立後期",
+        "commonMax": 500,
+        "secondaryMax": 220,
+        "weights": {
+          "国語": 0.5,
+          "数学1A": 0.5,
+          "数学2BC": 0.5,
+          "物理": 0.5,
+          "化学": 0.5,
+          "地理": 0.5,
+          "リーディング": 0.5,
+          "リスニング": 0.5,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 390,
+          "sourceFiles": [
+            "2022年国公立医学部足切りライン - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 435
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2022年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2022_10",
+        "year": "2022",
+        "name": "順天堂大(医・共テ前期)",
+        "category": "私立共テ",
+        "commonMax": 900,
+        "secondaryMax": 0,
+        "weights": {
+          "国語": 1,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 1,
+          "リーディング": 1,
+          "リスニング": 1,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 800,
+          "sourceFiles": [
+            "2022年国公立医学部足切りライン - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 837
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2022年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2022_11",
+        "year": "2022",
+        "name": "国際医療福祉大(医・共テ)",
+        "category": "私立共テ",
+        "commonMax": 900,
+        "secondaryMax": 0,
+        "weights": {
+          "国語": 1,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 1,
+          "リーディング": 1,
+          "リスニング": 1,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 774,
+          "sourceFiles": [
+            "2022年国公立医学部足切りライン - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 810
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2022年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2022_12",
+        "year": "2022",
+        "name": "帝京大(医・共テ前期)",
+        "category": "私立共テ",
+        "commonMax": 300,
+        "secondaryMax": 0,
+        "weights": {
+          "国語": 0,
+          "数学1A": 0.5,
+          "数学2BC": 0.5,
+          "物理": 0.5,
+          "化学": 0.5,
+          "地理": 0,
+          "リーディング": 0.5,
+          "リスニング": 0.5,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 265.5,
+          "sourceFiles": [
+            "2022年国公立医学部足切りライン - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 274.5
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2022年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2022_13",
+        "year": "2022",
+        "name": "関西医科大(医・共テ前期)",
+        "category": "私立共テ",
+        "commonMax": 800,
+        "secondaryMax": 0,
+        "weights": {
+          "国語": 0.5,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 0.5,
+          "リーディング": 1,
+          "リスニング": 1,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 676,
+          "sourceFiles": [
+            "2022年国公立医学部足切りライン - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 704
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2022年PDF/HTML参照要"
+        }
+      }
+    ]
+  },
+  "2021": {
+    "commonFullMax": 900,
+    "scannedFiles": {
+      "html": [
+        "2021年国公立医学部出願状況 - 国立医学部受験情報.html"
+      ],
+      "pdf": [
+        "___________´_____§_032.pdf",
+        "【医学部医学科】2021年度_国公立大合格者得点状況.pdf"
+      ],
+      "excel": []
+    },
+    "cutoffHtmlRows": [],
+    "schools": [
+      {
+        "id": "2021_0",
+        "year": "2021",
+        "name": "富山大(医・前)",
+        "category": "国公立前期",
+        "commonMax": 900,
+        "secondaryMax": 700,
+        "weights": {
+          "国語": 1,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 1,
+          "リーディング": 1,
+          "リスニング": 1,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 700,
+          "sourceFiles": [
+            "2021年国公立医学部出願状況 - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 815
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2021年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2021_1",
+        "year": "2021",
+        "name": "新潟大(医・前)",
+        "category": "国公立前期",
+        "commonMax": 800,
+        "secondaryMax": 1200,
+        "weights": {
+          "国語": 0.5,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 0.5,
+          "リーディング": 1.5,
+          "リスニング": 0.5,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 580,
+          "sourceFiles": [
+            "2021年国公立医学部出願状況 - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 665
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2021年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2021_2",
+        "year": "2021",
+        "name": "金沢大(医・前)",
+        "category": "国公立前期",
+        "commonMax": 950,
+        "secondaryMax": 2100,
+        "weights": {
+          "国語": 1,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 1,
+          "リーディング": 1,
+          "リスニング": 1,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 680,
+          "sourceFiles": [
+            "2021年国公立医学部出願状況 - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 785
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2021年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2021_3",
+        "year": "2021",
+        "name": "福井大(医・前)",
+        "category": "国公立前期",
+        "commonMax": 900,
+        "secondaryMax": 700,
+        "weights": {
+          "国語": 1,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 1,
+          "リーディング": 1,
+          "リスニング": 1,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 730,
+          "sourceFiles": [
+            "2021年国公立医学部出願状況 - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 825
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2021年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2021_4",
+        "year": "2021",
+        "name": "信州大(医・前)",
+        "category": "国公立前期",
+        "commonMax": 500,
+        "secondaryMax": 600,
+        "weights": {
+          "国語": 0.5,
+          "数学1A": 0.5,
+          "数学2BC": 0.5,
+          "物理": 0.5,
+          "化学": 0.5,
+          "地理": 0.5,
+          "リーディング": 0.5,
+          "リスニング": 0.5,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 360,
+          "sourceFiles": [
+            "2021年国公立医学部出願状況 - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 415
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2021年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2021_5",
+        "year": "2021",
+        "name": "千葉大(医・前)",
+        "category": "国公立前期",
+        "commonMax": 475,
+        "secondaryMax": 1000,
+        "weights": {
+          "国語": 0.5,
+          "数学1A": 0.5,
+          "数学2BC": 0.5,
+          "物理": 0.5,
+          "化学": 0.5,
+          "地理": 0.5,
+          "リーディング": 0.375,
+          "リスニング": 0.375,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 360,
+          "sourceFiles": [
+            "2021年国公立医学部出願状況 - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 410
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2021年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2021_6",
+        "year": "2021",
+        "name": "筑波大(医・前)",
+        "category": "国公立前期",
+        "commonMax": 950,
+        "secondaryMax": 1400,
+        "weights": {
+          "国語": 1,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 1,
+          "リーディング": 1.6,
+          "リスニング": 0.4,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 720,
+          "sourceFiles": [
+            "2021年国公立医学部出願状況 - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 820
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2021年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2021_7",
+        "year": "2021",
+        "name": "横浜市立大(医・前)",
+        "category": "国公立前期",
+        "commonMax": 900,
+        "secondaryMax": 1400,
+        "weights": {
+          "国語": 1,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 1,
+          "リーディング": 1,
+          "リスニング": 1,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 757,
+          "sourceFiles": [
+            "2021年国公立医学部出願状況 - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 855
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2021年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2021_8",
+        "year": "2021",
+        "name": "浜松医科大(医・後)",
+        "category": "国公立後期",
+        "commonMax": 950,
+        "secondaryMax": 350,
+        "weights": {
+          "国語": 1,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 1,
+          "リーディング": 1,
+          "リスニング": 1,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 796,
+          "sourceFiles": [
+            "2021年国公立医学部出願状況 - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 845
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2021年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2021_9",
+        "year": "2021",
+        "name": "福井大(医・後)",
+        "category": "国公立後期",
+        "commonMax": 500,
+        "secondaryMax": 220,
+        "weights": {
+          "国語": 0.5,
+          "数学1A": 0.5,
+          "数学2BC": 0.5,
+          "物理": 0.5,
+          "化学": 0.5,
+          "地理": 0.5,
+          "リーディング": 0.5,
+          "リスニング": 0.5,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 390,
+          "sourceFiles": [
+            "2021年国公立医学部出願状況 - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 435
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2021年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2021_10",
+        "year": "2021",
+        "name": "順天堂大(医・共テ前期)",
+        "category": "私立共テ",
+        "commonMax": 900,
+        "secondaryMax": 0,
+        "weights": {
+          "国語": 1,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 1,
+          "リーディング": 1,
+          "リスニング": 1,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 800,
+          "sourceFiles": [
+            "2021年国公立医学部出願状況 - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 837
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2021年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2021_11",
+        "year": "2021",
+        "name": "国際医療福祉大(医・共テ)",
+        "category": "私立共テ",
+        "commonMax": 900,
+        "secondaryMax": 0,
+        "weights": {
+          "国語": 1,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 1,
+          "リーディング": 1,
+          "リスニング": 1,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 774,
+          "sourceFiles": [
+            "2021年国公立医学部出願状況 - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 810
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2021年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2021_12",
+        "year": "2021",
+        "name": "帝京大(医・共テ前期)",
+        "category": "私立共テ",
+        "commonMax": 300,
+        "secondaryMax": 0,
+        "weights": {
+          "国語": 0,
+          "数学1A": 0.5,
+          "数学2BC": 0.5,
+          "物理": 0.5,
+          "化学": 0.5,
+          "地理": 0,
+          "リーディング": 0.5,
+          "リスニング": 0.5,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 265.5,
+          "sourceFiles": [
+            "2021年国公立医学部出願状況 - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 274.5
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2021年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2021_13",
+        "year": "2021",
+        "name": "関西医科大(医・共テ前期)",
+        "category": "私立共テ",
+        "commonMax": 800,
+        "secondaryMax": 0,
+        "weights": {
+          "国語": 0.5,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 0.5,
+          "リーディング": 1,
+          "リスニング": 1,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 676,
+          "sourceFiles": [
+            "2021年国公立医学部出願状況 - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 704
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2021年PDF/HTML参照要"
+        }
+      }
+    ]
+  },
+  "2020": {
+    "commonFullMax": 900,
+    "scannedFiles": {
+      "html": [
+        "2020年国公立医学部出願状況 - 国立医学部受験情報.html"
+      ],
+      "pdf": [
+        "___________´_____§_017.pdf",
+        "2020年度 国公立大医学部医学科 合格者得点状況 _ 医学部合格への道.pdf"
+      ],
+      "excel": []
+    },
+    "cutoffHtmlRows": [],
+    "schools": [
+      {
+        "id": "2020_0",
+        "year": "2020",
+        "name": "富山大(医・前)",
+        "category": "国公立前期",
+        "commonMax": 900,
+        "secondaryMax": 700,
+        "weights": {
+          "国語": 1,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 1,
+          "リーディング": 1,
+          "リスニング": 1,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 700,
+          "sourceFiles": [
+            "2020年国公立医学部出願状況 - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 815
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2020年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2020_1",
+        "year": "2020",
+        "name": "新潟大(医・前)",
+        "category": "国公立前期",
+        "commonMax": 800,
+        "secondaryMax": 1200,
+        "weights": {
+          "国語": 0.5,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 0.5,
+          "リーディング": 1.5,
+          "リスニング": 0.5,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 580,
+          "sourceFiles": [
+            "2020年国公立医学部出願状況 - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 665
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2020年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2020_2",
+        "year": "2020",
+        "name": "金沢大(医・前)",
+        "category": "国公立前期",
+        "commonMax": 950,
+        "secondaryMax": 2100,
+        "weights": {
+          "国語": 1,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 1,
+          "リーディング": 1,
+          "リスニング": 1,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 680,
+          "sourceFiles": [
+            "2020年国公立医学部出願状況 - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 785
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2020年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2020_3",
+        "year": "2020",
+        "name": "福井大(医・前)",
+        "category": "国公立前期",
+        "commonMax": 900,
+        "secondaryMax": 700,
+        "weights": {
+          "国語": 1,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 1,
+          "リーディング": 1,
+          "リスニング": 1,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 730,
+          "sourceFiles": [
+            "2020年国公立医学部出願状況 - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 825
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2020年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2020_4",
+        "year": "2020",
+        "name": "信州大(医・前)",
+        "category": "国公立前期",
+        "commonMax": 500,
+        "secondaryMax": 600,
+        "weights": {
+          "国語": 0.5,
+          "数学1A": 0.5,
+          "数学2BC": 0.5,
+          "物理": 0.5,
+          "化学": 0.5,
+          "地理": 0.5,
+          "リーディング": 0.5,
+          "リスニング": 0.5,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 360,
+          "sourceFiles": [
+            "2020年国公立医学部出願状況 - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 415
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2020年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2020_5",
+        "year": "2020",
+        "name": "千葉大(医・前)",
+        "category": "国公立前期",
+        "commonMax": 475,
+        "secondaryMax": 1000,
+        "weights": {
+          "国語": 0.5,
+          "数学1A": 0.5,
+          "数学2BC": 0.5,
+          "物理": 0.5,
+          "化学": 0.5,
+          "地理": 0.5,
+          "リーディング": 0.375,
+          "リスニング": 0.375,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 360,
+          "sourceFiles": [
+            "2020年国公立医学部出願状況 - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 410
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2020年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2020_6",
+        "year": "2020",
+        "name": "筑波大(医・前)",
+        "category": "国公立前期",
+        "commonMax": 950,
+        "secondaryMax": 1400,
+        "weights": {
+          "国語": 1,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 1,
+          "リーディング": 1.6,
+          "リスニング": 0.4,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 720,
+          "sourceFiles": [
+            "2020年国公立医学部出願状況 - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 820
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2020年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2020_7",
+        "year": "2020",
+        "name": "横浜市立大(医・前)",
+        "category": "国公立前期",
+        "commonMax": 900,
+        "secondaryMax": 1400,
+        "weights": {
+          "国語": 1,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 1,
+          "リーディング": 1,
+          "リスニング": 1,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 757,
+          "sourceFiles": [
+            "2020年国公立医学部出願状況 - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 855
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2020年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2020_8",
+        "year": "2020",
+        "name": "浜松医科大(医・後)",
+        "category": "国公立後期",
+        "commonMax": 950,
+        "secondaryMax": 350,
+        "weights": {
+          "国語": 1,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 1,
+          "リーディング": 1,
+          "リスニング": 1,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 796,
+          "sourceFiles": [
+            "2020年国公立医学部出願状況 - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 845
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2020年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2020_9",
+        "year": "2020",
+        "name": "福井大(医・後)",
+        "category": "国公立後期",
+        "commonMax": 500,
+        "secondaryMax": 220,
+        "weights": {
+          "国語": 0.5,
+          "数学1A": 0.5,
+          "数学2BC": 0.5,
+          "物理": 0.5,
+          "化学": 0.5,
+          "地理": 0.5,
+          "リーディング": 0.5,
+          "リスニング": 0.5,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 390,
+          "sourceFiles": [
+            "2020年国公立医学部出願状況 - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 435
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2020年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2020_10",
+        "year": "2020",
+        "name": "順天堂大(医・共テ前期)",
+        "category": "私立共テ",
+        "commonMax": 900,
+        "secondaryMax": 0,
+        "weights": {
+          "国語": 1,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 1,
+          "リーディング": 1,
+          "リスニング": 1,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 800,
+          "sourceFiles": [
+            "2020年国公立医学部出願状況 - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 837
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2020年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2020_11",
+        "year": "2020",
+        "name": "国際医療福祉大(医・共テ)",
+        "category": "私立共テ",
+        "commonMax": 900,
+        "secondaryMax": 0,
+        "weights": {
+          "国語": 1,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 1,
+          "リーディング": 1,
+          "リスニング": 1,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 774,
+          "sourceFiles": [
+            "2020年国公立医学部出願状況 - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 810
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2020年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2020_12",
+        "year": "2020",
+        "name": "帝京大(医・共テ前期)",
+        "category": "私立共テ",
+        "commonMax": 300,
+        "secondaryMax": 0,
+        "weights": {
+          "国語": 0,
+          "数学1A": 0.5,
+          "数学2BC": 0.5,
+          "物理": 0.5,
+          "化学": 0.5,
+          "地理": 0,
+          "リーディング": 0.5,
+          "リスニング": 0.5,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 265.5,
+          "sourceFiles": [
+            "2020年国公立医学部出願状況 - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 274.5
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2020年PDF/HTML参照要"
+        }
+      },
+      {
+        "id": "2020_13",
+        "year": "2020",
+        "name": "関西医科大(医・共テ前期)",
+        "category": "私立共テ",
+        "commonMax": 800,
+        "secondaryMax": 0,
+        "weights": {
+          "国語": 0.5,
+          "数学1A": 1,
+          "数学2BC": 1,
+          "物理": 1,
+          "化学": 1,
+          "地理": 0.5,
+          "リーディング": 1,
+          "リスニング": 1,
+          "情報": 0.0
+        },
+        "cutoff": {
+          "score": 676,
+          "sourceFiles": [
+            "2020年国公立医学部出願状況 - 国立医学部受験情報.html"
+          ]
+        },
+        "judgementLines": {
+          "B": 704
+        },
+        "passingScore": {
+          "min": null,
+          "avg": null,
+          "basis": "2020年PDF/HTML参照要"
+        }
+      }
+    ]
+  }
+}
