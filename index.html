@@ -86,6 +86,7 @@
   button.purple { background: var(--purple); color: #fff; border: none; border-radius: 8px; padding: 9px 14px; font-weight: 700; cursor: pointer; }
   button.ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); border-radius: 8px; padding: 7px 11px; cursor: pointer; font-size: 0.84rem; }
   button.mini { background: rgba(56,189,248,0.16); color: var(--accent); border: 1px solid var(--accent); border-radius: 6px; padding: 4px 8px; cursor: pointer; font-size: 0.74rem; font-weight: 700; }
+  button.mini-warn { background: rgba(245,158,11,0.18); color: #fbbf24; border: 1px solid var(--amber); border-radius: 6px; padding: 4px 8px; cursor: pointer; font-size: 0.74rem; font-weight: 700; }
   button.toggle-on { background: rgba(34,197,94,0.2); color: #4ade80; border: 1px solid var(--green); border-radius: 8px; padding: 7px 11px; font-weight: 700; cursor: pointer; font-size: 0.82rem; }
   button.toggle-off { background: #0f172a; color: var(--muted); border: 1px solid var(--border); border-radius: 8px; padding: 7px 11px; cursor: pointer; font-size: 0.82rem; }
 
@@ -100,11 +101,29 @@
   .sec-pill.done { background: #0f291e; border-color: var(--green); }
   .sec-pill.over { background: #2c1215; border-color: var(--red); }
 
-  .table-wrap { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.83rem; }
   th, td { border-bottom: 1px solid var(--border); padding: 8px 7px; text-align: center; white-space: nowrap; }
   th { background: #0f172a; color: var(--muted); font-weight: 600; }
   td.left, th.left { text-align: left; }
+
+  /* 左端列固定（横スクロールしても大学名・年度・大問名を見失わない） */
+  .sticky-col {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: var(--panel);
+    box-shadow: 3px 0 6px rgba(0, 0, 0, 0.35);
+    border-right: 1px solid var(--border);
+  }
+  th.sticky-col {
+    z-index: 3;
+    background: #0f172a;
+  }
+  tr.must-row td.sticky-col {
+    background: #2f1f2b;
+  }
+
   .badge { display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 0.74rem; font-weight: 700; }
   .b-good { background: rgba(34,197,94,0.2); color: #4ade80; }
   .b-warn { background: rgba(245,158,11,0.2); color: #fbbf24; }
@@ -127,7 +146,7 @@
   <div class="nav-tabs">
     <button class="nav-btn active" onclick="switchTab('timer')">⏱ タイマー＆取込</button>
     <button class="nav-btn" onclick="switchTab('dashboard')">📊 9科目＆26換算</button>
-    <button class="nav-btn" onclick="switchTab('gap')">🎯 必達設問逆算</button>
+    <button class="nav-btn" onclick="switchTab('gap')">🎯 必達＆取りこぼし</button>
     <button class="nav-btn" onclick="switchTab('med')">🏥 全国医学部＆2次%</button>
     <button class="nav-btn" onclick="switchTab('notes')">📝 ミス問題メモ</button>
     <button class="nav-btn" onclick="switchTab('pacing')">🧭 点/分・ペース</button>
@@ -206,7 +225,7 @@
         <table>
           <thead>
             <tr>
-              <th class="left">大問</th>
+              <th class="left sticky-col">大問</th>
               <th>目標(分)</th>
               <th>実測(秒)</th>
               <th>差分</th>
@@ -221,8 +240,8 @@
       </div>
       <div class="grid-2" style="margin-top:12px;">
         <div>
-          <label>失点した解答番号（カンマ区切り 例: 1-8, 2-15）</label>
-          <input type="text" id="input-missed" placeholder="例: 1-8, 2-15">
+          <label>失点した解答番号（カンマ区切り 例: 1-8, 2-テ, 5-イウ）</label>
+          <input type="text" id="input-missed" placeholder="例: 1-8, 2-テ, 5-イウ">
         </div>
         <div>
           <label>振り返り・立ち回りメモ</label>
@@ -263,7 +282,7 @@
         <table>
           <thead>
             <tr>
-              <th>日時</th><th>年度</th><th>区分</th><th>科目</th>
+              <th class="sticky-col">日時</th><th>年度</th><th>区分</th><th>科目</th>
               <th>実測</th><th>時間内</th><th>時間外</th><th>位置目安</th><th>26換算</th><th class="left">メモ</th>
             </tr>
           </thead>
@@ -273,10 +292,10 @@
     </div>
   </section>
 
-  <!-- TAB 3 -->
+  <!-- TAB 3: GAP & HIGH-RATE DROPS -->
   <section id="tab-gap" class="hidden">
     <div class="card">
-      <h2>目標点数到達に向けた「必達設問」逆算分析</h2>
+      <h2>1. 目標点数到達に向けた「必達設問」逆算分析（単年度）</h2>
       <div class="grid-3" style="margin-bottom:14px;">
         <div>
           <label>分析対象年度</label>
@@ -297,6 +316,42 @@
         </div>
       </div>
       <div class="table-wrap"><table id="gap-table"></table></div>
+    </div>
+
+    <!-- 機能②：全年度・全科目横断の取りこぼし自動ピックアップ -->
+    <div class="card" style="border-color: var(--red);">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+        <h2 style="margin-bottom:0; border-left-color: var(--red);">🚨 2. 正答率60%以上なのに落とした「取りこぼし問題」自動ピックアップ（全年度横断）</h2>
+        <span id="drop-summary-badge" class="badge b-bad">集計中...</span>
+      </div>
+      <div class="grid-3" style="margin-bottom:12px;">
+        <div>
+          <label>取りこぼし判定ライン（全国正答率）</label>
+          <select id="drop-threshold" onchange="renderHighRateDrops()">
+            <option value="0.50">50%以上（広めに復習）</option>
+            <option value="0.60" selected>60%以上（標準・必達）</option>
+            <option value="0.70">70%以上（痛恨ミスのみ）</option>
+            <option value="0.80">80%以上（絶対死守）</option>
+          </select>
+        </div>
+        <div>
+          <label>年度フィルタ（設問正答率あり：2023〜2026）</label>
+          <select id="drop-year-filter" onchange="renderHighRateDrops()">
+            <option value="ALL">全年度（2023〜2026）</option>
+            <option value="2026">2026年度</option>
+            <option value="2025">2025年度</option>
+            <option value="2024">2024年度</option>
+            <option value="2023">2023年度</option>
+          </select>
+        </div>
+        <div>
+          <label>科目フィルタ</label>
+          <select id="drop-sub-filter" onchange="renderHighRateDrops()">
+            <option value="ALL">全科目</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap"><table id="drop-table"></table></div>
     </div>
   </section>
 
@@ -368,10 +423,17 @@
     </div>
   </section>
 
-  <!-- TAB 5: MISTAKE NOTES -->
+  <!-- TAB 5: MISTAKE NOTES (GAS SYNC) -->
   <section id="tab-notes" class="hidden">
     <div class="card">
-      <h2>ミスった問題のメモ作成・検索＆参照（kyote-lab850内保存）</h2>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <h2 style="margin-bottom:0;">ミスった問題のメモ作成（スプレッドシート自動同期対応）</h2>
+        <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+          <span id="note-sync-badge" class="badge b-muted">GAS未接続(端末保存)</span>
+          <button class="ghost" onclick="loadFromGAS()">🔄 クラウド同期</button>
+          <button class="mini" onclick="pushAllLocalNotesToGAS()">📤 ローカルメモを一括同期</button>
+        </div>
+      </div>
       <div class="grid-4" style="margin-bottom:10px;">
         <div>
           <label>年度</label>
@@ -385,8 +447,8 @@
           <select id="note-subject"></select>
         </div>
         <div>
-          <label>設問・大問（例: 第2問 テ / R第6問）</label>
-          <input type="text" id="note-q" placeholder="例: 第5問 イウ">
+          <label>設問・大問（例: 2-テ / 5-イウ / R第6問）</label>
+          <input type="text" id="note-q" placeholder="例: 5-イウ">
         </div>
         <div>
           <label>ミス原因タグ</label>
@@ -402,7 +464,8 @@
         <label>メモ内容（なぜ落としたか、次どう立ち回るか、GoodNotes/過去問の参照箇所など）</label>
         <textarea id="note-body" placeholder="例: 平面図形の角度見落とし。残り5分で焦らず別解・逆算で検算する。"></textarea>
       </div>
-      <button class="primary" onclick="saveMistakeNote()">💾 メモを保存</button>
+      <button class="primary" onclick="saveMistakeNote()">☁️ メモを保存（端末＋スプレッドシート同期）</button>
+      <div class="status-bar" id="note-save-status"></div>
     </div>
 
     <div class="card">
@@ -519,6 +582,26 @@ function escHtml(str) {
   return String(str || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 }
 
+function normCodePart(s) {
+  return String(s || '').normalize('NFKC').replace(/\s+/g, '').trim();
+}
+
+function findQuestionMeta(qList, rawCode) {
+  if (!Array.isArray(qList) || !rawCode) return null;
+  const cleaned = normCodePart(rawCode).replace(/[ー－―]/g, '-');
+  const m = cleaned.match(/^(\d+)-(.+)$/);
+  if (m) {
+    const secStr = m[1];
+    const qStr = m[2];
+    const exact = qList.find(q => String(q.sec) === secStr && normCodePart(q.q) === qStr);
+    if (exact) return exact;
+    // 部分一致（例: "イウ" vs "イ・ウ"）
+    const qStrip = qStr.replace(/[・,]/g, '');
+    return qList.find(q => String(q.sec) === secStr && normCodePart(q.q).replace(/[・,]/g, '') === qStrip) || null;
+  }
+  return qList.find(q => normCodePart(q.q) === cleaned) || null;
+}
+
 function toggleAlertPref(key) {
   alertPrefs[key] = !alertPrefs[key];
   localStorage.setItem('kyote_alert_prefs', JSON.stringify(alertPrefs));
@@ -577,7 +660,6 @@ function calcStatsForYear(year, sub, score) {
   return { topPct: topPct.toFixed(1), topPctNum: topPct, dev, z, exact: false };
 }
 
-// 機能①: 2026年換算点（同じ全国上位%を2026年実測分布に写像）
 function convertScoreTo2026(year, sub, score) {
   const rk = calcStatsForYear(year, sub, score);
   if (!rk) return null;
@@ -608,14 +690,10 @@ function convertScoreTo2026(year, sub, score) {
 
 function sendFair2026ToMedSim(sourceYear) {
   const bestMap = getBestSubjectMap(sourceYear);
-  const convertedSubs = [];
   SUBJECT_LIST.forEach(sub => {
     if (bestMap[sub]) {
       const conv = convertScoreTo2026(sourceYear, sub, bestMap[sub].inTimeScore);
-      if (conv) {
-        medSimScores[sub] = conv.eqScore;
-        convertedSubs.push(`${sub}:${conv.eqScore}`);
-      }
+      if (conv) medSimScores[sub] = conv.eqScore;
     }
     const inp = document.getElementById(`ms-${sub}`);
     if (inp) inp.value = medSimScores[sub];
@@ -636,6 +714,7 @@ async function loadStatsMaster() {
     badge.textContent = `✅ 統計JSON読込済 (${loadedYears.join(', ')})`;
     renderDashboard();
     renderGapAnalysis();
+    renderHighRateDrops();
   } catch (e) {
     badge.className = 'badge b-warn';
     badge.textContent = '⚠️ stats_master.json 未配置';
@@ -718,7 +797,7 @@ function switchTab(tab) {
     b.classList.toggle('active', names[i] === tab);
   });
   if (tab === 'dashboard') renderDashboard();
-  if (tab === 'gap') renderGapAnalysis();
+  if (tab === 'gap') { renderGapAnalysis(); renderHighRateDrops(); }
   if (tab === 'med') {
     if (document.getElementById('med-source-year').value !== 'manual') syncMedScoresFromYear();
     else renderMedTable();
@@ -732,8 +811,9 @@ function initSelects() {
   ['sel-subject', 'pacing-subject', 'cfg-subject', 'note-subject'].forEach(id => {
     document.getElementById(id).innerHTML = SUBJECT_LIST.map(s => `<option value="${s}">${s}</option>`).join('');
   });
-  document.getElementById('filter-note-sub').innerHTML =
-    '<option value="ALL">全科目</option>' + SUBJECT_LIST.map(s => `<option value="${s}">${s}</option>`).join('');
+  const allSubOpts = '<option value="ALL">全科目</option>' + SUBJECT_LIST.map(s => `<option value="${s}">${s}</option>`).join('');
+  document.getElementById('filter-note-sub').innerHTML = allSubOpts;
+  document.getElementById('drop-sub-filter').innerHTML = allSubOpts;
   document.getElementById('gas-url-input').value = gasUrl;
   renderAlertButtons();
   renderMedScoreInputs();
@@ -811,7 +891,7 @@ function renderRecordTable() {
     const diff = secElapsed[idx] - s.targetMin * 60;
     const badge = diff <= 0 ? `<span class="badge b-good">${fmtTime(diff)}</span>` : `<span class="badge b-bad">+${fmtTime(diff)}</span>`;
     return `<tr>
-      <td class="left">${s.name}</td><td>${s.targetMin}分</td>
+      <td class="left sticky-col">${s.name}</td><td>${s.targetMin}分</td>
       <td><input type="number" id="in-sec-${idx}" value="${secElapsed[idx]}" min="0" style="width:76px;" onchange="manualSecChange(${idx}, this.value)"></td>
       <td id="diff-cell-${idx}">${badge}</td><td>${s.max}</td>
       <td><input type="number" id="in-score-${idx}" value="${secScoresIn[idx]}" min="0" max="${s.max}" style="width:68px;" oninput="recalcRowEfficiency(${idx})"></td>
@@ -920,8 +1000,18 @@ async function submitLog() {
   }
 }
 
+function updateNoteSyncBadge(state, text) {
+  const b = document.getElementById('note-sync-badge');
+  if (!b) return;
+  b.className = 'badge ' + (state === 'ok' ? 'b-good' : (state === 'warn' ? 'b-warn' : 'b-muted'));
+  b.textContent = text;
+}
+
 async function loadFromGAS() {
-  if (!gasUrl) return;
+  if (!gasUrl) {
+    updateNoteSyncBadge('off', 'GAS未接続(端末保存)');
+    return;
+  }
   try {
     const res = await fetch(gasUrl);
     const json = await res.json();
@@ -932,11 +1022,26 @@ async function loadFromGAS() {
         customTargets = { ...customTargets, ...json.targets };
         localStorage.setItem('kyote_custom_targets', JSON.stringify(customTargets));
       }
+      // 機能③：スプレッドシートのミス問題メモを統合
+      if (Array.isArray(json.notes)) {
+        const cloudIds = new Set(json.notes.map(n => n.id));
+        const localUnsynced = mistakeNotes.filter(n => !cloudIds.has(n.id) && n._localOnly);
+        mistakeNotes = [...localUnsynced, ...json.notes];
+        localStorage.setItem('kyote_mistake_notes', JSON.stringify(mistakeNotes));
+        updateNoteSyncBadge('ok', `☁️ GAS同期済 (${json.notes.length}件)`);
+      } else {
+        updateNoteSyncBadge('warn', '⚠️ GASを新バージョンで再デプロイ要');
+      }
       renderDashboard();
       renderGapAnalysis();
+      renderHighRateDrops();
+      renderMistakeNotes();
       renderPacing();
     }
-  } catch (e) { console.error(e); }
+  } catch (e) {
+    console.error(e);
+    updateNoteSyncBadge('warn', '⚠️ GAS同期エラー');
+  }
 }
 
 function getBestSubjectMap(year) {
@@ -950,8 +1055,8 @@ function getBestSubjectMap(year) {
 
 function renderDashboard() {
   const years = ['2026', '2025', '2024', '2023', '2022', '2021', '2020'];
-  let html = `<thead><tr><th>年度</th>${SUBJECT_LIST.map(s => `<th>${s}</th>`).join('')}<th>総合</th><th>率</th></tr></thead><tbody>`;
-  let fairHtml = `<thead><tr><th>年度</th><th>記録数</th><th>素点合計(同科目率)</th><th>平均偏差値</th><th>2026換算合計</th><th>2026換算率</th><th>1000点満点換算目安</th><th>医学部連携</th></tr></thead><tbody>`;
+  let html = `<thead><tr><th class="sticky-col">年度</th>${SUBJECT_LIST.map(s => `<th>${s}</th>`).join('')}<th>総合</th><th>率</th></tr></thead><tbody>`;
+  let fairHtml = `<thead><tr><th class="sticky-col">年度</th><th>記録数</th><th>素点合計(同科目率)</th><th>平均偏差値</th><th>2026換算合計</th><th>2026換算率</th><th>1000点満点換算目安</th><th>医学部連携</th></tr></thead><tbody>`;
 
   years.forEach(y => {
     const bestMap = getBestSubjectMap(y);
@@ -980,7 +1085,7 @@ function renderDashboard() {
       return `<td><span class="badge ${cls}">${rec.inTimeScore}</span>${subTxt}</td>`;
     }).join('');
 
-    html += `<tr><td style="font-weight:700;">${y}年</td>${cells}
+    html += `<tr><td class="sticky-col" style="font-weight:700;">${y}年</td>${cells}
       <td style="font-weight:800; color:var(--accent);">${count > 0 ? `${sum}/${fullMax}` : '-'}</td>
       <td>${count > 0 ? ((sum / fullMax) * 100).toFixed(1) + '%' : '-'}</td></tr>`;
 
@@ -992,7 +1097,7 @@ function renderDashboard() {
       const diffPt = eq26Sum - sum;
       const diffTxt = y === '2026' ? '(基準年)' : (diffPt >= 0 ? `<span style="color:#4ade80;">(+${diffPt})</span>` : `<span style="color:#f87171;">(${diffPt})</span>`);
       fairHtml += `<tr>
-        <td style="font-weight:700;">${y}年</td>
+        <td class="sticky-col" style="font-weight:700;">${y}年</td>
         <td>${count}科目</td>
         <td>${sum}/${rawRecordedMax} (${rawPct}%)</td>
         <td><span class="badge b-info">SS ${avgDev}</span></td>
@@ -1002,7 +1107,7 @@ function renderDashboard() {
         <td><button class="mini" onclick="sendFair2026ToMedSim('${y}')">🏥 26換算で試算</button></td>
       </tr>`;
     } else {
-      fairHtml += `<tr><td style="color:var(--muted);">${y}年</td><td colspan="7" style="color:var(--muted);">演習記録なし</td></tr>`;
+      fairHtml += `<tr><td class="sticky-col" style="color:var(--muted);">${y}年</td><td colspan="7" style="color:var(--muted);">演習記録なし</td></tr>`;
     }
   });
 
@@ -1016,7 +1121,7 @@ function renderDashboard() {
     const rkBadge = conv ? `<span class="badge b-info">上位${conv.topPct}% (SS ${conv.dev})</span>` : '-';
     const eqCell = conv ? `<span class="badge b-good">${conv.eqScore}点</span>` : '-';
     return `<tr>
-      <td>${escHtml(l.date)}</td><td>${escHtml(l.year)}</td><td>${escHtml(l.examType || '本試')}</td>
+      <td class="sticky-col">${escHtml(l.date)}</td><td>${escHtml(l.year)}</td><td>${escHtml(l.examType || '本試')}</td>
       <td style="font-weight:700;">${escHtml(l.subject)}</td>
       <td>${fmtTime(l.totalElapsedSec)}</td>
       <td><span class="badge b-good">${l.inTimeScore}</span></td>
@@ -1026,6 +1131,26 @@ function renderDashboard() {
       <td class="left">${escHtml(l.memo || '')}</td>
     </tr>`;
   }).join('');
+}
+
+function isQuestionNoted(year, sub, code) {
+  const cNorm = normCodePart(code);
+  return mistakeNotes.some(n =>
+    String(n.year) === String(year) &&
+    n.sub === sub &&
+    normCodePart(n.q).includes(cNorm)
+  );
+}
+
+function prefillNoteFromDrop(year, sub, code, ratePct, pt) {
+  document.getElementById('note-year').value = String(year);
+  document.getElementById('note-subject').value = sub;
+  document.getElementById('note-q').value = code;
+  const bodyEl = document.getElementById('note-body');
+  const head = `[全国正答率 ${ratePct}% / 配点 ${pt}点の取りこぼし]\n原因・次回の立ち回り：`;
+  bodyEl.value = head;
+  switchTab('notes');
+  bodyEl.focus();
 }
 
 function renderGapAnalysis() {
@@ -1042,8 +1167,7 @@ function renderGapAnalysis() {
     const qList = (statsMaster && statsMaster[year] && statsMaster[year].subjects[sub])
       ? statsMaster[year].subjects[sub].questions : [];
     (rec.missedQuestions || []).forEach(code => {
-      const [secStr, qStr] = code.split('-');
-      const found = qList.find(q => String(q.sec) === secStr && String(q.q) === qStr);
+      const found = findQuestionMeta(qList, code);
       missedPool.push({ sub, code, pt: found ? found.pt : 3, rate: found ? found.rate : null });
     });
   });
@@ -1053,23 +1177,93 @@ function renderGapAnalysis() {
   missedPool.sort((a, b) => (b.rate || 0) - (a.rate || 0));
 
   let cum = 0;
-  let html = `<thead><tr><th>優先度</th><th>科目</th><th>失点設問</th><th>配点</th><th>正答率</th><th>累積回収</th><th>判定</th></tr></thead><tbody>`;
+  let html = `<thead><tr><th class="sticky-col">優先度</th><th>科目</th><th>失点設問</th><th>配点</th><th>正答率</th><th>累積回収</th><th>判定</th><th>メモ</th></tr></thead><tbody>`;
   if (missedPool.length === 0) {
-    html += `<tr><td colspan="7" style="padding:18px; color:var(--muted);">失点設問番号（例: 1-8, 2-15）が入力されると正答率順に自動ランキングされます。</td></tr>`;
+    html += `<tr><td colspan="8" style="padding:18px; color:var(--muted);">失点設問番号（例: 2-テ, 5-イウ）が入力されると正答率順に自動ランキングされます。</td></tr>`;
   } else {
     missedPool.forEach((m, i) => {
       const isMust = cum < gap;
       cum += m.pt;
-      const ratePct = m.rate !== null ? (m.rate * 100).toFixed(1) + '%' : '-';
+      const ratePct = m.rate !== null ? (m.rate * 100).toFixed(1) : '-';
+      const noted = isQuestionNoted(year, m.sub, m.code);
+      const actBtn = noted
+        ? '<span class="badge b-good">✅ メモ済</span>'
+        : `<button class="mini-warn" onclick="prefillNoteFromDrop('${escHtml(year)}','${escHtml(m.sub)}','${escHtml(m.code)}','${ratePct}',${m.pt})">📝 メモへ転記</button>`;
       html += `<tr class="${isMust ? 'must-row' : ''}">
-        <td>#${i + 1}</td><td style="font-weight:700;">${escHtml(m.sub)}</td><td>${escHtml(m.code)}</td>
-        <td>+${m.pt}点</td><td><b>${ratePct}</b></td><td>+${cum}点</td>
+        <td class="sticky-col">#${i + 1}</td><td style="font-weight:700;">${escHtml(m.sub)}</td><td>${escHtml(m.code)}</td>
+        <td>+${m.pt}点</td><td><b>${ratePct === '-' ? '-' : ratePct + '%'}</b></td><td>+${cum}点</td>
         <td>${isMust ? '<span class="badge b-bad">必達ライン内</span>' : '<span class="badge b-good">上積み枠</span>'}</td>
+        <td>${actBtn}</td>
       </tr>`;
     });
   }
   html += '</tbody>';
   document.getElementById('gap-table').innerHTML = html;
+}
+
+// 機能②：正答率60%以上なのに落とした問題 全年度・全科目横断ピックアップ
+function renderHighRateDrops() {
+  const th = Number(document.getElementById('drop-threshold').value) || 0.60;
+  const yFilter = document.getElementById('drop-year-filter').value;
+  const sFilter = document.getElementById('drop-sub-filter').value;
+  const targetYears = yFilter === 'ALL' ? ['2026', '2025', '2024', '2023'] : [yFilter];
+
+  const drops = [];
+  const seen = new Set();
+
+  targetYears.forEach(y => {
+    const bestMap = getBestSubjectMap(y);
+    SUBJECT_LIST.forEach(sub => {
+      if (sFilter !== 'ALL' && sub !== sFilter) return;
+      const rec = bestMap[sub];
+      if (!rec || !Array.isArray(rec.missedQuestions)) return;
+      const qList = (statsMaster && statsMaster[y] && statsMaster[y].subjects[sub])
+        ? statsMaster[y].subjects[sub].questions : [];
+      rec.missedQuestions.forEach(code => {
+        const key = `${y}_${sub}_${normCodePart(code)}`;
+        if (seen.has(key)) return;
+        const found = findQuestionMeta(qList, code);
+        if (found && found.rate !== null && found.rate >= th) {
+          seen.add(key);
+          drops.push({ year: y, sub, code, pt: found.pt, rate: found.rate });
+        }
+      });
+    });
+  });
+
+  drops.sort((a, b) => b.rate - a.rate || b.pt - a.pt);
+  const totalLostPt = drops.reduce((a, b) => a + b.pt, 0);
+  const badge = document.getElementById('drop-summary-badge');
+  badge.textContent = `該当 ${drops.length}問 / 合計 -${totalLostPt}点の伸びしろ`;
+  badge.className = 'badge ' + (drops.length > 0 ? 'b-bad' : 'b-good');
+
+  let html = `<thead><tr><th class="sticky-col">優先</th><th>年度</th><th>科目</th><th>設問</th><th>配点</th><th>全国正答率</th><th>危険度</th><th>復習メモ</th></tr></thead><tbody>`;
+  if (drops.length === 0) {
+    html += `<tr><td colspan="8" style="padding:18px; color:var(--muted);">正答率 ${Math.round(th * 100)}% 以上の取りこぼしはありません（または該当年度の失点設問が未記録です）。</td></tr>`;
+  } else {
+    drops.forEach((d, idx) => {
+      const ratePct = (d.rate * 100).toFixed(1);
+      const sev = d.rate >= 0.80
+        ? '<span class="badge b-bad">最優先(80%+)</span>'
+        : (d.rate >= 0.70 ? '<span class="badge b-warn">痛恨(70%+)</span>' : '<span class="badge b-info">要復習</span>');
+      const noted = isQuestionNoted(d.year, d.sub, d.code);
+      const btn = noted
+        ? '<span class="badge b-good">✅ メモ済</span>'
+        : `<button class="mini-warn" onclick="prefillNoteFromDrop('${escHtml(d.year)}','${escHtml(d.sub)}','${escHtml(d.code)}','${ratePct}',${d.pt})">📝 メモへ転記</button>`;
+      html += `<tr class="${d.rate >= 0.70 ? 'must-row' : ''}">
+        <td class="sticky-col">#${idx + 1}</td>
+        <td>${escHtml(d.year)}年</td>
+        <td style="font-weight:700;">${escHtml(d.sub)}</td>
+        <td style="color:var(--amber); font-weight:700;">${escHtml(d.code)}</td>
+        <td>-${d.pt}点</td>
+        <td style="font-weight:800; color:#f87171;">${ratePct}%</td>
+        <td>${sev}</td>
+        <td>${btn}</td>
+      </tr>`;
+    });
+  }
+  html += '</tbody>';
+  document.getElementById('drop-table').innerHTML = html;
 }
 
 function renderMedScoreInputs() {
@@ -1132,7 +1326,7 @@ function renderMedTable() {
   document.getElementById('med-count-bar').textContent = `表示中: ${schools.length} 枠 / 全 ${allSchools.length} 枠（⭐「厳密」＝科目別傾斜反映済、「比例」＝総配点比ベース）`;
 
   const baseMaxes = [200, 100, 100, 100, 100, 100, 100, 100, 100];
-  let html = `<thead><tr><th class="left">大学</th><th>区分</th><th>傾斜</th><th>共テ傾斜</th><th>率</th><th>足切差</th><th>判定</th><th>必要2次</th><th>必要2次%</th><th class="left">根拠・備考</th></tr></thead><tbody>`;
+  let html = `<thead><tr><th class="left sticky-col">大学</th><th>区分</th><th>傾斜</th><th>共テ傾斜</th><th>率</th><th>足切差</th><th>判定</th><th>必要2次</th><th>必要2次%</th><th class="left">根拠・備考</th></tr></thead><tbody>`;
   schools.forEach(s => {
     let myW = 0, maxW = 0;
     SUBJECT_LIST.forEach((sub, i) => {
@@ -1179,7 +1373,7 @@ function renderMedTable() {
     const wBadge = s.weightMode === 'exact' ? '<span class="badge b-info">厳密</span>' : '<span class="badge b-muted">比例</span>';
     const noteJoined = [s.note, s.cutoffNote].filter(Boolean).join(' / ');
     html += `<tr>
-      <td class="left" style="font-weight:700;">${escHtml(s.name)}</td>
+      <td class="left sticky-col" style="font-weight:700;">${escHtml(s.name)}</td>
       <td>${escHtml(s.cat)}</td>
       <td>${wBadge}</td>
       <td><b>${myW.toFixed(1)}</b>/${maxW.toFixed(0)}</td>
@@ -1195,29 +1389,87 @@ function renderMedTable() {
   document.getElementById('med-table').innerHTML = html;
 }
 
-// ミス問題メモ
-function saveMistakeNote() {
+// 機能③：ミス問題メモ（端末保存＋GASスプレッドシート同期）
+async function saveMistakeNote() {
   const year = document.getElementById('note-year').value;
   const sub = document.getElementById('note-subject').value;
   const q = document.getElementById('note-q').value.trim();
   const tag = document.getElementById('note-tag').value;
   const body = document.getElementById('note-body').value.trim();
+  const st = document.getElementById('note-save-status');
   if (!body && !q) { alert('設問かメモ内容を書いてな！'); return; }
-  mistakeNotes.unshift({
+
+  const note = {
     id: 'NOTE_' + Date.now(),
     date: new Date().toLocaleString('ja-JP'),
-    year, sub, q, tag, body
-  });
+    year, sub, q, tag, body,
+    _localOnly: !gasUrl
+  };
+  mistakeNotes.unshift(note);
   localStorage.setItem('kyote_mistake_notes', JSON.stringify(mistakeNotes));
   document.getElementById('note-q').value = '';
   document.getElementById('note-body').value = '';
   renderMistakeNotes();
+  renderGapAnalysis();
+  renderHighRateDrops();
+
+  if (!gasUrl) {
+    st.textContent = '⚠️ GAS URL未設定のため端末内にのみ保存しました。';
+    return;
+  }
+  st.textContent = '⏳ スプレッドシート（ミス問題メモ）へ同期中...';
+  try {
+    await fetch(gasUrl, {
+      method: 'POST', mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'saveNote', note })
+    });
+    note._localOnly = false;
+    localStorage.setItem('kyote_mistake_notes', JSON.stringify(mistakeNotes));
+    st.textContent = `✅ 端末＆スプレッドシートへ保存完了！（${year} ${sub} ${q}）`;
+    setTimeout(loadFromGAS, 1200);
+  } catch (e) {
+    st.textContent = '❌ GAS同期エラー（端末内には保存済）: ' + e.message;
+  }
 }
 
-function deleteMistakeNote(id) {
+async function deleteMistakeNote(id) {
   mistakeNotes = mistakeNotes.filter(n => n.id !== id);
   localStorage.setItem('kyote_mistake_notes', JSON.stringify(mistakeNotes));
   renderMistakeNotes();
+  renderGapAnalysis();
+  renderHighRateDrops();
+
+  if (gasUrl) {
+    try {
+      await fetch(gasUrl, {
+        method: 'POST', mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'deleteNote', id })
+      });
+      setTimeout(loadFromGAS, 1000);
+    } catch (e) { console.error(e); }
+  }
+}
+
+async function pushAllLocalNotesToGAS() {
+  const st = document.getElementById('note-save-status');
+  if (!gasUrl) { alert('先に「⚙️ 設定」タブでGAS URLを設定してな！'); return; }
+  if (mistakeNotes.length === 0) { st.textContent = '送信するメモがありません。'; return; }
+  st.textContent = `⏳ ${mistakeNotes.length}件のメモをスプレッドシートへ一括同期中...`;
+  try {
+    await fetch(gasUrl, {
+      method: 'POST', mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'syncNotes', notes: mistakeNotes })
+    });
+    mistakeNotes.forEach(n => { n._localOnly = false; });
+    localStorage.setItem('kyote_mistake_notes', JSON.stringify(mistakeNotes));
+    st.textContent = `✅ ${mistakeNotes.length}件を一括送信完了！`;
+    setTimeout(loadFromGAS, 1200);
+  } catch (e) {
+    st.textContent = '❌ 一括同期エラー: ' + e.message;
+  }
 }
 
 function renderMistakeNotes() {
@@ -1241,10 +1493,11 @@ function renderMistakeNotes() {
           <b style="margin-left:6px;">${escHtml(n.sub)}</b>
           <span style="margin-left:6px; color:var(--amber); font-weight:700;">${escHtml(n.q)}</span>
           <span class="badge b-warn" style="margin-left:6px;">${escHtml(n.tag)}</span>
+          ${n._localOnly ? '<span class="badge b-muted" style="margin-left:4px;">未同期</span>' : ''}
         </div>
         <div style="font-size:0.75rem; color:var(--muted);">
           ${escHtml(n.date)}
-          <button class="ghost" style="padding:3px 8px; margin-left:6px;" onclick="deleteMistakeNote('${n.id}')">削除</button>
+          <button class="ghost" style="padding:3px 8px; margin-left:6px;" onclick="deleteMistakeNote('${escHtml(n.id)}')">削除</button>
         </div>
       </div>
       <div style="white-space:pre-wrap; font-size:0.88rem;">${escHtml(n.body)}</div>
@@ -1260,7 +1513,7 @@ function renderPacing() {
     document.getElementById('pacing-table').innerHTML = '<tr><td style="padding:20px; color:var(--muted);">この科目の演習データはまだありません。</td></tr>';
     return;
   }
-  let html = `<thead><tr><th class="left">大問</th><th>目標</th><th>平均実測</th><th>目標差</th><th>平均得点(内)</th><th>平均伸びしろ(外)</th><th>平均 点/分</th></tr></thead><tbody>`;
+  let html = `<thead><tr><th class="left sticky-col">大問</th><th>目標</th><th>平均実測</th><th>目標差</th><th>平均得点(内)</th><th>平均伸びしろ(外)</th><th>平均 点/分</th></tr></thead><tbody>`;
   cfg.sections.forEach((s, idx) => {
     const valid = logs.filter(l => l.sections[idx]);
     const avgSec = valid.reduce((a, b) => a + b.sections[idx].elapsedSec, 0) / valid.length;
@@ -1268,7 +1521,7 @@ function renderPacing() {
     const avgOut = valid.reduce((a, b) => a + (b.sections[idx].outScore || 0), 0) / valid.length;
     const diff = avgSec - s.targetMin * 60;
     html += `<tr>
-      <td class="left">${s.name}</td><td>${s.targetMin}分</td><td>${fmtTime(avgSec)}</td>
+      <td class="left sticky-col">${s.name}</td><td>${s.targetMin}分</td><td>${fmtTime(avgSec)}</td>
       <td><span class="badge ${diff <= 0 ? 'b-good' : 'b-bad'}">${diff <= 0 ? fmtTime(diff) : '+' + fmtTime(diff)}</span></td>
       <td>${avgIn.toFixed(1)}/${s.max}</td>
       <td>${avgOut > 0 ? `<span class="badge b-warn">+${avgOut.toFixed(1)}</span>` : '0.0'}</td>
