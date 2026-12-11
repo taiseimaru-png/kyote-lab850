@@ -51,7 +51,7 @@
     font-weight: 600;
   }
   .nav-btn.active { background: var(--accent); color: #020617; border-color: var(--accent); }
-  .container { max-width: 1200px; margin: 18px auto; padding: 0 14px; }
+  .container { max-width: 1260px; margin: 18px auto; padding: 0 14px; }
   .card {
     background: var(--panel);
     border: 1px solid var(--border);
@@ -85,6 +85,7 @@
   button.success { background: var(--green); color: #020617; border: none; border-radius: 8px; padding: 9px 15px; font-weight: 700; cursor: pointer; }
   button.purple { background: var(--purple); color: #fff; border: none; border-radius: 8px; padding: 9px 14px; font-weight: 700; cursor: pointer; }
   button.ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); border-radius: 8px; padding: 7px 11px; cursor: pointer; font-size: 0.84rem; }
+  button.mini { background: rgba(56,189,248,0.16); color: var(--accent); border: 1px solid var(--accent); border-radius: 6px; padding: 4px 8px; cursor: pointer; font-size: 0.74rem; font-weight: 700; }
   button.toggle-on { background: rgba(34,197,94,0.2); color: #4ade80; border: 1px solid var(--green); border-radius: 8px; padding: 7px 11px; font-weight: 700; cursor: pointer; font-size: 0.82rem; }
   button.toggle-off { background: #0f172a; color: var(--muted); border: 1px solid var(--border); border-radius: 8px; padding: 7px 11px; cursor: pointer; font-size: 0.82rem; }
 
@@ -100,32 +101,34 @@
   .sec-pill.over { background: #2c1215; border-color: var(--red); }
 
   .table-wrap { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
   th, td { border-bottom: 1px solid var(--border); padding: 8px 7px; text-align: center; white-space: nowrap; }
   th { background: #0f172a; color: var(--muted); font-weight: 600; }
   td.left, th.left { text-align: left; }
-  .badge { display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 0.76rem; font-weight: 700; }
+  .badge { display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 0.74rem; font-weight: 700; }
   .b-good { background: rgba(34,197,94,0.2); color: #4ade80; }
   .b-warn { background: rgba(245,158,11,0.2); color: #fbbf24; }
   .b-bad { background: rgba(239,68,68,0.2); color: #f87171; }
   .b-info { background: rgba(56,189,248,0.2); color: #38bdf8; }
+  .b-muted { background: rgba(148,163,184,0.18); color: #cbd5e1; }
   .hidden { display: none; }
   .status-bar { font-size: 0.8rem; color: var(--muted); margin-top: 6px; }
   .kpi-box { background: #0f172a; border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
   .kpi-val { font-size: 1.45rem; font-weight: 800; color: var(--accent); }
   .must-row { background: rgba(239,68,68,0.12); }
   .memo-item { background: #0f172a; border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 10px; }
+  .eq-sub { font-size: 0.68rem; color: #38bdf8; margin-top: 1px; font-weight: 600; }
 </style>
 </head>
 <body>
 
 <header>
-  <h1>⚡ 共テ立ち回りラボ（2020-2026対応）</h1>
+  <h1>⚡ 共テ立ち回りラボ（2020-2026全国版）</h1>
   <div class="nav-tabs">
     <button class="nav-btn active" onclick="switchTab('timer')">⏱ タイマー＆取込</button>
-    <button class="nav-btn" onclick="switchTab('dashboard')">📊 9科目＆上位%</button>
+    <button class="nav-btn" onclick="switchTab('dashboard')">📊 9科目＆26換算</button>
     <button class="nav-btn" onclick="switchTab('gap')">🎯 必達設問逆算</button>
-    <button class="nav-btn" onclick="switchTab('med')">🏥 医学部＆2次必要%</button>
+    <button class="nav-btn" onclick="switchTab('med')">🏥 全国医学部＆2次%</button>
     <button class="nav-btn" onclick="switchTab('notes')">📝 ミス問題メモ</button>
     <button class="nav-btn" onclick="switchTab('pacing')">🧭 点/分・ペース</button>
     <button class="nav-btn" onclick="switchTab('settings')">⚙️ 設定</button>
@@ -237,7 +240,7 @@
   <section id="tab-dashboard" class="hidden">
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
-        <h2 style="margin-bottom:0;">年度別・9科目総合点 ＆ 全国上位%・偏差値</h2>
+        <h2 style="margin-bottom:0;">年度別・9科目総合点 ＆ 上位%・偏差値・2026年換算点</h2>
         <div style="display:flex; gap:8px; align-items:center;">
           <span id="stats-loaded-badge" class="badge b-warn">統計JSON確認中...</span>
           <button class="ghost" onclick="loadFromGAS()">🔄 最新データ同期</button>
@@ -245,6 +248,15 @@
       </div>
       <div class="table-wrap"><table id="matrix-table"></table></div>
     </div>
+
+    <div class="card" style="border-color: var(--accent);">
+      <h2>⚖️ 2026年換算点フェア比較（年度間の難易度ブレを完全補正）</h2>
+      <div style="font-size:0.8rem; color:var(--muted); margin-bottom:10px;">
+        各年度で叩き出した全国上位%を「2026年本試験の1点刻み分布」に写像して換算。難化年（例：2022数1A）でも今の実力推移をフェアに比較できます。
+      </div>
+      <div class="table-wrap"><table id="fair-compare-table"></table></div>
+    </div>
+
     <div class="card">
       <h2>全演習履歴ログ</h2>
       <div class="table-wrap">
@@ -252,7 +264,7 @@
           <thead>
             <tr>
               <th>日時</th><th>年度</th><th>区分</th><th>科目</th>
-              <th>実測</th><th>時間内</th><th>時間外</th><th>位置目安</th><th class="left">メモ</th>
+              <th>実測</th><th>時間内</th><th>時間外</th><th>位置目安</th><th>26換算</th><th class="left">メモ</th>
             </tr>
           </thead>
           <tbody id="history-tbody"></tbody>
@@ -292,12 +304,12 @@
   <section id="tab-med" class="hidden">
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
-        <h2 style="margin-bottom:0;">医学部 傾斜配点・足切り・二次必要得点率シミュレーター</h2>
+        <h2 style="margin-bottom:0;">全国医学部 傾斜配点・足切り・二次必要得点率シミュレーター</h2>
         <span id="med-loaded-badge" class="badge b-warn">医学部JSON確認中...</span>
       </div>
       <div class="grid-4" style="margin-bottom:12px;">
         <div>
-          <label>記録を反映する年度（もし○○年だったら）</label>
+          <label>再現する年度（もし○○年だったら）</label>
           <select id="med-source-year" onchange="syncMedScoresFromYear()">
             <option value="2026">2026年度</option>
             <option value="2025">2025年度</option>
@@ -310,11 +322,12 @@
           </select>
         </div>
         <div>
-          <label>区分フィルタ</label>
+          <label>区分・対象フィルタ</label>
           <select id="med-cat-filter" onchange="renderMedTable()">
-            <option value="ALL">すべて</option>
-            <option value="国公立前期">国公立 前期</option>
-            <option value="国公立後期">国公立 後期</option>
+            <option value="PRIORITY">⭐ 主要志望校のみ</option>
+            <option value="ALL">全国すべて表示</option>
+            <option value="国公立前期">国公立 前期（全国）</option>
+            <option value="国公立後期">国公立 後期（全国）</option>
             <option value="私立共テ">私立 共テ利用</option>
           </select>
         </div>
@@ -323,12 +336,15 @@
           <input type="text" id="med-search" placeholder="例: 富山, 新潟, 千葉, 順天堂" oninput="renderMedTable()">
         </div>
         <div style="display:flex; align-items:flex-end;">
-          <button class="ghost" style="width:100%;" onclick="toggleCustomMedForm()">＋ 大学・最低点/配点追加</button>
+          <button class="ghost" style="width:100%;" onclick="toggleCustomMedForm()">＋ カスタム大学追加</button>
         </div>
       </div>
 
       <div style="background:#0f172a; border:1px solid var(--border); border-radius:10px; padding:10px; margin-bottom:14px;">
-        <div style="font-size:0.78rem; color:var(--muted); margin-bottom:6px;">9科目素点（直接変更して即計算）</div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; flex-wrap:wrap; gap:6px;">
+          <div style="font-size:0.78rem; color:var(--muted);">9科目素点（直接変更して即計算）</div>
+          <div id="med-sim-mode-note" style="font-size:0.76rem; color:var(--accent);"></div>
+        </div>
         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(92px, 1fr)); gap:8px;" id="med-score-inputs"></div>
       </div>
 
@@ -347,6 +363,7 @@
         </div>
       </div>
 
+      <div class="status-bar" id="med-count-bar" style="margin-bottom:8px;"></div>
       <div class="table-wrap"><table id="med-table"></table></div>
     </div>
   </section>
@@ -480,20 +497,8 @@ const SUBJECT_MASTER = {
 };
 
 const DEFAULT_MED_SCHOOLS = [
-  { name: "富山大(医・前)", cat: "国公立前期", w: [1,1,1,1,1,1,1,1,1], secMax: 700, passTotal: 1156.1, note: "2026最低1156.1", bLine: 815, cutoff: 700 },
-  { name: "新潟大(医・前)", cat: "国公立前期", w: [0.5,1,1,1,1,0.5,1.5,0.5,0], secMax: 1200, passTotal: 1450.0, note: "最低点非公表(合格平均共テ665+2次869目安)", bLine: 665, cutoff: 580 },
-  { name: "金沢大(医・前)", cat: "国公立前期", w: [1,1,1,1,1,1,1,1,0.5], secMax: 2100, passTotal: 2311.5, note: "2026最低2311.5", bLine: 785, cutoff: 680 },
-  { name: "福井大(医・前)", cat: "国公立前期", w: [1,1,1,1,1,1,1,1,1], secMax: 700, passTotal: 1279.0, note: "2026最低1279", bLine: 825, cutoff: 730 },
-  { name: "信州大(医・前)", cat: "国公立前期", w: [0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5], secMax: 600, passTotal: 820.7, note: "2026最低820.7", bLine: 415, cutoff: 360 },
-  { name: "千葉大(医・前)", cat: "国公立前期", w: [0.5,0.5,0.5,0.5,0.5,0.5,0.375,0.375,0.5], secMax: 1000, passTotal: 1039.0, note: "2026最低1039", bLine: 410, cutoff: 360 },
-  { name: "筑波大(医・前)", cat: "国公立前期", w: [1,1,1,1,1,1,1.6,0.4,0.75], secMax: 1400, passTotal: 1820.0, note: "2027情=25+0.75x", bLine: 820, cutoff: 720 },
-  { name: "横浜市立大(医・前)", cat: "国公立前期", w: [1,1,1,1,1,1,1,1,1], secMax: 1400, passTotal: 1775.4, note: "2026最低1775.4", bLine: 855, cutoff: 757 },
-  { name: "浜松医科大(医・後)", cat: "国公立後期", w: [1,1,1,1,1,1,1,1,0.5], secMax: 350, passTotal: 1069.2, note: "2026最低1069.17", bLine: 845, cutoff: 796 },
-  { name: "福井大(医・後)", cat: "国公立後期", w: [0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5], secMax: 220, passTotal: 573.0, note: "2026最低573", bLine: 435, cutoff: 390 },
-  { name: "順天堂大(医・共テ前期)", cat: "私立共テ", w: [1,1,1,1,1,1,1,1,0], secMax: 0, passTotal: 837, note: "900点満点", bLine: 837, cutoff: 800 },
-  { name: "国際医療福祉大(医・共テ)", cat: "私立共テ", w: [1,1,1,1,1,1,1,1,0], secMax: 0, passTotal: 810, note: "900点満点", bLine: 810, cutoff: 774 },
-  { name: "帝京大(医・共テ前期)", cat: "私立共テ", w: [0,0.5,0.5,0.5,0.5,0,0.5,0.5,0], secMax: 0, passTotal: 274.5, note: "300点満点", bLine: 274.5, cutoff: 265.5 },
-  { name: "関西医科大(医・共テ前期)", cat: "私立共テ", w: [0.5,1,1,1,1,0.5,1,1,0], secMax: 0, passTotal: 704, note: "800点満点", bLine: 704, cutoff: 676 }
+  { name: "富山大(前)", cat: "国公立前期", priority: true, w: [1,1,1,1,1,1,1,1,1], secMax: 700, passTotal: 1156.1, note: "2026最低1156.1", bLine: 815, cutoff: null, weightMode: "exact" },
+  { name: "新潟大(前)", cat: "国公立前期", priority: true, w: [0.5,1,1,1,1,0.5,1.5,0.5,0.5], secMax: 1200, passTotal: 1534.3, note: "2026合格平均(最低非公表)", bLine: 665, cutoff: null, weightMode: "exact" }
 ];
 
 const SUBJECT_LIST = Object.keys(SUBJECT_MASTER);
@@ -532,21 +537,16 @@ function renderAlertButtons() {
 function triggerOvertimeAlert(secIdx) {
   if (alertedSections[secIdx]) return;
   alertedSections[secIdx] = true;
-  if (alertPrefs.vibe && navigator.vibrate) {
-    navigator.vibrate([180, 90, 180]);
-  }
+  if (alertPrefs.vibe && navigator.vibrate) navigator.vibrate([180, 90, 180]);
   if (alertPrefs.sound) {
     try {
       const ctx = new (window.AudioContext || window.webkitAudioContext)();
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
+      const osc = ctx.createOscillator(), gain = ctx.createGain();
       osc.type = 'triangle';
       osc.frequency.setValueAtTime(740, ctx.currentTime);
       gain.gain.setValueAtTime(0.12, ctx.currentTime);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + 0.25);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(); osc.stop(ctx.currentTime + 0.25);
     } catch (e) {}
   }
 }
@@ -563,18 +563,66 @@ function calcStatsForYear(year, sub, score) {
   if (!statsMaster || !statsMaster[String(year)] || !statsMaster[String(year)].subjects[sub]) return null;
   const st = statsMaster[String(year)].subjects[sub];
   const s = Number(score) || 0;
-  const dev = (50 + 10 * ((s - st.mean) / st.sd)).toFixed(1);
+  const z = (s - st.mean) / st.sd;
+  const dev = (50 + 10 * z).toFixed(1);
 
   if (Array.isArray(st.dist) && st.dist.length > 0 && st.examinees > 0) {
     const idx = Math.max(0, Math.min(st.maxScore, Math.round(s)));
     let aboveOrEq = 0;
     for (let i = idx; i <= st.maxScore; i++) aboveOrEq += (st.dist[i] || 0);
-    const topPct = ((aboveOrEq / st.examinees) * 100).toFixed(1);
-    return { topPct, dev, exact: true };
+    const topPct = Math.max(0.05, (aboveOrEq / st.examinees) * 100);
+    return { topPct: topPct.toFixed(1), topPctNum: topPct, dev, z, exact: true };
   }
-  const z = (s - st.mean) / st.sd;
-  const topPct = Math.max(0.1, (1 - normErf(z)) * 100).toFixed(1);
-  return { topPct, dev, exact: false };
+  const topPct = Math.max(0.1, (1 - normErf(z)) * 100);
+  return { topPct: topPct.toFixed(1), topPctNum: topPct, dev, z, exact: false };
+}
+
+// 機能①: 2026年換算点（同じ全国上位%を2026年実測分布に写像）
+function convertScoreTo2026(year, sub, score) {
+  const rk = calcStatsForYear(year, sub, score);
+  if (!rk) return null;
+  if (String(year) === '2026') {
+    return { eqScore: Math.round(Number(score) || 0), ...rk };
+  }
+  const st26 = statsMaster && statsMaster['2026'] && statsMaster['2026'].subjects[sub];
+  if (!st26) return null;
+
+  if (Array.isArray(st26.dist) && st26.dist.length > 0 && st26.examinees > 0) {
+    let cum = 0;
+    let bestPt = st26.maxScore;
+    let minDiff = Infinity;
+    for (let pt = st26.maxScore; pt >= 0; pt--) {
+      cum += (st26.dist[pt] || 0);
+      const pct = (cum / st26.examinees) * 100;
+      const diff = Math.abs(pct - rk.topPctNum);
+      if (diff < minDiff) {
+        minDiff = diff;
+        bestPt = pt;
+      }
+    }
+    return { eqScore: bestPt, ...rk };
+  }
+  const approx = Math.max(0, Math.min(st26.maxScore, Math.round(st26.mean + rk.z * st26.sd)));
+  return { eqScore: approx, ...rk };
+}
+
+function sendFair2026ToMedSim(sourceYear) {
+  const bestMap = getBestSubjectMap(sourceYear);
+  const convertedSubs = [];
+  SUBJECT_LIST.forEach(sub => {
+    if (bestMap[sub]) {
+      const conv = convertScoreTo2026(sourceYear, sub, bestMap[sub].inTimeScore);
+      if (conv) {
+        medSimScores[sub] = conv.eqScore;
+        convertedSubs.push(`${sub}:${conv.eqScore}`);
+      }
+    }
+    const inp = document.getElementById(`ms-${sub}`);
+    if (inp) inp.value = medSimScores[sub];
+  });
+  document.getElementById('med-source-year').value = 'manual';
+  document.getElementById('med-sim-mode-note').textContent = `⚖️ ${sourceYear}年実績の「2026年換算点」を反映中（未記録科目は現在値を維持）`;
+  switchTab('med');
 }
 
 async function loadStatsMaster() {
@@ -601,8 +649,9 @@ async function loadMedHistory() {
     if (!res.ok) throw new Error('missing');
     medHistory = await res.json();
     const years = Object.keys(medHistory);
+    const total26 = medHistory['2026']?.schools?.length || 0;
     badge.className = 'badge b-good';
-    badge.textContent = `✅ 医学部JSON読込済 (${years.length}年分)`;
+    badge.textContent = `✅ 全国医学部JSON読込済 (${years.length}年分 / 2026:${total26}枠)`;
     renderMedTable();
   } catch (e) {
     badge.className = 'badge b-warn';
@@ -617,20 +666,29 @@ function getSchoolsForSim(yearMode) {
 
   const yearBlock = medHistory && medHistory[targetYear];
   const baseList = (yearBlock && Array.isArray(yearBlock.schools) && yearBlock.schools.length > 0)
-    ? yearBlock.schools.map(sc => ({
-        name: `${sc.name} [${targetYear}]`,
-        rawName: sc.name,
-        cat: sc.category,
-        w: SUBJECT_LIST.map(sub => Number(sc.weights?.[sub] ?? 0)),
-        secMax: Number(sc.secondaryMax || 0),
-        passTotal: Number(sc.passingScore?.min ?? sc.passingScore?.avg ?? sc.judgementLines?.B ?? 0),
-        bLine: Number(sc.judgementLines?.B ?? 0),
-        cutoff: Number(sc.cutoff?.score ?? 0),
-        note: sc.passingScore?.basis || ''
-      }))
+    ? yearBlock.schools.map(sc => {
+        const passVal = sc.passingScore?.min ?? sc.passingScore?.avg ?? null;
+        return {
+          name: `${sc.name} [${targetYear}]`,
+          rawName: sc.name,
+          cat: sc.category,
+          priority: !!sc.priority,
+          w: SUBJECT_LIST.map(sub => Number(sc.weights?.[sub] ?? 0)),
+          weightMode: sc.weightMode || 'proportional',
+          tsukubaInfo: !!sc.tsukubaInfo,
+          secMax: Number(sc.secondaryMax || 0),
+          passTotal: passVal !== null ? Number(passVal) : null,
+          bLine: sc.judgementLines?.B != null ? Number(sc.judgementLines.B) : null,
+          aLine: sc.judgementLines?.A != null ? Number(sc.judgementLines.A) : null,
+          cLine: sc.judgementLines?.C != null ? Number(sc.judgementLines.C) : null,
+          cutoff: sc.cutoff?.score != null ? Number(sc.cutoff.score) : null,
+          cutoffNote: sc.cutoff?.note || '',
+          note: sc.passingScore?.basis || ''
+        };
+      })
     : DEFAULT_MED_SCHOOLS;
 
-  return [...customMedSchools, ...baseList];
+  return [...customMedSchools.map(c => ({ ...c, priority: true, weightMode: 'exact' })), ...baseList];
 }
 
 function getSubjectConfig(sub) {
@@ -661,7 +719,10 @@ function switchTab(tab) {
   });
   if (tab === 'dashboard') renderDashboard();
   if (tab === 'gap') renderGapAnalysis();
-  if (tab === 'med') { syncMedScoresFromYear(); renderMedTable(); }
+  if (tab === 'med') {
+    if (document.getElementById('med-source-year').value !== 'manual') syncMedScoresFromYear();
+    else renderMedTable();
+  }
   if (tab === 'notes') renderMistakeNotes();
   if (tab === 'pacing') renderPacing();
   if (tab === 'settings') renderTargetEditor();
@@ -700,9 +761,7 @@ function toggleTimer() {
       secElapsed[currentSecIdx] += 1;
       const cfg = getSubjectConfig(document.getElementById('sel-subject').value);
       const targetSec = cfg.sections[currentSecIdx].targetMin * 60;
-      if (secElapsed[currentSecIdx] > targetSec) {
-        triggerOvertimeAlert(currentSecIdx);
-      }
+      if (secElapsed[currentSecIdx] > targetSec) triggerOvertimeAlert(currentSecIdx);
       renderTimerUI();
       updateTableElapsedOnly();
     }, 1000);
@@ -892,30 +951,70 @@ function getBestSubjectMap(year) {
 function renderDashboard() {
   const years = ['2026', '2025', '2024', '2023', '2022', '2021', '2020'];
   let html = `<thead><tr><th>年度</th>${SUBJECT_LIST.map(s => `<th>${s}</th>`).join('')}<th>総合</th><th>率</th></tr></thead><tbody>`;
+  let fairHtml = `<thead><tr><th>年度</th><th>記録数</th><th>素点合計(同科目率)</th><th>平均偏差値</th><th>2026換算合計</th><th>2026換算率</th><th>1000点満点換算目安</th><th>医学部連携</th></tr></thead><tbody>`;
+
   years.forEach(y => {
     const bestMap = getBestSubjectMap(y);
     const fullMax = (statsMaster && statsMaster[y] && statsMaster[y].fullMax) ? statsMaster[y].fullMax : (Number(y) >= 2025 ? 1000 : 900);
     let sum = 0, count = 0;
+    let rawRecordedMax = 0, eq26Sum = 0, eq26Max = 0, devSum = 0, devCnt = 0;
+
     const cells = SUBJECT_LIST.map(sub => {
       const rec = bestMap[sub];
       if (!rec) return '<td style="color:var(--muted);">-</td>';
-      sum += rec.inTimeScore; count++;
+      sum += rec.inTimeScore;
+      rawRecordedMax += rec.maxScore;
+      count++;
       const rate = rec.inTimeScore / rec.maxScore;
       const cls = rate >= 0.85 ? 'b-good' : (rate >= 0.7 ? 'b-warn' : 'b-bad');
-      const rk = calcStatsForYear(y, sub, rec.inTimeScore);
-      const subTxt = rk ? `<div style="font-size:0.68rem; color:var(--muted); margin-top:2px;">上位${rk.topPct}% / SS${rk.dev}</div>` : '';
+      const conv = convertScoreTo2026(y, sub, rec.inTimeScore);
+      let subTxt = '';
+      if (conv) {
+        eq26Sum += conv.eqScore;
+        eq26Max += SUBJECT_MASTER[sub].maxScore;
+        devSum += Number(conv.dev);
+        devCnt++;
+        const eqBadge = y !== '2026' ? `<div class="eq-sub">26換算 ${conv.eqScore}</div>` : '';
+        subTxt = `<div style="font-size:0.66rem; color:var(--muted); margin-top:2px;">上位${conv.topPct}%/SS${conv.dev}</div>${eqBadge}`;
+      }
       return `<td><span class="badge ${cls}">${rec.inTimeScore}</span>${subTxt}</td>`;
     }).join('');
+
     html += `<tr><td style="font-weight:700;">${y}年</td>${cells}
       <td style="font-weight:800; color:var(--accent);">${count > 0 ? `${sum}/${fullMax}` : '-'}</td>
       <td>${count > 0 ? ((sum / fullMax) * 100).toFixed(1) + '%' : '-'}</td></tr>`;
+
+    if (count > 0 && eq26Max > 0) {
+      const rawPct = ((sum / rawRecordedMax) * 100).toFixed(1);
+      const eqPct = ((eq26Sum / eq26Max) * 100).toFixed(1);
+      const est1000 = Math.round((eq26Sum / eq26Max) * 1000);
+      const avgDev = devCnt > 0 ? (devSum / devCnt).toFixed(1) : '-';
+      const diffPt = eq26Sum - sum;
+      const diffTxt = y === '2026' ? '(基準年)' : (diffPt >= 0 ? `<span style="color:#4ade80;">(+${diffPt})</span>` : `<span style="color:#f87171;">(${diffPt})</span>`);
+      fairHtml += `<tr>
+        <td style="font-weight:700;">${y}年</td>
+        <td>${count}科目</td>
+        <td>${sum}/${rawRecordedMax} (${rawPct}%)</td>
+        <td><span class="badge b-info">SS ${avgDev}</span></td>
+        <td style="font-weight:800; color:var(--accent);">${eq26Sum}/${eq26Max} ${diffTxt}</td>
+        <td><span class="badge ${Number(eqPct) >= 85 ? 'b-good' : (Number(eqPct) >= 75 ? 'b-warn' : 'b-bad')}">${eqPct}%</span></td>
+        <td style="font-weight:700;">約 ${est1000} / 1000</td>
+        <td><button class="mini" onclick="sendFair2026ToMedSim('${y}')">🏥 26換算で試算</button></td>
+      </tr>`;
+    } else {
+      fairHtml += `<tr><td style="color:var(--muted);">${y}年</td><td colspan="7" style="color:var(--muted);">演習記録なし</td></tr>`;
+    }
   });
+
   html += '</tbody>';
+  fairHtml += '</tbody>';
   document.getElementById('matrix-table').innerHTML = html;
+  document.getElementById('fair-compare-table').innerHTML = fairHtml;
 
   document.getElementById('history-tbody').innerHTML = [...allLogs].reverse().map(l => {
-    const rk = calcStatsForYear(l.year, l.subject, l.inTimeScore);
-    const rkBadge = rk ? `<span class="badge b-info">上位${rk.topPct}% (SS ${rk.dev})</span>` : '-';
+    const conv = convertScoreTo2026(l.year, l.subject, l.inTimeScore);
+    const rkBadge = conv ? `<span class="badge b-info">上位${conv.topPct}% (SS ${conv.dev})</span>` : '-';
+    const eqCell = conv ? `<span class="badge b-good">${conv.eqScore}点</span>` : '-';
     return `<tr>
       <td>${escHtml(l.date)}</td><td>${escHtml(l.year)}</td><td>${escHtml(l.examType || '本試')}</td>
       <td style="font-weight:700;">${escHtml(l.subject)}</td>
@@ -923,6 +1022,7 @@ function renderDashboard() {
       <td><span class="badge b-good">${l.inTimeScore}</span></td>
       <td>${l.overTimeScore > 0 ? '+' + l.overTimeScore : 0}</td>
       <td>${rkBadge}</td>
+      <td>${eqCell}</td>
       <td class="left">${escHtml(l.memo || '')}</td>
     </tr>`;
   }).join('');
@@ -983,11 +1083,13 @@ function renderMedScoreInputs() {
 function onManualMedInput(sub, val) {
   medSimScores[sub] = Number(val) || 0;
   document.getElementById('med-source-year').value = 'manual';
+  document.getElementById('med-sim-mode-note').textContent = '';
   renderMedTable();
 }
 
 function syncMedScoresFromYear() {
   const mode = document.getElementById('med-source-year').value;
+  document.getElementById('med-sim-mode-note').textContent = '';
   if (mode !== 'manual') {
     const bestMap = getBestSubjectMap(mode);
     SUBJECT_LIST.forEach(sub => {
@@ -1019,18 +1121,22 @@ function renderMedTable() {
   const yearMode = document.getElementById('med-source-year').value;
   const catFilter = document.getElementById('med-cat-filter').value;
   const kw = document.getElementById('med-search').value.trim();
-  const schools = getSchoolsForSim(yearMode).filter(s => {
-    if (catFilter !== 'ALL' && s.cat !== catFilter) return false;
+  const allSchools = getSchoolsForSim(yearMode);
+  const schools = allSchools.filter(s => {
+    if (catFilter === 'PRIORITY' && !s.priority) return false;
+    else if (catFilter !== 'ALL' && catFilter !== 'PRIORITY' && s.cat !== catFilter) return false;
     if (kw && !s.name.includes(kw)) return false;
     return true;
   });
 
+  document.getElementById('med-count-bar').textContent = `表示中: ${schools.length} 枠 / 全 ${allSchools.length} 枠（⭐「厳密」＝科目別傾斜反映済、「比例」＝総配点比ベース）`;
+
   const baseMaxes = [200, 100, 100, 100, 100, 100, 100, 100, 100];
-  let html = `<thead><tr><th class="left">大学</th><th>区分</th><th>共テ傾斜</th><th>率</th><th>足切差</th><th>判定</th><th>必要2次</th><th>必要2次%</th><th class="left">メモ</th></tr></thead><tbody>`;
+  let html = `<thead><tr><th class="left">大学</th><th>区分</th><th>傾斜</th><th>共テ傾斜</th><th>率</th><th>足切差</th><th>判定</th><th>必要2次</th><th>必要2次%</th><th class="left">根拠・備考</th></tr></thead><tbody>`;
   schools.forEach(s => {
     let myW = 0, maxW = 0;
     SUBJECT_LIST.forEach((sub, i) => {
-      if (s.name.includes("筑波大") && sub === "情報" && s.w[i] > 0) {
+      if (s.tsukubaInfo && sub === "情報" && s.w[i] > 0) {
         myW += 25 + 0.75 * medSimScores[sub];
         maxW += 100;
       } else {
@@ -1039,26 +1145,51 @@ function renderMedTable() {
       }
     });
     const pct = maxW > 0 ? ((myW / maxW) * 100).toFixed(1) : '0.0';
-    const cutDiff = myW - s.cutoff;
-    const cutBadge = cutDiff >= 0 ? `<span class="badge b-good">+${cutDiff.toFixed(1)}</span>` : `<span class="badge b-bad">${cutDiff.toFixed(1)}</span>`;
-    const diffB = myW - s.bLine;
-    let judge = '<span class="badge b-bad">D〜E</span>';
-    if (diffB >= 15) judge = '<span class="badge b-good">A判定圏</span>';
-    else if (diffB >= 0) judge = '<span class="badge b-good">B判定圏</span>';
-    else if (diffB >= -20) judge = '<span class="badge b-warn">C判定圏</span>';
 
-    let secNeed = '-', secPct = '-';
-    if (s.secMax > 0) {
-      const need = Math.max(0, s.passTotal - myW);
-      const p = ((need / s.secMax) * 100).toFixed(1);
-      secNeed = `${need.toFixed(1)}/${s.secMax}`;
-      secPct = `<span class="badge ${p <= 60 ? 'b-good' : (p <= 72 ? 'b-warn' : 'b-bad')}">${p}%</span>`;
-    } else {
-      const g = myW - s.passTotal;
-      secNeed = '共テ単独';
-      secPct = g >= 0 ? `<span class="badge b-good">突破(+${g.toFixed(1)})</span>` : `<span class="badge b-bad">-${Math.abs(g).toFixed(1)}</span>`;
+    let cutBadge = '<span style="color:var(--muted);">-</span>';
+    if (s.cutoff !== null && s.cutoff > 0) {
+      const cutDiff = myW - s.cutoff;
+      cutBadge = cutDiff >= 0 ? `<span class="badge b-good">+${cutDiff.toFixed(1)}</span>` : `<span class="badge b-bad">${cutDiff.toFixed(1)}</span>`;
     }
-    html += `<tr><td class="left" style="font-weight:700;">${escHtml(s.name)}</td><td>${escHtml(s.cat)}</td><td><b>${myW.toFixed(1)}</b>/${maxW.toFixed(0)}</td><td>${pct}%</td><td>${cutBadge}</td><td>${judge}</td><td>${secNeed}</td><td>${secPct}</td><td class="left" style="font-size:0.75rem;color:var(--muted);">${escHtml(s.note)}</td></tr>`;
+
+    let judge = '<span style="color:var(--muted);">-</span>';
+    if (s.bLine !== null && s.bLine > 0) {
+      const aTh = s.aLine || (s.bLine + 15);
+      const cTh = s.cLine || (s.bLine - 20);
+      if (myW >= aTh) judge = '<span class="badge b-good">A判定圏</span>';
+      else if (myW >= s.bLine) judge = '<span class="badge b-good">B判定圏</span>';
+      else if (myW >= cTh) judge = '<span class="badge b-warn">C判定圏</span>';
+      else judge = '<span class="badge b-bad">D〜E</span>';
+    }
+
+    let secNeed = '-', secPct = '<span style="color:var(--muted);">-</span>';
+    if (s.passTotal !== null && s.passTotal > 0) {
+      if (s.secMax > 0) {
+        const need = Math.max(0, s.passTotal - myW);
+        const p = ((need / s.secMax) * 100).toFixed(1);
+        secNeed = `${need.toFixed(1)}/${s.secMax}`;
+        secPct = `<span class="badge ${p <= 60 ? 'b-good' : (p <= 72 ? 'b-warn' : 'b-bad')}">${p}%</span>`;
+      } else {
+        const g = myW - s.passTotal;
+        secNeed = '共テ単独';
+        secPct = g >= 0 ? `<span class="badge b-good">突破(+${g.toFixed(1)})</span>` : `<span class="badge b-bad">-${Math.abs(g).toFixed(1)}</span>`;
+      }
+    }
+
+    const wBadge = s.weightMode === 'exact' ? '<span class="badge b-info">厳密</span>' : '<span class="badge b-muted">比例</span>';
+    const noteJoined = [s.note, s.cutoffNote].filter(Boolean).join(' / ');
+    html += `<tr>
+      <td class="left" style="font-weight:700;">${escHtml(s.name)}</td>
+      <td>${escHtml(s.cat)}</td>
+      <td>${wBadge}</td>
+      <td><b>${myW.toFixed(1)}</b>/${maxW.toFixed(0)}</td>
+      <td>${pct}%</td>
+      <td>${cutBadge}</td>
+      <td>${judge}</td>
+      <td>${secNeed}</td>
+      <td>${secPct}</td>
+      <td class="left" style="font-size:0.74rem;color:var(--muted);">${escHtml(noteJoined)}</td>
+    </tr>`;
   });
   html += '</tbody>';
   document.getElementById('med-table').innerHTML = html;
