@@ -137,6 +137,51 @@
   .must-row { background: rgba(239,68,68,0.12); }
   .memo-item { background: #0f172a; border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 10px; }
   .eq-sub { font-size: 0.68rem; color: #38bdf8; margin-top: 1px; font-weight: 600; }
+
+  /* 使い方ガイド用スタイル */
+  .guide-step {
+    background: #0f172a;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px;
+  }
+  .guide-step h3 {
+    font-size: 0.92rem;
+    color: var(--accent);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .guide-list {
+    padding-left: 18px;
+    font-size: 0.85rem;
+    color: #e2e8f0;
+  }
+  .guide-list li { margin-bottom: 5px; }
+  .guide-muted { font-size: 0.82rem; color: var(--muted); }
+  .guide-code {
+    background: #020617;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.78rem;
+    color: #cbd5e1;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-break: break-all;
+    margin-top: 8px;
+  }
+  .guide-warn-box {
+    background: rgba(245,158,11,0.1);
+    border: 1px solid rgba(245,158,11,0.45);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 0.82rem;
+    color: #fde68a;
+    margin-top: 10px;
+  }
 </style>
 </head>
 <body>
@@ -151,6 +196,7 @@
     <button class="nav-btn" onclick="switchTab('notes')">📝 ミス問題メモ</button>
     <button class="nav-btn" onclick="switchTab('pacing')">🧭 点/分・ペース</button>
     <button class="nav-btn" onclick="switchTab('settings')">⚙️ 設定</button>
+    <button class="nav-btn" onclick="switchTab('guide')">📖 使い方</button>
   </div>
 </header>
 
@@ -516,6 +562,165 @@
     </div>
   </section>
 
+  <!-- TAB 8: GUIDE -->
+  <section id="tab-guide" class="hidden">
+    <div class="card" style="border-color: var(--accent);">
+      <h2>🚀 1. はじめに・初期設定（初回のみ）</h2>
+      <p class="guide-muted" style="margin-bottom:10px;">
+        このアプリは「演習タイマー → Gemini採点（1行JSON取込） → 全国統計＆医学部シミュレーション → 取りこぼし復習」を一気通貫で回すための自分専用ツールです。
+      </p>
+      <div class="grid-2">
+        <div class="guide-step">
+          <h3><span class="badge b-info">設定①</span> GAS連携URLを登録</h3>
+          <ul class="guide-list">
+            <li><b>「⚙️ 設定」</b>タブを開き、Google Apps Script（GAS）のWebアプリURL（<code>.../exec</code>）を貼り付けて<b>「URL保存＆接続テスト」</b>を押します。</li>
+            <li>接続後は、演習ログ・目標時間・ミス問題メモがGoogleスプレッドシートへ自動保存され、PC／iPad／スマホ間で同期できます。</li>
+            <li>未接続でも端末内（localStorage）に保存されます。</li>
+          </ul>
+        </div>
+        <div class="guide-step">
+          <h3><span class="badge b-good">設定②</span> 大問別の目標時間を調整</h3>
+          <ul class="guide-list">
+            <li>同じく<b>「⚙️ 設定」</b>タブの「大問別 目標時間カスタマイズ」から、9科目（計1,000点）各大問の目標時間（分）を自分の立ち回りに合わせて変更できます。</li>
+            <li><b>「💾 この科目の目標時間を保存」</b>を押すとタイマー・差分判定・点/分分析すべてに即反映されます。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>⏱ 2. 毎日の演習〜採点・記録フロー（基本の4ステップ）</h2>
+      <div class="grid-2">
+        <div class="guide-step">
+          <h3><span class="badge b-info">STEP 1</span> 解く＆ラップ計測（⏱ タイマー＆取込）</h3>
+          <ul class="guide-list">
+            <li>年度（2020〜2026／模試）・区分・科目を選び、必要に応じて右上の<b>音アラート / バイブ</b>をON/OFFします。</li>
+            <li><b>「▶ スタート」</b>で計測開始。大問が終わるたびに<b>「⏭ 次の大問へ（ラップ）」</b>を押します（下の各大問ピルをタップすれば自由に行き来可能）。</li>
+            <li>目標時間を超えると赤表示＆アラートが作動。<b>時間内は鉛筆（黒）、時間外に解き直した分は青ペン</b>でマークシートを塗ります。</li>
+          </ul>
+        </div>
+        <div class="guide-step">
+          <h3><span class="badge b-good">STEP 2</span> Geminiで採点 → 1行JSONをもらう</h3>
+          <ul class="guide-list">
+            <li>採点時は都度、<b>「正解・配点表（PDF/画像）」</b>と<b>「自分のマークシート画像」</b>をGeminiチャットに送ります。</li>
+            <li>マーク読み取り一覧（黒＝時間内／青＝時間外）を確認後、採点表と一緒に<b>1行JSON</b>を出力してもらいます（下のコピペ用プロンプトが使えます）。</li>
+          </ul>
+        </div>
+        <div class="guide-step">
+          <h3><span class="badge b-warn">STEP 3</span> 1行JSONをワンクリック反映</h3>
+          <ul class="guide-list">
+            <li><b>「⏱ タイマー＆取込」</b>最上部の紫枠に1行JSONを貼り付け、<b>「📥 フォームに反映」</b>を押します。</li>
+            <li>年度・科目・大問別の時間内／時間外得点・失点番号・メモが下の表へ一括入力されます（手入力での微調整も可能）。</li>
+          </ul>
+        </div>
+        <div class="guide-step">
+          <h3><span class="badge b-info">STEP 4</span> スプレッドシートへ保存</h3>
+          <ul class="guide-list">
+            <li>表の「実測(秒)」「時間内」「時間外(青)」「点/分(内)」と失点番号を確認し、最下部の<b>「☁️ Googleドライブ（スプレッドシート）に保存」</b>を押して完了！</li>
+            <li>保存された記録は即座に他の全分析タブへ反映されます。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="guide-warn-box">
+        <b>⚠️ タイマー直後にJSONを取り込むときの注意：</b>
+        JSON内に <code>"subject"</code> が含まれていると、反映時に科目が再初期化されてタイマーの実測秒数が一度 <code>0</code> に戻ります。
+        タイマー計測した直後にJSONを貼る場合は、①先に各「実測(秒)」をメモして反映後に戻すか、②JSONに <code>"elapsedSecs":[秒1,秒2,...]</code> を含めて貼る、または③JSONから <code>"subject"</code> を抜いて貼り付けてください。
+      </div>
+    </div>
+
+    <div class="card" style="border-color: var(--purple);">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <h2 style="margin-bottom:0; border-left-color: var(--purple);">📋 3. Gemini採点用プロンプト＆1行JSONの形式</h2>
+        <button class="purple" onclick="copyGuidePrompt()">📋 Gemini用プロンプトをコピー</button>
+      </div>
+      <div class="status-bar" id="guide-copy-status" style="margin-top:0; margin-bottom:8px;">※採点時に「正解・配点表＋マークシート画像」と一緒にこのプロンプトを貼ると、そのまま取込できる1行JSONが返ってきます。</div>
+
+      <div class="guide-code" id="guide-prompt-text">添付の「正解・配点表」と「マークシート画像」で採点してください（黒・鉛筆＝時間内、青ペン＝時間外）。
+1. まずマーク読み取り一覧（黒／青の切り分け）を出して確認させてください。
+2. 確認OK後、採点表・得点サマリーに加えて、kyote-lab850取込用の1行JSONを以下の形式で出力してください：
+{"year":"2026","examType":"本試","subject":"科目名","inScores":[大問1時間内,大問2時間内,...],"outScores":[大問1時間外,大問2時間外,...],"missed":["大問番号-設問番号",...],"memo":"振り返り一言"}</div>
+
+      <div style="margin-top:12px;">
+        <div class="guide-muted"><b>取り込み可能な1行JSONサンプル（例：2026年 数学1A・4大問構成）：</b></div>
+        <div class="guide-code">{"year":"2026","examType":"本試","subject":"数学1A","inScores":[27,24,15,18],"outScores":[3,0,5,0],"elapsedSecs":[1050,1120,960,870],"missed":["1-ウ","2-テ","3-アイ"],"memo":"第3問の図形で詰まり超過。次は15分で見切る"}</div>
+        <div class="guide-muted" style="margin-top:6px;">
+          ※<code>subject</code> は <code>国語 / 数学1A / 数学2BC / 物理 / 化学 / 地理 / リーディング / リスニング / 情報</code> のいずれか完全一致。<br>
+          ※<code>missed</code> を <code>"大問番号-設問番号"</code>（例：<code>2-テ</code>、<code>1-8</code>）で入れておくと、「🎯 必達＆取りこぼし」タブで全国正答率と自動照合されます。
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>📊 4. 各分析タブの役割と使い分け</h2>
+      <div class="grid-2">
+        <div class="guide-step">
+          <h3>📊 9科目＆26換算</h3>
+          <ul class="guide-list">
+            <li><b>年度別マトリクス</b>：2020〜2026年の各科目ベスト得点と総合点・得点率、全国上位%・偏差値（SS）を一覧表示。</li>
+            <li><b>⚖️ 2026年換算点フェア比較</b>：各年度の上位%を2026年1点刻み分布へ写像し、難化年でも実力推移を公平に比較。<b>「🏥 26換算で試算」</b>ボタンでそのまま医学部シミュレーションへ転送できます。</li>
+            <li><b>全演習履歴ログ</b>：過去の全記録を新しい順に確認（右上「🔄 最新データ同期」で最新化）。</li>
+          </ul>
+        </div>
+        <div class="guide-step">
+          <h3>🎯 必達＆取りこぼし</h3>
+          <ul class="guide-list">
+            <li><b>1. 必達設問逆算（単年度）</b>：目標総合点（初期値850点）に届くために、失点設問の中から「全国正答率が高い順」にどこを回収すべきか赤ハイライト表示。</li>
+            <li><b>2. 🚨 取りこぼし自動ピックアップ（2023〜2026横断）</b>：全国正答率60%以上（50〜80%で切替可）なのに落とした問題を全年度・全科目から自動抽出。</li>
+            <li><b>「📝 メモへ転記」</b>を押すと、年度・科目・設問・正答率が入った状態で即ミス問題メモ作成画面へ飛べます。</li>
+          </ul>
+        </div>
+        <div class="guide-step">
+          <h3>🏥 全国医学部＆2次%</h3>
+          <ul class="guide-list">
+            <li><b>再現年度切替</b>：「もし○○年を受けたら」でその年度のベスト素点を自動読込。素点欄を直接書き換えて手動試算も可能。</li>
+            <li><b>一覧シミュレーション</b>：主要志望校／全国国公立前期・後期／私立共テ利用でフィルタ・大学名検索し、傾斜得点・足切り差・A〜E判定目安・<b>合格最低点に対する必要2次得点率（%）</b>を即算出。</li>
+            <li><b>＋ カスタム大学追加</b>：独自に傾斜倍率や最低点を入れた大学枠も追加保存できます。</li>
+          </ul>
+        </div>
+        <div class="guide-step">
+          <h3>📝 ミス問題メモ ＆ 🧭 点/分・ペース</h3>
+          <ul class="guide-list">
+            <li><b>📝 ミス問題メモ</b>：落とした設問を「時間切れ／読み落とし／計算ミス／知識抜け」の原因タグ付きで記録。GAS同期・未同期一括送信・科目＆キーワード検索に対応。</li>
+            <li><b>🧭 点/分・ペース</b>：科目別に各大問の「平均実測時間・目標差・時間内平均点・時間外の伸びしろ・<b>平均 点/分</b>」を集計。特にリーディングや数学で時間対効果の悪い大問を一目で見抜けます。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="border-color: var(--amber);">
+      <h2 style="border-left-color: var(--amber);">🛠️ 5. 困ったときのミニチェック</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="left sticky-col">症状</th>
+              <th class="left">確認ポイント・解決方法</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="left sticky-col" style="font-weight:700;">JSON取込で「形式を確認」が出る</td>
+              <td class="left">貼り付けた文字列の前後に <code>```json</code> や余計な改行・説明文が混ざっていないか確認。必ず <code>{</code> で始まり <code>}</code> で終わる1行だけを貼ります。</td>
+            </tr>
+            <tr>
+              <td class="left sticky-col" style="font-weight:700;">別の端末に記録やメモが反映されない</td>
+              <td class="left">「⚙️ 設定」に同じGAS URLが入っているか確認し、「📊 9科目＆26換算」の<b>🔄 最新データ同期</b>や「📝 ミス問題メモ」の<b>🔄 クラウド同期</b>を押します。端末内のみ残ったメモは<b>📤 ローカルメモを一括同期</b>で送信できます。</td>
+            </tr>
+            <tr>
+              <td class="left sticky-col" style="font-weight:700;">統計や全国医学部データが「未配置」</td>
+              <td class="left">GitHubリポジトリの <code>index.html</code> と同じ階層に <code>stats_master.json</code> と <code>med_history.json</code> が置かれているか確認し、ページを再読み込み（<code>Ctrl+Shift+R</code>）してください。</td>
+            </tr>
+            <tr>
+              <td class="left sticky-col" style="font-weight:700;">必達設問で正答率が「-」になる</td>
+              <td class="left">設問正答率データは2023〜2026年度対応です。また、失点番号は <code>1-8</code> や <code>2-テ</code> のように「大問番号-設問番号」形式で入力されているか確認してください。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
 </div>
 
 <script>
@@ -789,11 +994,11 @@ function calcPtsPerMin(score, sec) {
 }
 
 function switchTab(tab) {
-  ['timer', 'dashboard', 'gap', 'med', 'notes', 'pacing', 'settings'].forEach(t => {
+  const names = ['timer', 'dashboard', 'gap', 'med', 'notes', 'pacing', 'settings', 'guide'];
+  names.forEach(t => {
     document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
   });
   document.querySelectorAll('.nav-btn').forEach((b, i) => {
-    const names = ['timer', 'dashboard', 'gap', 'med', 'notes', 'pacing', 'settings'];
     b.classList.toggle('active', names[i] === tab);
   });
   if (tab === 'dashboard') renderDashboard();
@@ -805,6 +1010,20 @@ function switchTab(tab) {
   if (tab === 'notes') renderMistakeNotes();
   if (tab === 'pacing') renderPacing();
   if (tab === 'settings') renderTargetEditor();
+}
+
+function copyGuidePrompt() {
+  const text = document.getElementById('guide-prompt-text').textContent;
+  const st = document.getElementById('guide-copy-status');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => {
+      st.textContent = '✅ プロンプトをコピーしました！そのままGeminiに貼り付けて使えます。';
+    }).catch(() => {
+      st.textContent = '⚠️ 自動コピーに失敗しました。枠内のテキストを選択してコピーしてください。';
+    });
+  } else {
+    st.textContent = '⚠️ このブラウザでは自動コピー非対応です。枠内のテキストを選択してコピーしてください。';
+  }
 }
 
 function initSelects() {
