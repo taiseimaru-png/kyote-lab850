@@ -174,12 +174,12 @@
     margin-top: 8px;
   }
   .guide-warn-box {
-    background: rgba(245,158,11,0.1);
-    border: 1px solid rgba(245,158,11,0.45);
+    background: rgba(56,189,248,0.1);
+    border: 1px solid rgba(56,189,248,0.45);
     border-radius: 8px;
     padding: 10px 12px;
     font-size: 0.82rem;
-    color: #fde68a;
+    color: #bae6fd;
     margin-top: 10px;
   }
 </style>
@@ -210,7 +210,7 @@
         <input type="text" id="json-import-box" style="flex:1; min-width:260px;" placeholder='Geminiが出力した {"year":"2024","subject":"数学1A",...} を貼り付け'>
         <button class="purple" onclick="importGeminiJson()">📥 フォームに反映</button>
       </div>
-      <div class="status-bar" id="import-status">※Geminiで採点した1行JSONを貼ると、得点・失点設問・メモが自動反映されます。</div>
+      <div class="status-bar" id="import-status">※Geminiで採点した1行JSONを貼ると、得点・失点設問・メモが自動反映されます（同じ科目なら実測秒数は保持）。</div>
     </div>
 
     <div class="card">
@@ -623,9 +623,9 @@
       </div>
 
       <div class="guide-warn-box">
-        <b>⚠️ タイマー直後にJSONを取り込むときの注意：</b>
-        JSON内に <code>"subject"</code> が含まれていると、反映時に科目が再初期化されてタイマーの実測秒数が一度 <code>0</code> に戻ります。
-        タイマー計測した直後にJSONを貼る場合は、①先に各「実測(秒)」をメモして反映後に戻すか、②JSONに <code>"elapsedSecs":[秒1,秒2,...]</code> を含めて貼る、または③JSONから <code>"subject"</code> を抜いて貼り付けてください。
+        <b>💡 タイマー計測直後にJSONを取り込むときの挙動：</b>
+        現在選択中と<b>同じ科目</b>のJSONを取り込んだ場合、タイマーは自動停止し、<b>計測済みの実測秒数はそのまま保持</b>されます（<code>"elapsedSecs"</code> がJSONに含まれている場合のみ上書き）。
+        別科目が指定されたJSONを貼った場合のみ科目が切り替わり、秒数が <code>0</code> に初期化されます。
       </div>
     </div>
 
@@ -1152,23 +1152,55 @@ function importGeminiJson() {
     const obj = JSON.parse(raw);
     if (obj.year) document.getElementById('sel-year').value = String(obj.year);
     if (obj.examType) document.getElementById('sel-type').value = obj.examType;
+
+    const currentSub = document.getElementById('sel-subject').value;
+    let keptElapsed = false;
+
     if (obj.subject && SUBJECT_MASTER[obj.subject]) {
-      document.getElementById('sel-subject').value = obj.subject;
-      initSubjectTimer();
+      if (obj.subject !== currentSub) {
+        document.getElementById('sel-subject').value = obj.subject;
+        initSubjectTimer();
+      } else {
+        stopTimer();
+        keptElapsed = secElapsed.some(s => s > 0);
+      }
+    } else {
+      stopTimer();
+      keptElapsed = secElapsed.some(s => s > 0);
     }
+
     const cfg = getSubjectConfig(document.getElementById('sel-subject').value);
+    if (Array.isArray(obj.elapsedSecs)) {
+      obj.elapsedSecs.forEach((v, i) => {
+        if (i < cfg.sections.length) manualSecChange(i, v);
+      });
+      keptElapsed = false;
+    }
     if (Array.isArray(obj.inScores)) {
-      obj.inScores.forEach((v, i) => { if (i < cfg.sections.length) { document.getElementById(`in-score-${i}`).value = Number(v) || 0; recalcRowEfficiency(i); } });
+      obj.inScores.forEach((v, i) => {
+        if (i < cfg.sections.length) {
+          const val = Number(v) || 0;
+          secScoresIn[i] = val;
+          document.getElementById(`in-score-${i}`).value = val;
+          recalcRowEfficiency(i);
+        }
+      });
     }
     if (Array.isArray(obj.outScores)) {
-      obj.outScores.forEach((v, i) => { if (i < cfg.sections.length) document.getElementById(`out-score-${i}`).value = Number(v) || 0; });
-    }
-    if (Array.isArray(obj.elapsedSecs)) {
-      obj.elapsedSecs.forEach((v, i) => { if (i < cfg.sections.length) manualSecChange(i, v); });
+      obj.outScores.forEach((v, i) => {
+        if (i < cfg.sections.length) {
+          const val = Number(v) || 0;
+          secScoresOut[i] = val;
+          document.getElementById(`out-score-${i}`).value = val;
+        }
+      });
     }
     if (Array.isArray(obj.missed)) document.getElementById('input-missed').value = obj.missed.join(', ');
     if (obj.memo) document.getElementById('input-memo').value = obj.memo;
-    st.textContent = '✅ フォームに反映しました！「Googleドライブに保存」を押してください。';
+
+    st.textContent = keptElapsed
+      ? '✅ フォームに反映しました！（計測済みの実測秒数はそのまま保持しています）'
+      : '✅ フォームに反映しました！「Googleドライブに保存」を押してください。';
   } catch (e) {
     st.textContent = '❌ JSONの形式を確認してください。';
   }
