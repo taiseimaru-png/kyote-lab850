@@ -913,8 +913,8 @@ const CORE_SUBJECTS = new Set(["リーディング", "リスニング", "情報"
 const BASE_MAXES = [200, 100, 100, 100, 100, 100, 100, 100, 100];
 
 const DEFAULT_MED_SCHOOLS = [
-  { name: "富山大(前)", cat: "国公立前期", priority: true, w: [1,1,1,1,1,1,1,1,1], secMax: 700, passTotal: 1156.1, note: "2026最低1156.1", bLine: 815, cutoff: null, weightMode: "exact" },
-  { name: "新潟大(前)", cat: "国公立前期", priority: true, w: [0.5,1,1,1,1,0.5,1.6,0.4,0.5], secMax: 1200, passTotal: 1534.3, note: "2026合格平均(最低非公表) / 英R160:L40", bLine: 665, cutoff: null, weightMode: "exact" }
+  { year: "2026", name: "富山大(前)", cat: "国公立前期", priority: true, w: [1,1,1,1,1,1,1.6,0.4,1], secMax: 700, passTotal: 1156.1, note: "2026最低1156.1 / 英R160:L40", aLine: 840, bLine: 820, cLine: 800, cutoff: null, weightMode: "exact" },
+  { year: "2026", name: "新潟大(前)", cat: "国公立前期", priority: true, w: [0.5,1,1,1,1,0.5,1.6,0.4,0.5], secMax: 1200, passTotal: 1534.3, note: "2026合格平均(最低非公表) / 英R160:L40 / 判定:河合第2・3回", aLine: 696, bLine: 680, cLine: 664, cutoff: null, weightMode: "exact" }
 ];
 
 const SUBJECT_LIST = Object.keys(SUBJECT_MASTER);
@@ -1091,11 +1091,13 @@ function convertScoreFrom2026(year, sub, score2026) {
 
 function calcMedWeightedScore(s, scoreMap) {
   let myW = 0, maxW = 0;
+  const yr = Number(s.year || 2026);
   SUBJECT_LIST.forEach((sub, i) => {
     const sc = Number(scoreMap[sub]) || 0;
     if (s.tsukubaInfo && sub === "情報" && s.w[i] > 0) {
-      myW += 25 + 0.75 * sc;
-      maxW += 100;
+      // 筑波大 情報Ⅰは50点満点に換算（2026以前: 25+0.25x、2027以降: 12.5+0.375x）
+      myW += yr >= 2027 ? (12.5 + 0.375 * sc) : (25 + 0.25 * sc);
+      maxW += 50;
     } else {
       myW += sc * s.w[i];
       maxW += BASE_MAXES[i] * s.w[i];
@@ -1203,6 +1205,7 @@ function getSchoolsForSim(yearMode) {
     ? yearBlock.schools.map(sc => {
         const passVal = sc.passingScore?.min ?? sc.passingScore?.avg ?? null;
         return {
+          year: targetYear,
           name: `${sc.name} [${targetYear}]`,
           rawName: sc.name,
           cat: sc.category,
@@ -1222,7 +1225,7 @@ function getSchoolsForSim(yearMode) {
       })
     : DEFAULT_MED_SCHOOLS;
 
-  return [...customMedSchools.map(c => ({ ...c, priority: true, weightMode: 'exact' })), ...baseList];
+  return [...customMedSchools.map(c => ({ ...c, year: c.year || targetYear, priority: true, weightMode: 'exact' })), ...baseList];
 }
 
 function getYearPrioritySchools(year) {
