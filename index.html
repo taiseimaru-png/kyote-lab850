@@ -101,6 +101,8 @@
   .sec-pill.done { background: #0f291e; border-color: var(--green); }
   .sec-pill.over { background: #2c1215; border-color: var(--red); }
   .sec-pill.current { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(56,189,248,0.35); }
+  tr.sec-row-off { opacity: 0.5; }
+  tr.sec-row-off td.sticky-col { color: var(--muted); }
 
   .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.83rem; }
@@ -144,7 +146,7 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
-    max-width: 640px;
+    max-width: 720px;
   }
   .target-editor-list.is-dragging {
     touch-action: none;
@@ -159,7 +161,11 @@
     border: 1px solid var(--border);
     border-radius: 10px;
     padding: 8px 10px;
-    transition: background 0.12s, border-color 0.12s, box-shadow 0.12s, transform 0.12s;
+    transition: background 0.12s, border-color 0.12s, box-shadow 0.12s, transform 0.12s, opacity 0.12s;
+  }
+  .target-row.is-off {
+    opacity: 0.56;
+    background: #090f1d;
   }
   .target-row.dragging {
     background: #172e4c;
@@ -204,6 +210,25 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+  .toggle-sec-btn {
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+  .toggle-sec-btn.on {
+    background: rgba(34,197,94,0.18);
+    color: #4ade80;
+    border: 1px solid var(--green);
+  }
+  .toggle-sec-btn.off {
+    background: rgba(148,163,184,0.14);
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
   .target-row-min {
     display: flex;
     align-items: center;
@@ -212,15 +237,20 @@
     font-size: 0.84rem;
     color: var(--muted);
   }
+  .target-row-min input:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
   .target-row-btns {
     display: flex;
     gap: 4px;
     flex: 0 0 auto;
   }
-  @media (max-width: 520px) {
-    .target-row { gap: 6px; padding: 7px 8px; }
-    .order-num-badge { flex-basis: 46px; font-size: 0.68rem; padding: 2px 4px; }
-    .target-row-name { font-size: 0.82rem; }
+  @media (max-width: 580px) {
+    .target-row { gap: 6px; padding: 8px; flex-wrap: wrap; }
+    .order-num-badge { flex-basis: 48px; font-size: 0.68rem; padding: 2px 4px; }
+    .target-row-name { font-size: 0.84rem; flex: 1 1 130px; }
+    .target-row-min { margin-left: auto; }
     .target-row-min input { width: 58px !important; padding: 6px 7px !important; }
   }
 
@@ -409,6 +439,7 @@
           <button class="ghost" onclick="resetTimer()">↺ リセット</button>
         </div>
         <div class="sec-pills" id="sec-pills"></div>
+        <div class="status-bar hidden" id="sec-hidden-note" style="margin-top:8px; font-size:0.74rem;"></div>
       </div>
     </div>
 
@@ -770,7 +801,7 @@
         <h2 style="margin-bottom:0;">大問別 目標時間・解く順番カスタマイズ（スライド並び替え）</h2>
         <span id="target-sync-badge" class="badge b-muted">GAS未接続(端末保存)</span>
       </div>
-      <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:10px; max-width:640px; margin-bottom:8px;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:10px; max-width:720px; margin-bottom:8px;">
         <div style="flex:1; min-width:200px; max-width:300px;">
           <label>設定する科目</label>
           <select id="cfg-subject" onchange="onCfgSubjectChange()"></select>
@@ -778,7 +809,7 @@
         <button type="button" class="ghost" onclick="resetTargetOrderToDefault()">↺ 標準順に戻す</button>
       </div>
       <div class="status-bar" style="margin-top:0; margin-bottom:6px;">
-        ※左端の <b>☰</b> を上下にドラッグ（または <b>↑ / ↓</b>）して解く順番を変更できます。下の得点入力テーブルやJSON取込は <b>第1問〜最終問</b> のまま固定されます。
+        ※左端の <b>☰</b> を上下にドラッグ（または <b>↑ / ↓</b>）して解く順番を変更できます。選択問題がある科目（数学2BC）は <b>✓ 解く / × 除外</b> で切替可能（除外＝0分としてGAS同期され、タイマーから非表示）。下の得点入力テーブルやJSON取込は <b>第1問〜最終問</b> のまま固定されます。
       </div>
       <div class="status-bar" id="target-order-preview" style="margin-top:0; margin-bottom:10px; color:#cbd5e1;"></div>
       <div id="target-editor-area" class="target-editor-list"></div>
@@ -807,7 +838,8 @@
           <h3><span class="badge b-good">設定②</span> 大問別の目標時間＆解く順番を調整</h3>
           <ul class="guide-list">
             <li>同じく<b>「⚙️ 設定」</b>タブから、9科目各大問の目標時間（分）を変更でき、左端の <b>☰</b> を上下にドラッグ（または <b>↑ / ↓</b>）すると<b>解く順番</b>も自在に並び替えられます（<b>↺ 標準順に戻す</b>で一括リセット）。</li>
-            <li><b>「💾 この科目の目標時間・解く順番を保存」</b>を押すとタイマーの初期選択・ピルの並び順・ラップ送りに反映され、GASへも同期されます（下の得点入力テーブルとJSON取込は <b>第1問〜最終問</b> 固定）。</li>
+            <li><b>数学2BCの選択問題（第4〜7問・3問選択）</b>は <b>✓ 解く / × 除外</b> ボタンでON/OFF可能。除外した大問は目標時間 <code>0分</code> としてGAS同期され、タイマーのピルとラップ送りから自動で隠れます。</li>
+            <li><b>「💾 この科目の目標時間・解く順番を保存」</b>を押すとタイマーへ即反映されます（下の得点入力テーブルとJSON取込は <b>第1問〜最終問</b> 固定）。</li>
           </ul>
         </div>
       </div>
@@ -871,6 +903,7 @@
         <div class="guide-code">{"year":"2026","examType":"本試","subject":"数学1A","inScores":[27,24,15,18],"outScores":[3,0,5,0],"elapsedSecs":[1050,1120,960,870],"missed":["1-ウ","2-テ","3-アイ"],"memo":"第3問の図形で詰まり超過。次は15分で見切る"}</div>
         <div class="guide-muted" style="margin-top:6px;">
           ※<code>subject</code> は <code>国語 / 数学1A / 数学2BC / 物理 / 化学 / 地理 / リーディング / リスニング / 情報</code> のいずれか完全一致。<br>
+          ※<code>数学2BC</code> は7大問構成（<code>inScores</code> / <code>outScores</code> は7要素。選択外の大問は <code>0</code>）。<br>
           ※<code>missed</code> を <code>"大問番号-設問番号"</code>（例：<code>2-テ</code>、<code>1-8</code>）で入れておくと、「🎯 必達＆取りこぼし」タブで全国正答率と自動照合されます。
         </div>
       </div>
@@ -915,7 +948,7 @@
           <h3>📝 ミス問題メモ ＆ 🧭 点/分・ペース</h3>
           <ul class="guide-list">
             <li><b>📝 ミス問題メモ</b>：落とした設問を「時間切れ／読み落とし／計算ミス／知識抜け」の原因タグ付きで記録。GAS同期・未同期一括送信・科目＆キーワード検索に対応。</li>
-            <li><b>🧭 点/分・ペース</b>：科目別に各大問の「平均実測時間・目標差・時間内平均点・時間外の伸びしろ・<b>平均 点/分</b>」を集計。特にリーディングや数学で時間対効果の悪い大問を一目で見抜けます。</li>
+            <li><b>🧭 点/分・ペース</b>：科目別に各大問の「平均実測時間・目標差・時間内平均点・時間外の伸びしろ・<b>平均 点/分</b>」を集計。数学2BCの選択問題は実際に解いた回だけで平均を出します。</li>
           </ul>
         </div>
       </div>
@@ -966,10 +999,14 @@ const SUBJECT_MASTER = {
     { name: "第1問(数式・計量)", targetMin: 18, max: 30 }, { name: "第2問(2次・データ)", targetMin: 18, max: 30 },
     { name: "第3問(図形)", targetMin: 15, max: 20 }, { name: "第4問(確率)", targetMin: 15, max: 20 }
   ]},
-  "数学2BC": { maxScore: 100, timeLimitMin: 70, sections: [
-    { name: "第1問(三角・指対)", targetMin: 12, max: 15 }, { name: "第2問(微積)", targetMin: 15, max: 22 },
-    { name: "第3問(統計)", targetMin: 10, max: 15 }, { name: "第4問(数列)", targetMin: 10, max: 16 },
-    { name: "第5問(ベクトル)", targetMin: 10, max: 16 }, { name: "第6問(複素・曲線)", targetMin: 10, max: 16 }
+  "数学2BC": { maxScore: 100, timeLimitMin: 70, selectCount: 3, sections: [
+    { name: "第1問(三角/指対/図方)", targetMin: 10, max: 15 },
+    { name: "第2問(三角/指対/図方)", targetMin: 10, max: 15 },
+    { name: "第3問(微分積分)", targetMin: 15, max: 22 },
+    { name: "第4問(数列)", targetMin: 11, defaultOnMin: 11, max: 16, optional: true },
+    { name: "第5問(統計)", targetMin: 10, defaultOnMin: 10, max: 16, optional: true },
+    { name: "第6問(ベクトル)", targetMin: 12, defaultOnMin: 12, max: 16, optional: true },
+    { name: "第7問(複素・式と曲線)", targetMin: 0, defaultOnMin: 11, max: 16, optional: true }
   ]},
   "物理": { maxScore: 100, timeLimitMin: 60, sections: [
     { name: "第1問(小問)", targetMin: 12, max: 25 }, { name: "第2問(力学)", targetMin: 16, max: 25 },
@@ -1022,6 +1059,13 @@ const DEFAULT_MED_SCHOOLS = [
 const SUBJECT_LIST = Object.keys(SUBJECT_MASTER);
 let customTargets = JSON.parse(localStorage.getItem('kyote_custom_targets') || '{}');
 let customOrders = JSON.parse(localStorage.getItem('kyote_custom_orders') || '{}');
+let targetLastMins = JSON.parse(localStorage.getItem('kyote_target_last_mins') || '{}');
+let legacyTargetSubjects = {};
+SUBJECT_LIST.forEach(sub => {
+  const n = SUBJECT_MASTER[sub].sections.length;
+  if (Array.isArray(customTargets[sub]) && customTargets[sub].length !== n) legacyTargetSubjects[sub] = customTargets[sub].length;
+  if (Array.isArray(customOrders[sub]) && customOrders[sub].length !== n) legacyTargetSubjects[sub] = customOrders[sub].length;
+});
 let allLogs = JSON.parse(localStorage.getItem('kyote_logs_cache') || '[]');
 let gasUrl = localStorage.getItem('kyote_gas_url') || '';
 let customMedSchools = JSON.parse(localStorage.getItem('kyote_custom_med') || '[]');
@@ -1370,12 +1414,48 @@ function isDefaultOrder(arr) {
   return Array.isArray(arr) && arr.every((v, i) => Number(v) === i);
 }
 
+function isSectionOptional(sub, secIdx) {
+  return !!SUBJECT_MASTER[sub]?.sections?.[secIdx]?.optional;
+}
+
 function getSubjectConfig(sub) {
   const base = JSON.parse(JSON.stringify(SUBJECT_MASTER[sub]));
   if (customTargets[sub] && customTargets[sub].length === base.sections.length) {
-    base.sections.forEach((s, i) => s.targetMin = Number(customTargets[sub][i]));
+    base.sections.forEach((s, i) => {
+      const v = Number(customTargets[sub][i]);
+      if (!Number.isNaN(v)) {
+        s.targetMin = s.optional ? Math.max(0, v) : Math.max(1, v);
+      }
+    });
   }
   return base;
+}
+
+function isSectionEnabled(sub, secIdx) {
+  if (!isSectionOptional(sub, secIdx)) return true;
+  const cfg = getSubjectConfig(sub);
+  return (Number(cfg.sections[secIdx]?.targetMin) || 0) > 0;
+}
+
+function getActiveSubjectOrder(sub) {
+  const order = getSubjectOrder(sub);
+  const active = order.filter(idx => isSectionEnabled(sub, idx));
+  return active.length > 0 ? active : order;
+}
+
+function getRestoreMin(sub, secIdx) {
+  const saved = targetLastMins[sub]?.[String(secIdx)];
+  if (saved != null && Number(saved) >= 1) return Math.min(90, Math.round(Number(saved)));
+  const sec = SUBJECT_MASTER[sub]?.sections?.[secIdx];
+  return sec?.defaultOnMin || (sec?.targetMin >= 1 ? sec.targetMin : 10);
+}
+
+function rememberActiveMin(sub, secIdx, val) {
+  const n = Math.round(Number(val) || 0);
+  if (n < 1) return;
+  if (!targetLastMins[sub] || typeof targetLastMins[sub] !== 'object') targetLastMins[sub] = {};
+  targetLastMins[sub][String(secIdx)] = Math.min(90, n);
+  localStorage.setItem('kyote_target_last_mins', JSON.stringify(targetLastMins));
 }
 
 function fmtTime(sec) {
@@ -1446,8 +1526,8 @@ function initSubjectTimer() {
   stopTimer();
   const sub = document.getElementById('sel-subject').value;
   const cfg = getSubjectConfig(sub);
-  const order = getSubjectOrder(sub);
-  currentSecIdx = order[0] ?? 0;
+  const activeOrder = getActiveSubjectOrder(sub);
+  currentSecIdx = activeOrder[0] ?? 0;
   alertedSections = {};
   secElapsed = cfg.sections.map(() => 0);
   secScoresIn = cfg.sections.map(() => 0);
@@ -1465,8 +1545,8 @@ function toggleTimer() {
     timerInterval = setInterval(() => {
       secElapsed[currentSecIdx] += 1;
       const cfg = getSubjectConfig(document.getElementById('sel-subject').value);
-      const targetSec = cfg.sections[currentSecIdx].targetMin * 60;
-      if (secElapsed[currentSecIdx] > targetSec) triggerOvertimeAlert(currentSecIdx);
+      const targetSec = (cfg.sections[currentSecIdx]?.targetMin || 0) * 60;
+      if (targetSec > 0 && secElapsed[currentSecIdx] > targetSec) triggerOvertimeAlert(currentSecIdx);
       renderTimerUI();
       updateTableElapsedOnly();
     }, 1000);
@@ -1477,10 +1557,13 @@ function stopTimer() { isRunning = false; clearInterval(timerInterval); document
 
 function nextSection() {
   const sub = document.getElementById('sel-subject').value;
-  const order = getSubjectOrder(sub);
-  const pos = order.indexOf(currentSecIdx);
-  if (pos >= 0 && pos < order.length - 1) {
-    currentSecIdx = order[pos + 1];
+  const activeOrder = getActiveSubjectOrder(sub);
+  const pos = activeOrder.indexOf(currentSecIdx);
+  if (pos >= 0 && pos < activeOrder.length - 1) {
+    currentSecIdx = activeOrder[pos + 1];
+    renderTimerUI();
+  } else if (pos === -1 && activeOrder.length > 0) {
+    currentSecIdx = activeOrder[0];
     renderTimerUI();
   } else {
     stopTimer();
@@ -1495,10 +1578,16 @@ function resetTimer() { if (confirm('タイマーをリセットする？')) ini
 function renderTimerUI() {
   const sub = document.getElementById('sel-subject').value;
   const cfg = getSubjectConfig(sub);
-  const order = getSubjectOrder(sub);
-  if (!order.includes(currentSecIdx)) currentSecIdx = order[0] ?? 0;
+  const fullOrder = getSubjectOrder(sub);
+  const activeOrder = getActiveSubjectOrder(sub);
+  const hiddenSecs = fullOrder.filter(idx => !activeOrder.includes(idx));
+  if (!activeOrder.includes(currentSecIdx) && !isRunning) {
+    currentSecIdx = activeOrder[0] ?? 0;
+  }
 
-  const orderHint = isDefaultOrder(order) ? '' : ` / 解く順: ${order.map(i => i + 1).join('→')}`;
+  const orderHint = (!isDefaultOrder(fullOrder) || hiddenSecs.length > 0)
+    ? ` / 解く順: ${activeOrder.map(i => i + 1).join('→')}`
+    : '';
   document.getElementById('hero-meta').textContent = `制限時間: ${cfg.timeLimitMin}分 / 満点: ${cfg.maxScore}点${orderHint}`;
 
   const totalSec = secElapsed.reduce((a, b) => a + b, 0);
@@ -1508,49 +1597,71 @@ function renderTimerUI() {
   totalClock.classList.toggle('timer-over', totalSec > limitSec);
 
   const curSec = cfg.sections[currentSecIdx];
-  const curTargetSec = curSec.targetMin * 60;
+  const curTargetSec = (curSec.targetMin || 0) * 60;
   const curElap = secElapsed[currentSecIdx] || 0;
   const rem = curTargetSec - curElap;
-  const curPos = order.indexOf(currentSecIdx);
+  const curPos = activeOrder.indexOf(currentSecIdx);
+  const posText = curPos >= 0 ? `${curPos + 1}/${activeOrder.length}` : '選択外';
 
   const secClock = document.getElementById('sec-clock');
-  secClock.textContent = `現在(${curPos + 1}/${order.length}): ${curSec.name}  ${fmtTime(curElap)} / 目標 ${fmtTime(curTargetSec)}`;
-  secClock.classList.toggle('timer-over', curElap > curTargetSec);
+  secClock.textContent = `現在(${posText}): ${curSec.name}  ${fmtTime(curElap)} / 目標 ${fmtTime(curTargetSec)}`;
+  secClock.classList.toggle('timer-over', curTargetSec > 0 && curElap > curTargetSec);
 
   const remEl = document.getElementById('sec-rem');
-  remEl.textContent = rem >= 0 ? `目標残り: ${fmtTime(rem)}` : `目標超過: +${fmtTime(Math.abs(rem))}`;
-  remEl.classList.toggle('timer-over', rem < 0);
+  remEl.textContent = curTargetSec === 0
+    ? '選択外の大問です'
+    : (rem >= 0 ? `目標残り: ${fmtTime(rem)}` : `目標超過: +${fmtTime(Math.abs(rem))}`);
+  remEl.classList.toggle('timer-over', curTargetSec > 0 && rem < 0);
 
-  document.getElementById('sec-pills').innerHTML = order.map((idx, pos) => {
+  const isCustomActiveOrder = activeOrder.some((idx, i) => i > 0 && idx < activeOrder[i - 1]);
+  document.getElementById('sec-pills').innerHTML = activeOrder.map((idx, pos) => {
     const s = cfg.sections[idx];
     const elap = secElapsed[idx] || 0;
     const isCur = idx === currentSecIdx;
     const over = elap > s.targetMin * 60;
     const done = elap >= 1 && !over && (!isCur || !isRunning);
     const cls = ['sec-pill', done ? 'done' : '', over ? 'over' : '', isCur ? 'current' : ''].filter(Boolean).join(' ');
-    const stepPrefix = isDefaultOrder(order) ? '' : `<span style="font-size:0.68rem; color:var(--muted); margin-right:3px;">${pos + 1}.</span>`;
+    const stepPrefix = isCustomActiveOrder ? `<span style="font-size:0.68rem; color:var(--muted); margin-right:3px;">${pos + 1}.</span>` : '';
     return `<div class="${cls}" onclick="jumpSection(${idx})">${stepPrefix}<b>${escHtml(s.name.split('(')[0])}</b><br>${fmtTime(elap)}/${s.targetMin}m</div>`;
   }).join('');
+
+  const hiddenNote = document.getElementById('sec-hidden-note');
+  if (hiddenNote) {
+    if (hiddenSecs.length > 0) {
+      hiddenNote.textContent = `※選択外（非表示）: ${hiddenSecs.map(i => cfg.sections[i].name.split('(')[0]).join('・')}（切替は「⚙️ 設定」タブ）`;
+      hiddenNote.classList.remove('hidden');
+    } else {
+      hiddenNote.textContent = '';
+      hiddenNote.classList.add('hidden');
+    }
+  }
 }
 
 function renderRecordTable() {
   const sub = document.getElementById('sel-subject').value;
   const cfg = getSubjectConfig(sub);
-  const order = getSubjectOrder(sub);
-  const showOrderBadge = !isDefaultOrder(order);
+  const fullOrder = getSubjectOrder(sub);
+  const activeOrder = getActiveSubjectOrder(sub);
+  const showOrderBadge = activeOrder.some((idx, i) => i > 0 && idx < activeOrder[i - 1]);
   document.getElementById('record-tbody').innerHTML = cfg.sections.map((s, idx) => {
-    const diff = (secElapsed[idx] || 0) - s.targetMin * 60;
-    const badge = diff <= 0 ? `<span class="badge b-good">${fmtTime(diff)}</span>` : `<span class="badge b-bad">+${fmtTime(diff)}</span>`;
-    const pos = order.indexOf(idx);
-    const ordTag = showOrderBadge ? ` <span class="badge b-muted" style="font-size:0.64rem;padding:1px 5px;">${pos + 1}番目</span>` : '';
-    return `<tr>
+    const enabled = isSectionEnabled(sub, idx);
+    const elap = secElapsed[idx] || 0;
+    const diff = elap - s.targetMin * 60;
+    const badge = (!enabled && elap === 0)
+      ? '<span style="color:var(--muted);">-</span>'
+      : (diff <= 0 ? `<span class="badge b-good">${fmtTime(diff)}</span>` : `<span class="badge b-bad">+${fmtTime(diff)}</span>`);
+    const pos = activeOrder.indexOf(idx);
+    const ordTag = !enabled
+      ? ' <span class="badge b-muted" style="font-size:0.64rem;padding:1px 5px;">選択外</span>'
+      : (showOrderBadge && pos >= 0 ? ` <span class="badge b-muted" style="font-size:0.64rem;padding:1px 5px;">${pos + 1}番目</span>` : '');
+    return `<tr id="rec-row-${idx}" class="${enabled ? '' : 'sec-row-off'}">
       <td class="left sticky-col">${escHtml(s.name)}<span id="sec-order-badge-${idx}">${ordTag}</span></td>
-      <td id="target-cell-${idx}">${s.targetMin}分</td>
-      <td><input type="number" id="in-sec-${idx}" value="${secElapsed[idx] || 0}" min="0" style="width:76px;" onchange="manualSecChange(${idx}, this.value)"></td>
+      <td id="target-cell-${idx}">${enabled ? `${s.targetMin}分` : '<span style="color:var(--muted);">選択外</span>'}</td>
+      <td><input type="number" id="in-sec-${idx}" value="${elap}" min="0" style="width:76px;" onchange="manualSecChange(${idx}, this.value)"></td>
       <td id="diff-cell-${idx}">${badge}</td><td>${s.max}</td>
       <td><input type="number" id="in-score-${idx}" value="${secScoresIn[idx] || 0}" min="0" max="${s.max}" style="width:68px;" oninput="onScoreInInput(${idx}, this.value)"></td>
       <td><input type="number" id="out-score-${idx}" value="${secScoresOut[idx] || 0}" min="0" max="${s.max}" style="width:68px;" oninput="secScoresOut[${idx}] = Number(this.value) || 0"></td>
-      <td id="eff-cell-${idx}" style="font-weight:700; color:var(--accent);">${calcPtsPerMin(secScoresIn[idx], secElapsed[idx])}</td>
+      <td id="eff-cell-${idx}" style="font-weight:700; color:var(--accent);">${calcPtsPerMin(secScoresIn[idx], elap)}</td>
     </tr>`;
   }).join('');
 }
@@ -1570,21 +1681,31 @@ function recalcRowEfficiency(idx) {
 function updateTableElapsedOnly() {
   const sub = document.getElementById('sel-subject').value;
   const cfg = getSubjectConfig(sub);
-  const order = getSubjectOrder(sub);
-  const showOrderBadge = !isDefaultOrder(order);
+  const activeOrder = getActiveSubjectOrder(sub);
+  const showOrderBadge = activeOrder.some((idx, i) => i > 0 && idx < activeOrder[i - 1]);
   cfg.sections.forEach((s, idx) => {
+    const enabled = isSectionEnabled(sub, idx);
+    const elap = secElapsed[idx] || 0;
+    const row = document.getElementById(`rec-row-${idx}`);
+    if (row) row.classList.toggle('sec-row-off', !enabled);
     const inp = document.getElementById(`in-sec-${idx}`);
-    if (inp) inp.value = secElapsed[idx] || 0;
+    if (inp) inp.value = elap;
     const tCell = document.getElementById(`target-cell-${idx}`);
-    if (tCell) tCell.textContent = `${s.targetMin}分`;
+    if (tCell) tCell.innerHTML = enabled ? `${s.targetMin}分` : '<span style="color:var(--muted);">選択外</span>';
     const oCell = document.getElementById(`sec-order-badge-${idx}`);
     if (oCell) {
-      const pos = order.indexOf(idx);
-      oCell.innerHTML = showOrderBadge ? ` <span class="badge b-muted" style="font-size:0.64rem;padding:1px 5px;">${pos + 1}番目</span>` : '';
+      const pos = activeOrder.indexOf(idx);
+      oCell.innerHTML = !enabled
+        ? ' <span class="badge b-muted" style="font-size:0.64rem;padding:1px 5px;">選択外</span>'
+        : (showOrderBadge && pos >= 0 ? ` <span class="badge b-muted" style="font-size:0.64rem;padding:1px 5px;">${pos + 1}番目</span>` : '');
     }
-    const diff = (secElapsed[idx] || 0) - s.targetMin * 60;
+    const diff = elap - s.targetMin * 60;
     const cell = document.getElementById(`diff-cell-${idx}`);
-    if (cell) cell.innerHTML = diff <= 0 ? `<span class="badge b-good">${fmtTime(diff)}</span>` : `<span class="badge b-bad">+${fmtTime(diff)}</span>`;
+    if (cell) {
+      cell.innerHTML = (!enabled && elap === 0)
+        ? '<span style="color:var(--muted);">-</span>'
+        : (diff <= 0 ? `<span class="badge b-good">${fmtTime(diff)}</span>` : `<span class="badge b-bad">+${fmtTime(diff)}</span>`);
+    }
     recalcRowEfficiency(idx);
   });
 }
@@ -1771,7 +1892,19 @@ async function loadFromGAS() {
       localStorage.setItem('kyote_logs_cache', JSON.stringify(allLogs));
 
       if (json.targets && typeof json.targets === 'object') {
-        customTargets = { ...customTargets, ...json.targets };
+        Object.entries(json.targets).forEach(([sub, arr]) => {
+          if (!SUBJECT_MASTER[sub] || !Array.isArray(arr)) return;
+          const n = SUBJECT_MASTER[sub].sections.length;
+          if (arr.length === n) {
+            customTargets[sub] = arr.map((v, i) => {
+              const num = Number(v);
+              return Number.isNaN(num) ? SUBJECT_MASTER[sub].sections[i].targetMin : num;
+            });
+            delete legacyTargetSubjects[sub];
+          } else {
+            legacyTargetSubjects[sub] = arr.length;
+          }
+        });
         localStorage.setItem('kyote_custom_targets', JSON.stringify(customTargets));
       }
 
@@ -1780,8 +1913,11 @@ async function loadFromGAS() {
 
       if (hasOrdersKey && json.orders && typeof json.orders === 'object') {
         Object.entries(json.orders).forEach(([sub, arr]) => {
-          if (SUBJECT_MASTER[sub] && isValidOrder(sub, arr)) {
+          if (!SUBJECT_MASTER[sub] || !Array.isArray(arr)) return;
+          if (isValidOrder(sub, arr)) {
             customOrders[sub] = arr.map(Number);
+          } else if (arr.length !== SUBJECT_MASTER[sub].sections.length) {
+            legacyTargetSubjects[sub] = arr.length;
           }
         });
         localStorage.setItem('kyote_custom_orders', JSON.stringify(customOrders));
@@ -2616,21 +2752,38 @@ function renderMistakeNotes() {
 function renderPacing() {
   const sub = document.getElementById('pacing-subject').value;
   const cfg = getSubjectConfig(sub);
-  const logs = allLogs.filter(l => l.subject === sub && Array.isArray(l.sections));
+  const logs = allLogs.filter(l => l.subject === sub && Array.isArray(l.sections) && l.sections.length === cfg.sections.length);
   if (logs.length === 0) {
     document.getElementById('pacing-table').innerHTML = '<tr><td style="padding:20px; color:var(--muted);">この科目の演習データはまだありません。</td></tr>';
     return;
   }
   let html = `<thead><tr><th class="left sticky-col">大問</th><th>目標</th><th>平均実測</th><th>目標差</th><th>平均得点(内)</th><th>平均伸びしろ(外)</th><th>平均 点/分</th></tr></thead><tbody>`;
   cfg.sections.forEach((s, idx) => {
-    const valid = logs.filter(l => l.sections[idx]);
-    const avgSec = valid.reduce((a, b) => a + b.sections[idx].elapsedSec, 0) / valid.length;
-    const avgIn = valid.reduce((a, b) => a + b.sections[idx].inScore, 0) / valid.length;
-    const avgOut = valid.reduce((a, b) => a + (b.sections[idx].outScore || 0), 0) / valid.length;
+    const matched = logs.filter(l => l.sections[idx]);
+    const valid = s.optional
+      ? matched.filter(l => (Number(l.sections[idx].elapsedSec) || 0) > 0 || (Number(l.sections[idx].inScore) || 0) > 0 || (Number(l.sections[idx].outScore) || 0) > 0)
+      : matched;
+    const isOff = !isSectionEnabled(sub, idx);
+    const targetTxt = isOff ? '<span class="badge b-muted" style="font-size:0.68rem;">選択外</span>' : `${s.targetMin}分`;
+    const cntTag = s.optional ? ` <span style="font-size:0.7rem;color:var(--muted);">(${valid.length}回)</span>` : '';
+    if (valid.length === 0) {
+      html += `<tr class="${isOff ? 'sec-row-off' : ''}">
+        <td class="left sticky-col">${escHtml(s.name)}${cntTag}</td>
+        <td>${targetTxt}</td>
+        <td colspan="5" style="color:var(--muted);">${s.optional ? '選択実績なし' : '対応データなし'}</td>
+      </tr>`;
+      return;
+    }
+    const avgSec = valid.reduce((a, b) => a + (Number(b.sections[idx].elapsedSec) || 0), 0) / valid.length;
+    const avgIn = valid.reduce((a, b) => a + (Number(b.sections[idx].inScore) || 0), 0) / valid.length;
+    const avgOut = valid.reduce((a, b) => a + (Number(b.sections[idx].outScore) || 0), 0) / valid.length;
     const diff = avgSec - s.targetMin * 60;
-    html += `<tr>
-      <td class="left sticky-col">${s.name}</td><td>${s.targetMin}分</td><td>${fmtTime(avgSec)}</td>
-      <td><span class="badge ${diff <= 0 ? 'b-good' : 'b-bad'}">${diff <= 0 ? fmtTime(diff) : '+' + fmtTime(diff)}</span></td>
+    const diffHtml = isOff
+      ? '<span style="color:var(--muted);">-</span>'
+      : `<span class="badge ${diff <= 0 ? 'b-good' : 'b-bad'}">${diff <= 0 ? fmtTime(diff) : '+' + fmtTime(diff)}</span>`;
+    html += `<tr class="${isOff ? 'sec-row-off' : ''}">
+      <td class="left sticky-col">${escHtml(s.name)}${cntTag}</td><td>${targetTxt}</td><td>${fmtTime(avgSec)}</td>
+      <td>${diffHtml}</td>
       <td>${avgIn.toFixed(1)}/${s.max}</td>
       <td>${avgOut > 0 ? `<span class="badge b-warn">+${avgOut.toFixed(1)}</span>` : '0.0'}</td>
       <td style="font-weight:700; color:var(--accent);">${calcPtsPerMin(avgIn, avgSec)}</td>
@@ -2668,16 +2821,26 @@ function renderTargetEditor(clearStatus = false) {
   if (!sub || !SUBJECT_MASTER[sub]) return;
   const cfg = getSubjectConfig(sub);
   const order = getSubjectOrder(sub);
+  const hasOptional = cfg.sections.some(s => s.optional);
   targetEditorDirty = false;
 
   document.getElementById('target-editor-area').innerHTML = order.map((secIdx, pos) => {
     const s = cfg.sections[secIdx];
-    return `<div class="target-row" data-sec-idx="${secIdx}">
+    const isOpt = !!s.optional;
+    const enabled = !isOpt || (Number(s.targetMin) || 0) > 0;
+    const roleTag = hasOptional && !isOpt
+      ? ' <span class="badge b-muted" style="font-size:0.64rem;padding:1px 5px;">必答</span>'
+      : '';
+    const toggleBtn = isOpt
+      ? `<button type="button" class="toggle-sec-btn ${enabled ? 'on' : 'off'}" onclick="toggleTargetSection(${secIdx})" title="解く／除外を切替">${enabled ? '✓ 解く' : '× 除外'}</button>`
+      : '';
+    return `<div class="target-row ${enabled ? '' : 'is-off'}" data-sec-idx="${secIdx}" data-enabled="${enabled ? '1' : '0'}">
       <button type="button" class="drag-handle" aria-label="ドラッグして並び替え" title="上下にドラッグして並び替え">☰</button>
-      <span class="badge b-info order-num-badge">${pos + 1}番目</span>
-      <div class="target-row-name">${escHtml(s.name)} <span style="font-size:0.74rem; color:var(--muted); font-weight:400;">(${s.max}点)</span></div>
+      <span class="badge ${enabled ? 'b-info' : 'b-muted'} order-num-badge">${enabled ? `${pos + 1}番目` : '除外'}</span>
+      <div class="target-row-name">${escHtml(s.name)} <span style="font-size:0.74rem; color:var(--muted); font-weight:400;">(${s.max}点)</span>${roleTag}</div>
+      ${toggleBtn}
       <div class="target-row-min">
-        <input type="number" id="cfg-min-${secIdx}" value="${s.targetMin}" min="1" max="90" style="width:74px;" oninput="onTargetMinInput()">
+        <input type="number" id="cfg-min-${secIdx}" value="${enabled ? s.targetMin : 0}" min="${isOpt ? 0 : 1}" max="90" style="width:74px;" ${enabled ? '' : 'disabled'} oninput="onTargetMinInput(${secIdx})">
         <span>分</span>
       </div>
       <div class="target-row-btns">
@@ -2688,10 +2851,42 @@ function renderTargetEditor(clearStatus = false) {
   }).join('');
 
   refreshTargetRowNumbers(false);
-  if (clearStatus) {
-    const st = document.getElementById('target-status');
-    if (st) st.textContent = '';
+  const st = document.getElementById('target-status');
+  if (st) {
+    if (legacyTargetSubjects[sub]) {
+      st.textContent = `⚠️ 旧構成（${legacyTargetSubjects[sub]}問）の保存データが残っているため、新${cfg.sections.length}問の初期値を表示中です。このまま「💾 保存」を押すと新構成で上書きされます。`;
+    } else if (clearStatus) {
+      st.textContent = '';
+    }
   }
+}
+
+function toggleTargetSection(secIdx) {
+  const sub = document.getElementById('cfg-subject').value;
+  if (!isSectionOptional(sub, secIdx)) return;
+  const row = document.querySelector(`#target-editor-area .target-row[data-sec-idx="${secIdx}"]`);
+  const inp = document.getElementById(`cfg-min-${secIdx}`);
+  const btn = row?.querySelector('.toggle-sec-btn');
+  if (!row || !inp || !btn) return;
+
+  const isCurrentlyOn = row.dataset.enabled !== '0';
+  if (isCurrentlyOn) {
+    if ((Number(inp.value) || 0) >= 1) rememberActiveMin(sub, secIdx, inp.value);
+    row.dataset.enabled = '0';
+    row.classList.add('is-off');
+    btn.className = 'toggle-sec-btn off';
+    btn.textContent = '× 除外';
+    inp.value = 0;
+    inp.disabled = true;
+  } else {
+    row.dataset.enabled = '1';
+    row.classList.remove('is-off');
+    btn.className = 'toggle-sec-btn on';
+    btn.textContent = '✓ 解く';
+    inp.disabled = false;
+    inp.value = getRestoreMin(sub, secIdx);
+  }
+  refreshTargetRowNumbers(true);
 }
 
 function refreshTargetRowNumbers(markDirty = false) {
@@ -2699,20 +2894,37 @@ function refreshTargetRowNumbers(markDirty = false) {
   const cfg = SUBJECT_MASTER[sub];
   const rows = [...document.querySelectorAll('#target-editor-area .target-row')];
   let sumMin = 0;
-  const labels = [];
+  let activePos = 0;
+  let selectedOptCount = 0;
+  const activeLabels = [];
+  const offLabels = [];
 
   rows.forEach((row, pos) => {
     const secIdx = Number(row.dataset.secIdx);
+    const enabled = row.dataset.enabled !== '0';
     const badge = row.querySelector('.order-num-badge');
-    if (badge) badge.textContent = `${pos + 1}番目`;
+    if (badge) {
+      if (enabled) {
+        activePos++;
+        badge.className = 'badge b-info order-num-badge';
+        badge.textContent = `${activePos}番目`;
+      } else {
+        badge.className = 'badge b-muted order-num-badge';
+        badge.textContent = '除外';
+      }
+    }
     const upBtn = row.querySelector('.btn-move-up');
     const downBtn = row.querySelector('.btn-move-down');
     if (upBtn) upBtn.disabled = pos === 0;
     if (downBtn) downBtn.disabled = pos === rows.length - 1;
     const inp = document.getElementById(`cfg-min-${secIdx}`);
-    sumMin += Number(inp?.value) || 0;
-    if (cfg && cfg.sections[secIdx]) {
-      labels.push(cfg.sections[secIdx].name.split('(')[0]);
+    const shortName = cfg?.sections?.[secIdx]?.name.split('(')[0] || '';
+    if (enabled) {
+      sumMin += Number(inp?.value) || 0;
+      if (shortName) activeLabels.push(shortName);
+      if (cfg?.sections?.[secIdx]?.optional) selectedOptCount++;
+    } else if (shortName) {
+      offLabels.push(shortName);
     }
   });
 
@@ -2722,7 +2934,15 @@ function refreshTargetRowNumbers(markDirty = false) {
     const sumHtml = over
       ? `<span style="color:#f87171; font-weight:700;">${sumMin}分（制限超過）</span>`
       : `<span style="color:#4ade80; font-weight:700;">${sumMin}分</span>`;
-    prev.innerHTML = `解く順: <b>${labels.map(escHtml).join(' → ')}</b> / 目標合計: ${sumHtml} / 制限 ${cfg.timeLimitMin}分`;
+    const offTxt = offLabels.length > 0
+      ? ` <span style="color:var(--muted);">(除外: ${offLabels.map(escHtml).join('・')})</span>`
+      : '';
+    let selBadge = '';
+    if (cfg.selectCount) {
+      const ok = selectedOptCount === cfg.selectCount;
+      selBadge = ` <span class="badge ${ok ? 'b-good' : 'b-warn'}">選択 ${selectedOptCount}/${cfg.selectCount}問${ok ? '' : '（要確認）'}</span>`;
+    }
+    prev.innerHTML = `解く順: <b>${activeLabels.map(escHtml).join(' → ')}</b>${offTxt} / 目標合計: ${sumHtml} / 制限 ${cfg.timeLimitMin}分${selBadge}`;
   }
 
   if (markDirty) {
@@ -2732,7 +2952,12 @@ function refreshTargetRowNumbers(markDirty = false) {
   }
 }
 
-function onTargetMinInput() {
+function onTargetMinInput(secIdx) {
+  const sub = document.getElementById('cfg-subject').value;
+  const inp = document.getElementById(`cfg-min-${secIdx}`);
+  if (inp && (Number(inp.value) || 0) >= 1 && isSectionOptional(sub, secIdx)) {
+    rememberActiveMin(sub, secIdx, inp.value);
+  }
   refreshTargetRowNumbers(true);
 }
 
@@ -2836,21 +3061,52 @@ function bindTargetDragEvents() {
 async function saveTargetConfig() {
   const sub = document.getElementById('cfg-subject').value;
   const cfg = getSubjectConfig(sub);
-  const mins = cfg.sections.map((_, idx) => Number(document.getElementById(`cfg-min-${idx}`).value) || 5);
+  const mins = cfg.sections.map((s, idx) => {
+    const inp = document.getElementById(`cfg-min-${idx}`);
+    const row = document.querySelector(`#target-editor-area .target-row[data-sec-idx="${idx}"]`);
+    if (s.optional) {
+      const isOn = row?.dataset.enabled !== '0';
+      const v = isOn ? Math.round(Number(inp?.value) || 0) : 0;
+      if (v <= 0) {
+        if (row) {
+          row.dataset.enabled = '0';
+          row.classList.add('is-off');
+          const btn = row.querySelector('.toggle-sec-btn');
+          if (btn) { btn.className = 'toggle-sec-btn off'; btn.textContent = '× 除外'; }
+        }
+        if (inp) { inp.value = 0; inp.disabled = true; }
+        return 0;
+      }
+      const clamped = Math.min(90, v);
+      rememberActiveMin(sub, idx, clamped);
+      if (inp) inp.value = clamped;
+      return clamped;
+    }
+    const clamped = Math.max(1, Math.min(90, Math.round(Number(inp?.value) || 5)));
+    if (inp) inp.value = clamped;
+    return clamped;
+  });
+
   const rows = [...document.querySelectorAll('#target-editor-area .target-row')];
   const order = rows.map(r => Number(r.dataset.secIdx));
   const validOrder = isValidOrder(sub, order) ? order : getDefaultOrder(sub);
 
   customTargets[sub] = mins;
   customOrders[sub] = validOrder;
+  delete legacyTargetSubjects[sub];
   localStorage.setItem('kyote_custom_targets', JSON.stringify(customTargets));
   localStorage.setItem('kyote_custom_orders', JSON.stringify(customOrders));
   targetEditorDirty = false;
+  refreshTargetRowNumbers(false);
 
   const activeSub = document.getElementById('sel-subject').value;
   if (sub === activeSub && !isRunning && secElapsed.every(s => s === 0)) {
     initSubjectTimer();
   } else if (sub === activeSub) {
+    const activeOrder = getActiveSubjectOrder(sub);
+    if (!activeOrder.includes(currentSecIdx) && !isRunning) {
+      currentSecIdx = activeOrder[0] ?? 0;
+    }
     renderTimerUI();
     updateTableElapsedOnly();
   }
