@@ -86,6 +86,7 @@
   button.purple { background: var(--purple); color: #fff; border: none; border-radius: 8px; padding: 9px 14px; font-weight: 700; cursor: pointer; }
   button.ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); border-radius: 8px; padding: 7px 11px; cursor: pointer; font-size: 0.84rem; }
   button.mini { background: rgba(56,189,248,0.16); color: var(--accent); border: 1px solid var(--accent); border-radius: 6px; padding: 4px 8px; cursor: pointer; font-size: 0.74rem; font-weight: 700; }
+  button.mini:disabled { opacity: 0.35; cursor: not-allowed; }
   button.mini-warn { background: rgba(245,158,11,0.18); color: #fbbf24; border: 1px solid var(--amber); border-radius: 6px; padding: 4px 8px; cursor: pointer; font-size: 0.74rem; font-weight: 700; }
   button.toggle-on { background: rgba(34,197,94,0.2); color: #4ade80; border: 1px solid var(--green); border-radius: 8px; padding: 7px 11px; font-weight: 700; cursor: pointer; font-size: 0.82rem; }
   button.toggle-off { background: #0f172a; color: var(--muted); border: 1px solid var(--border); border-radius: 8px; padding: 7px 11px; cursor: pointer; font-size: 0.82rem; }
@@ -97,9 +98,9 @@
   .timer-over { color: var(--red) !important; }
   .sec-pills { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 12px; }
   .sec-pill { padding: 7px 11px; border-radius: 8px; background: var(--panel); border: 1px solid var(--border); font-size: 0.82rem; cursor: pointer; min-width: 108px; }
-  .sec-pill.current { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(56,189,248,0.3); }
   .sec-pill.done { background: #0f291e; border-color: var(--green); }
   .sec-pill.over { background: #2c1215; border-color: var(--red); }
+  .sec-pill.current { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(56,189,248,0.35); }
 
   .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.83rem; }
@@ -137,6 +138,91 @@
   .must-row { background: rgba(239,68,68,0.12); }
   .memo-item { background: #0f172a; border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 10px; }
   .eq-sub { font-size: 0.68rem; color: #38bdf8; margin-top: 1px; font-weight: 600; }
+
+  /* 設定タブ：目標時間＆解く順番スライド並び替えUI */
+  .target-editor-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 640px;
+  }
+  .target-editor-list.is-dragging {
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .target-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #0f172a;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 10px;
+    transition: background 0.12s, border-color 0.12s, box-shadow 0.12s, transform 0.12s;
+  }
+  .target-row.dragging {
+    background: #172e4c;
+    border-color: var(--accent);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    transform: scale(1.01);
+    opacity: 0.96;
+  }
+  .drag-handle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    background: var(--panel);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 1.05rem;
+    cursor: grab;
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .drag-handle:active, .target-row.dragging .drag-handle {
+    cursor: grabbing;
+    background: rgba(56, 189, 248, 0.22);
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+  .order-num-badge {
+    flex: 0 0 54px;
+    text-align: center;
+  }
+  .target-row-name {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-weight: 700;
+    font-size: 0.88rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .target-row-min {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex: 0 0 auto;
+    font-size: 0.84rem;
+    color: var(--muted);
+  }
+  .target-row-btns {
+    display: flex;
+    gap: 4px;
+    flex: 0 0 auto;
+  }
+  @media (max-width: 520px) {
+    .target-row { gap: 6px; padding: 7px 8px; }
+    .order-num-badge { flex-basis: 46px; font-size: 0.68rem; padding: 2px 4px; }
+    .target-row-name { font-size: 0.82rem; }
+    .target-row-min input { width: 58px !important; padding: 6px 7px !important; }
+  }
 
   /* 難易度＆目標タブ用スタイル */
   .preset-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
@@ -404,7 +490,10 @@
     <div class="card" style="border-color: var(--accent);">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
         <h2 style="margin-bottom:0;">🎯 1. 2026年基準 目標配点コントロール（全年度へ自動逆変換）</h2>
-        <span id="diff-stats-badge" class="badge b-warn">統計JSON確認中...</span>
+        <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+          <span id="goal-sync-badge" class="badge b-muted">GAS未接続(端末保存)</span>
+          <span id="diff-stats-badge" class="badge b-warn">統計JSON確認中...</span>
+        </div>
       </div>
 
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
@@ -414,7 +503,10 @@
           <button class="preset-btn active" id="preset-main" onclick="applyGoalPreset('main')">850 本命</button>
           <button class="preset-btn" id="preset-attack" onclick="applyGoalPreset('attack')">875 攻め</button>
         </div>
-        <button class="mini" onclick="sendGoalToMedSim('2026')">🏥 2026目標で医学部試算</button>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="mini" onclick="saveGoalToGAS(true)">☁️ 目標を今すぐ同期</button>
+          <button class="mini" onclick="sendGoalToMedSim('2026')">🏥 2026目標で医学部試算</button>
+        </div>
       </div>
 
       <div class="grid-4" style="margin-bottom:8px;">
@@ -438,7 +530,7 @@
 
       <div class="goal-grid" id="goal-inputs-grid"></div>
       <div class="status-bar" id="goal-save-status">
-        ※2026基準の点数を変えると自動保存され、下の2020〜2025年すべてを「同じ全国上位%になる点数」へ即座に逆変換します（青線＝固める組／黄線＝頑張る組）。
+        ※2026基準の点数を変えると端末へ自動保存＆入力停止後にGASへ自動同期され、下の2020〜2025年すべてを「同じ全国上位%になる点数」へ逆変換します（青線＝固める組／黄線＝頑張る組）。
       </div>
     </div>
 
@@ -674,13 +766,23 @@
       <div class="status-bar" id="gas-status"></div>
     </div>
     <div class="card">
-      <h2>大問別 目標時間カスタマイズ</h2>
-      <div style="max-width:300px; margin-bottom:12px;">
-        <label>設定する科目</label>
-        <select id="cfg-subject" onchange="renderTargetEditor()"></select>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <h2 style="margin-bottom:0;">大問別 目標時間・解く順番カスタマイズ（スライド並び替え）</h2>
+        <span id="target-sync-badge" class="badge b-muted">GAS未接続(端末保存)</span>
       </div>
-      <div id="target-editor-area"></div>
-      <button class="primary" style="margin-top:12px;" onclick="saveTargetConfig()">💾 この科目の目標時間を保存</button>
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:10px; max-width:640px; margin-bottom:8px;">
+        <div style="flex:1; min-width:200px; max-width:300px;">
+          <label>設定する科目</label>
+          <select id="cfg-subject" onchange="onCfgSubjectChange()"></select>
+        </div>
+        <button type="button" class="ghost" onclick="resetTargetOrderToDefault()">↺ 標準順に戻す</button>
+      </div>
+      <div class="status-bar" style="margin-top:0; margin-bottom:6px;">
+        ※左端の <b>☰</b> を上下にドラッグ（または <b>↑ / ↓</b>）して解く順番を変更できます。下の得点入力テーブルやJSON取込は <b>第1問〜最終問</b> のまま固定されます。
+      </div>
+      <div class="status-bar" id="target-order-preview" style="margin-top:0; margin-bottom:10px; color:#cbd5e1;"></div>
+      <div id="target-editor-area" class="target-editor-list"></div>
+      <button class="primary" style="margin-top:12px;" onclick="saveTargetConfig()">💾 この科目の目標時間・解く順番を保存</button>
       <div class="status-bar" id="target-status"></div>
     </div>
   </section>
@@ -697,15 +799,15 @@
           <h3><span class="badge b-info">設定①</span> GAS連携URLを登録</h3>
           <ul class="guide-list">
             <li><b>「⚙️ 設定」</b>タブを開き、Google Apps Script（GAS）のWebアプリURL（<code>.../exec</code>）を貼り付けて<b>「URL保存＆接続テスト」</b>を押します。</li>
-            <li>接続後は、演習ログ・目標時間・ミス問題メモがGoogleスプレッドシートへ自動保存され、PC／iPad／スマホ間で同期できます。</li>
+            <li>接続後は、演習ログ・目標時間・<b>解く順番</b>・<b>2026年目標配点</b>・ミス問題メモがGoogleスプレッドシートへ自動保存され、PC／iPad／スマホ間で同期できます。</li>
             <li>未接続でも端末内（localStorage）に保存されます。</li>
           </ul>
         </div>
         <div class="guide-step">
-          <h3><span class="badge b-good">設定②</span> 大問別の目標時間を調整</h3>
+          <h3><span class="badge b-good">設定②</span> 大問別の目標時間＆解く順番を調整</h3>
           <ul class="guide-list">
-            <li>同じく<b>「⚙️ 設定」</b>タブの「大問別 目標時間カスタマイズ」から、9科目（計1,000点）各大問の目標時間（分）を自分の立ち回りに合わせて変更できます。</li>
-            <li><b>「💾 この科目の目標時間を保存」</b>を押すとタイマー・差分判定・点/分分析すべてに即反映されます。</li>
+            <li>同じく<b>「⚙️ 設定」</b>タブから、9科目各大問の目標時間（分）を変更でき、左端の <b>☰</b> を上下にドラッグ（または <b>↑ / ↓</b>）すると<b>解く順番</b>も自在に並び替えられます（<b>↺ 標準順に戻す</b>で一括リセット）。</li>
+            <li><b>「💾 この科目の目標時間・解く順番を保存」</b>を押すとタイマーの初期選択・ピルの並び順・ラップ送りに反映され、GASへも同期されます（下の得点入力テーブルとJSON取込は <b>第1問〜最終問</b> 固定）。</li>
           </ul>
         </div>
       </div>
@@ -718,8 +820,8 @@
           <h3><span class="badge b-info">STEP 1</span> 解く＆ラップ計測（⏱ タイマー＆取込）</h3>
           <ul class="guide-list">
             <li>年度（2020〜2026／模試）・区分・科目を選び、必要に応じて右上の<b>音アラート / バイブ</b>をON/OFFします。</li>
-            <li><b>「▶ スタート」</b>で計測開始。大問が終わるたびに<b>「⏭ 次の大問へ（ラップ）」</b>を押します（下の各大問ピルをタップすれば自由に行き来可能）。</li>
-            <li>目標時間を超えると赤表示＆アラートが作動。<b>時間内は鉛筆（黒）、時間外に解き直した分は青ペン</b>でマークシートを塗ります。</li>
+            <li><b>「▶ スタート」</b>で計測開始。大問が終わるたびに<b>「⏭ 次の大問へ（ラップ）」</b>を押すと設定した解く順番で進みます（その場限りで変えたい時は下のピルをタップで自由に移動可能）。</li>
+            <li>1秒以上計測済み（超過なし）の大問ピルは<b>緑色</b>、目標超過は<b>赤表示＆アラート</b>になります。<b>時間内は鉛筆（黒）、時間外に解き直した分は青ペン</b>でマークシートを塗ります。</li>
           </ul>
         </div>
         <div class="guide-step">
@@ -788,7 +890,7 @@
         <div class="guide-step" style="border-color: var(--accent);">
           <h3>📈 難易度＆目標</h3>
           <ul class="guide-list">
-            <li><b>2026基準の理想配点設定</b>：<code>820 安定 / 850 本命 / 875 攻め</code> のプリセット切替または手入力で、固める6科目・頑張る3科目のバランスを自在に調整（自動保存）。</li>
+            <li><b>2026基準の理想配点設定</b>：<code>820 安定 / 850 本命 / 875 攻め</code> のプリセット切替または手入力で、固める6科目・頑張る3科目のバランスを自在に調整（自動保存＋GAS自動同期、<b>☁️ 目標を今すぐ同期</b>で手動送信も可）。</li>
             <li><b>全年度への自動逆変換</b>：2026基準の全国上位%から、2020〜2025年で同水準となる目標点を自動算出。科目セルは7年平均率との差でヒートマップ色分けされます。</li>
             <li><b>実績比較＆主要志望校B判目安</b>：記録済み科目は目標比（±○点）を表示。各年度の主要志望校B判定ラインとの差も併記され、<b>「🏥 試算」</b>ボタンで医学部タブへ即転送できます。</li>
           </ul>
@@ -835,8 +937,8 @@
               <td class="left">貼り付けた文字列の前後に <code>```json</code> や余計な改行・説明文が混ざっていないか確認。必ず <code>{</code> で始まり <code>}</code> で終わる1行だけを貼ります。</td>
             </tr>
             <tr>
-              <td class="left sticky-col" style="font-weight:700;">別の端末に記録やメモが反映されない</td>
-              <td class="left">「⚙️ 設定」に同じGAS URLが入っているか確認し、「📊 9科目＆26換算」の<b>🔄 最新データ同期</b>や「📝 ミス問題メモ」の<b>🔄 クラウド同期</b>を押します。端末内のみ残ったメモは<b>📤 ローカルメモを一括同期</b>で送信できます。</td>
+              <td class="left sticky-col" style="font-weight:700;">別の端末に記録や設定が反映されない</td>
+              <td class="left">「⚙️ 設定」に同じGAS URLが入っているか確認し、「📊 9科目＆26換算」の<b>🔄 最新データ同期</b>を押します。<code>GAS再デプロイ要</code> が出ている場合はApps Scriptの「デプロイを管理」から<b>新バージョン</b>で再デプロイしてください。</td>
             </tr>
             <tr>
               <td class="left sticky-col" style="font-weight:700;">統計や全国医学部データが「未配置」</td>
@@ -919,6 +1021,7 @@ const DEFAULT_MED_SCHOOLS = [
 
 const SUBJECT_LIST = Object.keys(SUBJECT_MASTER);
 let customTargets = JSON.parse(localStorage.getItem('kyote_custom_targets') || '{}');
+let customOrders = JSON.parse(localStorage.getItem('kyote_custom_orders') || '{}');
 let allLogs = JSON.parse(localStorage.getItem('kyote_logs_cache') || '[]');
 let gasUrl = localStorage.getItem('kyote_gas_url') || '';
 let customMedSchools = JSON.parse(localStorage.getItem('kyote_custom_med') || '[]');
@@ -942,6 +1045,8 @@ let medSimScores = { "国語": 160, "数学1A": 88, "数学2BC": 88, "物理": 8
 
 let timerInterval = null, isRunning = false, currentSecIdx = 0, alertedSections = {};
 let secElapsed = [], secScoresIn = [], secScoresOut = [];
+let isDraggingTarget = false, targetEditorDirty = false;
+let goalSyncTimer = null, goalSyncPending = false;
 
 function escHtml(str) {
   return String(str || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -1239,6 +1344,32 @@ function getYearPrioritySchools(year) {
   return [];
 }
 
+function getDefaultOrder(sub) {
+  const n = SUBJECT_MASTER[sub]?.sections.length || 0;
+  return Array.from({ length: n }, (_, i) => i);
+}
+
+function isValidOrder(sub, arr) {
+  const n = SUBJECT_MASTER[sub]?.sections.length || 0;
+  if (!Array.isArray(arr) || arr.length !== n) return false;
+  const seen = new Set();
+  for (const v of arr) {
+    const num = Number(v);
+    if (!Number.isInteger(num) || num < 0 || num >= n || seen.has(num)) return false;
+    seen.add(num);
+  }
+  return true;
+}
+
+function getSubjectOrder(sub) {
+  const saved = customOrders[sub];
+  return isValidOrder(sub, saved) ? saved.map(Number) : getDefaultOrder(sub);
+}
+
+function isDefaultOrder(arr) {
+  return Array.isArray(arr) && arr.every((v, i) => Number(v) === i);
+}
+
 function getSubjectConfig(sub) {
   const base = JSON.parse(JSON.stringify(SUBJECT_MASTER[sub]));
   if (customTargets[sub] && customTargets[sub].length === base.sections.length) {
@@ -1265,6 +1396,7 @@ function switchTab(tab) {
   document.querySelectorAll('.nav-btn').forEach((b, i) => {
     b.classList.toggle('active', names[i] === tab);
   });
+  if (tab === 'timer') { renderTimerUI(); updateTableElapsedOnly(); }
   if (tab === 'dashboard') renderDashboard();
   if (tab === 'difficulty') { updateGoalSummaryUI(); renderDifficultyTab(); }
   if (tab === 'gap') { renderGapAnalysis(); renderHighRateDrops(); }
@@ -1280,7 +1412,7 @@ function switchTab(tab) {
   }
   if (tab === 'notes') renderMistakeNotes();
   if (tab === 'pacing') renderPacing();
-  if (tab === 'settings') renderTargetEditor();
+  if (tab === 'settings') renderTargetEditor(false);
 }
 
 function copyGuidePrompt() {
@@ -1307,26 +1439,29 @@ function initSelects() {
   document.getElementById('gas-url-input').value = gasUrl;
   renderAlertButtons();
   renderMedScoreInputs();
+  bindTargetDragEvents();
 }
 
 function initSubjectTimer() {
   stopTimer();
-  const cfg = getSubjectConfig(document.getElementById('sel-subject').value);
-  currentSecIdx = 0;
+  const sub = document.getElementById('sel-subject').value;
+  const cfg = getSubjectConfig(sub);
+  const order = getSubjectOrder(sub);
+  currentSecIdx = order[0] ?? 0;
   alertedSections = {};
   secElapsed = cfg.sections.map(() => 0);
   secScoresIn = cfg.sections.map(() => 0);
   secScoresOut = cfg.sections.map(() => 0);
-  document.getElementById('hero-meta').textContent = `制限時間: ${cfg.timeLimitMin}分 / 満点: ${cfg.maxScore}点`;
   renderTimerUI();
   renderRecordTable();
 }
 
 function toggleTimer() {
-  if (isRunning) { stopTimer(); }
+  if (isRunning) { stopTimer(); renderTimerUI(); }
   else {
     isRunning = true;
     document.getElementById('btn-start').textContent = '⏸ 一時停止';
+    renderTimerUI();
     timerInterval = setInterval(() => {
       secElapsed[currentSecIdx] += 1;
       const cfg = getSubjectConfig(document.getElementById('sel-subject').value);
@@ -1339,16 +1474,33 @@ function toggleTimer() {
 }
 
 function stopTimer() { isRunning = false; clearInterval(timerInterval); document.getElementById('btn-start').textContent = '▶ スタート'; }
+
 function nextSection() {
-  const cfg = getSubjectConfig(document.getElementById('sel-subject').value);
-  if (currentSecIdx < cfg.sections.length - 1) { currentSecIdx++; renderTimerUI(); }
-  else { stopTimer(); alert('最終大問まで完了！得点を入力して保存してな。'); }
+  const sub = document.getElementById('sel-subject').value;
+  const order = getSubjectOrder(sub);
+  const pos = order.indexOf(currentSecIdx);
+  if (pos >= 0 && pos < order.length - 1) {
+    currentSecIdx = order[pos + 1];
+    renderTimerUI();
+  } else {
+    stopTimer();
+    renderTimerUI();
+    alert('最終大問まで完了！得点を入力して保存してな。');
+  }
 }
+
 function jumpSection(idx) { currentSecIdx = idx; renderTimerUI(); }
 function resetTimer() { if (confirm('タイマーをリセットする？')) initSubjectTimer(); }
 
 function renderTimerUI() {
-  const cfg = getSubjectConfig(document.getElementById('sel-subject').value);
+  const sub = document.getElementById('sel-subject').value;
+  const cfg = getSubjectConfig(sub);
+  const order = getSubjectOrder(sub);
+  if (!order.includes(currentSecIdx)) currentSecIdx = order[0] ?? 0;
+
+  const orderHint = isDefaultOrder(order) ? '' : ` / 解く順: ${order.map(i => i + 1).join('→')}`;
+  document.getElementById('hero-meta').textContent = `制限時間: ${cfg.timeLimitMin}分 / 満点: ${cfg.maxScore}点${orderHint}`;
+
   const totalSec = secElapsed.reduce((a, b) => a + b, 0);
   const limitSec = cfg.timeLimitMin * 60;
   const totalClock = document.getElementById('total-clock');
@@ -1357,53 +1509,80 @@ function renderTimerUI() {
 
   const curSec = cfg.sections[currentSecIdx];
   const curTargetSec = curSec.targetMin * 60;
-  const curElap = secElapsed[currentSecIdx];
+  const curElap = secElapsed[currentSecIdx] || 0;
   const rem = curTargetSec - curElap;
+  const curPos = order.indexOf(currentSecIdx);
 
   const secClock = document.getElementById('sec-clock');
-  secClock.textContent = `現在: ${curSec.name}  ${fmtTime(curElap)} / 目標 ${fmtTime(curTargetSec)}`;
+  secClock.textContent = `現在(${curPos + 1}/${order.length}): ${curSec.name}  ${fmtTime(curElap)} / 目標 ${fmtTime(curTargetSec)}`;
   secClock.classList.toggle('timer-over', curElap > curTargetSec);
 
   const remEl = document.getElementById('sec-rem');
   remEl.textContent = rem >= 0 ? `目標残り: ${fmtTime(rem)}` : `目標超過: +${fmtTime(Math.abs(rem))}`;
   remEl.classList.toggle('timer-over', rem < 0);
 
-  document.getElementById('sec-pills').innerHTML = cfg.sections.map((s, idx) => {
-    const over = secElapsed[idx] > s.targetMin * 60;
-    const cls = ['sec-pill', idx === currentSecIdx ? 'current' : '', idx < currentSecIdx ? 'done' : '', over ? 'over' : ''].join(' ');
-    return `<div class="${cls}" onclick="jumpSection(${idx})"><b>${s.name.split('(')[0]}</b><br>${fmtTime(secElapsed[idx])}/${s.targetMin}m</div>`;
+  document.getElementById('sec-pills').innerHTML = order.map((idx, pos) => {
+    const s = cfg.sections[idx];
+    const elap = secElapsed[idx] || 0;
+    const isCur = idx === currentSecIdx;
+    const over = elap > s.targetMin * 60;
+    const done = elap >= 1 && !over && (!isCur || !isRunning);
+    const cls = ['sec-pill', done ? 'done' : '', over ? 'over' : '', isCur ? 'current' : ''].filter(Boolean).join(' ');
+    const stepPrefix = isDefaultOrder(order) ? '' : `<span style="font-size:0.68rem; color:var(--muted); margin-right:3px;">${pos + 1}.</span>`;
+    return `<div class="${cls}" onclick="jumpSection(${idx})">${stepPrefix}<b>${escHtml(s.name.split('(')[0])}</b><br>${fmtTime(elap)}/${s.targetMin}m</div>`;
   }).join('');
 }
 
 function renderRecordTable() {
-  const cfg = getSubjectConfig(document.getElementById('sel-subject').value);
+  const sub = document.getElementById('sel-subject').value;
+  const cfg = getSubjectConfig(sub);
+  const order = getSubjectOrder(sub);
+  const showOrderBadge = !isDefaultOrder(order);
   document.getElementById('record-tbody').innerHTML = cfg.sections.map((s, idx) => {
-    const diff = secElapsed[idx] - s.targetMin * 60;
+    const diff = (secElapsed[idx] || 0) - s.targetMin * 60;
     const badge = diff <= 0 ? `<span class="badge b-good">${fmtTime(diff)}</span>` : `<span class="badge b-bad">+${fmtTime(diff)}</span>`;
+    const pos = order.indexOf(idx);
+    const ordTag = showOrderBadge ? ` <span class="badge b-muted" style="font-size:0.64rem;padding:1px 5px;">${pos + 1}番目</span>` : '';
     return `<tr>
-      <td class="left sticky-col">${s.name}</td><td>${s.targetMin}分</td>
-      <td><input type="number" id="in-sec-${idx}" value="${secElapsed[idx]}" min="0" style="width:76px;" onchange="manualSecChange(${idx}, this.value)"></td>
+      <td class="left sticky-col">${escHtml(s.name)}<span id="sec-order-badge-${idx}">${ordTag}</span></td>
+      <td id="target-cell-${idx}">${s.targetMin}分</td>
+      <td><input type="number" id="in-sec-${idx}" value="${secElapsed[idx] || 0}" min="0" style="width:76px;" onchange="manualSecChange(${idx}, this.value)"></td>
       <td id="diff-cell-${idx}">${badge}</td><td>${s.max}</td>
-      <td><input type="number" id="in-score-${idx}" value="${secScoresIn[idx]}" min="0" max="${s.max}" style="width:68px;" oninput="recalcRowEfficiency(${idx})"></td>
-      <td><input type="number" id="out-score-${idx}" value="${secScoresOut[idx]}" min="0" max="${s.max}" style="width:68px;"></td>
+      <td><input type="number" id="in-score-${idx}" value="${secScoresIn[idx] || 0}" min="0" max="${s.max}" style="width:68px;" oninput="onScoreInInput(${idx}, this.value)"></td>
+      <td><input type="number" id="out-score-${idx}" value="${secScoresOut[idx] || 0}" min="0" max="${s.max}" style="width:68px;" oninput="secScoresOut[${idx}] = Number(this.value) || 0"></td>
       <td id="eff-cell-${idx}" style="font-weight:700; color:var(--accent);">${calcPtsPerMin(secScoresIn[idx], secElapsed[idx])}</td>
     </tr>`;
   }).join('');
 }
 
+function onScoreInInput(idx, val) {
+  secScoresIn[idx] = Number(val) || 0;
+  recalcRowEfficiency(idx);
+}
+
 function recalcRowEfficiency(idx) {
-  const sc = Number(document.getElementById(`in-score-${idx}`).value) || 0;
-  const sec = Number(document.getElementById(`in-sec-${idx}`).value) || 0;
+  const sc = Number(document.getElementById(`in-score-${idx}`)?.value) || 0;
+  const sec = Number(document.getElementById(`in-sec-${idx}`)?.value) || 0;
   const cell = document.getElementById(`eff-cell-${idx}`);
   if (cell) cell.textContent = calcPtsPerMin(sc, sec);
 }
 
 function updateTableElapsedOnly() {
-  const cfg = getSubjectConfig(document.getElementById('sel-subject').value);
+  const sub = document.getElementById('sel-subject').value;
+  const cfg = getSubjectConfig(sub);
+  const order = getSubjectOrder(sub);
+  const showOrderBadge = !isDefaultOrder(order);
   cfg.sections.forEach((s, idx) => {
     const inp = document.getElementById(`in-sec-${idx}`);
-    if (inp) inp.value = secElapsed[idx];
-    const diff = secElapsed[idx] - s.targetMin * 60;
+    if (inp) inp.value = secElapsed[idx] || 0;
+    const tCell = document.getElementById(`target-cell-${idx}`);
+    if (tCell) tCell.textContent = `${s.targetMin}分`;
+    const oCell = document.getElementById(`sec-order-badge-${idx}`);
+    if (oCell) {
+      const pos = order.indexOf(idx);
+      oCell.innerHTML = showOrderBadge ? ` <span class="badge b-muted" style="font-size:0.64rem;padding:1px 5px;">${pos + 1}番目</span>` : '';
+    }
+    const diff = (secElapsed[idx] || 0) - s.targetMin * 60;
     const cell = document.getElementById(`diff-cell-${idx}`);
     if (cell) cell.innerHTML = diff <= 0 ? `<span class="badge b-good">${fmtTime(diff)}</span>` : `<span class="badge b-bad">+${fmtTime(diff)}</span>`;
     recalcRowEfficiency(idx);
@@ -1434,10 +1613,12 @@ function importGeminiJson() {
       } else {
         stopTimer();
         keptElapsed = secElapsed.some(s => s > 0);
+        renderTimerUI();
       }
     } else {
       stopTimer();
       keptElapsed = secElapsed.some(s => s > 0);
+      renderTimerUI();
     }
 
     const cfg = getSubjectConfig(document.getElementById('sel-subject').value);
@@ -1522,17 +1703,65 @@ async function submitLog() {
   }
 }
 
-function updateNoteSyncBadge(state, text) {
-  const b = document.getElementById('note-sync-badge');
+function setSyncBadge(id, state, text) {
+  const b = document.getElementById(id);
   if (!b) return;
   b.className = 'badge ' + (state === 'ok' ? 'b-good' : (state === 'warn' ? 'b-warn' : 'b-muted'));
   b.textContent = text;
+}
+function updateNoteSyncBadge(state, text) { setSyncBadge('note-sync-badge', state, text); }
+function updateTargetSyncBadge(state, text) { setSyncBadge('target-sync-badge', state, text); }
+function updateGoalSyncBadge(state, text) { setSyncBadge('goal-sync-badge', state, text); }
+
+function scheduleGoalSync() {
+  if (!gasUrl) {
+    updateGoalSyncBadge('off', 'GAS未接続(端末保存)');
+    return;
+  }
+  goalSyncPending = true;
+  updateGoalSyncBadge('warn', '⏳ 同期待ち...');
+  clearTimeout(goalSyncTimer);
+  goalSyncTimer = setTimeout(() => {
+    goalSyncTimer = null;
+    saveGoalToGAS(false);
+  }, 900);
+}
+
+async function saveGoalToGAS(isManual) {
+  clearTimeout(goalSyncTimer);
+  goalSyncTimer = null;
+  const st = document.getElementById('goal-save-status');
+  if (!gasUrl) {
+    goalSyncPending = false;
+    updateGoalSyncBadge('off', 'GAS未接続(端末保存)');
+    if (isManual && st) st.textContent = '⚠️ GAS URL未設定のため端末内にのみ保存しています。';
+    return;
+  }
+  goalSyncPending = true;
+  updateGoalSyncBadge('warn', '⏳ 同期中...');
+  try {
+    await fetch(gasUrl, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'saveGoal', goal2026 })
+    });
+    goalSyncPending = false;
+    updateGoalSyncBadge('ok', '☁️ 目標GAS同期済');
+    if (isManual && st) st.textContent = '✅ 2026年目標配点をGASへ同期送信しました！';
+  } catch (e) {
+    goalSyncPending = false;
+    updateGoalSyncBadge('warn', '⚠️ 目標同期エラー');
+    if (st) st.textContent = `❌ 目標配点のGAS同期エラー（端末内には保存済）: ${e.message}`;
+  }
 }
 
 async function loadFromGAS() {
   if (!gasUrl) {
     updateNoteSyncBadge('off', 'GAS未接続(端末保存)');
-    return;
+    updateTargetSyncBadge('off', 'GAS未接続(端末保存)');
+    updateGoalSyncBadge('off', 'GAS未接続(端末保存)');
+    return false;
   }
   try {
     const res = await fetch(gasUrl);
@@ -1540,10 +1769,49 @@ async function loadFromGAS() {
     if (json.status === 'ok') {
       allLogs = json.logs || [];
       localStorage.setItem('kyote_logs_cache', JSON.stringify(allLogs));
-      if (json.targets) {
+
+      if (json.targets && typeof json.targets === 'object') {
         customTargets = { ...customTargets, ...json.targets };
         localStorage.setItem('kyote_custom_targets', JSON.stringify(customTargets));
       }
+
+      const hasOrdersKey = Object.prototype.hasOwnProperty.call(json, 'orders');
+      const hasGoalKey = Object.prototype.hasOwnProperty.call(json, 'goal2026');
+
+      if (hasOrdersKey && json.orders && typeof json.orders === 'object') {
+        Object.entries(json.orders).forEach(([sub, arr]) => {
+          if (SUBJECT_MASTER[sub] && isValidOrder(sub, arr)) {
+            customOrders[sub] = arr.map(Number);
+          }
+        });
+        localStorage.setItem('kyote_custom_orders', JSON.stringify(customOrders));
+        updateTargetSyncBadge('ok', '☁️ GAS同期済');
+      } else {
+        updateTargetSyncBadge('warn', '⚠️ GAS新バージョン再デプロイ要');
+      }
+
+      if (!hasGoalKey) {
+        updateGoalSyncBadge('warn', '⚠️ GAS再デプロイ要');
+      } else if (json.goal2026 && typeof json.goal2026 === 'object' && !Array.isArray(json.goal2026)) {
+        if (!goalSyncPending) {
+          const merged = { ...GOAL_PRESETS.main.scores };
+          SUBJECT_LIST.forEach(s => {
+            const v = json.goal2026[s];
+            if (v != null && !Number.isNaN(Number(v))) merged[s] = Number(v);
+          });
+          goal2026 = merged;
+          localStorage.setItem('kyote_goal_2026', JSON.stringify(goal2026));
+          SUBJECT_LIST.forEach(s => {
+            const inp = document.getElementById(`goal-in-${s}`);
+            if (inp) inp.value = goal2026[s];
+          });
+          updateGoalSummaryUI();
+          updateGoalSyncBadge('ok', '☁️ 目標GAS同期済');
+        }
+      } else if (!goalSyncPending) {
+        updateGoalSyncBadge('off', '☁️ クラウド未保存');
+      }
+
       if (Array.isArray(json.notes)) {
         const cloudIds = new Set(json.notes.map(n => n.id));
         const localUnsynced = mistakeNotes.filter(n => !cloudIds.has(n.id) && n._localOnly);
@@ -1553,16 +1821,32 @@ async function loadFromGAS() {
       } else {
         updateNoteSyncBadge('warn', '⚠️ GASを新バージョンで再デプロイ要');
       }
+
+      if (!isRunning && secElapsed.every(s => s === 0)) {
+        initSubjectTimer();
+      } else {
+        renderTimerUI();
+        updateTableElapsedOnly();
+      }
+      if (!isDraggingTarget && !targetEditorDirty) {
+        renderTargetEditor(false);
+      }
+
       renderDashboard();
       renderDifficultyTab();
       renderGapAnalysis();
       renderHighRateDrops();
       renderMistakeNotes();
       renderPacing();
+      return true;
     }
+    return false;
   } catch (e) {
     console.error(e);
     updateNoteSyncBadge('warn', '⚠️ GAS同期エラー');
+    updateTargetSyncBadge('warn', '⚠️ GAS同期エラー');
+    updateGoalSyncBadge('warn', '⚠️ 目標同期エラー');
+    return false;
   }
 }
 
@@ -1696,6 +1980,7 @@ function applyGoalPreset(key) {
   renderDifficultyTab();
   const st = document.getElementById('goal-save-status');
   if (st) st.textContent = `✅ プリセット「${preset.label}」を適用・保存しました。全年度の目標点を再計算済みです。`;
+  if (gasUrl) saveGoalToGAS(false);
 }
 
 function onGoalInput(sub, val) {
@@ -1705,6 +1990,7 @@ function onGoalInput(sub, val) {
   localStorage.setItem('kyote_goal_2026', JSON.stringify(goal2026));
   updateGoalSummaryUI();
   renderDifficultyTab();
+  scheduleGoalSync();
 }
 
 function updateGoalSummaryUI() {
@@ -1866,7 +2152,7 @@ function renderDifficultyTab() {
     const yLabel = y === '2020' ? '2020年(セ)' : `${y}年`;
     const yDiffTxt = yDiff !== null ? `${yDiff >= 0 ? '+' : ''}${yDiff.toFixed(1)}pt` : '';
 
-    let meanSum = 0, targetSum = 0, fullMax = 0, subCount = 0;
+    let meanSum = 0, targetSum = 0, fullMax = 0;
     let actSum = 0, actTargetSum = 0, actCount = 0;
     const targetForMed = {};
 
@@ -1886,7 +2172,6 @@ function renderDifficultyTab() {
       meanSum += conv.mean;
       targetSum += conv.score;
       fullMax += conv.maxScore;
-      subCount++;
       targetForMed[sub] = isNonStd ? (conv.score / conv.maxScore) * stdMax : conv.score;
 
       const targetMain = isNonStd
@@ -2358,39 +2643,255 @@ function renderPacing() {
 function saveGasUrl() {
   gasUrl = document.getElementById('gas-url-input').value.trim();
   localStorage.setItem('kyote_gas_url', gasUrl);
-  loadFromGAS().then(() => { document.getElementById('gas-status').textContent = '✅ 接続完了！'; });
+  const st = document.getElementById('gas-status');
+  if (!gasUrl) {
+    updateNoteSyncBadge('off', 'GAS未接続(端末保存)');
+    updateTargetSyncBadge('off', 'GAS未接続(端末保存)');
+    updateGoalSyncBadge('off', 'GAS未接続(端末保存)');
+    st.textContent = 'URLをクリアしました（端末保存モード）。';
+    return;
+  }
+  st.textContent = '⏳ 接続テスト中...';
+  loadFromGAS().then(ok => {
+    st.textContent = ok
+      ? '✅ 接続完了！'
+      : '❌ 接続エラー。URLやGASのデプロイ設定（アクセスできるユーザー：全員）を確認してください。';
+  });
 }
 
-function renderTargetEditor() {
+function onCfgSubjectChange() {
+  renderTargetEditor(true);
+}
+
+function renderTargetEditor(clearStatus = false) {
   const sub = document.getElementById('cfg-subject').value;
+  if (!sub || !SUBJECT_MASTER[sub]) return;
   const cfg = getSubjectConfig(sub);
-  document.getElementById('target-editor-area').innerHTML = cfg.sections.map((s, idx) => `
-    <div style="display:flex; align-items:center; gap:12px; margin-bottom:8px;">
-      <div style="width:200px;">${s.name}</div>
-      <input type="number" id="cfg-min-${idx}" value="${s.targetMin}" min="1" max="90" style="width:85px;"> 分
-    </div>`).join('');
+  const order = getSubjectOrder(sub);
+  targetEditorDirty = false;
+
+  document.getElementById('target-editor-area').innerHTML = order.map((secIdx, pos) => {
+    const s = cfg.sections[secIdx];
+    return `<div class="target-row" data-sec-idx="${secIdx}">
+      <button type="button" class="drag-handle" aria-label="ドラッグして並び替え" title="上下にドラッグして並び替え">☰</button>
+      <span class="badge b-info order-num-badge">${pos + 1}番目</span>
+      <div class="target-row-name">${escHtml(s.name)} <span style="font-size:0.74rem; color:var(--muted); font-weight:400;">(${s.max}点)</span></div>
+      <div class="target-row-min">
+        <input type="number" id="cfg-min-${secIdx}" value="${s.targetMin}" min="1" max="90" style="width:74px;" oninput="onTargetMinInput()">
+        <span>分</span>
+      </div>
+      <div class="target-row-btns">
+        <button type="button" class="mini btn-move-up" onclick="moveTargetRow(${secIdx}, -1)" ${pos === 0 ? 'disabled' : ''}>↑</button>
+        <button type="button" class="mini btn-move-down" onclick="moveTargetRow(${secIdx}, 1)" ${pos === order.length - 1 ? 'disabled' : ''}>↓</button>
+      </div>
+    </div>`;
+  }).join('');
+
+  refreshTargetRowNumbers(false);
+  if (clearStatus) {
+    const st = document.getElementById('target-status');
+    if (st) st.textContent = '';
+  }
+}
+
+function refreshTargetRowNumbers(markDirty = false) {
+  const sub = document.getElementById('cfg-subject').value;
+  const cfg = SUBJECT_MASTER[sub];
+  const rows = [...document.querySelectorAll('#target-editor-area .target-row')];
+  let sumMin = 0;
+  const labels = [];
+
+  rows.forEach((row, pos) => {
+    const secIdx = Number(row.dataset.secIdx);
+    const badge = row.querySelector('.order-num-badge');
+    if (badge) badge.textContent = `${pos + 1}番目`;
+    const upBtn = row.querySelector('.btn-move-up');
+    const downBtn = row.querySelector('.btn-move-down');
+    if (upBtn) upBtn.disabled = pos === 0;
+    if (downBtn) downBtn.disabled = pos === rows.length - 1;
+    const inp = document.getElementById(`cfg-min-${secIdx}`);
+    sumMin += Number(inp?.value) || 0;
+    if (cfg && cfg.sections[secIdx]) {
+      labels.push(cfg.sections[secIdx].name.split('(')[0]);
+    }
+  });
+
+  const prev = document.getElementById('target-order-preview');
+  if (prev && cfg) {
+    const over = sumMin > cfg.timeLimitMin;
+    const sumHtml = over
+      ? `<span style="color:#f87171; font-weight:700;">${sumMin}分（制限超過）</span>`
+      : `<span style="color:#4ade80; font-weight:700;">${sumMin}分</span>`;
+    prev.innerHTML = `解く順: <b>${labels.map(escHtml).join(' → ')}</b> / 目標合計: ${sumHtml} / 制限 ${cfg.timeLimitMin}分`;
+  }
+
+  if (markDirty) {
+    targetEditorDirty = true;
+    const st = document.getElementById('target-status');
+    if (st) st.textContent = '※未保存の変更があります。「💾 この科目の目標時間・解く順番を保存」を押してください。';
+  }
+}
+
+function onTargetMinInput() {
+  refreshTargetRowNumbers(true);
+}
+
+function moveTargetRow(secIdx, delta) {
+  const container = document.getElementById('target-editor-area');
+  const row = container.querySelector(`.target-row[data-sec-idx="${secIdx}"]`);
+  if (!row) return;
+  if (delta < 0 && row.previousElementSibling) {
+    container.insertBefore(row, row.previousElementSibling);
+    refreshTargetRowNumbers(true);
+  } else if (delta > 0 && row.nextElementSibling) {
+    container.insertBefore(row.nextElementSibling, row);
+    refreshTargetRowNumbers(true);
+  }
+}
+
+function resetTargetOrderToDefault() {
+  const container = document.getElementById('target-editor-area');
+  const rows = [...container.querySelectorAll('.target-row')];
+  if (rows.length === 0) return;
+  const alreadyDefault = rows.every((r, i) => Number(r.dataset.secIdx) === i);
+  if (alreadyDefault) return;
+  rows.sort((a, b) => Number(a.dataset.secIdx) - Number(b.dataset.secIdx));
+  rows.forEach(r => container.appendChild(r));
+  refreshTargetRowNumbers(true);
+}
+
+function bindTargetDragEvents() {
+  const container = document.getElementById('target-editor-area');
+  if (!container || container.dataset.dragBound) return;
+  container.dataset.dragBound = '1';
+
+  let draggingRow = null;
+  let activePointerId = null;
+  let dragMoved = false;
+
+  const onMove = (e) => {
+    if (!draggingRow || e.pointerId !== activePointerId) return;
+    e.preventDefault();
+    const y = e.clientY;
+    const siblings = [...container.querySelectorAll('.target-row:not(.dragging)')];
+    let nextSibling = null;
+    for (const sib of siblings) {
+      const rect = sib.getBoundingClientRect();
+      if (y < rect.top + rect.height / 2) {
+        nextSibling = sib;
+        break;
+      }
+    }
+    if (nextSibling) {
+      if (draggingRow.nextElementSibling !== nextSibling) {
+        container.insertBefore(draggingRow, nextSibling);
+        dragMoved = true;
+        refreshTargetRowNumbers(true);
+      }
+    } else if (container.lastElementChild !== draggingRow) {
+      container.appendChild(draggingRow);
+      dragMoved = true;
+      refreshTargetRowNumbers(true);
+    }
+  };
+
+  const onTouchMove = (e) => {
+    if (isDraggingTarget) e.preventDefault();
+  };
+
+  const onEnd = (e) => {
+    if (!draggingRow || (e && e.pointerId !== undefined && e.pointerId !== activePointerId)) return;
+    draggingRow.classList.remove('dragging');
+    container.classList.remove('is-dragging');
+    draggingRow = null;
+    activePointerId = null;
+    isDraggingTarget = false;
+    window.removeEventListener('pointermove', onMove);
+    window.removeEventListener('pointerup', onEnd);
+    window.removeEventListener('pointercancel', onEnd);
+    window.removeEventListener('touchmove', onTouchMove);
+    refreshTargetRowNumbers(dragMoved);
+    dragMoved = false;
+  };
+
+  container.addEventListener('pointerdown', (e) => {
+    const handle = e.target.closest('.drag-handle');
+    if (!handle) return;
+    const row = handle.closest('.target-row');
+    if (!row) return;
+    e.preventDefault();
+    draggingRow = row;
+    activePointerId = e.pointerId;
+    dragMoved = false;
+    isDraggingTarget = true;
+    row.classList.add('dragging');
+    container.classList.add('is-dragging');
+    window.addEventListener('pointermove', onMove, { passive: false });
+    window.addEventListener('pointerup', onEnd);
+    window.addEventListener('pointercancel', onEnd);
+    window.addEventListener('touchmove', onTouchMove, { passive: false });
+  });
 }
 
 async function saveTargetConfig() {
   const sub = document.getElementById('cfg-subject').value;
   const cfg = getSubjectConfig(sub);
   const mins = cfg.sections.map((_, idx) => Number(document.getElementById(`cfg-min-${idx}`).value) || 5);
+  const rows = [...document.querySelectorAll('#target-editor-area .target-row')];
+  const order = rows.map(r => Number(r.dataset.secIdx));
+  const validOrder = isValidOrder(sub, order) ? order : getDefaultOrder(sub);
+
   customTargets[sub] = mins;
+  customOrders[sub] = validOrder;
   localStorage.setItem('kyote_custom_targets', JSON.stringify(customTargets));
-  initSubjectTimer();
-  if (gasUrl) {
-    await fetch(gasUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'saveTarget', subject: sub, targetMinutes: mins }) });
+  localStorage.setItem('kyote_custom_orders', JSON.stringify(customOrders));
+  targetEditorDirty = false;
+
+  const activeSub = document.getElementById('sel-subject').value;
+  if (sub === activeSub && !isRunning && secElapsed.every(s => s === 0)) {
+    initSubjectTimer();
+  } else if (sub === activeSub) {
+    renderTimerUI();
+    updateTableElapsedOnly();
   }
-  document.getElementById('target-status').textContent = `✅ ${sub} の目標時間を保存しました！`;
+
+  const st = document.getElementById('target-status');
+  if (!gasUrl) {
+    updateTargetSyncBadge('off', 'GAS未接続(端末保存)');
+    st.textContent = `✅ ${sub} の目標時間・解く順番を端末内に保存しました！（GAS未接続）`;
+    return;
+  }
+  updateTargetSyncBadge('warn', '⏳ 同期中...');
+  st.textContent = `⏳ ${sub} の目標時間・解く順番をGASへ同期中...`;
+  try {
+    await fetch(gasUrl, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'saveTarget', subject: sub, targetMinutes: mins, sectionOrder: validOrder })
+    });
+    updateTargetSyncBadge('ok', '☁️ GAS同期済');
+    st.textContent = `✅ ${sub} の目標時間・解く順番を保存＆GAS同期しました！`;
+  } catch (e) {
+    updateTargetSyncBadge('warn', '⚠️ GAS同期エラー');
+    st.textContent = `⚠️ 端末内には保存済ですがGAS送信エラー: ${e.message}`;
+  }
 }
 
 initSelects();
 initSubjectTimer();
 renderGoalInputs();
 renderDifficultyTab();
+renderTargetEditor(false);
 loadStatsMaster();
 loadMedHistory();
-if (gasUrl) loadFromGAS();
+if (gasUrl) {
+  loadFromGAS();
+} else {
+  updateNoteSyncBadge('off', 'GAS未接続(端末保存)');
+  updateTargetSyncBadge('off', 'GAS未接続(端末保存)');
+  updateGoalSyncBadge('off', 'GAS未接続(端末保存)');
+}
 </script>
 </body>
 </html>
