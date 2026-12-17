@@ -360,6 +360,37 @@
   }
   .status-text { font-size: 0.78rem; color: var(--muted); }
   .hidden { display: none; }
+/* ===== 図解スライドプレイヤー ===== */
+  .slide-deck {
+    background: linear-gradient(180deg, rgba(8,18,34,0.98), rgba(2,6,15,0.99));
+    border: 1px solid var(--accent); border-radius: 14px; padding: 14px;
+    margin-bottom: 14px; box-shadow: 0 0 24px rgba(0,229,255,0.1);
+    scroll-margin-top: 122px;
+  }
+  .slide-deck.is-full {
+    position: fixed; inset: 0; z-index: 500; margin: 0; border-radius: 0;
+    overflow-y: auto; padding: 18px; display: flex; flex-direction: column; justify-content: center;
+  }
+  .slide-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .slide-stage {
+    background: #020617; border: 1px solid rgba(148,163,184,0.28); border-radius: 12px;
+    padding: 16px; min-height: 280px; touch-action: pan-y;
+  }
+  .slide-badge { font-family: var(--mono); font-size: 0.72rem; color: var(--accent); font-weight: 800; margin-bottom: 4px; }
+  .slide-title { font-size: 1.08rem; font-weight: 900; color: #fff; margin-bottom: 10px; }
+  .slide-svg { width: 100%; max-width: 660px; margin: 0 auto 12px; display: block; }
+  .slide-svg svg { width: 100%; height: auto; display: block; border-radius: 8px; background: #071020; border: 1px solid rgba(56,189,248,0.2); }
+  .slide-pts { padding-left: 18px; font-size: 0.88rem; color: #e2e8f0; }
+  .slide-pts li { margin-bottom: 6px; }
+  .slide-note {
+    margin-top: 10px; padding: 8px 11px; border-radius: 8px;
+    background: rgba(255,176,32,0.12); border-left: 3px solid var(--amber);
+    font-size: 0.82rem; color: #fde68a; font-weight: 700;
+  }
+  .slide-ctrl { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .slide-dots { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+  .s-dot { width: 10px; height: 10px; border-radius: 50%; background: #334155; border: none; cursor: pointer; padding: 0; }
+  .s-dot.active { background: var(--accent); box-shadow: 0 0 8px var(--accent); transform: scale(1.2); }
 </style>
 </head>
 <body>
@@ -489,6 +520,12 @@
 <script src="./info_q2.js?v=2"></script>
 <script src="./info_q3.js?v=2"></script>
 <script src="./info_q4.js?v=2"></script>
+<script>window.INFO_SLIDES = window.INFO_SLIDES || {};</script>
+<script src="./info_slides_q1a.js?v=1"></script>
+<script src="./info_slides_q1b.js?v=1"></script>
+<script src="./info_slides_q2.js?v=1"></script>
+<script src="./info_slides_q3.js?v=1"></script>
+<script src="./info_slides_q4.js?v=1"></script>
 
 <script>
 const SUBJECT_KEY = 'info_norausagi_v1';
@@ -1197,6 +1234,88 @@ function renderDrillView() {
   `;
 
   if (ch.widget) mountWidget(ch.widget);
+mountSlideDeck(ch.id);
+}
+/* ===== 図解スライドプレイヤー制御 ===== */
+let curSlideChId = null, curSlideIdx = 0, slideTouchX = 0;
+
+function mountSlideDeck(chId) {
+  const slides = window.INFO_SLIDES && window.INFO_SLIDES[chId];
+  const coreEl = document.getElementById('sec-core');
+  if (!slides || !slides.length || !coreEl) return;
+  if (curSlideChId !== chId) { curSlideChId = chId; curSlideIdx = 0; }
+
+  const toc = document.querySelector('.toc-sticky');
+  if (toc && !document.getElementById('toc-slide-link')) {
+    const a = document.createElement('a');
+    a.id = 'toc-slide-link'; a.className = 'toc-btn'; a.href = '#sec-slide'; a.textContent = '📽️ スライド';
+    toc.insertBefore(a, toc.children[1] || null);
+  }
+
+  let deck = document.getElementById('sec-slide');
+  if (!deck) {
+    deck = document.createElement('div');
+    deck.id = 'sec-slide'; deck.className = 'slide-deck';
+    coreEl.parentNode.insertBefore(deck, coreEl);
+  }
+  renderSlideCard();
+}
+
+function renderSlideCard() {
+  const deck = document.getElementById('sec-slide');
+  const slides = window.INFO_SLIDES && window.INFO_SLIDES[curSlideChId];
+  if (!deck || !slides || !slides.length) return;
+  const s = slides[curSlideIdx];
+  const isFull = deck.classList.contains('is-full');
+
+  deck.innerHTML = `
+    <div class="slide-top">
+      <span class="mono-label">📽️ HIGH-DENSITY SLIDE // ${curSlideIdx + 1} / ${slides.length}</span>
+      <div style="display:flex; gap:6px;">
+        <span class="code-hint">スワイプ / 矢印対応</span>
+        <button type="button" class="mini" onclick="toggleSlideFull()">${isFull ? '✕ 閉じる' : '⛶ 全画面'}</button>
+      </div>
+    </div>
+    <div class="slide-stage" id="slide-stage">
+      <div class="slide-badge">${escHtml(s.tag || 'SLIDE ' + (curSlideIdx + 1))}</div>
+      <div class="slide-title">${escHtml(s.title)}</div>
+      ${s.svg ? `<div class="slide-svg">${s.svg}</div>` : ''}
+      ${Array.isArray(s.points) ? `<ul class="slide-pts">${s.points.map(p => `<li>${p}</li>`).join('')}</ul>` : ''}
+      ${s.note ? `<div class="slide-note">💡 ${escHtml(s.note)}</div>` : ''}
+    </div>
+    <div class="slide-ctrl">
+      <button type="button" class="ghost" onclick="moveSlide(-1)" ${curSlideIdx === 0 ? 'disabled' : ''}>← 前へ</button>
+      <div class="slide-dots">${slides.map((_, i) => `<button type="button" class="s-dot ${i === curSlideIdx ? 'active' : ''}" onclick="goSlide(${i})"></button>`).join('')}</div>
+      <button type="button" class="primary" onclick="moveSlide(1)" ${curSlideIdx === slides.length - 1 ? 'disabled' : ''}>次へ →</button>
+    </div>
+  `;
+
+  const st = document.getElementById('slide-stage');
+  if (st) {
+    st.ontouchstart = (e) => { slideTouchX = e.changedTouches[0].clientX; };
+    st.ontouchend = (e) => {
+      const dx = e.changedTouches[0].clientX - slideTouchX;
+      if (Math.abs(dx) > 45) moveSlide(dx < 0 ? 1 : -1);
+    };
+  }
+}
+
+function moveSlide(delta) {
+  const slides = window.INFO_SLIDES && window.INFO_SLIDES[curSlideChId];
+  if (!slides) return;
+  const next = curSlideIdx + delta;
+  if (next < 0 || next >= slides.length) return;
+  curSlideIdx = next;
+  playSfx('blip');
+  renderSlideCard();
+}
+function goSlide(idx) { curSlideIdx = idx; playSfx('blip'); renderSlideCard(); }
+function toggleSlideFull() {
+  const d = document.getElementById('sec-slide');
+  if (!d) return;
+  d.classList.toggle('is-full');
+  playSfx('blip');
+  renderSlideCard();
 }
 
 /* ===== 触れるミニ実験エンジン（全6種内蔵） ===== */
