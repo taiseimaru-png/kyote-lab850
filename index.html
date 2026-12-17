@@ -91,6 +91,103 @@
   button.toggle-on { background: rgba(34,197,94,0.2); color: #4ade80; border: 1px solid var(--green); border-radius: 8px; padding: 7px 11px; font-weight: 700; cursor: pointer; font-size: 0.82rem; }
   button.toggle-off { background: #0f172a; color: var(--muted); border: 1px solid var(--border); border-radius: 8px; padding: 7px 11px; cursor: pointer; font-size: 0.82rem; }
 
+  /* 科目連動・攻略サイトリンクバー */
+  .subject-links-box {
+    background: #0f172a;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-top: 12px;
+  }
+  .subject-links-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .subject-links-title {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #cbd5e1;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .subject-links-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 8px;
+  }
+  .link-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    border-radius: 8px;
+    background: rgba(56, 189, 248, 0.13);
+    border: 1px solid rgba(56, 189, 248, 0.48);
+    color: #7dd3fc;
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 700;
+    transition: background 0.12s, border-color 0.12s;
+  }
+  .link-chip:hover {
+    background: rgba(56, 189, 248, 0.24);
+    border-color: var(--accent);
+    color: #e0f2fe;
+  }
+  .subject-links-empty {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+  .link-editor-panel {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+  }
+  .link-edit-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #020617;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 9px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+  }
+  .link-edit-info {
+    flex: 1 1 200px;
+    min-width: 0;
+  }
+  .link-edit-name {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .link-edit-url {
+    font-size: 0.7rem;
+    color: var(--muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .link-add-form {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr auto;
+    gap: 8px;
+    margin-top: 8px;
+    align-items: end;
+  }
+  @media (max-width: 720px) {
+    .link-add-form { grid-template-columns: 1fr; }
+  }
+
   .timer-hero { text-align: center; background: #020617; border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin: 12px 0; }
   .timer-main { font-size: 2.8rem; font-weight: 800; font-variant-numeric: tabular-nums; }
   .timer-sec { font-size: 1.3rem; font-weight: 700; color: var(--accent); margin-top: 2px; }
@@ -425,6 +522,41 @@
         <div>
           <label>科目（全9科目）</label>
           <select id="sel-subject" onchange="initSubjectTimer()"></select>
+        </div>
+      </div>
+
+      <!-- 科目連動・攻略サイトリンク集（GAS同期対応） -->
+      <div class="subject-links-box" id="subject-links-box">
+        <div class="subject-links-head">
+          <div class="subject-links-title">
+            <span id="subject-links-label">🔗 攻略リンク</span>
+            <span id="link-sync-badge" class="badge b-muted" style="font-size:0.66rem;">GAS未接続(端末保存)</span>
+          </div>
+          <button type="button" class="mini" id="btn-toggle-link-editor" onclick="toggleLinkEditor()">＋ 追加・編集</button>
+        </div>
+        <div id="subject-links-chips" class="subject-links-chips"></div>
+        <div id="subject-links-empty" class="subject-links-empty hidden"></div>
+
+        <div id="link-editor-panel" class="link-editor-panel hidden">
+          <div id="link-edit-list"></div>
+          <div class="link-add-form">
+            <div>
+              <label>サイト名・ラベル</label>
+              <input type="text" id="new-link-title" placeholder="例: のろうさぎ 情報Ⅰ基礎">
+            </div>
+            <div>
+              <label>URL（https://...）</label>
+              <input type="text" id="new-link-url" placeholder="https://...">
+            </div>
+            <button type="button" class="primary" onclick="addSubjectLink()">＋ 追加</button>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:8px;">
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="ghost" style="padding:4px 9px; font-size:0.75rem;" onclick="resetCurrentSubjectLinks()">↺ この科目を初期リンクに戻す</button>
+              <button type="button" class="mini" onclick="saveAppSettingsToGAS('links')">☁️ リンクを今すぐ同期</button>
+            </div>
+            <span id="link-save-status" class="status-bar" style="margin-top:0;"></span>
+          </div>
         </div>
       </div>
 
@@ -830,7 +962,7 @@
           <h3><span class="badge b-info">設定①</span> GAS連携URLを登録</h3>
           <ul class="guide-list">
             <li><b>「⚙️ 設定」</b>タブを開き、Google Apps Script（GAS）のWebアプリURL（<code>.../exec</code>）を貼り付けて<b>「URL保存＆接続テスト」</b>を押します。</li>
-            <li>接続後は、演習ログ・目標時間・<b>解く順番</b>・<b>2026年目標配点</b>・ミス問題メモがGoogleスプレッドシートへ自動保存され、PC／iPad／スマホ間で同期できます。</li>
+            <li>接続後は、演習ログ・目標時間・<b>解く順番</b>・<b>2026年目標配点</b>・<b>科目別攻略リンク</b>・ミス問題メモがGoogleスプレッドシートへ自動保存され、PC／iPad／スマホ間で同期できます。</li>
             <li>未接続でも端末内（localStorage）に保存されます。</li>
           </ul>
         </div>
@@ -852,6 +984,7 @@
           <h3><span class="badge b-info">STEP 1</span> 解く＆ラップ計測（⏱ タイマー＆取込）</h3>
           <ul class="guide-list">
             <li>年度（2020〜2026／模試）・区分・科目を選び、必要に応じて右上の<b>音アラート / バイブ</b>をON/OFFします。</li>
+            <li>科目選択のすぐ下に<b>「🔗 攻略リンク」</b>が連動表示されます。演習前の型確認や自作サイトの起動に使え、<b>「＋ 追加・編集」</b>から任意のURLを登録するとGASで全端末同期されます。</li>
             <li><b>「▶ スタート」</b>で計測開始。大問が終わるたびに<b>「⏭ 次の大問へ（ラップ）」</b>を押すと設定した解く順番で進みます（その場限りで変えたい時は下のピルをタップで自由に移動可能）。</li>
             <li>1秒以上計測済み（超過なし）の大問ピルは<b>緑色</b>、目標超過は<b>赤表示＆アラート</b>になります。<b>時間内は鉛筆（黒）、時間外に解き直した分は青ペン</b>でマークシートを塗ります。</li>
           </ul>
@@ -1034,6 +1167,28 @@ const SUBJECT_MASTER = {
   ]}
 };
 
+const DEFAULT_SUBJECT_LINKS = {
+  "国語": [],
+  "数学1A": [],
+  "数学2BC": [],
+  "物理": [],
+  "化学": [],
+  "地理": [
+    { title: "ロジカ 共テ地理対策(300問)", url: "[https://logiqa.jp/kyotsu/chiri/](https://logiqa.jp/kyotsu/chiri/)" },
+    { title: "たつじん地理 解説", url: "[https://ts9ts9ts.cloud-line.com/_m/page21406/page111120490/](https://ts9ts9ts.cloud-line.com/_m/page21406/page111120490/)" }
+  ],
+  "リーディング": [
+    { title: "原田英語 R攻略", url: "[https://www.haradaeigo.com/kyote/reading/](https://www.haradaeigo.com/kyote/reading/)" },
+    { title: "原田英語 超絶テク", url: "[https://www.haradaeigo.com/kyote/chozetsu-tech/](https://www.haradaeigo.com/kyote/chozetsu-tech/)" },
+    { title: "共通テストR 超絶道場", url: "[https://www.haradaeigo.com/kyote-app/](https://www.haradaeigo.com/kyote-app/)" }
+  ],
+  "リスニング": [
+    { title: "共通テストL 超絶道場", url: "[https://www.haradaeigo.com/kyote-listening/](https://www.haradaeigo.com/kyote-listening/)" },
+    { title: "原田英語 L解法＆例題", url: "[https://www.haradaeigo.com/kyote/listening/](https://www.haradaeigo.com/kyote/listening/)" }
+  ],
+  "情報": []
+};
+
 const GOAL_PRESETS = {
   stable: {
     label: "820 安定",
@@ -1057,9 +1212,46 @@ const DEFAULT_MED_SCHOOLS = [
 ];
 
 const SUBJECT_LIST = Object.keys(SUBJECT_MASTER);
+
+function isSafeLinkUrl(url) {
+  try {
+    const u = new URL(String(url || '').trim());
+    return u.protocol === 'https:' || u.protocol === 'http:';
+  } catch (e) {
+    return false;
+  }
+}
+
+function sanitizeSubjectLinks(raw) {
+  const out = {};
+  SUBJECT_LIST.forEach(sub => {
+    const fallback = (DEFAULT_SUBJECT_LINKS[sub] || []).map(x => ({ ...x }));
+    if (raw && typeof raw === 'object' && Array.isArray(raw[sub])) {
+      out[sub] = raw[sub]
+        .filter(item => item && typeof item === 'object' && isSafeLinkUrl(item.url))
+        .map(item => {
+          const u = String(item.url).trim();
+          const t = String(item.title || '').trim() || new URL(u).hostname;
+          return { title: t, url: u };
+        });
+    } else {
+      out[sub] = fallback;
+    }
+  });
+  return out;
+}
+
 let customTargets = JSON.parse(localStorage.getItem('kyote_custom_targets') || '{}');
 let customOrders = JSON.parse(localStorage.getItem('kyote_custom_orders') || '{}');
 let targetLastMins = JSON.parse(localStorage.getItem('kyote_target_last_mins') || '{}');
+let subjectLinks = (() => {
+  try {
+    const saved = JSON.parse(localStorage.getItem('kyote_subject_links') || 'null');
+    return sanitizeSubjectLinks(saved);
+  } catch (e) {
+    return sanitizeSubjectLinks(null);
+  }
+})();
 let legacyTargetSubjects = {};
 SUBJECT_LIST.forEach(sub => {
   const n = SUBJECT_MASTER[sub].sections.length;
@@ -1090,7 +1282,8 @@ let medSimScores = { "国語": 160, "数学1A": 88, "数学2BC": 88, "物理": 8
 let timerInterval = null, isRunning = false, currentSecIdx = 0, alertedSections = {};
 let secElapsed = [], secScoresIn = [], secScoresOut = [];
 let isDraggingTarget = false, targetEditorDirty = false;
-let goalSyncTimer = null, goalSyncPending = false;
+let goalSyncTimer = null, appSettingsSyncPending = false;
+let linkEditorOpen = false;
 
 function escHtml(str) {
   return String(str || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -1476,7 +1669,7 @@ function switchTab(tab) {
   document.querySelectorAll('.nav-btn').forEach((b, i) => {
     b.classList.toggle('active', names[i] === tab);
   });
-  if (tab === 'timer') { renderTimerUI(); updateTableElapsedOnly(); }
+  if (tab === 'timer') { renderSubjectLinksBar(); renderTimerUI(); updateTableElapsedOnly(); }
   if (tab === 'dashboard') renderDashboard();
   if (tab === 'difficulty') { updateGoalSummaryUI(); renderDifficultyTab(); }
   if (tab === 'gap') { renderGapAnalysis(); renderHighRateDrops(); }
@@ -1522,6 +1715,119 @@ function initSelects() {
   bindTargetDragEvents();
 }
 
+/* ===== 科目連動・攻略サイトリンク集 ===== */
+function renderSubjectLinksBar() {
+  const sub = document.getElementById('sel-subject')?.value || SUBJECT_LIST[0];
+  const links = Array.isArray(subjectLinks[sub]) ? subjectLinks[sub] : [];
+
+  const labelEl = document.getElementById('subject-links-label');
+  if (labelEl) labelEl.textContent = `🔗 【${sub}】攻略サイト`;
+
+  const chipsEl = document.getElementById('subject-links-chips');
+  const emptyEl = document.getElementById('subject-links-empty');
+  if (chipsEl && emptyEl) {
+    if (links.length > 0) {
+      chipsEl.innerHTML = links.map(item =>
+        `<a class="link-chip" href="${escHtml(item.url)}" target="_blank" rel="noopener noreferrer">${escHtml(item.title)} ↗</a>`
+      ).join('');
+      chipsEl.classList.remove('hidden');
+      emptyEl.classList.add('hidden');
+    } else {
+      chipsEl.innerHTML = '';
+      chipsEl.classList.add('hidden');
+      emptyEl.textContent = `※${sub}の攻略リンクはまだ未登録です（右の「＋ 追加・編集」から自作サイトや手元動画URLを登録できます）。`;
+      emptyEl.classList.remove('hidden');
+    }
+  }
+
+  const toggleBtn = document.getElementById('btn-toggle-link-editor');
+  const panel = document.getElementById('link-editor-panel');
+  if (toggleBtn) toggleBtn.textContent = linkEditorOpen ? '▲ 編集を閉じる' : '＋ 追加・編集';
+  if (panel) panel.classList.toggle('hidden', !linkEditorOpen);
+
+  const editListEl = document.getElementById('link-edit-list');
+  if (editListEl) {
+    if (links.length === 0) {
+      editListEl.innerHTML = `<div style="font-size:0.76rem; color:var(--muted); margin-bottom:6px;">登録済みリンクはありません。下のフォームから追加してください。</div>`;
+    } else {
+      editListEl.innerHTML = links.map((item, idx) => `
+        <div class="link-edit-row">
+          <div class="link-edit-info">
+            <div class="link-edit-name">${escHtml(item.title)}</div>
+            <div class="link-edit-url">${escHtml(item.url)}</div>
+          </div>
+          <div style="display:flex; gap:4px; flex-shrink:0;">
+            <button type="button" class="mini" onclick="moveSubjectLink(${idx}, -1)" ${idx === 0 ? 'disabled' : ''}>↑</button>
+            <button type="button" class="mini" onclick="moveSubjectLink(${idx}, 1)" ${idx === links.length - 1 ? 'disabled' : ''}>↓</button>
+            <button type="button" class="ghost" style="padding:3px 7px; font-size:0.72rem;" onclick="deleteSubjectLink(${idx})">削除</button>
+          </div>
+        </div>
+      `).join('');
+    }
+  }
+}
+
+function toggleLinkEditor() {
+  linkEditorOpen = !linkEditorOpen;
+  const st = document.getElementById('link-save-status');
+  if (st) st.textContent = '';
+  renderSubjectLinksBar();
+}
+
+function addSubjectLink() {
+  const sub = document.getElementById('sel-subject').value;
+  const titleEl = document.getElementById('new-link-title');
+  const urlEl = document.getElementById('new-link-url');
+  const rawUrl = (urlEl?.value || '').trim();
+  const rawTitle = (titleEl?.value || '').trim();
+  if (!isSafeLinkUrl(rawUrl)) {
+    alert('URLは https:// または http:// から始まる形式で入れてな！');
+    return;
+  }
+  const title = rawTitle || new URL(rawUrl).hostname;
+  if (!Array.isArray(subjectLinks[sub])) subjectLinks[sub] = [];
+  subjectLinks[sub].push({ title, url: rawUrl });
+  localStorage.setItem('kyote_subject_links', JSON.stringify(subjectLinks));
+  if (titleEl) titleEl.value = '';
+  if (urlEl) urlEl.value = '';
+  renderSubjectLinksBar();
+  saveAppSettingsToGAS('links-auto');
+}
+
+function moveSubjectLink(idx, delta) {
+  const sub = document.getElementById('sel-subject').value;
+  const arr = subjectLinks[sub];
+  if (!Array.isArray(arr)) return;
+  const next = idx + delta;
+  if (next < 0 || next >= arr.length) return;
+  const tmp = arr[idx];
+  arr[idx] = arr[next];
+  arr[next] = tmp;
+  localStorage.setItem('kyote_subject_links', JSON.stringify(subjectLinks));
+  renderSubjectLinksBar();
+  saveAppSettingsToGAS('links-auto');
+}
+
+function deleteSubjectLink(idx) {
+  const sub = document.getElementById('sel-subject').value;
+  const arr = subjectLinks[sub];
+  if (!Array.isArray(arr)) return;
+  arr.splice(idx, 1);
+  localStorage.setItem('kyote_subject_links', JSON.stringify(subjectLinks));
+  renderSubjectLinksBar();
+  saveAppSettingsToGAS('links-auto');
+}
+
+function resetCurrentSubjectLinks() {
+  const sub = document.getElementById('sel-subject').value;
+  if (!confirm(`「${sub}」の攻略リンクを初期状態に戻す？`)) return;
+  subjectLinks[sub] = (DEFAULT_SUBJECT_LINKS[sub] || []).map(x => ({ ...x }));
+  localStorage.setItem('kyote_subject_links', JSON.stringify(subjectLinks));
+  renderSubjectLinksBar();
+  saveAppSettingsToGAS('links-auto');
+}
+/* ===== END 科目連動・攻略サイトリンク集 ===== */
+
 function initSubjectTimer() {
   stopTimer();
   const sub = document.getElementById('sel-subject').value;
@@ -1532,6 +1838,11 @@ function initSubjectTimer() {
   secElapsed = cfg.sections.map(() => 0);
   secScoresIn = cfg.sections.map(() => 0);
   secScoresOut = cfg.sections.map(() => 0);
+  const tEl = document.getElementById('new-link-title');
+  const uEl = document.getElementById('new-link-url');
+  if (tEl) tEl.value = '';
+  if (uEl) uEl.value = '';
+  renderSubjectLinksBar();
   renderTimerUI();
   renderRecordTable();
 }
@@ -1640,7 +1951,6 @@ function renderTimerUI() {
 function renderRecordTable() {
   const sub = document.getElementById('sel-subject').value;
   const cfg = getSubjectConfig(sub);
-  const fullOrder = getSubjectOrder(sub);
   const activeOrder = getActiveSubjectOrder(sub);
   const showOrderBadge = activeOrder.some((idx, i) => i > 0 && idx < activeOrder[i - 1]);
   document.getElementById('record-tbody').innerHTML = cfg.sections.map((s, idx) => {
@@ -1833,48 +2143,71 @@ function setSyncBadge(id, state, text) {
 function updateNoteSyncBadge(state, text) { setSyncBadge('note-sync-badge', state, text); }
 function updateTargetSyncBadge(state, text) { setSyncBadge('target-sync-badge', state, text); }
 function updateGoalSyncBadge(state, text) { setSyncBadge('goal-sync-badge', state, text); }
+function updateLinkSyncBadge(state, text) { setSyncBadge('link-sync-badge', state, text); }
+
+function buildAppSettingsPayload() {
+  return { ...goal2026, _subjectLinks: subjectLinks };
+}
 
 function scheduleGoalSync() {
   if (!gasUrl) {
     updateGoalSyncBadge('off', 'GAS未接続(端末保存)');
     return;
   }
-  goalSyncPending = true;
+  appSettingsSyncPending = true;
   updateGoalSyncBadge('warn', '⏳ 同期待ち...');
   clearTimeout(goalSyncTimer);
   goalSyncTimer = setTimeout(() => {
     goalSyncTimer = null;
-    saveGoalToGAS(false);
+    saveAppSettingsToGAS('goal-auto');
   }, 900);
 }
 
-async function saveGoalToGAS(isManual) {
+async function saveAppSettingsToGAS(source) {
   clearTimeout(goalSyncTimer);
   goalSyncTimer = null;
-  const st = document.getElementById('goal-save-status');
+  const isGoalManual = source === 'goal';
+  const isLinkAction = source === 'links' || source === 'links-auto';
+  const goalSt = document.getElementById('goal-save-status');
+  const linkSt = document.getElementById('link-save-status');
+
   if (!gasUrl) {
-    goalSyncPending = false;
+    appSettingsSyncPending = false;
     updateGoalSyncBadge('off', 'GAS未接続(端末保存)');
-    if (isManual && st) st.textContent = '⚠️ GAS URL未設定のため端末内にのみ保存しています。';
+    updateLinkSyncBadge('off', 'GAS未接続(端末保存)');
+    if (isGoalManual && goalSt) goalSt.textContent = '⚠️ GAS URL未設定のため端末内にのみ保存しています。';
+    if (isLinkAction && linkSt) linkSt.textContent = '⚠️ GAS未接続（端末内に保存済）';
     return;
   }
-  goalSyncPending = true;
+
+  appSettingsSyncPending = true;
   updateGoalSyncBadge('warn', '⏳ 同期中...');
+  updateLinkSyncBadge('warn', '⏳ 同期中...');
+  if (isLinkAction && linkSt) linkSt.textContent = '⏳ GASへ同期中...';
+
   try {
     await fetch(gasUrl, {
       method: 'POST',
       mode: 'no-cors',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'saveGoal', goal2026 })
+      body: JSON.stringify({ action: 'saveGoal', goal2026: buildAppSettingsPayload() })
     });
-    goalSyncPending = false;
+    appSettingsSyncPending = false;
     updateGoalSyncBadge('ok', '☁️ 目標GAS同期済');
-    if (isManual && st) st.textContent = '✅ 2026年目標配点をGASへ同期送信しました！';
+    updateLinkSyncBadge('ok', '☁️ GAS同期済');
+    if (isGoalManual && goalSt) goalSt.textContent = '✅ 2026年目標配点・攻略リンクをGASへ同期送信しました！';
+    if (isLinkAction && linkSt) linkSt.textContent = '✅ 攻略リンクを保存＆GAS同期しました！';
   } catch (e) {
-    goalSyncPending = false;
+    appSettingsSyncPending = false;
     updateGoalSyncBadge('warn', '⚠️ 目標同期エラー');
-    if (st) st.textContent = `❌ 目標配点のGAS同期エラー（端末内には保存済）: ${e.message}`;
+    updateLinkSyncBadge('warn', '⚠️ リンク同期エラー');
+    if (goalSt && (isGoalManual || source === 'goal-auto')) goalSt.textContent = `❌ 目標配点のGAS同期エラー（端末内には保存済）: ${e.message}`;
+    if (isLinkAction && linkSt) linkSt.textContent = `❌ 同期エラー（端末内には保存済）`;
   }
+}
+
+function saveGoalToGAS(isManual) {
+  return saveAppSettingsToGAS(isManual ? 'goal' : 'goal-auto');
 }
 
 async function loadFromGAS() {
@@ -1882,6 +2215,7 @@ async function loadFromGAS() {
     updateNoteSyncBadge('off', 'GAS未接続(端末保存)');
     updateTargetSyncBadge('off', 'GAS未接続(端末保存)');
     updateGoalSyncBadge('off', 'GAS未接続(端末保存)');
+    updateLinkSyncBadge('off', 'GAS未接続(端末保存)');
     return false;
   }
   try {
@@ -1928,8 +2262,9 @@ async function loadFromGAS() {
 
       if (!hasGoalKey) {
         updateGoalSyncBadge('warn', '⚠️ GAS再デプロイ要');
+        updateLinkSyncBadge('warn', '⚠️ GAS再デプロイ要');
       } else if (json.goal2026 && typeof json.goal2026 === 'object' && !Array.isArray(json.goal2026)) {
-        if (!goalSyncPending) {
+        if (!appSettingsSyncPending) {
           const merged = { ...GOAL_PRESETS.main.scores };
           SUBJECT_LIST.forEach(s => {
             const v = json.goal2026[s];
@@ -1943,9 +2278,19 @@ async function loadFromGAS() {
           });
           updateGoalSummaryUI();
           updateGoalSyncBadge('ok', '☁️ 目標GAS同期済');
+
+          if (json.goal2026._subjectLinks && typeof json.goal2026._subjectLinks === 'object') {
+            subjectLinks = sanitizeSubjectLinks(json.goal2026._subjectLinks);
+            localStorage.setItem('kyote_subject_links', JSON.stringify(subjectLinks));
+            renderSubjectLinksBar();
+            updateLinkSyncBadge('ok', '☁️ GAS同期済');
+          } else {
+            updateLinkSyncBadge('off', '☁️ 初期リンク(未同期)');
+          }
         }
-      } else if (!goalSyncPending) {
+      } else if (!appSettingsSyncPending) {
         updateGoalSyncBadge('off', '☁️ クラウド未保存');
+        updateLinkSyncBadge('off', '☁️ 初期リンク(未同期)');
       }
 
       if (Array.isArray(json.notes)) {
@@ -1961,6 +2306,7 @@ async function loadFromGAS() {
       if (!isRunning && secElapsed.every(s => s === 0)) {
         initSubjectTimer();
       } else {
+        renderSubjectLinksBar();
         renderTimerUI();
         updateTableElapsedOnly();
       }
@@ -1982,6 +2328,7 @@ async function loadFromGAS() {
     updateNoteSyncBadge('warn', '⚠️ GAS同期エラー');
     updateTargetSyncBadge('warn', '⚠️ GAS同期エラー');
     updateGoalSyncBadge('warn', '⚠️ 目標同期エラー');
+    updateLinkSyncBadge('warn', '⚠️ リンク同期エラー');
     return false;
   }
 }
@@ -2801,6 +3148,7 @@ function saveGasUrl() {
     updateNoteSyncBadge('off', 'GAS未接続(端末保存)');
     updateTargetSyncBadge('off', 'GAS未接続(端末保存)');
     updateGoalSyncBadge('off', 'GAS未接続(端末保存)');
+    updateLinkSyncBadge('off', 'GAS未接続(端末保存)');
     st.textContent = 'URLをクリアしました（端末保存モード）。';
     return;
   }
@@ -3147,6 +3495,7 @@ if (gasUrl) {
   updateNoteSyncBadge('off', 'GAS未接続(端末保存)');
   updateTargetSyncBadge('off', 'GAS未接続(端末保存)');
   updateGoalSyncBadge('off', 'GAS未接続(端末保存)');
+  updateLinkSyncBadge('off', 'GAS未接続(端末保存)');
 }
 </script>
 </body>
