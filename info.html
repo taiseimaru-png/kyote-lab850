@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>INFO-I LAB v2 // 情報Ⅰ 知識＆集中特訓＆四択</title>
+<title>INFO-I LAB v3.5 // 情報Ⅰ 知識＆集中特訓＆実験＆DNCL</title>
 <style>
   :root {
     --bg: #050b14;
@@ -38,6 +38,15 @@
     min-height: 100vh;
     padding-bottom: 76px;
   }
+  /* 文字サイズ「大」モード */
+  body.font-lg { font-size: 18px; line-height: 1.75; }
+  body.font-lg .slide-title { font-size: 1.28rem; }
+  body.font-lg .slide-pts { font-size: 1.02rem; }
+  body.font-lg .slide-note { font-size: 0.94rem; }
+  body.font-lg .k-points, body.font-lg .lec-prose, body.font-lg .lec-list { font-size: 0.98rem; }
+  body.font-lg .quiz-q { font-size: 1.1rem; }
+  body.font-lg .choice-btn { font-size: 0.98rem; }
+
   #fx-layer { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 999; }
   .bin-p {
     position: absolute; font-family: var(--mono); font-weight: 800; font-size: 0.95rem;
@@ -93,6 +102,15 @@
   .bar-track { width: 100%; height: 8px; background: var(--deep); border-radius: 999px; overflow: hidden; border: 1px solid rgba(148,163,184,0.25); }
   .bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--emerald)); box-shadow: 0 0 10px var(--glow); transition: width 0.3s ease; }
 
+  /* 前回の続きから再開バナー */
+  .resume-bar {
+    background: linear-gradient(90deg, rgba(0,229,255,0.12), rgba(0,230,153,0.1));
+    border: 1px solid rgba(0,229,255,0.42); border-radius: 11px;
+    padding: 9px 12px; margin-bottom: 12px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+  }
+  .resume-info { font-size: 0.82rem; color: #e0f2fe; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
   .radix-drawer {
     background: var(--deep); border: 1px solid rgba(0, 229, 255, 0.45); border-radius: 12px;
     padding: 12px 14px; margin-bottom: 12px; box-shadow: 0 0 22px rgba(0, 229, 255, 0.08);
@@ -102,11 +120,36 @@
   .radix-field label { display: block; font-family: var(--mono); font-size: 0.7rem; color: var(--cyan); margin-bottom: 3px; }
   .radix-field input { width: 100%; font-family: var(--mono); font-weight: 700; letter-spacing: 0.06em; }
 
-  .mode-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
-  @media (max-width: 640px) { .mode-tabs { grid-template-columns: 1fr; } }
+  /* 全10種クイック実験ラボドロワー */
+  .lab-drawer {
+    background: linear-gradient(180deg, rgba(10,20,38,0.98), rgba(4,9,17,0.99));
+    border: 1.5px solid var(--accent); border-radius: 14px;
+    padding: 14px; margin-bottom: 14px; box-shadow: 0 0 28px var(--glow);
+  }
+  .lab-catalog-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+    gap: 8px; margin: 10px 0 12px;
+  }
+  .lab-chip-card {
+    background: #0b1424; border: 1px solid rgba(148,163,184,0.28); border-radius: 10px;
+    padding: 9px 10px; text-align: left; cursor: pointer; color: var(--text);
+    transition: all 0.14s; display: flex; flex-direction: column; gap: 3px;
+  }
+  .lab-chip-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .lab-chip-card.active {
+    border-color: var(--accent); background: rgba(0,229,255,0.14);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+  .lab-chip-top { display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 0.67rem; }
+  .lab-chip-title { font-size: 0.81rem; font-weight: 800; color: #f8fafc; }
+  .lab-chip-desc { font-size: 0.71rem; color: var(--muted); }
+
+  /* 4モード切替タブ */
+  .mode-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+  @media (max-width: 780px) { .mode-tabs { grid-template-columns: repeat(2, 1fr); } }
   .mode-btn {
     background: var(--panel); color: var(--muted); border: 1px solid var(--border); border-radius: 10px;
-    padding: 11px 12px; font-size: 0.85rem; font-weight: 800; cursor: pointer; transition: all 0.14s;
+    padding: 11px 10px; font-size: 0.83rem; font-weight: 800; cursor: pointer; transition: all 0.14s;
     text-align: center; min-height: 44px;
   }
   .mode-btn:hover { color: var(--text); border-color: var(--accent); }
@@ -157,6 +200,8 @@
   button.mini { background: rgba(0,229,255,0.11); color: #7dd3fc; border: 1px solid rgba(0,229,255,0.38); border-radius: 7px; padding: 6px 10px; cursor: pointer; font-size: 0.74rem; font-weight: 700; min-height: 34px; }
   button.mini.on-green { background: rgba(0,230,153,0.2); color: #6ee7b7; border-color: var(--emerald); }
   button.mini.on-amber { background: rgba(255,176,32,0.2); color: #fcd34d; border-color: var(--amber); }
+  button.mini.on-red { background: rgba(255,77,109,0.24); color: #fecdd3; border-color: var(--red); }
+  button.mini.on-purple { background: rgba(192,132,252,0.22); color: #e9d5ff; border-color: var(--purple); }
   button:disabled { opacity: 0.38; cursor: not-allowed; }
 
   .badge { display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 0.7rem; font-weight: 700; white-space: nowrap; font-family: var(--mono); }
@@ -181,13 +226,13 @@
   .k-points { padding-left: 16px; font-size: 0.84rem; color: #dbeafe; margin-top: 8px; }
   .k-points li { margin-bottom: 6px; }
   .pt-label { color: #fff; font-weight: 700; }
-  .red-mask {
+  .red-mask, .slide-mask {
     display: inline-block;
     background: repeating-linear-gradient(-45deg, rgba(255,77,109,0.92), rgba(255,77,109,0.92) 5px, rgba(190,18,60,0.95) 5px, rgba(190,18,60,0.95) 10px);
     color: transparent; border: 1px solid #ff4d6d; border-radius: 5px; padding: 0 6px;
-    cursor: pointer; user-select: none; font-family: var(--mono); font-size: 0.82rem; transition: all 0.15s;
+    cursor: pointer; user-select: none; font-family: var(--mono); font-size: 0.85em; transition: all 0.15s;
   }
-  .red-mask.revealed {
+  .red-mask.revealed, .slide-mask.revealed {
     background: rgba(0,229,255,0.14); border-color: rgba(0,229,255,0.42);
     color: #67e8f9; font-weight: 700; font-family: var(--sans);
   }
@@ -360,7 +405,7 @@
   .status-text { font-size: 0.78rem; color: var(--muted); }
   .hidden { display: none; }
 
-  /* 図解スライドプレイヤー（主役仕様） */
+  /* 図解スライドプレイヤー（主役仕様＋左右タップ対応） */
   .slide-deck {
     background: linear-gradient(180deg, rgba(10,22,42,0.98), rgba(2,6,15,0.99));
     border: 1.5px solid var(--accent); border-radius: 15px; padding: 15px;
@@ -372,11 +417,17 @@
     overflow-y: auto; padding: 20px; display: flex; flex-direction: column; justify-content: center;
   }
   .slide-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
-  .slide-prog-track { width: 100%; height: 5px; background: #0f172a; border-radius: 999px; overflow: hidden; margin-bottom: 11px; }
+  .slide-prog-track { width: 100%; height: 6px; background: #0f172a; border-radius: 999px; overflow: hidden; margin-bottom: 11px; }
   .slide-prog-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--emerald)); transition: width 0.25s ease; }
   .slide-stage {
+    position: relative;
     background: #020617; border: 1px solid rgba(148,163,184,0.28); border-radius: 12px;
-    padding: 18px 16px; min-height: 310px; touch-action: pan-y;
+    padding: 18px 18px; min-height: 310px; touch-action: pan-y; cursor: pointer;
+  }
+  .slide-tap-hint {
+    font-family: var(--mono); font-size: 0.68rem; color: rgba(148,163,184,0.62);
+    display: flex; justify-content: space-between; margin-top: 10px; padding-top: 6px;
+    border-top: 1px dashed rgba(148,163,184,0.14); user-select: none;
   }
   .slide-badge { font-family: var(--mono); font-size: 0.74rem; color: var(--accent); font-weight: 800; margin-bottom: 4px; letter-spacing: 0.03em; }
   .slide-title { font-size: 1.14rem; font-weight: 900; color: #fff; margin-bottom: 12px; line-height: 1.4; }
@@ -432,10 +483,12 @@
 <header>
   <div class="brand">
     <span class="sys-dot"></span>
-    <h1>INFO-I LAB <span class="brand-tag">v2 // スライド主役仕様</span></h1>
+    <h1>INFO-I LAB <span class="brand-tag">v3.5 // スライド＆実験＆DNCL</span></h1>
   </div>
   <div class="header-actions">
+    <button type="button" class="mini" id="btn-lab-drawer" onclick="toggleLabDrawer()">🧪 実験(10)</button>
     <button type="button" class="mini" id="btn-radix" onclick="toggleRadixDrawer()">🧮 進数</button>
+    <button type="button" class="mini" id="btn-font" onclick="toggleFontSize()">Aa 標準</button>
     <button type="button" class="mini" id="btn-sfx" onclick="toggleSfx()">🔇 音:OFF</button>
     <span id="sync-badge" class="badge b-muted">LOCAL</span>
     <button type="button" class="mini" onclick="syncProgress(true)">☁️ 同期</button>
@@ -444,6 +497,9 @@
 </header>
 
 <div class="container">
+  <!-- クイック実験ラボドロワー（全10種） -->
+  <div id="lab-drawer" class="lab-drawer hidden"></div>
+
   <!-- 2/10/16進リアルタイム変換バー -->
   <div id="radix-drawer" class="radix-drawer hidden">
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
@@ -482,11 +538,15 @@
     </div>
   </div>
 
-  <!-- 3モード切替タブ -->
+  <!-- 前回の続きから再開バナー -->
+  <div id="resume-bar" class="resume-bar hidden"></div>
+
+  <!-- 4モード切替タブ -->
   <div class="mode-tabs">
     <button type="button" class="mode-btn active" id="tab-btn-learn" onclick="switchView('learn')">📖 1. 知識ターミナル</button>
-    <button type="button" class="mode-btn" id="tab-btn-drill" onclick="switchView('drill')">🔥 2. 集中特訓（スライド）</button>
-    <button type="button" class="mode-btn" id="tab-btn-quiz" onclick="switchView('quiz')">🎯 3. 四択＆弱点特訓</button>
+    <button type="button" class="mode-btn" id="tab-btn-drill" onclick="switchView('drill')">🔥 2. 集中特訓</button>
+    <button type="button" class="mode-btn" id="tab-btn-quiz" onclick="switchView('quiz')">🎯 3. 四択＆弱点</button>
+    <button type="button" class="mode-btn" id="tab-btn-dncl" onclick="switchView('dncl')">💻 4. DNCLラボ</button>
   </div>
 
   <!-- VIEW 1: 知識ターミナル -->
@@ -513,7 +573,7 @@
     <div class="card">
       <div class="sec-head">
         <h2>集中特訓（SVGスライド主役・単元別ジャンプ）</h2>
-        <span class="code-hint" id="drill-loaded-hint">// 大門・章を自由自在に切替</span>
+        <span class="code-hint" id="drill-loaded-hint">// スワイプ・左右端タップ・矢印キー対応</span>
       </div>
       <div class="unit-bar" id="drill-unit-bar"></div>
       <div class="ch-pills" id="drill-ch-pills"></div>
@@ -544,9 +604,20 @@
       <div id="quiz-area"></div>
     </div>
   </section>
+
+  <!-- VIEW 4: 第3問 DNCL空欄デバッグラボ -->
+  <section id="view-dncl" class="hidden">
+    <div class="card">
+      <div class="sec-head">
+        <h2>第3問 DNCL 空欄デバッグラボ（バグ体験＆1行トレース）</h2>
+        <span class="code-hint">// わざと間違えて配列範囲外・無限ループを体感しよう</span>
+      </div>
+      <div id="dncl-mount"></div>
+    </div>
+  </section>
 </div>
 
-<!-- 分割データ読込 -->
+<!-- 分割データ＆v3外付け実験エンジン＆DNCLラボ読込 -->
 <script>window.INFO_MODULES = window.INFO_MODULES || {};</script>
 <script src="./info_q1.js?v=2"></script>
 <script src="./info_q2.js?v=2"></script>
@@ -558,11 +629,15 @@
 <script src="./info_slides_q2.js?v=2"></script>
 <script src="./info_slides_q3.js?v=2"></script>
 <script src="./info_slides_q4.js?v=2"></script>
+<script src="./info_widgets_v3.js?v=3"></script>
+<script src="./info_dncl.js?v=3.5"></script>
 
 <script>
 const SUBJECT_KEY = 'info_norausagi_v1';
 const STORAGE_KEY = 'kyote_knowledge_' + SUBJECT_KEY;
 const SFX_KEY = 'kyote_info_sfx';
+const FONT_KEY = 'kyote_info_font_lg';
+const LAST_POS_KEY = 'kyote_info_last_pos_v3';
 const GAS_URL = localStorage.getItem('kyote_gas_url') || '';
 
 const UNITS = [
@@ -572,6 +647,26 @@ const UNITS = [
   { id: 'q4', code: 'UNIT_04 // DATA & STAT', short: '大門4相当', color: '#ffb020', glow: 'rgba(255,176,32,0.22)', name: '④ 大門4相当', desc: '4尺度・オープンデータ・前処理・箱ひげ・分散・相関/回帰/残差' }
 ];
 const UNIT_MAP = Object.fromEntries(UNITS.map(u => [u.id, u]));
+
+/* info_q1〜q4.jsを編集せずにv3新ミニ実験を該当章へ自動紐づけ */
+const EXTRA_CH_WIDGETS = {
+  'q1-02': ['net_packet'],
+  'q1-06': ['logic_gate'],
+  'q3-03': ['algo_viz'],
+  'q4-03': ['boxplot_hist']
+};
+const WIDGET_LABELS = {
+  twos_comp: '8bit 2の補数',
+  mask_canvas: '4×4 ビットマスク',
+  logic_gate: '⚡ 論理回路＆半加算器',
+  crypto_route: '暗号・署名・HTTPS',
+  net_packet: '🌐 DNS〜HTTPパケット',
+  avail_calc: '稼働率 直列vs並列',
+  trace_stepper: 'トレース実行器',
+  algo_viz: '🔍 探索＆ソート可視化',
+  scatter_outlier: '外れ値と相関係数r',
+  boxplot_hist: '📊 箱ひげ図↔ヒストグラム'
+};
 
 const KNOWLEDGE_CARDS = [
   { id: 'q1-cia', unit: 'q1', chId: 'q1-07', code: '0x11', star: 3, title: '情報セキュリティの3要素（CIA）',
@@ -761,26 +856,24 @@ function escHtml(s) {
 
 let state = loadLocalState();
 let sfxOn = localStorage.getItem(SFX_KEY) === '1';
+let largeFontOn = localStorage.getItem(FONT_KEY) === '1';
+let slideMaskOn = false;
 let currentView = 'learn';
 let currentUnit = 'q1';
 let drillUnit = 'q1';
 let currentChId = (ALL_CHAPTERS[0] && ALL_CHAPTERS[0].id) || null;
+let activeChWidget = null;
+let labDrawerOpen = false;
+let labDrawerFilter = 'all';
+let labDrawerWidget = 'logic_gate';
+let dnclMounted = false;
 let filterMode = 'all';
 let redSheetOn = false;
 let quizQueue = [], quizIdx = 0, quizCorrect = 0, quizCombo = 0, endlessTotal = 0, endlessCorrect = 0, quizAnswered = false;
 let audioCtx = null;
 
 /* スライド状態 */
-let curSlideChId = null, curSlideIdx = 0, slideTouchX = 0;
-
-/* ミニ実験用ステート */
-let maskB = [1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1];
-let maskM = [1,1,1,1, 1,0,0,1, 1,0,0,1, 1,1,1,1];
-let maskS = [0,0,0,0, 0,1,1,0, 0,1,1,0, 0,0,0,0];
-let cryptoMode = 'enc';
-let traceStep = 0;
-let scatterPts = [[1,2],[2,3],[3,4],[4,5],[5,6]];
-let scatterOutlier = false;
+let curSlideChId = null, curSlideIdx = 0, slideTouchX = 0, slideTouchY = 0, lastSwipeAt = 0;
 
 function loadLocalState() {
   try {
@@ -798,6 +891,51 @@ function loadLocalState() {
 }
 function saveLocalState() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+/* 前回の続き保存＆復帰バナー */
+function loadLastPos() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(LAST_POS_KEY) || 'null');
+    if (raw && raw.chId && ALL_CHAPTERS.some(c => c.id === raw.chId)) return raw;
+  } catch (e) {}
+  return null;
+}
+function saveLastPos(chId, slideIdx) {
+  if (!chId) return;
+  try {
+    localStorage.setItem(LAST_POS_KEY, JSON.stringify({ chId, slideIdx: Number(slideIdx) || 0, ts: Date.now() }));
+  } catch (e) {}
+}
+function renderResumeBanner() {
+  const bar = document.getElementById('resume-bar');
+  if (!bar) return;
+  const pos = loadLastPos();
+  if (!pos) { bar.classList.add('hidden'); return; }
+  const ch = ALL_CHAPTERS.find(c => c.id === pos.chId);
+  if (!ch) { bar.classList.add('hidden'); return; }
+  const u = UNIT_MAP[ch.unit] || UNITS[0];
+  const slides = window.INFO_SLIDES && window.INFO_SLIDES[ch.id];
+  const sTxt = (slides && slides.length) ? `（スライド ${(pos.slideIdx || 0) + 1}/${slides.length}）` : '';
+  bar.classList.remove('hidden');
+  bar.innerHTML = `
+    <div class="resume-info">
+      <span class="badge b-info">RESUME</span>
+      <span>前回の続き：<b>${escHtml(u.short)}・${escHtml(ch.shortTitle || ch.title)}</b> ${escHtml(sTxt)}</span>
+    </div>
+    <div style="display:flex; gap:6px; align-items:center;">
+      <button type="button" class="mini on-green" onclick="resumeLastStudy()">▶ 続きから開く</button>
+      <button type="button" class="ghost" style="padding:4px 8px; min-height:30px; font-size:0.72rem;" onclick="dismissResumeBanner()">✕</button>
+    </div>`;
+}
+function resumeLastStudy() {
+  const pos = loadLastPos();
+  if (!pos) return;
+  jumpToChapter(pos.chId, pos.slideIdx || 0);
+}
+function dismissResumeBanner() {
+  const bar = document.getElementById('resume-bar');
+  if (bar) bar.classList.add('hidden');
 }
 
 function applyUnitTheme(unitId) {
@@ -830,6 +968,17 @@ function toggleSfx() {
   b.classList.toggle('on-green', sfxOn);
   if (sfxOn) playSfx('ok');
 }
+function toggleFontSize() {
+  largeFontOn = !largeFontOn;
+  localStorage.setItem(FONT_KEY, largeFontOn ? '1' : '0');
+  document.body.classList.toggle('font-lg', largeFontOn);
+  const b = document.getElementById('btn-font');
+  if (b) {
+    b.textContent = largeFontOn ? 'Aa 大' : 'Aa 標準';
+    b.classList.toggle('on-amber', largeFontOn);
+  }
+  playSfx('blip');
+}
 
 function spawnBinaryBurst(count = 14) {
   const layer = document.getElementById('fx-layer');
@@ -853,8 +1002,8 @@ function spawnBinaryBurst(count = 14) {
 
 /* 進数ツール */
 function toggleRadixDrawer() {
-  const open = document.getElementById('radix-drawer').classList.toggle('hidden');
-  document.getElementById('btn-radix').classList.toggle('on-green', !open);
+  const hidden = document.getElementById('radix-drawer').classList.toggle('hidden');
+  document.getElementById('btn-radix').classList.toggle('on-green', !hidden);
   playSfx('blip');
 }
 function fmtBin4(b) {
@@ -877,6 +1026,90 @@ function onRadixInput(base, raw) {
   if (base !== 'dec') document.getElementById('rx-dec').value = String(n);
   if (base !== 'bin') document.getElementById('rx-bin').value = fmtBin4(n.toString(2));
   if (base !== 'hex') document.getElementById('rx-hex').value = n.toString(16).toUpperCase();
+}
+
+/* 全10種 クイック実験ラボドロワー */
+function getLabCatalog() {
+  if (window.INFO_WIDGETS_V3 && Array.isArray(window.INFO_WIDGETS_V3.CATALOG)) {
+    return window.INFO_WIDGETS_V3.CATALOG;
+  }
+  return [
+    { id: 'twos_comp', unit: 'q1', title: '8bit 2の補数変換マシン', desc: '反転＋1と負の数表現', chId: 'q1-03', isV3: false },
+    { id: 'mask_canvas', unit: 'q1', title: '4×4 ビットマスク合成盤', desc: '(B AND M) OR S', chId: 'q1-06', isV3: false },
+    { id: 'crypto_route', unit: 'q1', title: '暗号・署名・HTTPS鍵ルート', desc: '公開鍵・秘密鍵の使い分け', chId: 'q1-08', isV3: false },
+    { id: 'avail_calc', unit: 'q2', title: '稼働率 直列vs並列スライダー', desc: 'p×q と 1-(1-p)(1-q)', chId: 'q2-02', isV3: false },
+    { id: 'trace_stepper', unit: 'q3', title: 'トレース表 1行ステップ実行', desc: '変数と配列合計の推移', chId: 'q3-01', isV3: false },
+    { id: 'scatter_outlier', unit: 'q4', title: '相関係数rと外れ値シミュレータ', desc: '1点の外れ値でrが暴れる体験', chId: 'q4-03', isV3: false }
+  ];
+}
+function toggleLabDrawer() {
+  labDrawerOpen = !labDrawerOpen;
+  const el = document.getElementById('lab-drawer');
+  el.classList.toggle('hidden', !labDrawerOpen);
+  document.getElementById('btn-lab-drawer').classList.toggle('on-green', labDrawerOpen);
+  playSfx('blip');
+  if (labDrawerOpen) renderLabDrawer();
+}
+function setLabFilter(uId) {
+  labDrawerFilter = uId;
+  const list = getLabCatalog().filter(item => uId === 'all' || item.unit === uId);
+  if (list.length && !list.some(i => i.id === labDrawerWidget)) labDrawerWidget = list[0].id;
+  playSfx('blip');
+  renderLabDrawer();
+}
+function selectLabWidget(wId) {
+  labDrawerWidget = wId;
+  playSfx('blip');
+  renderLabDrawer();
+}
+function renderLabDrawer() {
+  const el = document.getElementById('lab-drawer');
+  if (!el || !labDrawerOpen) return;
+  const catalog = getLabCatalog();
+  const filtered = catalog.filter(item => labDrawerFilter === 'all' || item.unit === labDrawerFilter);
+  const currentItem = catalog.find(i => i.id === labDrawerWidget) || filtered[0] || catalog[0];
+  if (currentItem) labDrawerWidget = currentItem.id;
+
+  const filterBtns = [
+    { id: 'all', label: `すべて(${catalog.length})` },
+    { id: 'q1', label: '大門1' },
+    { id: 'q2', label: '大門2' },
+    { id: 'q3', label: '大門3' },
+    { id: 'q4', label: '大門4' }
+  ].map(f => `<button type="button" class="mini ${labDrawerFilter === f.id ? 'on-green' : ''}" onclick="setLabFilter('${f.id}')">${f.label}</button>`).join('');
+
+  el.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <div>
+        <span class="mono-label">// QUICK_LAB_LAUNCHER</span>
+        <div style="font-size:0.95rem; font-weight:900; color:#fff;">🧪 基礎固めミニ実験ラボ（全${catalog.length}種・1タップ起動）</div>
+      </div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+        ${filterBtns}
+        <button type="button" class="ghost" style="padding:4px 10px; min-height:32px;" onclick="toggleLabDrawer()">✕ 閉じる</button>
+      </div>
+    </div>
+    <div class="lab-catalog-grid">
+      ${filtered.map(item => {
+        const u = UNIT_MAP[item.unit] || UNITS[0];
+        const act = item.id === labDrawerWidget;
+        return `<button type="button" class="lab-chip-card ${act ? 'active' : ''}" onclick="selectLabWidget('${item.id}')">
+          <div class="lab-chip-top">
+            <span style="color:${u.color}; font-weight:800;">${u.short}</span>
+            ${item.isV3 ? '<span class="badge b-good" style="font-size:0.62rem; padding:1px 5px;">NEW v3</span>' : '<span style="color:#64748b;">CORE</span>'}
+          </div>
+          <div class="lab-chip-title">${escHtml(item.title)}</div>
+          <div class="lab-chip-desc">${escHtml(item.desc)}</div>
+        </button>`;
+      }).join('')}
+    </div>
+    <div id="lab-drawer-mount"></div>
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:8px;">
+      <button type="button" class="mini on-purple" onclick="toggleLabDrawer(); jumpToDnclLab();">💻 第3問 DNCL空欄デバッグラボを開く →</button>
+      ${currentItem && currentItem.chId ? `<button type="button" class="mini" onclick="toggleLabDrawer(); jumpToChapter('${currentItem.chId}');">🔥 この実験のスライド章（${escHtml(currentItem.chId)}）へ →</button>` : ''}
+    </div>
+  `;
+  mountWidget(labDrawerWidget, document.getElementById('lab-drawer-mount'));
 }
 
 /* HUD更新 */
@@ -904,7 +1137,7 @@ function updateHud() {
   document.getElementById('suspect-summary').textContent = `⚠️ 怪しい: ${susCnt}件 / 🔥 誤答プール: ${wrongCnt}問`;
 }
 
-/* GAS同期 */
+/* GAS同期（既存プロトコル・キー完全維持） */
 function setSyncBadge(cls, txt) { const e = document.getElementById('sync-badge'); if (e) { e.className = 'badge ' + cls; e.textContent = txt; } }
 function setSyncNote(msg) { const e = document.getElementById('sync-note'); if (e) e.textContent = msg; }
 async function syncProgress(isManual = false) {
@@ -950,12 +1183,31 @@ async function pullFromGAS() {
   } catch (e) { setSyncBadge('b-muted', 'LOCAL'); }
 }
 
+/* VIEW 4: DNCLラボ起動 */
+function mountDnclView() {
+  const m = document.getElementById('dncl-mount');
+  if (!m) return;
+  if (window.INFO_DNCL_LAB && typeof window.INFO_DNCL_LAB.mount === 'function') {
+    if (!dnclMounted) {
+      window.INFO_DNCL_LAB.mount(m, { playSfx, spawnBinaryBurst });
+      dnclMounted = true;
+    }
+  } else {
+    m.innerHTML = `<div class="lec-block">
+      <h3>⚠️ <code>info_dncl.js</code> がまだ読み込まれてへんで</h3>
+      <div class="status-text">GitHubリポジトリ直下に <code>info_dncl.js</code> があるか確認して、スーパーリロードしてみてな！</div>
+    </div>`;
+  }
+}
+
 /* タブ切替＆相互ジャンプ */
 function switchView(view) {
   currentView = view;
-  ['learn', 'drill', 'quiz'].forEach(v => {
-    document.getElementById('view-' + v).classList.toggle('hidden', v !== view);
-    document.getElementById('tab-btn-' + v).classList.toggle('active', v === view);
+  ['learn', 'drill', 'quiz', 'dncl'].forEach(v => {
+    const sec = document.getElementById('view-' + v);
+    const btn = document.getElementById('tab-btn-' + v);
+    if (sec) sec.classList.toggle('hidden', v !== view);
+    if (btn) btn.classList.toggle('active', v === view);
   });
   playSfx('blip');
   if (view === 'learn') { applyUnitTheme(currentUnit); renderCards(); }
@@ -965,13 +1217,29 @@ function switchView(view) {
     if (UNIT_MAP[m]) applyUnitTheme(m);
     if (quizQueue.length === 0) startNewQuiz();
   }
+  if (view === 'dncl') {
+    applyUnitTheme('q3');
+    mountDnclView();
+  }
 }
 
-function jumpToChapter(chId) {
+function jumpToDnclLab() {
+  switchView('dncl');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function jumpToChapter(chId, targetSlideIdx = null) {
   const found = ALL_CHAPTERS.find(c => c.id === chId);
   if (found) {
     drillUnit = found.unit;
     currentChId = found.id;
+    activeChWidget = null;
+    if (targetSlideIdx !== null && targetSlideIdx !== undefined) {
+      const slides = window.INFO_SLIDES && window.INFO_SLIDES[found.id];
+      const maxI = slides && slides.length ? slides.length - 1 : 0;
+      curSlideChId = found.id;
+      curSlideIdx = Math.max(0, Math.min(maxI, Number(targetSlideIdx) || 0));
+    }
   } else {
     const uPrefix = String(chId || '').split('-')[0];
     if (UNIT_MAP[uPrefix]) drillUnit = uPrefix;
@@ -1074,6 +1342,7 @@ function renderCards() {
     const cls = ['k-card', isL ? 'is-learned' : '', isS ? 'is-suspect' : ''].filter(Boolean).join(' ');
     const hasCh = ALL_CHAPTERS.some(ch => ch.id === c.chId);
     const deepBtn = hasCh ? `<button type="button" class="mini" onclick="jumpToChapter('${c.chId}')">🔥 集中特訓へ</button>` : '';
+    const dnclBtn = c.unit === 'q3' ? `<button type="button" class="mini on-purple" onclick="jumpToDnclLab()">💻 DNCLラボ</button>` : '';
     return `<article class="${cls}" style="--card-c:${u.color};">
       <div>
         <div class="k-top">
@@ -1089,6 +1358,7 @@ function renderCards() {
           <button type="button" class="mini ${isL ? 'on-green' : ''}" onclick="toggleCardFlag('${c.id}','learned')">${isL ? '✅ 覚えた' : '✓ 覚えた'}</button>
           <button type="button" class="mini ${isS ? 'on-amber' : ''}" onclick="toggleCardFlag('${c.id}','suspect')">${isS ? '⚠️ 怪しい中' : '⚠️ 怪しい'}</button>
           ${deepBtn}
+          ${dnclBtn}
         </div>
         <a class="yt-link" href="${escHtml(c.yt.url)}" target="_blank" rel="noopener noreferrer">▶ ${escHtml(c.yt.label)}</a>
       </div>
@@ -1096,7 +1366,18 @@ function renderCards() {
   }).join('');
 }
 
-/* ===== VIEW 2: 集中特訓（スライド主役＋補足折りたたみ＋ミニ実験） ===== */
+/* ===== VIEW 2: 集中特訓（スライド主役＋補足折りたたみ＋複数ミニ実験＋第3問DNCL直結） ===== */
+function getChapterWidgets(ch) {
+  const list = [];
+  if (ch && ch.widget) list.push(ch.widget);
+  const extras = (ch && EXTRA_CH_WIDGETS[ch.id]) || [];
+  extras.forEach(w => {
+    const avail = window.INFO_WIDGETS_V3 && window.INFO_WIDGETS_V3.has(w);
+    if (avail && !list.includes(w)) list.push(w);
+  });
+  return list;
+}
+
 function renderDrillUnitBar() {
   const bar = document.getElementById('drill-unit-bar');
   bar.innerHTML = UNITS.map(u => {
@@ -1116,14 +1397,26 @@ function selectDrillUnit(uId) {
   applyUnitTheme(uId);
   const chs = ALL_CHAPTERS.filter(c => c.unit === uId);
   currentChId = chs.length ? chs[0].id : null;
+  activeChWidget = null;
   playSfx('blip');
   renderDrillView();
 }
 
 function selectDrillChapter(chId) {
   currentChId = chId;
+  activeChWidget = null;
   playSfx('blip');
   renderDrillView();
+}
+
+function selectChapterWidget(wId) {
+  activeChWidget = wId;
+  playSfx('blip');
+  const m = document.getElementById('widget-mount');
+  if (m) mountWidget(wId, m);
+  document.querySelectorAll('[data-ch-wbtn]').forEach(b => {
+    b.classList.toggle('on-green', b.getAttribute('data-ch-wbtn') === wId);
+  });
 }
 
 function toggleChapterCleared(chId) {
@@ -1168,6 +1461,8 @@ function renderDrillView() {
   const isCleared = state.learnedIds.includes('ch:' + ch.id);
   const slides = window.INFO_SLIDES && window.INFO_SLIDES[ch.id];
   const hasSlides = Array.isArray(slides) && slides.length > 0;
+  const chWidgets = getChapterWidgets(ch);
+  if (!chWidgets.includes(activeChWidget)) activeChWidget = chWidgets[0] || null;
 
   pillsEl.innerHTML = unitChs.map((c, i) => {
     const done = state.learnedIds.includes('ch:' + c.id);
@@ -1178,15 +1473,21 @@ function renderDrillView() {
 
   const tocLinks = [
     hasSlides ? `<a class="toc-btn" href="#sec-slide">📽️ スライド(${slides.length}枚)</a>` : '',
-    ch.widget ? `<a class="toc-btn" href="#sec-lab">🎮 ミニ実験</a>` : '',
+    chWidgets.length ? `<a class="toc-btn" href="#sec-lab">🎮 ミニ実験${chWidgets.length > 1 ? '(' + chWidgets.length + ')' : ''}</a>` : '',
     (ch.drills && ch.drills.length) ? `<a class="toc-btn" href="#sec-drill">🧪 確認問題</a>` : '',
     (ch.traps && ch.traps.length) ? `<a class="toc-btn" href="#sec-trap">🚨 共テの罠</a>` : '',
     ch.table ? `<a class="toc-btn" href="#sec-table">📊 比較表</a>` : '',
-    `<a class="toc-btn" href="#sec-core">📖 補足解説</a>`
+    `<a class="toc-btn" href="#sec-core">📖 補足解説</a>`,
+    ch.unit === 'q3' ? `<button type="button" class="mini on-purple" style="min-height:28px; padding:4px 9px;" onclick="jumpToDnclLab()">💻 DNCLデバッグへ</button>` : ''
   ].filter(Boolean).join('');
 
   const prevCh = chIdx > 0 ? unitChs[chIdx - 1] : null;
   const nextCh = chIdx < unitChs.length - 1 ? unitChs[chIdx + 1] : null;
+
+  const widgetSwitcherHtml = chWidgets.length > 1
+    ? `<div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">${chWidgets.map(w =>
+        `<button type="button" class="mini ${w === activeChWidget ? 'on-green' : ''}" data-ch-wbtn="${w}" onclick="selectChapterWidget('${w}')">${escHtml(WIDGET_LABELS[w] || w)}</button>`
+      ).join('')}</div>` : '';
 
   contentEl.innerHTML = `
     <div class="toc-sticky">
@@ -1206,9 +1507,10 @@ function renderDrillView() {
 
     ${hasSlides ? `<div id="sec-slide" class="slide-deck"></div>` : ''}
 
-    ${ch.widget ? `
+    ${chWidgets.length ? `
       <div class="lec-block" id="sec-lab">
-        <h3>🎮 触ってわかるミニ実験ラボ</h3>
+        <h3>🎮 触ってわかるミニ実験ラボ${chWidgets.length > 1 ? '（タブで実験切替）' : ''}</h3>
+        ${widgetSwitcherHtml}
         <div id="widget-mount"></div>
       </div>
     ` : ''}
@@ -1267,21 +1569,49 @@ function renderDrillView() {
         ${nextCh ? `<button type="button" class="primary" onclick="selectDrillChapter('${nextCh.id}')">次の章: ${escHtml(nextCh.shortTitle || '次へ')} →</button>` : ''}
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        ${ch.unit === 'q3' ? `<button type="button" class="mini on-purple" onclick="jumpToDnclLab()">💻 DNCL空欄デバッグで実践 →</button>` : ''}
         <button type="button" class="mini ${isCleared ? 'on-green' : ''}" onclick="toggleChapterCleared('${ch.id}')">${isCleared ? '✅ 特訓クリア済 (+100XP)' : '✓ 特訓クリア (+100XP)'}</button>
         <button type="button" class="success" onclick="jumpToUnitQuiz('${drillUnit}')">🎯 ${escHtml(u.short)}の四択へ</button>
       </div>
     </div>
   `;
 
-  if (ch.widget) mountWidget(ch.widget);
+  if (activeChWidget) mountWidget(activeChWidget, document.getElementById('widget-mount'));
   mountSlideDeck(ch.id);
 }
 
-/* ===== 図解スライドプレイヤー制御（主役版） ===== */
+/* ===== 図解スライドプレイヤー制御（v3：左右端タップ・暗記マスク・続き保存） ===== */
 function mountSlideDeck(chId) {
   const slides = window.INFO_SLIDES && window.INFO_SLIDES[chId];
-  if (!slides || !slides.length) { curSlideChId = null; return; }
+  if (!slides || !slides.length) {
+    curSlideChId = null;
+    saveLastPos(chId, 0);
+    renderResumeBanner();
+    return;
+  }
   if (curSlideChId !== chId) { curSlideChId = chId; curSlideIdx = 0; }
+  if (curSlideIdx >= slides.length) curSlideIdx = 0;
+  saveLastPos(chId, curSlideIdx);
+  renderResumeBanner();
+  renderSlideCard();
+}
+
+function applySlideMaskHtml(rawHtml) {
+  if (!slideMaskOn) return rawHtml;
+  const s = String(rawHtml || '');
+  const mk = (inner) => `<span class="slide-mask" onclick="this.classList.toggle('revealed'); event.stopPropagation(); playSfx('blip');">${inner}</span>`;
+  if (/<(b|strong)\b[^>]*>[\s\S]*?<\/\1>/i.test(s)) {
+    return s.replace(/<(b|strong)\b[^>]*>([\s\S]*?)<\/\1>/gi, (_, _tag, inner) => mk(inner));
+  }
+  if (/「[^「」]{1,28}」/.test(s)) {
+    return s.replace(/「([^「」]{1,28})」/g, (_, inner) => `「${mk(inner)}」`);
+  }
+  return s;
+}
+
+function toggleSlideMask() {
+  slideMaskOn = !slideMaskOn;
+  playSfx('blip');
   renderSlideCard();
 }
 
@@ -1303,8 +1633,8 @@ function renderSlideCard() {
   deck.innerHTML = `
     <div class="slide-top">
       <span class="mono-label">📽️ MAIN SLIDE // ${curSlideIdx + 1} / ${slides.length}</span>
-      <div style="display:flex; gap:6px; align-items:center;">
-        <span class="code-hint">スワイプ / ← → キー</span>
+      <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+        <button type="button" class="mini ${slideMaskOn ? 'on-red' : ''}" onclick="toggleSlideMask()">${slideMaskOn ? '🟥 暗記:ON' : '🟥 暗記:OFF'}</button>
         <button type="button" class="mini" onclick="toggleSlideFull()">${isFull ? '✕ 閉じる' : '⛶ 全画面'}</button>
       </div>
     </div>
@@ -1315,8 +1645,13 @@ function renderSlideCard() {
       ${s.bigBadge ? `<div class="slide-big">${escHtml(s.bigBadge)}</div>` : ''}
       ${s.svg ? `<div class="slide-svg">${s.svg}</div>` : ''}
       ${cmpHtml}
-      ${Array.isArray(s.points) ? `<ul class="slide-pts">${s.points.map(p => `<li>${p}</li>`).join('')}</ul>` : ''}
+      ${Array.isArray(s.points) ? `<ul class="slide-pts">${s.points.map(p => `<li>${applySlideMaskHtml(p)}</li>`).join('')}</ul>` : ''}
       ${s.note ? `<div class="slide-note">💡 ${escHtml(s.note)}</div>` : ''}
+      <div class="slide-tap-hint">
+        <span>◀ 左端タップで前へ</span>
+        <span>スワイプ / ←→キー対応</span>
+        <span>右端タップで次へ ▶</span>
+      </div>
     </div>
     <div class="slide-ctrl">
       <button type="button" class="ghost" onclick="moveSlide(-1)" ${curSlideIdx === 0 ? 'disabled' : ''}>← 前へ</button>
@@ -1329,10 +1664,25 @@ function renderSlideCard() {
 
   const st = document.getElementById('slide-stage');
   if (st) {
-    st.ontouchstart = (e) => { slideTouchX = e.changedTouches[0].clientX; };
+    st.ontouchstart = (e) => {
+      slideTouchX = e.changedTouches[0].clientX;
+      slideTouchY = e.changedTouches[0].clientY;
+    };
     st.ontouchend = (e) => {
       const dx = e.changedTouches[0].clientX - slideTouchX;
-      if (Math.abs(dx) > 45) moveSlide(dx < 0 ? 1 : -1);
+      const dy = e.changedTouches[0].clientY - slideTouchY;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        lastSwipeAt = Date.now();
+        moveSlide(dx < 0 ? 1 : -1);
+      }
+    };
+    st.onclick = (e) => {
+      if (Date.now() - lastSwipeAt < 380) return;
+      if (e.target.closest('button, a, .slide-mask, input, select')) return;
+      const rect = st.getBoundingClientRect();
+      const ratio = (e.clientX - rect.left) / rect.width;
+      if (ratio < 0.24) moveSlide(-1);
+      else if (ratio > 0.76) moveSlide(1);
     };
   }
 }
@@ -1343,10 +1693,16 @@ function moveSlide(delta) {
   const next = curSlideIdx + delta;
   if (next < 0 || next >= slides.length) return;
   curSlideIdx = next;
+  saveLastPos(curSlideChId, curSlideIdx);
   playSfx('blip');
   renderSlideCard();
 }
-function goSlide(idx) { curSlideIdx = idx; playSfx('blip'); renderSlideCard(); }
+function goSlide(idx) {
+  curSlideIdx = idx;
+  saveLastPos(curSlideChId, curSlideIdx);
+  playSfx('blip');
+  renderSlideCard();
+}
 function finishSlideDeck() {
   const d = document.getElementById('sec-slide');
   if (d && d.classList.contains('is-full')) d.classList.remove('is-full');
@@ -1362,6 +1718,7 @@ function toggleSlideFull() {
   playSfx('blip');
   renderSlideCard();
 }
+
 document.addEventListener('keydown', (e) => {
   if (currentView !== 'drill' || !curSlideChId) return;
   const t = (document.activeElement && document.activeElement.tagName) || '';
@@ -1374,161 +1731,165 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-/* ===== 触れるミニ実験エンジン（全6種内蔵） ===== */
-function mountWidget(type) {
-  const m = document.getElementById('widget-mount');
+/* ===== 触れるミニ実験エンジン（既存6種・ID衝突ゼロ版 ＋ v3外付け4種） ===== */
+function mountWidget(type, targetEl) {
+  const m = targetEl || document.getElementById('widget-mount');
   if (!m) return;
-
-  if (type === 'twos_comp') {
-    m.innerHTML = `<div class="lab-box">
-      <div class="lab-head">// 8bit 2の補数ステップ変換マシン（-128 〜 -1）</div>
-      <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:10px;">
-        <label style="font-size:0.84rem;">負の整数を選んでな：</label>
-        <input type="range" id="tc-range" min="-128" max="-1" value="-5" style="flex:1; min-width:160px;" oninput="updateTwosComp(this.value)">
-        <span id="tc-val" class="badge b-warn" style="font-size:0.9rem;">-5</span>
-      </div>
-      <div id="tc-out"></div>
-    </div>`;
-    updateTwosComp(-5);
-  } else if (type === 'mask_canvas') {
-    m.innerHTML = `<div class="lab-box">
-      <div class="lab-head">// 4×4ドット絵 ビットマスク合成盤（タップして白1/黒0を切替）</div>
-      <div class="status-text">手順：まず「背景B AND マスクM」でキャラ位置に黒(0)の穴を開け、次に「OR キャラS」で色を流し込む！</div>
-      <div class="mask-grid-wrap" id="mask-grids"></div>
-    </div>`;
-    renderMaskLab();
-  } else if (type === 'crypto_route') {
-    m.innerHTML = `<div class="lab-box">
-      <div class="lab-head">// 暗号化 vs デジタル署名 鍵ルート切替シミュレータ</div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button type="button" class="mini" id="cr-btn-enc" onclick="setCryptoMode('enc')">🔒 公開鍵暗号化（機密性）</button>
-        <button type="button" class="mini" id="cr-btn-sig" onclick="setCryptoMode('sig')">✍️ デジタル署名（本人性＆完全性）</button>
-        <button type="button" class="mini" id="cr-btn-hyb" onclick="setCryptoMode('hyb')">⚡ HTTPSハイブリッド方式</button>
-      </div>
-      <div id="cr-out"></div>
-    </div>`;
-    setCryptoMode(cryptoMode);
-  } else if (type === 'avail_calc') {
-    m.innerHTML = `<div class="lab-box">
-      <div class="lab-head">// 稼働率 直列 vs 並列スライダー計算機</div>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
-        <div><label class="status-text">装置A 稼働率: <b id="av-a-lbl">0.90</b></label><input type="range" id="av-a" min="50" max="99" value="90" style="width:100%;" oninput="updateAvailLab()"></div>
-        <div><label class="status-text">装置B 稼働率: <b id="av-b-lbl">0.90</b></label><input type="range" id="av-b" min="50" max="99" value="90" style="width:100%;" oninput="updateAvailLab()"></div>
-      </div>
-      <div id="av-out"></div>
-    </div>`;
-    updateAvailLab();
-  } else if (type === 'trace_stepper') {
-    traceStep = 0;
-    m.innerHTML = `<div class="lab-box">
-      <div class="lab-head">// トレース表 1行ステップ実行器（配列合計の推移）</div>
-      <div style="display:flex; gap:8px; margin-bottom:10px;">
-        <button type="button" class="primary" onclick="stepTrace(1)">▶ 1ステップ進める</button>
-        <button type="button" class="ghost" onclick="stepTrace(0)">↺ リセット</button>
-      </div>
-      <div id="tr-out"></div>
-    </div>`;
-    renderTraceLab();
-  } else if (type === 'scatter_outlier') {
-    m.innerHTML = `<div class="lab-box">
-      <div class="lab-head">// 相関係数 r と外れ値の暴れ具合シミュレータ</div>
-      <button type="button" class="primary" id="sc-toggle" onclick="toggleOutlier()">💥 外れ値 (15, 1) を1点だけ追加する</button>
-      <div id="sc-out" style="margin-top:10px;"></div>
-    </div>`;
-    renderScatterLab();
+  if (window.INFO_WIDGETS_V3 && window.INFO_WIDGETS_V3.has(type)) {
+    window.INFO_WIDGETS_V3.mount(type, m, { playSfx });
+    return;
   }
+  if (type === 'twos_comp') mountTwosComp(m);
+  else if (type === 'mask_canvas') mountMaskCanvas(m);
+  else if (type === 'crypto_route') mountCryptoRoute(m);
+  else if (type === 'avail_calc') mountAvailCalc(m);
+  else if (type === 'trace_stepper') mountTraceStepper(m);
+  else if (type === 'scatter_outlier') mountScatterOutlier(m);
 }
 
 function renderBits(binStr, highlightSign = false) {
   return `<div class="bit-strip">${binStr.split('').map((b, i) => `<span class="bit-cell ${b === '1' ? 'one' : ''} ${highlightSign && i === 0 ? 'sign' : ''}">${b}</span>`).join('')}</div>`;
 }
-function updateTwosComp(val) {
-  const n = Number(val);
-  document.getElementById('tc-val').textContent = String(n);
-  const abs = Math.abs(n);
-  const posBin = (abs === 128 ? '10000000' : abs.toString(2).padStart(8, '0'));
-  const invBin = posBin.split('').map(b => b === '1' ? '0' : '1').join('');
-  const compVal = (256 + n) & 255;
-  const compBin = compVal.toString(2).padStart(8, '0');
-  document.getElementById('tc-out').innerHTML = `
-    <div style="font-size:0.82rem; color:#cbd5e1;">① 絶対値 <b>+${abs}</b> を8bit 2進数にする：</div>${renderBits(posBin)}
-    <div style="font-size:0.82rem; color:#cbd5e1; margin-top:6px;">② 全ビットを反転（0↔1）する（1の補数）：</div>${renderBits(invBin)}
-    <div style="font-size:0.82rem; color:#fcd34d; margin-top:6px;">③ 最後に <b>+1</b> して完成！（左端が1＝負の数）：</div>${renderBits(compBin, true)}
-    <div style="font-family:var(--mono); font-size:0.78rem; color:#6ee7b7; margin-top:6px;">検算：(${abs}) + (${n}) → 8bit加算すると 1 00000000（9桁目が桁あふれで消えて 00000000 ＝ 0！）</div>
-  `;
+
+function mountTwosComp(m) {
+  m.innerHTML = `<div class="lab-box">
+    <div class="lab-head">// 8bit 2の補数ステップ変換マシン（-128 〜 -1）</div>
+    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:10px;">
+      <label style="font-size:0.84rem;">負の整数を選んでな：</label>
+      <input type="range" data-tc-range min="-128" max="-1" value="-5" style="flex:1; min-width:160px;">
+      <span data-tc-val class="badge b-warn" style="font-size:0.9rem;">-5</span>
+    </div>
+    <div data-tc-out></div>
+  </div>`;
+  const rangeEl = m.querySelector('[data-tc-range]');
+  const valEl = m.querySelector('[data-tc-val]');
+  const outEl = m.querySelector('[data-tc-out]');
+  const draw = (val) => {
+    const n = Number(val);
+    valEl.textContent = String(n);
+    const abs = Math.abs(n);
+    const posBin = (abs === 128 ? '10000000' : abs.toString(2).padStart(8, '0'));
+    const invBin = posBin.split('').map(b => b === '1' ? '0' : '1').join('');
+    const compVal = (256 + n) & 255;
+    const compBin = compVal.toString(2).padStart(8, '0');
+    outEl.innerHTML = `
+      <div style="font-size:0.82rem; color:#cbd5e1;">① 絶対値 <b>+${abs}</b> を8bit 2進数にする：</div>${renderBits(posBin)}
+      <div style="font-size:0.82rem; color:#cbd5e1; margin-top:6px;">② 全ビットを反転（0↔1）する（1の補数）：</div>${renderBits(invBin)}
+      <div style="font-size:0.82rem; color:#fcd34d; margin-top:6px;">③ 最後に <b>+1</b> して完成！（左端が1＝負の数）：</div>${renderBits(compBin, true)}
+      <div style="font-family:var(--mono); font-size:0.78rem; color:#6ee7b7; margin-top:6px;">検算：(${abs}) + (${n}) → 8bit加算すると 1 00000000（9桁目が桁あふれで消えて 00000000 ＝ 0！）</div>`;
+  };
+  rangeEl.addEventListener('input', () => draw(rangeEl.value));
+  draw(-5);
 }
 
-function toggleMaskCell(kind, idx) {
-  if (kind === 'B') maskB[idx] = maskB[idx] ? 0 : 1;
-  else if (kind === 'M') maskM[idx] = maskM[idx] ? 0 : 1;
-  else if (kind === 'S') maskS[idx] = maskS[idx] ? 0 : 1;
-  playSfx('blip');
-  renderMaskLab();
-}
-function renderMaskLab() {
-  const hole = maskB.map((b, i) => b & maskM[i]);
-  const res = hole.map((h, i) => h | maskS[i]);
-  const drawGrid = (title, arr, kind, onColor, offColor) => `
-    <div>
-      <div style="font-family:var(--mono); font-size:0.73rem; color:#cbd5e1; font-weight:700;">${title}</div>
-      <div class="px-grid">${arr.map((v, i) => {
-        const bg = v ? onColor : offColor;
-        const fg = v ? '#030712' : '#94a3b8';
-        return `<button type="button" class="px-btn" style="background:${bg}; color:${fg};" ${kind ? `onclick="toggleMaskCell('${kind}',${i})"` : 'disabled'}>${v}</button>`;
-      }).join('')}</div>
-    </div>`;
-  document.getElementById('mask-grids').innerHTML =
-    drawGrid('背景 B (タップ変更)', maskB, 'B', '#38bdf8', '#0f172a') +
-    drawGrid('マスク M (0=穴あけ)', maskM, 'M', '#f8fafc', '#020617') +
-    drawGrid('キャラ S (1=描画)', maskS, 'S', '#c084fc', '#020617') +
-    drawGrid('① B AND M (穴あき)', hole, null, '#38bdf8', '#020617') +
-    drawGrid('② (B AND M) OR S', res, null, '#00e699', '#020617');
-}
-
-function setCryptoMode(mode) {
-  cryptoMode = mode;
-  ['enc', 'sig', 'hyb'].forEach(m => {
-    const b = document.getElementById('cr-btn-' + m);
-    if (b) b.classList.toggle('on-green', m === mode);
-  });
-  const el = document.getElementById('cr-out');
-  if (!el) return;
-  if (mode === 'enc') {
-    el.innerHTML = `<div class="route-box">
-      <div class="route-step"><span class="badge b-info">送信者</span>平文を <b>「受信者の公開鍵」</b> で暗号化 → 暗号文を送信</div>
-      <div class="route-step"><span class="badge b-warn">通信路</span>盗聴されても、受信者の秘密鍵がないため解読不可（機密性◎）</div>
-      <div class="route-step"><span class="badge b-good">受信者</span>自分だけの <b>「受信者の秘密鍵」</b> で復号して平文を読む！</div>
-    </div>`;
-  } else if (mode === 'sig') {
-    el.innerHTML = `<div class="route-box">
-      <div class="route-step"><span class="badge b-info">送信者</span>文書のハッシュ値を <b>「送信者の秘密鍵」</b> で加工＝デジタル署名を作成し、平文＋署名を送信</div>
-      <div class="route-step"><span class="badge b-bad">注意！</span>平文自体は暗号化されていないので、盗聴すれば中身は読める！</div>
-      <div class="route-step"><span class="badge b-good">受信者</span><b>「送信者の公開鍵」</b> で署名を検証し、文書のハッシュ値と一致すれば「本人作＆改ざんなし」を確信！</div>
-    </div>`;
-  } else {
-    el.innerHTML = `<div class="route-box">
-      <div class="route-step"><span class="badge b-info">STEP 1</span>認証局(CA)の電子証明書で、サーバの公開鍵が本物か確認</div>
-      <div class="route-step"><span class="badge b-warn">STEP 2</span>「共通鍵」だけをサーバの公開鍵で暗号化して安全に共有（鍵配送問題を解決）</div>
-      <div class="route-step"><span class="badge b-good">STEP 3</span>実際の通信本文は処理が速い <b>共通鍵</b> で暗号化！（速さ×安全性の両立）</div>
-    </div>`;
-  }
+function mountMaskCanvas(m) {
+  const bArr = [1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1];
+  const mArr = [1,1,1,1, 1,0,0,1, 1,0,0,1, 1,1,1,1];
+  const sArr = [0,0,0,0, 0,1,1,0, 0,1,1,0, 0,0,0,0];
+  m.innerHTML = `<div class="lab-box">
+    <div class="lab-head">// 4×4ドット絵 ビットマスク合成盤（タップして白1/黒0を切替）</div>
+    <div class="status-text">手順：まず「背景B AND マスクM」でキャラ位置に黒(0)の穴を開け、次に「OR キャラS」で色を流し込む！</div>
+    <div class="mask-grid-wrap" data-mask-grids></div>
+  </div>`;
+  const host = m.querySelector('[data-mask-grids]');
+  const render = () => {
+    const hole = bArr.map((b, i) => b & mArr[i]);
+    const res = hole.map((h, i) => h | sArr[i]);
+    const drawGrid = (title, arr, kind, onColor, offColor) => `
+      <div>
+        <div style="font-family:var(--mono); font-size:0.73rem; color:#cbd5e1; font-weight:700;">${title}</div>
+        <div class="px-grid">${arr.map((v, i) => {
+          const bg = v ? onColor : offColor;
+          const fg = v ? '#030712' : '#94a3b8';
+          return `<button type="button" class="px-btn" style="background:${bg}; color:${fg};" ${kind ? `data-mk="${kind}" data-mi="${i}"` : 'disabled'}>${v}</button>`;
+        }).join('')}</div>
+      </div>`;
+    host.innerHTML =
+      drawGrid('背景 B (タップ変更)', bArr, 'B', '#38bdf8', '#0f172a') +
+      drawGrid('マスク M (0=穴あけ)', mArr, 'M', '#f8fafc', '#020617') +
+      drawGrid('キャラ S (1=描画)', sArr, 'S', '#c084fc', '#020617') +
+      drawGrid('① B AND M (穴あき)', hole, null, '#38bdf8', '#020617') +
+      drawGrid('② (B AND M) OR S', res, null, '#00e699', '#020617');
+    host.querySelectorAll('[data-mk]').forEach(btn => btn.addEventListener('click', () => {
+      const k = btn.getAttribute('data-mk'), idx = Number(btn.getAttribute('data-mi'));
+      if (k === 'B') bArr[idx] = bArr[idx] ? 0 : 1;
+      else if (k === 'M') mArr[idx] = mArr[idx] ? 0 : 1;
+      else if (k === 'S') sArr[idx] = sArr[idx] ? 0 : 1;
+      playSfx('blip');
+      render();
+    }));
+  };
+  render();
 }
 
-function updateAvailLab() {
-  const a = Number(document.getElementById('av-a').value) / 100;
-  const b = Number(document.getElementById('av-b').value) / 100;
-  document.getElementById('av-a-lbl').textContent = a.toFixed(2);
-  document.getElementById('av-b-lbl').textContent = b.toFixed(2);
-  const ser = a * b;
-  const par = 1 - (1 - a) * (1 - b);
-  document.getElementById('av-out').innerHTML = `
-    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+function mountCryptoRoute(m) {
+  let mode = 'enc';
+  m.innerHTML = `<div class="lab-box">
+    <div class="lab-head">// 暗号化 vs デジタル署名 鍵ルート切替シミュレータ</div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button type="button" class="mini" data-cr="enc">🔒 公開鍵暗号化（機密性）</button>
+      <button type="button" class="mini" data-cr="sig">✍️ デジタル署名（本人性＆完全性）</button>
+      <button type="button" class="mini" data-cr="hyb">⚡ HTTPSハイブリッド方式</button>
+    </div>
+    <div data-cr-out></div>
+  </div>`;
+  const out = m.querySelector('[data-cr-out]');
+  const render = () => {
+    m.querySelectorAll('[data-cr]').forEach(b => b.classList.toggle('on-green', b.getAttribute('data-cr') === mode));
+    if (mode === 'enc') {
+      out.innerHTML = `<div class="route-box">
+        <div class="route-step"><span class="badge b-info">送信者</span>平文を <b>「受信者の公開鍵」</b> で暗号化 → 暗号文を送信</div>
+        <div class="route-step"><span class="badge b-warn">通信路</span>盗聴されても、受信者の秘密鍵がないため解読不可（機密性◎）</div>
+        <div class="route-step"><span class="badge b-good">受信者</span>自分だけの <b>「受信者の秘密鍵」</b> で復号して平文を読む！</div>
+      </div>`;
+    } else if (mode === 'sig') {
+      out.innerHTML = `<div class="route-box">
+        <div class="route-step"><span class="badge b-info">送信者</span>文書のハッシュ値を <b>「送信者の秘密鍵」</b> で加工＝デジタル署名を作成し、平文＋署名を送信</div>
+        <div class="route-step"><span class="badge b-bad">注意！</span>平文自体は暗号化されていないので、盗聴すれば中身は読める！</div>
+        <div class="route-step"><span class="badge b-good">受信者</span><b>「送信者の公開鍵」</b> で署名を検証し、文書のハッシュ値と一致すれば「本人作＆改ざんなし」を確信！</div>
+      </div>`;
+    } else {
+      out.innerHTML = `<div class="route-box">
+        <div class="route-step"><span class="badge b-info">STEP 1</span>認証局(CA)の電子証明書で、サーバの公開鍵が本物か確認</div>
+        <div class="route-step"><span class="badge b-warn">STEP 2</span>「共通鍵」だけをサーバの公開鍵で暗号化して安全に共有（鍵配送問題を解決）</div>
+        <div class="route-step"><span class="badge b-good">STEP 3</span>実際の通信本文は処理が速い <b>共通鍵</b> で暗号化！（速さ×安全性の両立）</div>
+      </div>`;
+    }
+  };
+  m.querySelectorAll('[data-cr]').forEach(b => b.addEventListener('click', () => {
+    mode = b.getAttribute('data-cr'); playSfx('blip'); render();
+  }));
+  render();
+}
+
+function mountAvailCalc(m) {
+  m.innerHTML = `<div class="lab-box">
+    <div class="lab-head">// 稼働率 直列 vs 並列スライダー計算機</div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
+      <div><label class="status-text">装置A 稼働率: <b data-av-al>0.90</b></label><input type="range" data-av-a min="50" max="99" value="90" style="width:100%;"></div>
+      <div><label class="status-text">装置B 稼働率: <b data-av-bl>0.90</b></label><input type="range" data-av-b min="50" max="99" value="90" style="width:100%;"></div>
+    </div>
+    <div data-av-out></div>
+  </div>`;
+  const inA = m.querySelector('[data-av-a]'), inB = m.querySelector('[data-av-b]');
+  const lbA = m.querySelector('[data-av-al]'), lbB = m.querySelector('[data-av-bl]');
+  const out = m.querySelector('[data-av-out]');
+  const draw = () => {
+    const a = Number(inA.value) / 100, b = Number(inB.value) / 100;
+    lbA.textContent = a.toFixed(2); lbB.textContent = b.toFixed(2);
+    const ser = a * b, par = 1 - (1 - a) * (1 - b);
+    out.innerHTML = `<div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
       <div class="route-box" style="margin-top:0;"><b>直列（A×B）</b><div style="font-family:var(--mono); font-size:1.15rem; color:var(--amber); font-weight:800;">${ser.toFixed(4)} (${(ser*100).toFixed(2)}%)</div></div>
       <div class="route-box" style="margin-top:0;"><b>並列（1-(1-A)(1-B)）</b><div style="font-family:var(--mono); font-size:1.15rem; color:var(--emerald); font-weight:800;">${par.toFixed(4)} (${(par*100).toFixed(2)}%)</div></div>
     </div>`;
+  };
+  inA.addEventListener('input', draw);
+  inB.addEventListener('input', draw);
+  draw();
 }
 
-function stepTrace(dir) {
+function mountTraceStepper(m) {
+  let step = 0;
   const steps = [
     { line: '初期化', i: '-', val: '-', sum: 0, note: '繰り返しに入る前に合計を0で初期化' },
     { line: 'i = 0', i: 0, val: 3, sum: 3, note: '合計 ← 0 + Data[0](3) = 3' },
@@ -1536,47 +1897,55 @@ function stepTrace(dir) {
     { line: 'i = 2', i: 2, val: 7, sum: 28, note: '合計 ← 21 + Data[2](7) = 28' },
     { line: '終了', i: '完了', val: '-', sum: 28, note: 'ループ終了 → 28 を表示！' }
   ];
-  traceStep = dir === 0 ? 0 : Math.min(steps.length - 1, traceStep + 1);
-  playSfx('blip');
-  renderTraceLab(steps);
-}
-function renderTraceLab(stepsArg) {
-  const steps = stepsArg || [
-    { line: '初期化', i: '-', val: '-', sum: 0, note: '繰り返しに入る前に合計を0で初期化' },
-    { line: 'i = 0', i: 0, val: 3, sum: 3, note: '合計 ← 0 + Data[0](3) = 3' },
-    { line: 'i = 1', i: 1, val: 18, sum: 21, note: '合計 ← 3 + Data[1](18) = 21' },
-    { line: 'i = 2', i: 2, val: 7, sum: 28, note: '合計 ← 21 + Data[2](7) = 28' },
-    { line: '終了', i: '完了', val: '-', sum: 28, note: 'ループ終了 → 28 を表示！' }
-  ];
-  const cur = steps[traceStep];
-  document.getElementById('tr-out').innerHTML = `
-    <div class="ascii-box">Data = [3, 18, 7]（添字0始まり） | 現在: ${cur.line} → ${cur.note}</div>
-    <div class="tbl-wrap"><table class="lec-tbl">
-      <thead><tr><th>ステップ</th><th>i</th><th>Data[i]</th><th>合計</th></tr></thead>
-      <tbody>${steps.slice(0, traceStep + 1).map(s => `<tr><td>${s.line}</td><td>${s.i}</td><td>${s.val}</td><td><b>${s.sum}</b></td></tr>`).join('')}</tbody>
-    </table></div>`;
+  m.innerHTML = `<div class="lab-box">
+    <div class="lab-head">// トレース表 1行ステップ実行器（配列合計の推移）</div>
+    <div style="display:flex; gap:8px; margin-bottom:10px;">
+      <button type="button" class="primary" data-tr-next>▶ 1ステップ進める</button>
+      <button type="button" class="ghost" data-tr-reset>↺ リセット</button>
+    </div>
+    <div data-tr-out></div>
+  </div>`;
+  const out = m.querySelector('[data-tr-out]');
+  const draw = () => {
+    const cur = steps[step];
+    out.innerHTML = `
+      <div class="ascii-box">Data = [3, 18, 7]（添字0始まり） | 現在: ${cur.line} → ${cur.note}</div>
+      <div class="tbl-wrap"><table class="lec-tbl">
+        <thead><tr><th>ステップ</th><th>i</th><th>Data[i]</th><th>合計</th></tr></thead>
+        <tbody>${steps.slice(0, step + 1).map(s => `<tr><td>${s.line}</td><td>${s.i}</td><td>${s.val}</td><td><b>${s.sum}</b></td></tr>`).join('')}</tbody>
+      </table></div>`;
+  };
+  m.querySelector('[data-tr-next]').addEventListener('click', () => { step = Math.min(steps.length - 1, step + 1); playSfx('blip'); draw(); });
+  m.querySelector('[data-tr-reset]').addEventListener('click', () => { step = 0; playSfx('blip'); draw(); });
+  draw();
 }
 
-function toggleOutlier() {
-  scatterOutlier = !scatterOutlier;
-  playSfx('blip');
-  renderScatterLab();
-}
-function renderScatterLab() {
-  const pts = scatterOutlier ? [...scatterPts, [15, 1]] : scatterPts;
-  const n = pts.length;
-  const mx = pts.reduce((a, p) => a + p[0], 0) / n;
-  const my = pts.reduce((a, p) => a + p[1], 0) / n;
-  let cov = 0, vx = 0, vy = 0;
-  pts.forEach(([x, y]) => { cov += (x - mx) * (y - my); vx += (x - mx) ** 2; vy += (y - my) ** 2; });
-  const r = cov / Math.sqrt(vx * vy);
-  const btn = document.getElementById('sc-toggle');
-  if (btn) btn.textContent = scatterOutlier ? '↩ 外れ値を外して元に戻す' : '💥 外れ値 (15, 1) を1点だけ追加する';
-  document.getElementById('sc-out').innerHTML = `
-    <div class="route-box" style="margin-top:0;">
+function mountScatterOutlier(m) {
+  let hasOut = false;
+  const basePts = [[1,2],[2,3],[3,4],[4,5],[5,6]];
+  m.innerHTML = `<div class="lab-box">
+    <div class="lab-head">// 相関係数 r と外れ値の暴れ具合シミュレータ</div>
+    <button type="button" class="primary" data-sc-btn>💥 外れ値 (15, 1) を1点だけ追加する</button>
+    <div data-sc-out style="margin-top:10px;"></div>
+  </div>`;
+  const btn = m.querySelector('[data-sc-btn]');
+  const out = m.querySelector('[data-sc-out]');
+  const draw = () => {
+    const pts = hasOut ? [...basePts, [15, 1]] : basePts;
+    const n = pts.length;
+    const mx = pts.reduce((a, p) => a + p[0], 0) / n;
+    const my = pts.reduce((a, p) => a + p[1], 0) / n;
+    let cov = 0, vx = 0, vy = 0;
+    pts.forEach(([x, y]) => { cov += (x - mx) * (y - my); vx += (x - mx) ** 2; vy += (y - my) ** 2; });
+    const r = cov / Math.sqrt(vx * vy);
+    btn.textContent = hasOut ? '↩ 外れ値を外して元に戻す' : '💥 外れ値 (15, 1) を1点だけ追加する';
+    out.innerHTML = `<div class="route-box" style="margin-top:0;">
       データ点数: <b>${n}点</b> / 相関係数 <b>r = ${r.toFixed(3)}</b> / 決定係数 <b>r² = ${(r*r).toFixed(3)}</b>
-      <div class="status-text" style="margin-top:4px;">${scatterOutlier ? '😱 たった1個の外れ値で、完全な正の相関(+1.000)が一気に負の相関へ反転！' : '✨ 外れ値がないときはきれいな右上がり（r = +1.000）'}</div>
+      <div class="status-text" style="margin-top:4px;">${hasOut ? '😱 たった1個の外れ値で、完全な正の相関(+1.000)が一気に負の相関へ反転！' : '✨ 外れ値がないときはきれいな右上がり（r = +1.000）'}</div>
     </div>`;
+  };
+  btn.addEventListener('click', () => { hasOut = !hasOut; playSfx('blip'); draw(); });
+  draw();
 }
 
 /* ===== VIEW 3: 四択コンソール ===== */
@@ -1684,6 +2053,7 @@ function answerQuiz(chosenIdx) {
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
           ${q.yt ? `<a class="yt-link" href="${escHtml(q.yt.url)}" target="_blank" rel="noopener noreferrer">▶ ${escHtml(q.yt.label)}</a>` : ''}
           ${hasCh ? `<button type="button" class="mini" onclick="jumpToChapter('${q.chId}')">🔥 集中特訓で復習</button>` : ''}
+          ${q.unit === 'q3' ? `<button type="button" class="mini on-purple" onclick="jumpToDnclLab()">💻 DNCLラボ</button>` : ''}
         </div>
         <button type="button" class="success" onclick="nextQuiz()">次へ [Enter] →</button>
       </div>
@@ -1705,15 +2075,28 @@ document.addEventListener('keydown', (e) => {
   } else if (quizAnswered && e.key === 'Enter') { e.preventDefault(); nextQuiz(); }
 });
 
-/* 初期化＆URLパラメータ直飛び (?ch=q1-02) */
+/* 初期化＆URLパラメータ直飛び (?ch=q1-02 / ?tab=dncl) */
 const bSfx = document.getElementById('btn-sfx');
 bSfx.textContent = sfxOn ? '🔊 音:ON' : '🔇 音:OFF';
 bSfx.classList.toggle('on-green', sfxOn);
+
+document.body.classList.toggle('font-lg', largeFontOn);
+const bFont = document.getElementById('btn-font');
+if (bFont) {
+  bFont.textContent = largeFontOn ? 'Aa 大' : 'Aa 標準';
+  bFont.classList.toggle('on-amber', largeFontOn);
+}
+
 applyUnitTheme(currentUnit);
 renderCards();
+renderResumeBanner();
+
 const params = new URLSearchParams(location.search);
 const initCh = params.get('ch');
+const initTab = params.get('tab');
 if (initCh) jumpToChapter(initCh);
+else if (initTab === 'dncl') switchView('dncl');
+
 if (GAS_URL) { setSyncBadge('b-info', 'GAS...'); pullFromGAS(); }
 else setSyncBadge('b-muted', 'LOCAL');
 </script>
