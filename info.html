@@ -3,289 +3,236 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>情報Ⅰ 基礎知識＆四択マスター | 共テ立ち回りラボ</title>
+<title>INFO-I LAB // 情報Ⅰ 基礎知識＆四択マスター</title>
 <style>
   :root {
-    --bg: #0f172a;
-    --panel: #1e293b;
-    --panel-2: #020617;
-    --text: #f8fafc;
-    --muted: #94a3b8;
-    --accent: #38bdf8;
-    --green: #22c55e;
-    --amber: #f59e0b;
-    --red: #ef4444;
-    --purple: #a855f7;
-    --border: #334155;
+    --bg: #050b14;
+    --panel: rgba(13, 22, 38, 0.9);
+    --deep: #040911;
+    --text: #f1f5f9;
+    --muted: #8ea3be;
+    --cyan: #00e5ff;
+    --emerald: #00e699;
+    --purple: #c084fc;
+    --amber: #ffb020;
+    --red: #ff4d6d;
+    --border: rgba(56, 189, 248, 0.26);
+    --accent: #00e5ff;
+    --glow: rgba(0, 229, 255, 0.22);
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
-    background: var(--bg);
+    font-family: var(--sans);
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(circle at 12% 6%, var(--glow), transparent 36%),
+      radial-gradient(circle at 88% 18%, rgba(192, 132, 252, 0.12), transparent 36%),
+      linear-gradient(rgba(56, 189, 248, 0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56, 189, 248, 0.055) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 26px 26px, 26px 26px;
     color: var(--text);
-    line-height: 1.55;
-    padding-bottom: 64px;
+    line-height: 1.6;
+    min-height: 100vh;
+    padding-bottom: 68px;
   }
+  #fx-layer { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 999; }
+  .bin-p {
+    position: absolute; font-family: var(--mono); font-weight: 800; font-size: 0.95rem;
+    color: var(--accent); text-shadow: 0 0 8px var(--accent);
+    animation: binFly 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  @keyframes binFly {
+    0% { opacity: 1; transform: translate(0, 0) scale(0.8); }
+    100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.3) rotate(var(--rot)); }
+  }
+
   header {
-    background: var(--panel-2);
-    border-bottom: 1px solid var(--border);
-    padding: 12px 18px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    position: sticky;
-    top: 0;
-    z-index: 100;
+    background: rgba(4, 9, 17, 0.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border); padding: 11px 16px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
   }
-  .brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .brand h1 { font-size: 1.05rem; font-weight: 800; color: var(--accent); }
-  .header-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+  .sys-dot {
+    width: 10px; height: 10px; border-radius: 50%; background: var(--accent);
+    box-shadow: 0 0 10px var(--accent); animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+  .brand h1 { font-size: 1.02rem; font-weight: 800; display: flex; align-items: center; gap: 7px; }
+  .brand-tag {
+    font-family: var(--mono); font-size: 0.7rem; padding: 2px 7px; border-radius: 5px;
+    background: rgba(0, 229, 255, 0.12); border: 1px solid rgba(0, 229, 255, 0.45); color: var(--cyan);
+  }
+  .header-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
   .back-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 6px 11px;
-    border-radius: 8px;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    color: var(--text);
-    text-decoration: none;
-    font-size: 0.8rem;
-    font-weight: 700;
+    display: inline-flex; align-items: center; padding: 6px 11px; border-radius: 8px;
+    background: #0f1c30; border: 1px solid var(--border); color: var(--text);
+    text-decoration: none; font-size: 0.78rem; font-weight: 700;
   }
   .back-link:hover { border-color: var(--accent); color: var(--accent); }
 
-  .container { max-width: 1180px; margin: 18px auto; padding: 0 14px; }
-  .card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 16px;
-    margin-bottom: 16px;
+  .container { max-width: 1180px; margin: 16px auto; padding: 0 14px; }
+  .hud-strip { display: grid; grid-template-columns: 1.3fr 1fr; gap: 12px; margin-bottom: 14px; }
+  @media (max-width: 780px) { .hud-strip { grid-template-columns: 1fr; } }
+  .hud-box {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+    padding: 12px 14px; position: relative; overflow: hidden;
   }
-  .card h2 {
-    font-size: 1rem;
-    margin-bottom: 12px;
-    color: #e2e8f0;
-    border-left: 4px solid var(--accent);
-    padding-left: 10px;
+  .hud-box::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
   }
+  .hud-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+  .mono-label { font-family: var(--mono); font-size: 0.71rem; color: var(--accent); letter-spacing: 0.04em; }
+  .rank-name { font-size: 0.96rem; font-weight: 800; }
+  .xp-num { font-family: var(--mono); font-size: 0.82rem; color: var(--emerald); font-weight: 800; }
+  .bar-track { width: 100%; height: 9px; background: var(--deep); border-radius: 999px; overflow: hidden; border: 1px solid rgba(148,163,184,0.25); }
+  .bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--emerald)); box-shadow: 0 0 10px var(--glow); transition: width 0.3s ease; }
+
+  .radix-drawer {
+    background: var(--deep); border: 1px solid rgba(0, 229, 255, 0.45); border-radius: 12px;
+    padding: 12px 14px; margin-bottom: 14px; box-shadow: 0 0 22px rgba(0, 229, 255, 0.08);
+  }
+  .radix-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 8px; }
+  @media (max-width: 700px) { .radix-grid { grid-template-columns: 1fr; } }
+  .radix-field label { display: block; font-family: var(--mono); font-size: 0.72rem; color: var(--cyan); margin-bottom: 4px; }
+  .radix-field input { width: 100%; font-family: var(--mono); font-weight: 700; letter-spacing: 0.06em; }
 
   .mode-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
   .mode-btn {
-    background: var(--panel);
-    color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 9px 15px;
-    font-size: 0.86rem;
-    font-weight: 700;
-    cursor: pointer;
+    background: var(--panel); color: var(--muted); border: 1px solid var(--border); border-radius: 10px;
+    padding: 10px 16px; font-size: 0.87rem; font-weight: 800; cursor: pointer; transition: all 0.14s;
   }
-  .mode-btn.active { background: var(--accent); color: #020617; border-color: var(--accent); }
+  .mode-btn:hover { color: var(--text); border-color: var(--accent); }
+  .mode-btn.active { background: var(--accent); color: #030712; border-color: var(--accent); box-shadow: 0 0 18px var(--glow); }
 
-  .unit-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+    padding: 16px; margin-bottom: 16px; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+  }
+  .sec-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .card h2 { font-size: 0.98rem; border-left: 4px solid var(--accent); padding-left: 10px; }
+  .code-hint { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
+
+  .unit-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 9px; margin-bottom: 13px; }
   .unit-btn {
-    background: #0f172a;
-    color: var(--muted);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 8px 12px;
-    font-size: 0.8rem;
-    font-weight: 700;
-    cursor: pointer;
-    text-align: left;
+    background: var(--deep); color: var(--muted); border: 1px solid rgba(148,163,184,0.24);
+    border-radius: 10px; padding: 10px 12px; font-size: 0.82rem; font-weight: 800;
+    cursor: pointer; text-align: left; transition: transform 0.13s, border-color 0.14s;
   }
+  .unit-btn:hover { transform: translateY(-2px); color: var(--text); }
   .unit-btn.active {
-    background: rgba(56, 189, 248, 0.16);
-    color: #e0f2fe;
-    border-color: var(--accent);
+    background: rgba(15, 28, 48, 0.95); color: #fff;
+    border-color: var(--btn-c, var(--cyan)); box-shadow: 0 0 0 1px var(--btn-c, var(--cyan)), 0 6px 18px rgba(0,0,0,0.35);
   }
-  .unit-sub { font-size: 0.69rem; color: var(--muted); display: block; margin-top: 2px; }
+  .unit-code { font-family: var(--mono); font-size: 0.68rem; color: var(--btn-c, var(--cyan)); display: flex; justify-content: space-between; margin-bottom: 3px; }
+  .unit-sub { font-size: 0.69rem; color: var(--muted); display: block; margin-top: 3px; font-weight: 400; }
 
-  .toolbar {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    align-items: center;
-    margin-bottom: 12px;
-  }
+  .toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 13px; }
   input[type="text"], select {
-    background: #0f172a;
-    color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 8px 10px;
-    font-size: 0.86rem;
+    background: var(--deep); color: var(--text); border: 1px solid rgba(148,163,184,0.3);
+    border-radius: 9px; padding: 8px 11px; font-size: 0.85rem; outline: none;
   }
+  input[type="text"]:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 2px var(--glow); }
+
   .filter-chip {
-    background: #0f172a;
-    color: var(--muted);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 7px 11px;
-    font-size: 0.78rem;
-    font-weight: 700;
-    cursor: pointer;
+    background: var(--deep); color: var(--muted); border: 1px solid rgba(148,163,184,0.3);
+    border-radius: 9px; padding: 7px 12px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
   }
-  .filter-chip.active {
-    background: rgba(245, 158, 11, 0.18);
-    color: #fbbf24;
-    border-color: var(--amber);
-  }
+  .filter-chip:hover { color: var(--text); border-color: var(--accent); }
+  .filter-chip.active { background: rgba(255,176,32,0.2); color: #fcd34d; border-color: var(--amber); }
+  .filter-chip.red-active { background: rgba(255,77,109,0.24); color: #fecdd3; border-color: var(--red); box-shadow: 0 0 12px rgba(255,77,109,0.25); }
 
-  button.primary { background: var(--accent); color: #020617; border: none; border-radius: 8px; padding: 8px 14px; font-weight: 700; cursor: pointer; font-size: 0.84rem; }
-  button.success { background: var(--green); color: #020617; border: none; border-radius: 8px; padding: 8px 14px; font-weight: 700; cursor: pointer; font-size: 0.84rem; }
-  button.ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); border-radius: 8px; padding: 7px 11px; cursor: pointer; font-size: 0.8rem; font-weight: 700; }
-  button.mini { background: rgba(56,189,248,0.14); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.45); border-radius: 6px; padding: 4px 8px; cursor: pointer; font-size: 0.74rem; font-weight: 700; }
+  button.primary { background: var(--accent); color: #030712; border: none; border-radius: 9px; padding: 9px 15px; font-weight: 800; cursor: pointer; font-size: 0.84rem; }
+  button.success { background: var(--emerald); color: #03110b; border: none; border-radius: 9px; padding: 9px 15px; font-weight: 800; cursor: pointer; font-size: 0.84rem; }
+  button.ghost { background: transparent; color: var(--muted); border: 1px solid rgba(148,163,184,0.3); border-radius: 9px; padding: 7px 11px; cursor: pointer; font-size: 0.78rem; font-weight: 700; }
+  button.mini { background: rgba(0,229,255,0.11); color: #7dd3fc; border: 1px solid rgba(0,229,255,0.38); border-radius: 7px; padding: 5px 9px; cursor: pointer; font-size: 0.74rem; font-weight: 700; }
+  button.mini.on-green { background: rgba(0,230,153,0.2); color: #6ee7b7; border-color: var(--emerald); }
+  button.mini.on-amber { background: rgba(255,176,32,0.2); color: #fcd34d; border-color: var(--amber); }
 
-  .progress-box {
-    background: #0f172a;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 11px 13px;
-    margin-bottom: 14px;
-  }
-  .progress-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    font-size: 0.8rem;
-    margin-bottom: 6px;
-  }
-  .bar-track {
-    width: 100%;
-    height: 9px;
-    background: #020617;
-    border-radius: 999px;
-    overflow: hidden;
-    border: 1px solid var(--border);
-  }
-  .bar-fill {
-    height: 100%;
-    background: linear-gradient(90deg, var(--accent), var(--green));
-    transition: width 0.25s ease;
-  }
-
-  .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 12px; }
+  .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(335px, 1fr)); gap: 13px; }
   .k-card {
-    background: #0f172a;
-    border: 1px solid var(--border);
-    border-radius: 11px;
-    padding: 13px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 10px;
+    background: linear-gradient(180deg, rgba(13,22,38,0.96), rgba(6,12,23,0.98));
+    border: 1px solid rgba(148,163,184,0.22); border-top: 3px solid var(--card-c, var(--accent));
+    border-radius: 12px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    transition: transform 0.14s, box-shadow 0.14s, border-color 0.14s;
   }
-  .k-card.is-learned { border-color: rgba(34, 197, 94, 0.55); }
-  .k-card.is-suspect { border-color: rgba(245, 158, 11, 0.75); background: rgba(245, 158, 11, 0.05); }
-  .k-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-  .k-title { font-size: 0.94rem; font-weight: 800; color: #f1f5f9; }
-  .badge { display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; white-space: nowrap; }
-  .b-good { background: rgba(34,197,94,0.2); color: #4ade80; }
-  .b-warn { background: rgba(245,158,11,0.2); color: #fbbf24; }
-  .b-bad { background: rgba(239,68,68,0.2); color: #f87171; }
-  .b-info { background: rgba(56,189,248,0.2); color: #38bdf8; }
-  .b-muted { background: rgba(148,163,184,0.18); color: #cbd5e1; }
+  .k-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,0.42); border-color: var(--card-c, var(--accent)); }
+  .k-card.is-learned { border-color: rgba(0,230,153,0.55); border-top-color: var(--emerald); }
+  .k-card.is-suspect { border-color: rgba(255,176,32,0.8); border-top-color: var(--amber); box-shadow: 0 0 16px rgba(255,176,32,0.1); }
+  .k-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; }
+  .k-code { font-family: var(--mono); font-size: 0.69rem; color: var(--card-c, var(--accent)); }
+  .k-title { font-size: 0.95rem; font-weight: 800; color: #f8fafc; }
+  .badge { display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 0.7rem; font-weight: 700; white-space: nowrap; font-family: var(--mono); }
+  .b-good { background: rgba(0,230,153,0.18); color: #6ee7b7; border: 1px solid rgba(0,230,153,0.35); }
+  .b-warn { background: rgba(255,176,32,0.18); color: #fcd34d; border: 1px solid rgba(255,176,32,0.35); }
+  .b-bad { background: rgba(255,77,109,0.2); color: #fda4af; border: 1px solid rgba(255,77,109,0.35); }
+  .b-info { background: rgba(0,229,255,0.16); color: #67e8f9; border: 1px solid rgba(0,229,255,0.35); }
+  .b-muted { background: rgba(148,163,184,0.14); color: #cbd5e1; border: 1px solid rgba(148,163,184,0.25); }
 
-  .k-points { padding-left: 16px; font-size: 0.84rem; color: #e2e8f0; }
-  .k-points li { margin-bottom: 4px; }
-
+  .k-points { padding-left: 16px; font-size: 0.84rem; color: #dbeafe; margin-top: 8px; }
+  .k-points li { margin-bottom: 6px; }
+  .pt-label { color: #fff; font-weight: 700; }
   .red-mask {
-    background: #334155;
-    color: transparent;
-    border-radius: 4px;
-    padding: 0 4px;
-    cursor: pointer;
-    user-select: none;
-    transition: background 0.15s, color 0.15s;
+    display: inline-block;
+    background: repeating-linear-gradient(-45deg, rgba(255,77,109,0.92), rgba(255,77,109,0.92) 5px, rgba(190,18,60,0.95) 5px, rgba(190,18,60,0.95) 10px);
+    color: transparent; border: 1px solid #ff4d6d; border-radius: 5px; padding: 0 6px;
+    cursor: pointer; user-select: none; font-family: var(--mono); font-size: 0.82rem; transition: all 0.15s;
   }
   .red-mask.revealed {
-    background: rgba(56, 189, 248, 0.18);
-    color: #7dd3fc;
-    font-weight: 700;
+    background: rgba(0,229,255,0.14); border-color: rgba(0,229,255,0.42);
+    color: #67e8f9; font-weight: 700; font-family: var(--sans);
   }
-
   .trap-box {
-    background: rgba(239, 68, 68, 0.12);
-    border-left: 3px solid var(--red);
-    border-radius: 6px;
-    padding: 7px 10px;
-    font-size: 0.79rem;
-    color: #fecaca;
+    background: rgba(255,77,109,0.1); border: 1px solid rgba(255,77,109,0.3); border-left: 3px solid var(--red);
+    border-radius: 8px; padding: 8px 10px; font-size: 0.78rem; color: #fecdd3; margin-top: 9px;
   }
-  .k-foot {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 6px;
-    padding-top: 8px;
-    border-top: 1px solid rgba(51, 65, 85, 0.7);
-  }
+  .trap-tag { font-family: var(--mono); font-size: 0.72rem; font-weight: 800; color: #ff6b81; margin-right: 4px; }
+  .k-foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; padding-top: 9px; border-top: 1px dashed rgba(148,163,184,0.24); }
   .yt-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    padding: 4px 9px;
-    border-radius: 6px;
-    background: rgba(239, 68, 68, 0.16);
-    border: 1px solid rgba(239, 68, 68, 0.45);
-    color: #fca5a5;
-    text-decoration: none;
-    font-size: 0.74rem;
-    font-weight: 700;
+    display: inline-flex; align-items: center; gap: 4px; padding: 5px 9px; border-radius: 7px;
+    background: rgba(255,77,109,0.14); border: 1px solid rgba(255,77,109,0.42);
+    color: #fda4af; text-decoration: none; font-family: var(--mono); font-size: 0.72rem; font-weight: 700;
   }
-  .yt-link:hover { background: rgba(239, 68, 68, 0.28); color: #fff; }
+  .yt-link:hover { background: rgba(255,77,109,0.28); color: #fff; }
 
-  .quiz-meta {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 12px;
-    font-size: 0.82rem;
-    color: var(--muted);
+  .quiz-hud { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 11px; font-size: 0.82rem; color: var(--muted); }
+  .combo-pill {
+    font-family: var(--mono); font-weight: 800; padding: 3px 10px; border-radius: 999px;
+    background: linear-gradient(90deg, rgba(255,176,32,0.25), rgba(255,77,109,0.25));
+    border: 1px solid var(--amber); color: #fde68a; animation: popC 0.25s ease;
   }
-  .quiz-box {
-    background: var(--panel-2);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 16px;
+  @keyframes popC { 0% { transform: scale(0.75); } 65% { transform: scale(1.12); } 100% { transform: scale(1); } }
+  .quiz-box { background: var(--deep); border: 1px solid var(--border); border-radius: 13px; padding: 17px; }
+  .term-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding-bottom: 9px; margin-bottom: 13px; border-bottom: 1px solid rgba(148,163,184,0.18);
+    font-family: var(--mono); font-size: 0.72rem; color: var(--muted);
   }
+  .term-dots { display: inline-flex; gap: 6px; }
+  .term-dots span { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
   .quiz-q { font-size: 1rem; font-weight: 800; color: #f8fafc; margin-bottom: 14px; white-space: pre-line; }
   .choice-list { display: flex; flex-direction: column; gap: 9px; }
   .choice-btn {
-    width: 100%;
-    text-align: left;
-    background: #0f172a;
-    color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 11px 13px;
-    font-size: 0.88rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: border-color 0.12s, background 0.12s;
+    width: 100%; text-align: left; background: rgba(15,23,42,0.92); color: var(--text);
+    border: 1px solid rgba(148,163,184,0.28); border-radius: 10px; padding: 12px 14px;
+    font-size: 0.89rem; font-weight: 600; cursor: pointer; display: flex; align-items: flex-start; gap: 10px; transition: all 0.13s;
   }
-  .choice-btn:hover:not(:disabled) { border-color: var(--accent); background: rgba(56, 189, 248, 0.1); }
-  .choice-btn.correct { border-color: var(--green); background: rgba(34, 197, 94, 0.18); color: #bbf7d0; }
-  .choice-btn.wrong { border-color: var(--red); background: rgba(239, 68, 68, 0.18); color: #fecaca; }
+  .choice-key {
+    font-family: var(--mono); font-size: 0.75rem; font-weight: 800; padding: 2px 7px; border-radius: 5px;
+    background: rgba(0,229,255,0.12); border: 1px solid rgba(0,229,255,0.35); color: var(--cyan); flex-shrink: 0; margin-top: 1px;
+  }
+  .choice-btn:hover:not(:disabled) { border-color: var(--accent); background: rgba(0,229,255,0.08); transform: translateX(3px); }
+  .choice-btn.correct { border-color: var(--emerald); background: rgba(0,230,153,0.16); color: #d1fae5; }
+  .choice-btn.correct .choice-key { background: var(--emerald); color: #02130c; border-color: var(--emerald); }
+  .choice-btn.wrong { border-color: var(--red); background: rgba(255,77,109,0.16); color: #ffe4e6; animation: shakeW 0.25s ease; }
+  @keyframes shakeW { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
   .choice-btn:disabled { cursor: default; }
-
   .explain-box {
-    margin-top: 14px;
-    background: #0f172a;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 12px;
-    font-size: 0.85rem;
+    margin-top: 14px; background: rgba(15,23,42,0.94); border: 1px solid var(--border);
+    border-left: 4px solid var(--accent); border-radius: 10px; padding: 13px; font-size: 0.86rem;
   }
   .status-text { font-size: 0.78rem; color: var(--muted); }
   .hidden { display: none; }
@@ -293,66 +240,119 @@
 </head>
 <body>
 
+<div id="fx-layer"></div>
+
 <header>
   <div class="brand">
-    <h1>💻 情報Ⅰ 基礎知識＆四択マスター</h1>
-    <span class="badge b-info">大門1〜4相当・のろうさぎ準拠</span>
+    <span class="sys-dot"></span>
+    <h1>INFO-I LAB <span class="brand-tag">共通テスト情報Ⅰ</span></h1>
   </div>
   <div class="header-actions">
-    <span id="sync-badge" class="badge b-muted">ローカル保存中</span>
-    <button type="button" class="mini" onclick="syncProgress(true)">☁️ 今すぐ同期</button>
-    <a class="back-link" href="./index.html">← 共テラボに戻る</a>
+    <button type="button" class="mini" id="btn-radix" onclick="toggleRadixDrawer()">🧮 進数ツール</button>
+    <button type="button" class="mini" id="btn-sfx" onclick="toggleSfx()">🔇 音: OFF</button>
+    <span id="sync-badge" class="badge b-muted">LOCAL</span>
+    <button type="button" class="mini" onclick="syncProgress(true)">☁️ 同期</button>
+    <a class="back-link" href="./index.html">← 共テラボ</a>
   </div>
 </header>
 
 <div class="container">
-  <div class="mode-tabs">
-    <button type="button" class="mode-btn active" id="tab-btn-learn" onclick="switchView('learn')">📖 1. 知識チェック（大門1〜4相当・赤シート）</button>
-    <button type="button" class="mode-btn" id="tab-btn-quiz" onclick="switchView('quiz')">🎯 2. 四択クイズ＆弱点特訓</button>
+
+  <!-- おまけ：リアルタイム 2/10/16進変換バー -->
+  <div id="radix-drawer" class="radix-drawer hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+      <span style="font-family:var(--mono); font-size:0.78rem; color:var(--cyan); font-weight:800;">// RADIX_CONVERTER（どれか1つ打つと即変換）</span>
+      <div style="display:flex; gap:6px;">
+        <button type="button" class="ghost" style="padding:3px 8px; font-size:0.72rem;" onclick="setRadixFromDec(182)">例: 182 (B6)</button>
+        <button type="button" class="ghost" style="padding:3px 8px; font-size:0.72rem;" onclick="setRadixFromDec(255)">例: 255 (FF)</button>
+      </div>
+    </div>
+    <div class="radix-grid">
+      <div class="radix-field">
+        <label>DEC (10進数)</label>
+        <input type="text" id="rx-dec" value="182" oninput="onRadixInput('dec', this.value)" placeholder="例: 182">
+      </div>
+      <div class="radix-field">
+        <label>BIN (2進数 / 4桁区切り)</label>
+        <input type="text" id="rx-bin" value="1011 0110" oninput="onRadixInput('bin', this.value)" placeholder="例: 10110110">
+      </div>
+      <div class="radix-field">
+        <label>HEX (16進数)</label>
+        <input type="text" id="rx-hex" value="B6" oninput="onRadixInput('hex', this.value)" placeholder="例: B6">
+      </div>
+    </div>
   </div>
 
-  <!-- VIEW 1: 知識チェック -->
+  <!-- ランク＆進捗HUD -->
+  <div class="hud-strip">
+    <div class="hud-box">
+      <div class="hud-row">
+        <div>
+          <div class="mono-label" id="hud-rank-code">// ENGINEER_RANK</div>
+          <div class="rank-name" id="hud-rank-name">Lv.1 BIT見習い</div>
+        </div>
+        <div class="xp-num" id="hud-xp-text">0 XP</div>
+      </div>
+      <div class="bar-track"><div class="bar-fill" id="progress-bar" style="width:0%;"></div></div>
+    </div>
+    <div class="hud-box">
+      <div class="hud-row" style="margin-bottom:4px;">
+        <span class="mono-label">// MEMORY_STATUS</span>
+        <span id="progress-summary" style="font-family:var(--mono); font-size:0.78rem; color:#e2e8f0; font-weight:700;">0 / 0 (0%)</span>
+      </div>
+      <div id="suspect-summary" style="font-size:0.82rem; color:#fcd34d; font-weight:700;">⚠️ 怪しい: 0件 / 🔥 誤答プール: 0問</div>
+      <div id="sync-note" class="status-text" style="margin-top:3px; min-height:18px;"></div>
+    </div>
+  </div>
+
+  <!-- モード切替 -->
+  <div class="mode-tabs">
+    <button type="button" class="mode-btn active" id="tab-btn-learn" onclick="switchView('learn')">📖 1. 知識ターミナル（大門1〜4・赤シート）</button>
+    <button type="button" class="mode-btn" id="tab-btn-quiz" onclick="switchView('quiz')">🎯 2. 四択コンソール＆弱点特訓</button>
+  </div>
+
+  <!-- VIEW 1: 知識ターミナル -->
   <section id="view-learn">
     <div class="card">
-      <h2>大門1〜4相当 切り替え ＆ 検索・赤シート・弱点フィルタ</h2>
+      <div class="sec-head">
+        <h2>大門1〜4相当 モジュール切替</h2>
+        <span class="code-hint">// 検索窓に入力すると全大門を横断ヒット</span>
+      </div>
+
       <div class="unit-bar" id="unit-bar"></div>
 
       <div class="toolbar">
-        <input type="text" id="search-input" style="flex:1; min-width:200px;" placeholder="キーワード検索（例: CIA, 2の補数, 稼働率, 配列, 箱ひげ, 相関）" oninput="renderCards()">
+        <input type="text" id="search-input" style="flex:1; min-width:210px;" placeholder="🔍 全大門から検索（CIA / 2の補数 / 稼働率 / 二分探索 / 箱ひげ / 残差）" oninput="renderCards()">
         <button type="button" class="filter-chip" id="btn-redsheet" onclick="toggleRedSheet()">🟥 赤シート: OFF</button>
         <button type="button" class="filter-chip" id="btn-must" onclick="toggleFilter('must')">★3 必出のみ</button>
-        <button type="button" class="filter-chip" id="btn-suspect" onclick="toggleFilter('suspect')">⚠️ 怪しいだけ（直前）</button>
-        <button type="button" class="ghost" onclick="resetFilters()">条件クリア</button>
-      </div>
-
-      <div class="progress-box">
-        <div class="progress-top">
-          <span id="progress-summary">覚えた: 0 / 0（0%）</span>
-          <span id="suspect-summary" style="color:#fbbf24; font-weight:700;">⚠️ 怪しい: 0件 / 誤答クイズ: 0問</span>
-        </div>
-        <div class="bar-track"><div class="bar-fill" id="progress-bar" style="width:0%;"></div></div>
+        <button type="button" class="filter-chip" id="btn-suspect" onclick="toggleFilter('suspect')">⚠️ 怪しいだけ（直前3分）</button>
+        <button type="button" class="ghost" onclick="resetFilters()">リセット</button>
       </div>
 
       <div class="grid-cards" id="cards-grid"></div>
     </div>
   </section>
 
-  <!-- VIEW 2: 四択クイズ＆弱点特訓 -->
+  <!-- VIEW 2: 四択コンソール＆弱点特訓 -->
   <section id="view-quiz" class="hidden">
     <div class="card">
-      <h2>四択クイズ ＆ 弱点自動ループ</h2>
+      <div class="sec-head">
+        <h2>四択クイズコンソール ＆ 弱点自動ループ</h2>
+        <span class="code-hint">// PC操作: [1]〜[4]回答 / [Enter]次へ</span>
+      </div>
+
       <div class="toolbar">
         <select id="quiz-mode" onchange="startNewQuiz()">
           <option value="q1">大門1相当：情報社会・法規・表現・論理・ネット</option>
-          <option value="q2">大門2相当：システム・DB・稼働率・モデル・デザイン</option>
+          <option value="q2">大門2相当：システム・DB・稼働率・モデル・UI</option>
           <option value="q3">大門3相当：プログラム・トレース・探索＆整列</option>
           <option value="q4">大門4相当：データの活用・尺度・分布・相関＆回帰</option>
-          <option value="all10">全範囲 ランダム10問</option>
+          <option value="all10">⚡ 全範囲 ランダム10問</option>
           <option value="weak">🔥 弱点だけ特訓（誤答・怪しい単元）</option>
           <option value="endless">♾️ エンドレス演習</option>
         </select>
-        <button type="button" class="primary" onclick="startNewQuiz()">🔄 新しいセットを開始</button>
-        <button type="button" class="ghost" onclick="clearWrongQuiz()">誤答履歴をクリア</button>
+        <button type="button" class="primary" onclick="startNewQuiz()">🔄 新しいセット</button>
+        <button type="button" class="ghost" onclick="clearWrongQuiz()">誤答プールをクリア</button>
       </div>
 
       <div id="quiz-area"></div>
@@ -363,218 +363,217 @@
 <script>
 const SUBJECT_KEY = 'info_norausagi_v1';
 const STORAGE_KEY = 'kyote_knowledge_' + SUBJECT_KEY;
+const SFX_KEY = 'kyote_info_sfx';
 const GAS_URL = localStorage.getItem('kyote_gas_url') || '';
 
 const UNITS = [
-  { id: 'q1', name: '① 大門1相当（社会・法規・表現・論理・ネット）', desc: 'CIA・マルウェア・認証・暗号/署名・著作権/個人情報・2進/16進/補数・音/画像・圧縮/パリティ・論理/マスク・TCP/IP/DNS' },
-  { id: 'q2', name: '② 大門2相当（システム・DB・稼働率・モデル・UI）', desc: '情報システム図・RDB（主キー/選択/射影/結合）・稼働率（直列/並列）・モデルと乱数・待ち行列・デザイン/UD/法則' },
-  { id: 'q3', name: '③ 大門3相当（プログラム・トレース・探索＆整列）', desc: '代入/上書き・商(÷)/余り(%)・比較/論理演算・ループ回数・配列添字0/1・関数・合計/最大最小/交換・線形/二分探索・ソート' },
-  { id: 'q4', name: '④ 大門4相当（データの活用・尺度・分布・相関）', desc: '量的/質的・4尺度水準・オープンデータ・前処理（欠損/外れ値）・度数分布/クロス集計・箱ひげ図/分散/SD・相関係数/残差/回帰' }
+  { id: 'q1', code: 'UNIT_01 // SEC & BIT', short: '大門1相当', color: '#00e5ff', glow: 'rgba(0,229,255,0.22)', name: '① 大門1相当（社会・法規・表現・論理・ネット）', desc: 'CIA・マルウェア・認証・暗号/署名・著作権/個人情報・2進/16進/補数・音/画像・圧縮・論理マスク・TCP/IP/DNS' },
+  { id: 'q2', code: 'UNIT_02 // SYS & DB', short: '大門2相当', color: '#00e699', glow: 'rgba(0,230,153,0.22)', name: '② 大門2相当（システム・DB・稼働率・モデル・UI）', desc: '情報システム図・RDB（主キー/選択/射影/結合）・稼働率（直列/並列）・モデルと乱数・待ち行列・デザイン/UD/法則' },
+  { id: 'q3', code: 'UNIT_03 // CODE & ALGO', short: '大門3相当', color: '#c084fc', glow: 'rgba(192,132,252,0.22)', name: '③ 大門3相当（プログラム・トレース・探索＆整列）', desc: '代入/上書き・商(÷)/余り(%)・比較/論理演算・ループ回数・配列添字0/1・関数・合計/最大最小/交換・線形/二分探索・ソート' },
+  { id: 'q4', code: 'UNIT_04 // DATA & STAT', short: '大門4相当', color: '#ffb020', glow: 'rgba(255,176,32,0.22)', name: '④ 大門4相当（データの活用・尺度・分布・相関）', desc: '量的/質的・4尺度水準・オープンデータ・前処理（欠損/外れ値）・度数分布/クロス集計・箱ひげ図/分散/SD・相関係数/残差/回帰' }
 ];
+const UNIT_MAP = Object.fromEntries(UNITS.map(u => [u.id, u]));
 
 const KNOWLEDGE_CARDS = [
   // 大門1相当
   {
-    id: 'q1-cia', unit: 'q1', star: 3, title: '情報セキュリティの3要素（CIA）',
+    id: 'q1-cia', unit: 'q1', code: '0x11', star: 3, title: '情報セキュリティの3要素（CIA）',
     points: [
-      ['機密性', '許可された人だけがアクセスできること（暗号化・アクセス制御）。'],
-      ['完全性', '情報が正確・完全で、改ざん・誤りがなく保たれること（ハッシュ・デジタル署名・照合）。'],
-      ['可用性', '許可された人が必要なときに使えること（サーバ二重化・冗長化・バックアップ・UPS）。']
+      { label: '機密性', text: '許可された人だけがアクセスできること（{{暗号化}}・{{アクセス制御}}）。' },
+      { label: '完全性', text: '情報が正確・完全で、改ざんや誤りがないこと（{{ハッシュ}}・{{デジタル署名}}・照合）。' },
+      { label: '可用性', text: '必要なときに使える状態を維持すること（{{冗長化}}・{{バックアップ}}・予備電源）。' }
     ],
-    trap: 'バックアップや冗長化を「機密性」と誤認しない！止まらない工夫・復旧できる工夫はすべて「可用性」。',
+    trap: 'バックアップやサーバ2台化を「機密性」と誤認しない！止まらない・復旧できる工夫はすべて「可用性」。',
     yt: { label: '講義 1:32:42 CIA', url: 'https://youtu.be/lL2RKB4my70?t=5562' }
   },
   {
-    id: 'q1-malware', unit: 'q1', star: 3, title: 'マルウェア・攻撃手口の見分け方',
+    id: 'q1-malware', unit: 'q1', code: '0x12', star: 3, title: 'マルウェア・攻撃手口の見分け方',
     points: [
-      ['ウイルス / ワーム / トロイの木馬', 'ウイルスは他ファイルに寄生、ワームは単独で自己増殖、トロイは有益ソフトを装い裏で悪さ（自己増殖しない）。'],
-      ['ランサムウェア / スパイウェア / ボット', 'ランサムは身代金要求、スパイは情報窃取、ボットは遠隔操作されてDDoS攻撃の踏み台に。'],
-      ['フィッシング / ソーシャル / ゼロデイ', 'フィッシングは偽サイト誘導、ソーシャルは心理・隙をつく、ゼロデイは脆弱性公表〜パッチ未適用を狙う。']
+      { label: 'ウイルス / ワーム / トロイの木馬', text: 'ウイルスは他ファイルに{{寄生}}、ワームは{{単独で自己増殖}}、トロイは有益ソフトを装い裏で悪さ（{{自己増殖しない}}）。' },
+      { label: 'ランサム / スパイ / ボット', text: 'ランサムは暗号化等で{{身代金要求}}、スパイは情報窃取、ボットは遠隔操作されて{{DDoS攻撃}}の踏み台に。' },
+      { label: 'フィッシング / ソーシャル / ゼロデイ', text: 'フィッシングは偽サイト誘導、ソーシャルは{{人の隙}}をつく、ゼロデイは{{修正パッチ適用前}}の脆弱性を狙う。' }
     ],
     trap: '「ファイアウォールやHTTPSがあればフィッシングやマルウェアを必ず防げる」は誤り！多層防御（技術＋人・ルール）が必須。',
     yt: { label: 'クイズ 0:25:43 マルウェア', url: 'https://youtu.be/bvafPWM9wo0?t=1543' }
   },
   {
-    id: 'q1-auth', unit: 'q1', star: 3, title: '認証の3要素・多要素認証・不正アクセス禁止法',
+    id: 'q1-auth', unit: 'q1', code: '0x13', star: 3, title: '認証の3要素・多要素認証・不正アクセス禁止法',
     points: [
-      ['認証の3要素', ['知識情報', '（PW・暗証・秘密の質問）・'], ['所持情報', '（スマホ・ICカード）・'], ['生体情報', '（指紋・顔・虹彩）。']],
-      ['多要素認証 vs 多段階認証', '異なる2種類以上の要素を組み合わせるのが「多要素認証」。PW＋秘密の質問は2回確認でも「知識同士」なので多要素ではない。'],
-      ['生体認証の誤り率', '閾値を厳しくすると「他人受入」は減るが「本人拒否」は増える（トレードオフ）。']
+      { label: '認証の3要素', text: '{{知識情報}}（PW・秘密の質問）・{{所持情報}}（スマホ・ICカード）・{{生体情報}}（指紋・顔・虹彩）。' },
+      { label: '多要素認証 vs 多段階認証', text: '{{異なる2種類以上}}の要素を組み合わせるのが多要素認証。PW＋秘密の質問は知識同士なので多要素ではない。' },
+      { label: '生体認証の誤り率', text: '判定基準を厳しくすると{{他人受入率}}は下がるが、{{本人拒否率}}は上がる（トレードオフ）。' }
     ],
-    trap: '不正アクセス禁止法違反は「他人のID・PWで無断ログイン（操作しなくても違反）」や「フィッシング目的の入力要求」。ウイルス作成・提供は刑法犯。',
+    trap: '不正アクセス禁止法違反は「他人のID・PWで無断ログイン（操作しなくても違反）」や「フィッシング入力要求」。ウイルス作成は刑法犯。',
     yt: { label: '講義 1:40:02 認証の3要素', url: 'https://youtu.be/lL2RKB4my70?t=6002' }
   },
   {
-    id: 'q1-crypto', unit: 'q1', star: 3, title: '共通鍵・公開鍵・ハイブリッド・ハッシュ・デジタル署名',
+    id: 'q1-crypto', unit: 'q1', code: '0x14', star: 3, title: '共通鍵・公開鍵・ハイブリッド・ハッシュ・デジタル署名',
     points: [
-      ['共通鍵 vs 公開鍵', '共通鍵は高速だが「鍵配送問題」あり。公開鍵は鍵配布が楽だが低速。実通信（TLS/HTTPS）は両者の「ハイブリッド方式」。'],
-      ['鍵の本数（n人）', '共通鍵は ', ['n(n-1)/2', '本'], '、公開鍵は公開鍵n本＋秘密鍵n本＝', ['2n本', '（ペア数はn組）。']],
-      ['暗号化と署名の鍵の向き', '暗号化は「受信者の公開鍵→受信者の秘密鍵」。デジタル署名は「送信者の秘密鍵→送信者の公開鍵」で本人性・完全性・否認防止を確認。']
+      { label: '共通鍵 vs 公開鍵', text: '共通鍵は高速だが{{鍵配送問題}}あり。公開鍵は鍵配布が楽だが低速。実通信（TLS/HTTPS）は{{ハイブリッド方式}}。' },
+      { label: '鍵の本数（n人）', text: '共通鍵は {{n(n-1)/2}} 本、公開鍵は公開鍵n本＋秘密鍵n本＝ {{2n}} 本（ペア数はn組）。' },
+      { label: '暗号化と署名の鍵の向き', text: '暗号化は「{{受信者の公開鍵}}→{{受信者の秘密鍵}}」。署名は「{{送信者の秘密鍵}}→{{送信者の公開鍵}}」で本人性・完全性・否認防止を確認。' }
     ],
-    trap: 'デジタル署名だけでは通信内容は暗号化されない（盗聴されれば読める）。公開鍵の本物さは「認証局（CA）の電子証明書」で保証。',
+    trap: 'デジタル署名だけでは本文は暗号化されない（盗聴されれば読める）。公開鍵の正当性は「認証局（CA）の電子証明書」で保証。',
     yt: { label: '講義 1:50:29 暗号と署名は逆', url: 'https://youtu.be/lL2RKB4my70?t=6629' }
   },
   {
-    id: 'q1-ipr-priv', unit: 'q1', star: 3, title: '著作権・個人情報保護法・オプトイン/アウト',
+    id: 'q1-ipr-priv', unit: 'q1', code: '0x15', star: 3, title: '著作権・個人情報保護法・オプトイン/アウト',
     points: [
-      ['著作権の保護期間と例外', '創作と同時に自動発生（無方式主義）、原則死後70年。私的複製（コピーガード解除・違法DL不可）、引用（主従関係・出所明示）、非営利無料上演/演奏（録画・ネット配信は別枠）。'],
-      ['個人情報と加工情報', '生存する個人に関する情報（顔データ・マイナンバー等は単体で個人識別符号）。仮名加工は照合で再識別可能（原則社内分析）、匿名加工は復元不可。'],
-      ['オプトイン vs オプトアウト', '事前同意が「オプトイン」（広告メールは原則これ）。要配慮個人情報はオプトアウト第三者提供不可。']
+      { label: '著作権と著作者人格権', text: '創作と同時に自動発生（{{無方式主義}}）、原則死後{{70年}}。著作者人格権（公表・氏名表示・{{同一性保持権}}）は譲渡不可。' },
+      { label: '個人情報と加工情報', text: '生存する個人（顔データ・マイナンバー等は{{個人識別符号}}）。{{仮名加工情報}}は社内分析用、{{匿名加工情報}}は復元不可。' },
+      { label: 'オプトイン vs オプトアウト', text: '事前同意が{{オプトイン}}（広告メールは原則これ）。{{要配慮個人情報}}はオプトアウト第三者提供不可。' }
     ],
-    trap: 'アイデア・事実・データそのものは著作物ではない（工夫した「表現」を保護）。SNSはメタデータや映り込み・拡散の不可逆性に注意。',
+    trap: 'アイデア・事実・データ自体は著作物ではない。非営利無料演奏の例外でも「録画（複製）・ネット配信（公衆送信）」は別枠で許諾が必要。',
     yt: { label: '講義 1:55:11 知的財産権・個人情報', url: 'https://youtu.be/lL2RKB4my70?t=6911' }
   },
   {
-    id: 'q1-base-media', unit: 'q1', star: 3, title: '2進/16進・補数・音/画像データ量・圧縮・論理マスク',
+    id: 'q1-base-media', unit: 'q1', code: '0x16', star: 3, title: '2進/16進・補数・音/画像データ量・圧縮・論理マスク',
     points: [
-      ['2進↔16進・補数・誤差', '右から4桁区切り（A=10〜F=15）。2の補数は反転＋1。0.1などの小数は2進有限桁で表せず「丸め誤差」が生じる。'],
-      ['音・画像・通信時間', '音＝標本化周波数×量子化bit×ch数×秒数（÷8でByte）。画像＝画素×色深度÷8。通信時間[秒]＝データ量[bit]÷実効速度[bps]。'],
-      ['圧縮・パリティ・論理マスク', '可逆（ZIP/PNG/GIF）と非可逆（JPEG/MP3/MPEG）。ANDは0で黒くり抜き、ORは0でそのまま残す（(B AND M) OR S）。']
+      { label: '2進↔16進・補数・誤差', text: '{{右から4桁}}ずつ区切る（A=10〜F=15）。2の補数は{{ビット反転＋1}}。0.1等は2進有限桁で表せず{{丸め誤差}}が生じる。' },
+      { label: '音・画像・通信時間', text: '音＝{{標本化周波数×量子化bit×ch数×秒数÷8}}。画像＝{{画素数×色深度÷8}}。通信時間＝データ量[bit]÷実効速度[bps]。' },
+      { label: '圧縮・パリティ・論理マスク', text: '可逆（ZIP/PNG/GIF）と非可逆（JPEG/MP3）。1bitパリティは{{検出のみ}}。画像合成は {{(B AND M) OR S}}。' }
     ],
-    trap: 'bitとByte（8倍）、ステレオ（×2）、1KB=1000か1024か、16進変換の「右から4桁」を必ず確認！',
+    trap: 'bitとByte（8倍）、ステレオ（×2）、1KB=1000か1024かは必ず問題文で確認！量子化bitを3→4にしてもデータ量は2倍ではなく4/3倍。',
     yt: { label: '講義 0:43:54 デジタル化・論理', url: 'https://youtu.be/lL2RKB4my70?t=2634' }
   },
   {
-    id: 'q1-net', unit: 'q1', star: 3, title: 'ネットワーク・TCP/IP・IP/MAC/DNS・メール',
+    id: 'q1-net', unit: 'q1', code: '0x17', star: 3, title: 'ネットワーク・TCP/IP・IP/MAC/DNS・メール',
     points: [
-      ['パケット交換とTCP/UDP', 'パケット交換は小分け送信で効率的だが遅延や順序入れ替わりが起きうる。TCPは順序整列・再送制御、UDPは低遅延重視（通話・配信）。'],
-      ['IP・MAC・DNS・ポート', 'IPは論理住所、MACは物理、DNSはドメイン→IPの名前解決。HTTPSは443番、SMTPは25番。'],
-      ['メール宛先エラーの切り分け', '存在しないドメインは送信側サーバ、存在しないユーザー名は受信側サーバがエラーを返す。']
+      { label: 'パケット交換とTCP/UDP', text: 'パケット交換は効率的だが遅延や順序入替が起きうる。{{TCP}}は順序整列・再送制御、{{UDP}}は低遅延重視（通話・配信）。' },
+      { label: 'IP・MAC・DNS・ポート', text: '{{IPアドレス}}はネットワーク上の住所、{{MACアドレス}}は機器固有番号、{{DNS}}はドメイン→IPの名前解決。' },
+      { label: 'メール宛先エラーの切り分け', text: 'ドメイン不在は{{送信側サーバ}}、ユーザー名不在は{{受信側サーバ}}がエラーを返す。送信はSMTP、受信はPOP/IMAP。' }
     ],
-    trap: '宛先を打ち間違えても「実在する別人のアドレス」になっている場合はエラーにならず誤送信される！',
+    trap: '宛先を打ち間違えても「実在する別人のアドレス」になっている場合はエラーにならずそのまま誤送信される！',
     yt: { label: '講義 0:17:40 ネットワーク', url: 'https://youtu.be/lL2RKB4my70?t=1060' }
   },
 
   // 大門2相当
   {
-    id: 'q2-sys-db', unit: 'q2', star: 3, title: '情報システムの図の読み方とRDB基本操作',
+    id: 'q2-sys-db', unit: 'q2', code: '0x21', star: 3, title: '情報システムの図の読み方とRDB基本操作',
     points: [
-      ['システム図の5ステップ', '①登場人物→②矢印の番号と向き（情報かモノか）→③改良前後→④新コードの発行者・確認者・中身→⑤守る要素（CIA）。'],
-      ['RDBの主キー', '行を一意に特定する列（重複不可・空不可）。氏名は同姓同名があり得るため不適。'],
-      ['関係演算の3つ', ['選択', '＝条件に合う「行」を抽出、', ['射影', '＝指定した「列」を抽出、', ['結合', '＝共通項目で複数表をつなぐ。']]]]
+      { label: 'システム図の5ステップ', text: '①登場人物→②矢印の向き（情報かモノか）→③改良前後→④新コードの{{発行者・確認者・中身}}→⑤守る要素（CIA）。' },
+      { label: 'RDBの主キー', text: '行を一意に特定する列（{{重複不可・空不可}}）。氏名は同姓同名があり得るため不適。' },
+      { label: '関係演算の3つ', text: '{{選択}}＝条件に合う「行」を抽出、{{射影}}＝指定した「列」を抽出、{{結合}}＝共通項目で複数表をつなぐ。' }
     ],
-    trap: '「選択＝行」「射影＝列」を逆に覚えない！また、2つ以上の仕組みを連携させるなら共通の識別番号があるかを確かめる。',
-    yt: { label: '講義 2:06:49 情報システムとDB', url: 'https://youtu.be/lL2RKB4my70?t=12409' }
+    trap: '「選択＝行」「射影＝列」を逆に覚えない！また、2つの仕組みを連携させるなら共通の識別番号があるかを必ず確かめる。',
+    yt: { label: '講義 2:06:49 情報システムとDB', url: 'https://youtu.be/lL2RKB4my70?t=7609' }
   },
   {
-    id: 'q2-avail', unit: 'q2', star: 3, title: 'システム稼働率（直列・並列）と信頼性設計',
+    id: 'q2-avail', unit: 'q2', code: '0x22', star: 3, title: 'システム稼働率（直列・並列）と信頼性設計',
     points: [
-      ['直列接続の稼働率', ['p × q', '（両方動いて初めて全体が動くため、1台あたりより下がる）。']],
-      ['並列接続の稼働率', ['1 - (1 - p)(1 - q)', '（両方同時に止まる確率を1から引く）。']],
-      ['3つの設計思想', 'フォールトトレランス（冗長化で動き続ける）、フェールセーフ（故障時に安全側へ停止）、フールプルーフ（誤操作防止）。']
+      { label: '直列接続の稼働率', text: '{{p × q}}（両方動いて初めて全体が動くため、1台あたりより下がる）。' },
+      { label: '並列接続の稼働率', text: '{{1 - (1 - p)(1 - q)}}（両方同時に止まる確率を1から引く）。' },
+      { label: '3つの設計思想', text: '{{フォールトトレランス}}（冗長化で継続）、{{フェールセーフ}}（故障時に安全側へ停止）、{{フールプルーフ}}（誤操作防止）。' }
     ],
     trap: '並列稼働率を p+q で足して1を超えさせるミスに注意！',
     yt: { label: '講義 2:14:11 稼働率と冗長化', url: 'https://youtu.be/lL2RKB4my70?t=8051' }
   },
   {
-    id: 'q2-sim', unit: 'q2', star: 3, title: 'モデル分類・乱数シミュレーション・待ち行列',
+    id: 'q2-sim', unit: 'q2', code: '0x23', star: 3, title: 'モデル分類・乱数シミュレーション・待ち行列',
     points: [
-      ['モデルの3観点', '物理/論理、静的/動的、確定/確率的（時間変化と偶然の有無は別軸）。'],
-      ['試行回数と累積相対度数', '試行回数が少ないと結果がばらつき、増やすと理論確率に近づく。累積相対度数で区間割り当てするときは「以上・未満」の境界に注意。'],
-      ['待ち行列の開始時刻', ['開始時刻 ＝ max(到着時刻, 直前の終了時刻)', '。待ち時間 ＝ 開始時刻 - 到着時刻。']]
+      { label: 'モデルの3観点', text: '{{物理 / 論理}}、{{静的 / 動的}}、{{確定 / 確率的}}（時間変化と偶然の有無は別の観点）。' },
+      { label: '試行回数と累積相対度数', text: '試行回数が少ないと結果がばらつき、増やすと理論値に安定。累積相対度数の区切りは「{{以上・未満}}」の境界に注意。' },
+      { label: '待ち行列の開始時刻', text: '開始時刻 ＝ {{max(到着時刻, 直前の終了時刻)}}。待ち時間 ＝ {{開始時刻 - 到着時刻}}。' }
     ],
-    trap: 'シミュレーション結果から「必ず足りる」「次回も同じ結果になる」のような言い切りは誤り。また、途中で累計がマイナスになった最小値が初期必要枚数！',
-    yt: { label: '講義 2:16:05 モデルと乱数', url: 'https://youtu.be/lL2RKB4my70?t=9765' }
+    trap: 'シミュレーション結果から「必ず足りる」「次回も同じ結果になる」の言い切りは誤り。お釣り問題では「途中の累計の最小値」が初期必要枚数！',
+    yt: { label: '講義 2:16:05 モデルと乱数', url: 'https://youtu.be/lL2RKB4my70?t=8165' }
   },
   {
-    id: 'q2-design', unit: 'q2', star: 2, title: '情報デザイン・UI/UX・フィッツの法則・入力設計',
+    id: 'q2-design', unit: 'q2', code: '0x24', star: 2, title: '情報デザイン・UI/UX・フィッツの法則・入力設計',
     points: [
-      ['3手法とUD/バリアフリー/A11y', '抽象化・構造化・可視化。UDは最初から多くの人に使いやすく、バリアフリーは障壁除去、アクセシビリティは代替手段（alt等）で誰にでも利用可能に。'],
-      ['アフォーダンスとシグニファイア', 'アフォーダンスは行動の可能性（引ける取っ手）、シグニファイアは操作の手がかり（下線リンク・ボタン形状）。'],
-      ['フィッツの法則とスクロール設計', '目標が「近く・大きい」ほど素早く指せる（画面端は止まるため実質無限大）。スクロール総回数を最小にする初期値は「中央値」、0回最多は「最頻値」。']
+      { label: '3手法とUD/バリアフリー', text: '{{抽象化}}・{{構造化}}・{{可視化}}。UDは最初から多くの人に使いやすく、バリアフリーは障壁除去、アクセシビリティは代替手段（alt等）。' },
+      { label: 'アフォーダンスとシグニファイア', text: '{{アフォーダンス}}は行動の可能性（引ける取っ手）、{{シグニファイア}}は操作の手がかり（下線リンク・押す表示）。' },
+      { label: 'フィッツの法則とスクロール設計', text: '目標が「{{近く・大きい}}」ほど素早く指せる（画面端は実質無限大）。スクロール合計最小は{{中央値}}、0回最多は{{最頻値}}。' }
     ],
-    trap: '文字の読みやすさは色相の補色関係よりも「文字と背景の明度差（コントラスト）」が支配的！赤×緑など色覚特性を考慮したCUDも重要。',
+    trap: '文字の読みやすさは補色関係よりも「文字と背景の明度差（コントラスト）」が重要！赤×緑など色覚特性を考慮したCUDも頻出。',
     yt: { label: '講義 3:34:08 情報デザイン', url: 'https://youtu.be/lL2RKB4my70?t=12848' }
   },
 
   // 大門3相当
   {
-    id: 'q3-syntax', unit: 'q3', star: 3, title: '代入・上書き・商(÷)と余り(%)・比較＆論理演算',
+    id: 'q3-syntax', unit: 'q3', code: '0x31', star: 3, title: '代入・上書き・商(÷)と余り(%)・比較＆論理演算',
     points: [
-      ['代入は右辺を先に計算して左辺へ上書き', 'x ← x + 1 は等式ではなく更新。複数代入は左から順。文字列の「"12"」と数値の「12」を区別する。'],
-      ['商（÷）と余り（%）', '÷は整数商（切り捨て）、/は小数除算、%は余り。偶数判定は「x % 2 == 0」、桁分解は10で割った余り（1の位）と商（下1桁除去）。'],
-      ['境界値と論理演算', '≧/≦は境界を含む、＞/＜は含まない。ANDは両方真、ORは片方真、NOTは反転。']
+      { label: '代入と上書き', text: '右辺を先に計算して左辺へ{{上書き}}（x ← x + 1）。複数代入は左から順。文字列「"12"」と数値「12」を区別。' },
+      { label: '商（÷）と余り（%）', text: '÷は{{整数商}}、/は小数除算、%は{{余り}}。偶数判定は「x % 2 == 0」、10で割った余りは1の位・商は下1桁除去。' },
+      { label: '境界値と論理演算', text: '≧/≦は境界を{{含む}}、＞/＜は{{含まない}}。ANDは両方真、ORは片方真、NOTは反転。' }
     ],
     trap: '「==」（比較）と「=」（代入）の取り違えに注意！条件式や配列添字は必ず「境い目とその前後」でトレースする。',
     yt: { label: 'プログ 0:02:52 変数・演算子', url: 'https://youtu.be/_CtpHmgvCKU?t=172' }
   },
   {
-    id: 'q3-loop', unit: 'q3', star: 3, title: '繰り返し・二重ループ・配列添字（0始まり/1始まり）・関数',
+    id: 'q3-loop', unit: 'q3', code: '0x32', star: 3, title: '繰り返し・二重ループ・配列添字（0/1始まり）・関数',
     points: [
-      ['回数指定ループの実行回数', 'aからbまで1ずつ増やすなら ', ['b - a + 1回', '。二重ループは内側が外側1回ごとに全周し、内側の変数が早く変わる。'],
-      ['条件指定ループと無限ループ', '条件が「真」の間継続し、「偽」になった瞬間に抜ける。抜け出た後の変数は条件を満たさなくなった値。'],
-      ['配列添字と関数', '0始まりなら最終添字は「要素数-1」、1始まりなら「要素数」。関数は引数→戻り値を置き換えて読む。']
+      { label: '回数指定ループの実行回数', text: 'aからbまで1ずつ増やすなら {{b - a + 1}} 回。二重ループは内側が外側1回ごとに全周し、{{内側の変数}}が早く変わる。' },
+      { label: '条件指定ループと終了時の値', text: '条件が{{真}}の間継続し、{{偽}}になった瞬間に抜ける。抜け出た後の変数は条件を満たさなくなった値。' },
+      { label: '配列添字と関数', text: '0始まりなら最終添字は{{要素数 - 1}}、1始まりなら{{要素数}}。関数は引数→戻り値に置き換えて読む。' }
     ],
     trap: '「ある行が何回実行されるか」はループの外か中か、ifブロックの中かで変わる！必ずトレース表で行ごとに数える。',
     yt: { label: 'プログ 0:34:34 繰り返し・配列', url: 'https://youtu.be/_CtpHmgvCKU?t=2074' }
   },
   {
-    id: 'q3-algo', unit: 'q3', star: 3, title: '典型パターン（合計・最大最小・交換・探索・ソート・待ち行列）',
+    id: 'q3-algo', unit: 'q3', code: '0x33', star: 3, title: '典型パターン（合計・最大最小・交換・探索・ソート）',
     points: [
-      ['合計・カウンタ・最大最小・交換', '合計/個数はループ前に0初期化。最小値の初期値は0にしない（先頭要素か十分大きい値）。2値交換は一時変数tempで退避→上書き→戻す。'],
-      ['線形探索 vs 二分探索', '線形探索は未整列でも可（最悪n回）。二分探索は「整列済み」が前提で中央と比較し範囲を半分に絞る（左＝中央+1、右＝中央-1）。'],
-      ['選択ソート vs バブルソート', '選択ソートは残りの最小値を左端と交換（交換は最大n-1回）。バブルソートは隣同士を交換して右端に最大値を確定。比較回数はどちらもn(n-1)/2回。']
+      { label: '合計・最大最小・交換', text: '合計/個数はループ前に{{0初期化}}。最小値の初期値は{{先頭要素}}等（0にしない）。2値交換は一時変数{{temp}}で退避→上書き→戻す。' },
+      { label: '線形探索 vs 二分探索', text: '線形探索は未整列でも可（最悪n回）。二分探索は{{整列済み}}が前提で、左＝{{中央+1}}・右＝{{中央-1}}と範囲を半減。' },
+      { label: '選択ソート vs バブルソート', text: '選択ソートは最小値を{{左端}}と交換（最大n-1回）。バブルソートは隣同士を交換して{{右端}}に最大値を確定。比較はどちらもn(n-1)/2回。' }
     ],
-    trap: '二分探索で「左＝中央」「右＝中央」にすると範囲が狭まらず無限ループになることがある！配列の添字が「何の番号か（人か種類か）」を必ずメモしてから空欄を選ぶ。',
+    trap: '二分探索で「左＝中央」「右＝中央」にすると無限ループになり得る！配列の添字が「何の番号か（人か種類か）」を必ず余白にメモする。',
     yt: { label: 'プログ 1:17:34 典型アルゴリズム', url: 'https://youtu.be/_CtpHmgvCKU?t=4654' }
   },
 
   // 大門4相当
   {
-    id: 'q4-scale-open', unit: 'q4', star: 3, title: '量的/質的データ・4尺度水準・オープンデータ',
+    id: 'q4-scale-open', unit: 'q4', code: '0x41', star: 3, title: '量的/質的データ・4尺度水準・オープンデータ',
     points: [
-      ['量的 vs 質的', '平均や足し算に意味があれば量的データ、なければ質的データ（出席番号・郵便番号は数字でも質的）。'],
-      ['4尺度水準', '名義（区別のみ：最頻値）・順序（大小順：中央値）・感覚（差に意味、0が基準点：摂氏温度/時刻）・比例（比に意味、0が絶対零：長さ/重さ/時間）。'],
-      ['オープンデータの3条件', '①営利/非営利問わず二次利用可、②機械判読可能（CSV等、画像/PDF表は不向き）、③無償。']
+      { label: '量的 vs 質的', text: '平均や足し算に意味があれば{{量的データ}}、なければ{{質的データ}}（出席番号・郵便番号は数字でも質的）。' },
+      { label: '4尺度水準', text: '{{名義}}（区別のみ：最頻値）・{{順序}}（大小順：中央値）・{{感覚}}（差に意味、0が基準点：℃/時刻）・{{比例}}（比に意味、0が絶対零：重さ/時間）。' },
+      { label: 'オープンデータの3条件', text: '①営利/非営利問わず{{二次利用可}}、②{{機械判読可能}}（CSV等）、③{{無償}}。' }
     ],
     trap: 'オープンデータの加工・利用に「毎回利用申請が必須」は誤り！CC表示などのルールに従えば二次利用は自由。',
-    yt: { label: '講義 3:41:11 尺度水準とオープンデータ', url: 'https://youtu.be/lL2RKB4my70?t=13871' }
+    yt: { label: '講義 3:41:11 尺度水準とオープンデータ', url: 'https://youtu.be/lL2RKB4my70?t=13271' }
   },
   {
-    id: 'q4-prep-dist', unit: 'q4', star: 3, title: '前処理（欠損値・外れ値）・度数分布・クロス集計',
+    id: 'q4-prep-dist', unit: 'q4', code: '0x42', star: 3, title: '前処理（欠損値・外れ値）・度数分布・クロス集計',
     points: [
-      ['欠損値と外れ値', '欠損値を安易に0にすると平均が歪む（除外や補完を明示）。外れ値・異常値は原因を確認してから扱う。'],
-      ['度数分布・ヒストグラム・移動平均', '相対度数＝度数÷全体、累積相対度数＝累積度数÷全体。移動平均は短期変動をならしてトレンドを見る（ただし移動平均が上がっていても日次が下がる日はある）。'],
-      ['クロス集計と割合の分母', '人数が異なる群は「割合」で比較。「AのうちB」と「BのうちA」で分母がすり替わっていないか確認。']
+      { label: '欠損値と外れ値', text: '{{欠損値}}を安易に0にすると平均が歪む（除外や補完を明示）。{{外れ値}}はすぐ消さず原因を確認してから扱う。' },
+      { label: '度数分布・ヒストグラム・移動平均', text: '相対度数＝度数÷全体。{{移動平均}}は短期変動をならしてトレンドを見る（移動平均が上がっていても日次が下がる日はある）。' },
+      { label: 'クロス集計と割合の分母', text: '人数が異なる群は{{割合}}で比較。「AのうちB」と「BのうちA」で{{分母}}がすり替わっていないか確認。' }
     ],
-    trap: '時系列グラフやヒストグラムは「縦軸の始点」「階級幅」が揃っているか必ず最初に確認する！',
-    yt: { label: '講義 3:46:20 前処理と分布・クロス集計', url: 'https://youtu.be/lL2RKB4my70?t=14180' }
+    trap: '時系列グラフやヒストグラムは「縦軸の始点」「階級幅」が揃っているか最初に必ず確認する！',
+    yt: { label: '講義 3:46:20 前処理と分布・クロス集計', url: 'https://youtu.be/lL2RKB4my70?t=13580' }
   },
   {
-    id: 'q4-stats-reg', unit: 'q4', star: 3, title: '代表値・箱ひげ図・分散/SD・相関係数・残差・回帰',
+    id: 'q4-stats-reg', unit: 'q4', code: '0x43', star: 3, title: '代表値・箱ひげ図・分散/SD・相関係数・残差・回帰',
     points: [
-      ['代表値と箱ひげ図', '右に裾が長い分布では「最頻値＜中央値＜平均値」になりやすい。箱ひげ図の4区間は各約25%（平均値・分布の山・個人追跡は読めない）。'],
-      ['分散・標準偏差・相関係数', '分散＝偏差2乗の平均、標準偏差＝√分散。相関係数r（-1〜+1）は「直線的関係の強さ」のみ（単位変換で不変、外れ値に弱い、相関≠因果、疑似相関に注意）。'],
-      ['回帰直線と残差・決定係数', ['残差 ＝ 実測値 - 予測値', '（引き算の向きに注意！）。決定係数は単回帰ではr²で説明できる割合。外挿（データ範囲外の予測）は危険。']
+      { label: '代表値と箱ひげ図', text: '右に裾が長い分布は「{{最頻値＜中央値＜平均値}}」。箱ひげ図の4区間は各約25%（{{平均値・山の数・個人追跡}}は読めない）。' },
+      { label: '分散・標準偏差・相関係数', text: '分散＝偏差2乗の平均、SD＝√分散。相関係数r（-1〜+1）は{{直線的関係の強さ}}のみ（外れ値に弱い・{{相関≠因果}}・疑似相関）。' },
+      { label: '回帰直線と残差・決定係数', text: '残差 ＝ {{実測値 - 予測値}}。単回帰の決定係数は {{r²}}。データ範囲外の予測（{{外挿}}）は外れやすい。' }
     ],
-    trap: '相関係数rが0.8でも決定係数r²は0.64（説明できるのは64%）。また、予測値による補正で「必ず誤差が小さくなる」とは限らない（補正しすぎで逆転する場合がある）。',
-    yt: { label: '講義 3:52:18 箱ひげ図・相関・回帰', url: 'https://youtu.be/lL2RKB4my70?t=14738' }
+    trap: '相関係数r=0.5でも決定係数r²は0.25（説明できるのは25%）。予測値による補正で「直線より上だけ改善・下は必ず悪化」ではないので補正前後の誤差を比べる！',
+    yt: { label: '講義 3:52:18 箱ひげ図・相関・回帰', url: 'https://youtu.be/lL2RKB4my70?t=13938' }
   }
 ];
 
 const QUIZ_BANK = [
-  // 大門1相当
   { id: 'q1-1', unit: 'q1', q: '情報セキュリティの3要素（CIA）のうち、「サーバーを冗長化（2重化）して停止しにくくする」「バックアップから復旧できるようにする」対策が主に高めるものはどれ？', choices: ['機密性', '完全性', '可用性', '否認防止'], ans: 2, exp: '必要なときに使える状態を維持・復旧する仕組みは「可用性」です。暗号化は機密性、改ざん検知は完全性に関わります。', yt: { label: '講義 1:32:42', url: 'https://youtu.be/lL2RKB4my70?t=5562' } },
   { id: 'q1-2', unit: 'q1', q: 'デジタル署名と公開鍵暗号に関する説明として、正しいものはどれ？', choices: ['デジタル署名は受信者の秘密鍵で作成し、送信者の公開鍵で検証する', 'デジタル署名を付けると、平文の中身も自動的に暗号化されて第三者には読めなくなる', 'デジタル署名は送信者の秘密鍵で作成し、送信者の公開鍵で検証することで本人性と改ざんの有無を確かめられる', '10人が相互に秘密通信するとき、必要な鍵の本数は公開鍵方式の方が共通鍵方式より必ず多くなる'], ans: 2, exp: '署名は「送信者の秘密鍵→送信者の公開鍵」。中身を秘匿したい場合は別途暗号化が必要で、10人なら共通鍵45本に対し公開鍵は20本です。', yt: { label: '講義 1:50:29', url: 'https://youtu.be/lL2RKB4my70?t=6629' } },
   { id: 'q1-3', unit: 'q1', q: '2進数の「10110110」を16進数で表したものとして、正しいものはどれ？', choices: ['6B', 'B6', '3A', 'D6'], ans: 1, exp: '右から4桁ずつ「1011（8+2+1=11→B）」と「0110（4+2=6）」に分けるので「B6」になります。', yt: { label: '講義 0:44:47', url: 'https://youtu.be/lL2RKB4my70?t=2687' } },
   { id: 'q1-4', unit: 'q1', q: '著作権や個人情報保護法に関する説明として、正しいものはどれ？', choices: ['著作権が発生するには特許庁への出願と登録が必要である', '著作権を譲渡しても、著作者人格権（同一性保持権など）は著作者に残る', '要配慮個人情報は、事前に届け出ればオプトアウト方式で第三者提供できる', '非営利・無料の演奏であれば、その演奏を録画した動画を動画サイトへ無断配信してもよい'], ans: 1, exp: '著作権は無方式主義で発生し、著作者人格権は譲れません。要配慮個人情報はオプトアウト不可、ネット配信は公衆送信で別枠です。', yt: { label: '講義 1:55:11', url: 'https://youtu.be/lL2RKB4my70?t=6911' } },
 
-  // 大門2相当
   { id: 'q2-1', unit: 'q2', q: '稼働率0.9の装置2台を並列接続したシステムの稼働率として、正しいものはどれ？', choices: ['0.81', '0.90', '0.99', '1.80'], ans: 2, exp: '並列接続は両方同時に止まる確率 (1-0.9)×(1-0.9)=0.01 を1から引いて 1 - 0.01 = 0.99 になります。', yt: { label: '講義 2:14:11', url: 'https://youtu.be/lL2RKB4my70?t=8051' } },
   { id: 'q2-2', unit: 'q2', q: 'リレーショナルデータベース（RDB）の操作に関する説明として、正しいものはどれ？', choices: ['条件に合う「行」を取り出す操作を「射影」、指定した「列」を取り出す操作を「選択」という', '条件に合う「行」を取り出す操作を「選択」、指定した「列」を取り出す操作を「射影」という', '主キーには重複した値や空（NULL）が含まれていてもよい', '2つの表をつなぐ「結合」は、共通する項目がなくても実行できる'], ans: 1, exp: '行を取り出すのが「選択」、列を取り出すのが「射影」、共通項目でつなぐのが「結合」です。主キーは重複不可・空不可です。', yt: { label: '講義 2:11:31', url: 'https://youtu.be/lL2RKB4my70?t=7891' } },
   { id: 'q2-3', unit: 'q2', q: '乱数を用いたシミュレーションや待ち行列に関する説明として、正しいものはどれ？', choices: ['試行回数を増やしても、結果のばらつきは全く変わらない', 'シミュレーションで1回試行しただけで、常に最大の必要枚数を確定できる', '試行回数を増やすほど、理論上の割合や傾向に結果が近づきやすくなる', '窓口の待ち行列で、自分の到着時刻が直前の人の終了時刻より早い場合、開始時刻は自分の到着時刻になる'], ans: 2, exp: '試行回数が少ないとぶれが大きく、増やすと安定します。開始時刻は「到着時刻と直前の終了時刻の遅い方（大きい方）」です。', yt: { label: '講義 2:17:42', url: 'https://youtu.be/lL2RKB4my70?t=8262' } },
   { id: 'q2-4', unit: 'q2', q: '情報デザイン・UI/UXに関する説明として、正しいものはどれ？', choices: ['文字の読みやすさは、色相環の反対色（補色）であれば明度差がほぼゼロでも常に最高になる', 'アフォーダンスは「ものが人に示す行動の可能性」、シグニファイアは「操作の手がかり」を指す', 'ユニバーサルデザインは障害がある人専用に後から改修する仕組みのことである', '画面上のボタンは、小さくて遠いほど素早く正確に押しやすい'], ans: 1, exp: 'アフォーダンスとシグニファイアの区別は頻出です。UDは最初から多くの人に使いやすく設計する考え方、フィッツの法則では「近く・大きい」ほど押しやすいです。', yt: { label: '講義 3:34:08', url: 'https://youtu.be/lL2RKB4my70?t=12848' } },
 
-  // 大門3相当
   { id: 'q3-1', unit: 'q3', q: '変数 x に 5 を代入したあと「x ← x + 2」「y ← x * 3」を実行したとき、y の値として正しいものはどれ？', choices: ['15', '21', '7', '17'], ans: 1, exp: '2行目で x は 7 に上書きされるため、3行目の x * 3 は 7 * 3 = 21 になります。', yt: { label: 'プログ 0:05:22', url: 'https://youtu.be/_CtpHmgvCKU?t=322' } },
   { id: 'q3-2', unit: 'q3', q: '要素数6の配列（添字は 1 から始まる）の要素を、i を 2 から 6 まで 1 ずつ増やしながら走査するとき、ループの実行回数は何回？', choices: ['4回', '5回', '6回', '3回'], ans: 1, exp: '2から6まで1ずつ増やす回数は 6 - 2 + 1 = 5回です。', yt: { label: 'プログ 0:37:42', url: 'https://youtu.be/_CtpHmgvCKU?t=2262' } },
   { id: 'q3-3', unit: 'q3', q: '二分探索と整列（ソート）に関する説明として、正しいものはどれ？', choices: ['二分探索はデータが整列されていなくても常に正しく探索できる', '二分探索で範囲を狭めるとき、中央の要素が不一致なら左端を「中央 + 1」または右端を「中央 - 1」に更新する', '選択ソートとバブルソートは、どちらも交換回数が常に同じになる', '配列の最小値を求めるとき、最小値変数の初期値は常に 0 にするのが最も安全である'], ans: 1, exp: '二分探索は整列済みが前提で、中央を除外して「中央+1」や「中央-1」に更新します。最小値の初期値0は全データが正のときだけ有効です。', yt: { label: 'プログ 1:38:54', url: 'https://youtu.be/_CtpHmgvCKU?t=5934' } },
   { id: 'q3-4', unit: 'q3', q: '2つの変数 a, b の値を入れ替えるとき、一時変数 temp を使った正しい手順はどれ？', choices: ['a ← b, b ← a, temp ← a', 'temp ← a, a ← b, b ← temp', 'temp ← b, b ← a, a ← temp', 'a ← temp, temp ← b, b ← a'], ans: 1, exp: '上書きされる前の a を temp に退避し、a に b を入れてから、b に temp を戻します。', yt: { label: 'プログ 1:30:44', url: 'https://youtu.be/_CtpHmgvCKU?t=5444' } },
 
-  // 大門4相当
-  { id: 'q4-1', unit: 'q4', q: 'データの尺度水準とオープンデータに関する説明として、正しいものはどれ？', choices: ['摂氏（℃）の温度は、0℃が温度なしを表すため比例尺度である', '郵便番号や出席番号は数字で表されるが、区別するための質的データ（名義尺度）である', 'オープンデータを加工・二次利用するには、毎回必ず利用申請の許可を得る必要がある', 'PDFや画像としてスキャンされただけの表は、機械判読性に最も優れた形式である'], ans: 1, exp: '郵便番号・出席番号は名義尺度。摂氏温度は0が基準点のため感覚尺度、オープンデータは二次利用自由（ルール遵守）でCSVなどが機械判読向きです。', yt: { label: '講義 3:41:11', url: 'https://youtu.be/lL2RKB4my70?t=13871' } },
-  { id: 'q4-2', unit: 'q4', q: '前処理や度数分布・クロス集計に関する説明として、正しいものはどれ？', choices: ['欠損値（未入力）をすべて 0 に置き換えても、平均値には一切影響が出ない', '人数が異なる2つの集団を比較するときは、度数（人数）だけでなく「割合」で比べる必要がある', '移動平均が上昇している日は、必ず毎日の元の値も前日より上昇している', '度数分布表から、元のデータの最大値や正確な平均値を常に一意に復元できる'], ans: 1, exp: '集団サイズが異なるときは割合比較が基本。欠損値を0にすると平均が下がり、移動平均の推移と日次上下は一致しないことがあります。', yt: { label: '講義 3:46:20', url: 'https://youtu.be/lL2RKB4my70?t=14180' } },
-  { id: 'q4-3', unit: 'q4', q: '箱ひげ図・相関係数・回帰直線に関する説明として、正しいものはどれ？', choices: ['2変数間に強い正の相関があれば、必ず一方を原因・他方を結果とする因果関係がある', '箱ひげ図を見れば、そのデータの平均値や分布の山がいくつあるかを正確に読み取れる', '回帰直線による予測値と実測値の差（残差）は、外れ値やデータ範囲外の予測（外挿）に注意して解釈する', '相関係数 r が 0.5 のとき、決定係数 r² も 0.5 になる'], ans: 2, exp: '相関≠因果（疑似相関に注意）。箱ひげ図から平均値や山の数は読めず、r=0.5 なら r²=0.25 です。残差の定義と外挿の注意も押さえましょう。', yt: { label: '講義 3:52:18', url: 'https://youtu.be/lL2RKB4my70?t=14738' } }
+  { id: 'q4-1', unit: 'q4', q: 'データの尺度水準とオープンデータに関する説明として、正しいものはどれ？', choices: ['摂氏（℃）の温度は、0℃が温度なしを表すため比例尺度である', '郵便番号や出席番号は数字で表されるが、区別するための質的データ（名義尺度）である', 'オープンデータを加工・二次利用するには、毎回必ず利用申請の許可を得る必要がある', 'PDFや画像としてスキャンされただけの表は、機械判読性に最も優れた形式である'], ans: 1, exp: '郵便番号・出席番号は名義尺度。摂氏温度は0が基準点のため感覚尺度、オープンデータは二次利用自由（ルール遵守）でCSVなどが機械判読向きです。', yt: { label: '講義 3:41:11', url: 'https://youtu.be/lL2RKB4my70?t=13271' } },
+  { id: 'q4-2', unit: 'q4', q: '前処理や度数分布・クロス集計に関する説明として、正しいものはどれ？', choices: ['欠損値（未入力）をすべて 0 に置き換えても、平均値には一切影響が出ない', '人数が異なる2つの集団を比較するときは、度数（人数）だけでなく「割合」で比べる必要がある', '移動平均が上昇している日は、必ず毎日の元の値も前日より上昇している', '度数分布表から、元のデータの最大値や正確な平均値を常に一意に復元できる'], ans: 1, exp: '集団サイズが異なるときは割合比較が基本。欠損値を0にすると平均が下がり、移動平均の推移と日次上下は一致しないことがあります。', yt: { label: '講義 3:46:20', url: 'https://youtu.be/lL2RKB4my70?t=13580' } },
+  { id: 'q4-3', unit: 'q4', q: '箱ひげ図・相関係数・回帰直線に関する説明として、正しいものはどれ？', choices: ['2変数間に強い正の相関があれば、必ず一方を原因・他方を結果とする因果関係がある', '箱ひげ図を見れば、そのデータの平均値や分布の山がいくつあるかを正確に読み取れる', '回帰直線による予測値と実測値の差（残差）は、外れ値やデータ範囲外の予測（外挿）に注意して解釈する', '相関係数 r が 0.5 のとき、決定係数 r² も 0.5 になる'], ans: 2, exp: '相関≠因果（疑似相関に注意）。箱ひげ図から平均値や山の数は読めず、r=0.5 なら r²=0.25 です。残差の定義と外挿の注意も押さえましょう。', yt: { label: '講義 3:52:18', url: 'https://youtu.be/lL2RKB4my70?t=13938' } },
+  { id: 'q4-4', unit: 'q4', q: '回帰直線による予測値が 4.6、実測値が 4.0 であったとき、「残差（実測値 − 予測値）」の値とその解釈として正しいものはどれ？', choices: ['残差は +0.6 で、実測値は回帰直線より上にある', '残差は -0.6 で、実測値は回帰直線より下にある', '残差は +0.6 で、実測値は回帰直線より下にある', '残差は -0.6 で、実測値は回帰直線より上にある'], ans: 1, exp: '残差＝実測値 − 予測値 ＝ 4.0 − 4.6 ＝ -0.6。マイナスなので点は回帰直線より下（予測より小さい）にあります。', yt: { label: '講義 4:14:04', url: 'https://youtu.be/lL2RKB4my70?t=15244' } }
 ];
 
 const LEGACY_CARD_MAP = {
@@ -589,62 +588,195 @@ const LEGACY_QUIZ_MAP = {
   'q6': 'q1-3', 'q7': 'q1-3', 'q8': 'q1-3', 'q9': 'q1-3', 'q10': 'q2-1',
   'q11': 'q3-1', 'q12': 'q3-2', 'q13': 'q3-3', 'q14': 'q3-4'
 };
+const VALID_CARD_IDS = new Set(KNOWLEDGE_CARDS.map(c => c.id));
+const VALID_QUIZ_IDS = new Set(QUIZ_BANK.map(q => q.id));
 
-function migrateIds(arr, mapObj) {
+function migrateIds(arr, mapObj, validSet) {
   if (!Array.isArray(arr)) return [];
   const out = new Set();
   arr.forEach(id => {
-    const s = String(id);
-    out.add(mapObj[s] || s);
+    const m = mapObj[String(id)] || String(id);
+    if (!validSet || validSet.has(m)) out.add(m);
   });
   return [...out];
 }
+function escHtml(s) {
+  return String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
+}
 
 let state = loadLocalState();
+let sfxOn = localStorage.getItem(SFX_KEY) === '1';
+let currentView = 'learn';
 let currentUnit = 'q1';
-let filterMode = 'all'; // 'all' | 'must' | 'suspect'
+let filterMode = 'all';
 let redSheetOn = false;
 let quizQueue = [];
 let quizIdx = 0;
 let quizCorrect = 0;
+let quizCombo = 0;
+let endlessTotal = 0;
+let endlessCorrect = 0;
 let quizAnswered = false;
+let audioCtx = null;
 
 function loadLocalState() {
   try {
     const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
     if (raw && typeof raw === 'object') {
       return {
-        learnedIds: migrateIds(raw.learnedIds, LEGACY_CARD_MAP),
-        suspectIds: migrateIds(raw.suspectIds, LEGACY_CARD_MAP),
-        wrongQuizIds: migrateIds(raw.wrongQuizIds, LEGACY_QUIZ_MAP)
+        learnedIds: migrateIds(raw.learnedIds, LEGACY_CARD_MAP, VALID_CARD_IDS),
+        suspectIds: migrateIds(raw.suspectIds, LEGACY_CARD_MAP, VALID_CARD_IDS),
+        wrongQuizIds: migrateIds(raw.wrongQuizIds, LEGACY_QUIZ_MAP, VALID_QUIZ_IDS),
+        quizWins: Number(raw.quizWins) || 0
       };
     }
   } catch (e) {}
-  return { learnedIds: [], suspectIds: [], wrongQuizIds: [] };
+  return { learnedIds: [], suspectIds: [], wrongQuizIds: [], quizWins: 0 };
 }
-
 function saveLocalState() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
 }
 
+/* テーマカラー切替 */
+function applyUnitTheme(unitId) {
+  const u = UNIT_MAP[unitId] || UNITS[0];
+  document.documentElement.style.setProperty('--accent', u.color);
+  document.documentElement.style.setProperty('--glow', u.glow);
+}
+
+/* 8bit効果音 */
+function playSfx(type) {
+  if (!sfxOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const now = audioCtx.currentTime;
+    const playTone = (freq, start, dur, wave = 'square', vol = 0.06) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = wave;
+      osc.frequency.setValueAtTime(freq, now + start);
+      gain.gain.setValueAtTime(vol, now + start);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + start + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now + start);
+      osc.stop(now + start + dur);
+    };
+    if (type === 'ok') { playTone(660, 0, 0.09); playTone(880, 0.08, 0.14); }
+    else if (type === 'ng') { playTone(220, 0, 0.12, 'sawtooth', 0.05); playTone(170, 0.11, 0.16, 'sawtooth', 0.05); }
+    else if (type === 'blip') { playTone(520, 0, 0.06, 'triangle', 0.05); }
+  } catch (e) {}
+}
+function toggleSfx() {
+  sfxOn = !sfxOn;
+  localStorage.setItem(SFX_KEY, sfxOn ? '1' : '0');
+  renderSfxBtn();
+  if (sfxOn) playSfx('ok');
+}
+function renderSfxBtn() {
+  const b = document.getElementById('btn-sfx');
+  if (!b) return;
+  b.textContent = sfxOn ? '🔊 音: ON' : '🔇 音: OFF';
+  b.classList.toggle('on-green', sfxOn);
+}
+
+/* 0/1 バイナリ粒子演出 */
+function spawnBinaryBurst(count = 16) {
+  const layer = document.getElementById('fx-layer');
+  if (!layer) return;
+  const cx = window.innerWidth * 0.5;
+  const cy = window.innerHeight * 0.42;
+  for (let i = 0; i < count; i++) {
+    const el = document.createElement('span');
+    el.className = 'bin-p';
+    el.textContent = Math.random() < 0.5 ? '0' : '1';
+    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+    const dist = 70 + Math.random() * 140;
+    el.style.left = (cx + (Math.random() - 0.5) * 80) + 'px';
+    el.style.top = (cy + (Math.random() - 0.5) * 40) + 'px';
+    el.style.setProperty('--dx', Math.round(Math.cos(angle) * dist) + 'px');
+    el.style.setProperty('--dy', Math.round(Math.sin(angle) * dist - 40) + 'px');
+    el.style.setProperty('--rot', Math.round((Math.random() - 0.5) * 90) + 'deg');
+    layer.appendChild(el);
+    setTimeout(() => el.remove(), 950);
+  }
+}
+
+/* 2/10/16進リアルタイム変換バー */
+function toggleRadixDrawer() {
+  const d = document.getElementById('radix-drawer');
+  const b = document.getElementById('btn-radix');
+  const open = d.classList.toggle('hidden');
+  b.classList.toggle('on-green', !open);
+  playSfx('blip');
+}
+function formatBin4(binStr) {
+  const pad = binStr.length % 4 === 0 ? binStr : binStr.padStart(Math.ceil(binStr.length / 4) * 4, '0');
+  return pad.replace(/(.{4})/g, '$1 ').trim();
+}
+function setRadixFromDec(num) {
+  if (!Number.isFinite(num) || num < 0 || num > 65535) return;
+  const n = Math.floor(num);
+  document.getElementById('rx-dec').value = String(n);
+  document.getElementById('rx-bin').value = formatBin4(n.toString(2));
+  document.getElementById('rx-hex').value = n.toString(16).toUpperCase();
+}
+function onRadixInput(base, rawVal) {
+  const s = String(rawVal || '').replace(/\s+/g, '').trim();
+  if (!s) return;
+  let n = NaN;
+  if (base === 'dec' && /^\d+$/.test(s)) n = parseInt(s, 10);
+  else if (base === 'bin' && /^[01]+$/.test(s)) n = parseInt(s, 2);
+  else if (base === 'hex' && /^[0-9a-fA-F]+$/.test(s)) n = parseInt(s, 16);
+  if (Number.isNaN(n) || n > 65535) return;
+  if (base !== 'dec') document.getElementById('rx-dec').value = String(n);
+  if (base !== 'bin') document.getElementById('rx-bin').value = formatBin4(n.toString(2));
+  if (base !== 'hex') document.getElementById('rx-hex').value = n.toString(16).toUpperCase();
+}
+
+/* ランク＆HUD更新 */
+function updateHud() {
+  const total = KNOWLEDGE_CARDS.length;
+  const learned = state.learnedIds.length;
+  const pct = total > 0 ? Math.round((learned / total) * 100) : 0;
+  const xp = learned * 50 + (state.quizWins || 0) * 20;
+
+  let rank = { lv: 'Lv.1', name: 'BIT見習い' };
+  if (xp >= 1000 || pct === 100) rank = { lv: 'Lv.5', name: '情報Ⅰ満点アーキテクト' };
+  else if (xp >= 650) rank = { lv: 'Lv.4', name: 'アルゴリズム職人' };
+  else if (xp >= 350) rank = { lv: 'Lv.3', name: 'パケット解析官' };
+  else if (xp >= 150) rank = { lv: 'Lv.2', name: 'デコード学習者' };
+
+  document.getElementById('hud-rank-code').textContent = `// ENGINEER_RANK [${rank.lv}]`;
+  document.getElementById('hud-rank-name').textContent = `${rank.lv} ${rank.name}`;
+  document.getElementById('hud-xp-text').textContent = `${xp} XP`;
+  document.getElementById('progress-bar').style.width = pct + '%';
+  document.getElementById('progress-summary').textContent = `覚えた: ${learned} / ${total} (${pct}%)`;
+  document.getElementById('suspect-summary').textContent = `⚠️ 怪しい: ${state.suspectIds.length}件 / 🔥 誤答プール: ${state.wrongQuizIds.length}問`;
+}
+
+/* GAS同期 */
 function setSyncBadge(cls, text) {
   const el = document.getElementById('sync-badge');
   if (!el) return;
   el.className = 'badge ' + cls;
   el.textContent = text;
 }
-
+function setSyncNote(msg) {
+  const el = document.getElementById('sync-note');
+  if (el) el.textContent = msg;
+}
 async function syncProgress(isManual = false) {
   saveLocalState();
   if (!GAS_URL) {
-    setSyncBadge('b-muted', '端末保存のみ');
+    setSyncBadge('b-muted', 'LOCAL');
+    if (isManual) setSyncNote('※GAS未接続です。index.htmlの「⚙️ 設定」でGAS URLを保存すると自動連携します。');
     return;
   }
-  setSyncBadge('b-warn', '⏳ 同期中...');
+  setSyncBadge('b-warn', 'SYNC...');
   try {
     await fetch(GAS_URL, {
-      method: 'POST',
-      mode: 'no-cors',
+      method: 'POST', mode: 'no-cors',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         action: 'saveKnowledge',
@@ -656,73 +788,86 @@ async function syncProgress(isManual = false) {
         }
       })
     });
-    setSyncBadge('b-good', '☁️ GAS同期済');
-    if (isManual) alert('知識進捗をGAS（知識進捗シート）へ送信したで！');
+    setSyncBadge('b-good', 'GAS OK');
+    if (isManual) { playSfx('ok'); setSyncNote('✅ スプレッドシート（知識進捗シート）へ同期送信しました！'); }
   } catch (e) {
-    setSyncBadge('b-bad', '⚠️ 同期エラー');
-    if (isManual) alert('GAS送信エラー: ' + e.message);
+    setSyncBadge('b-bad', 'ERR');
+    if (isManual) setSyncNote('❌ 送信エラー（端末には保存済）: ' + e.message);
   }
 }
-
 async function pullFromGAS() {
   if (!GAS_URL) return;
   try {
     const res = await fetch(GAS_URL);
     const json = await res.json();
-    const remote = json?.knowledgeProgress?.[SUBJECT_KEY];
+    const remote = json && json.knowledgeProgress && json.knowledgeProgress[SUBJECT_KEY];
     if (remote && typeof remote === 'object') {
-      state = {
-        learnedIds: Array.isArray(remote.learnedIds) ? migrateIds(remote.learnedIds, LEGACY_CARD_MAP) : state.learnedIds,
-        suspectIds: Array.isArray(remote.suspectIds) ? migrateIds(remote.suspectIds, LEGACY_CARD_MAP) : state.suspectIds,
-        wrongQuizIds: Array.isArray(remote.wrongQuizIds) ? migrateIds(remote.wrongQuizIds, LEGACY_QUIZ_MAP) : state.wrongQuizIds
-      };
+      state.learnedIds = Array.isArray(remote.learnedIds) ? migrateIds(remote.learnedIds, LEGACY_CARD_MAP, VALID_CARD_IDS) : state.learnedIds;
+      state.suspectIds = Array.isArray(remote.suspectIds) ? migrateIds(remote.suspectIds, LEGACY_CARD_MAP, VALID_CARD_IDS) : state.suspectIds;
+      state.wrongQuizIds = Array.isArray(remote.wrongQuizIds) ? migrateIds(remote.wrongQuizIds, LEGACY_QUIZ_MAP, VALID_QUIZ_IDS) : state.wrongQuizIds;
       saveLocalState();
-      renderUnitBar();
       renderCards();
-      setSyncBadge('b-good', '☁️ GAS同期済');
+      setSyncBadge('b-good', 'GAS OK');
+    } else if (json && json.status === 'ok' && !Object.prototype.hasOwnProperty.call(json, 'knowledgeProgress')) {
+      setSyncBadge('b-warn', 'REDEPLOY');
+    } else {
+      setSyncBadge('b-good', 'GAS ON');
     }
   } catch (e) {
-    setSyncBadge('b-muted', '端末保存中');
+    setSyncBadge('b-muted', 'LOCAL');
   }
 }
 
+/* ビュー切替 */
 function switchView(view) {
+  currentView = view;
   document.getElementById('view-learn').classList.toggle('hidden', view !== 'learn');
   document.getElementById('view-quiz').classList.toggle('hidden', view !== 'quiz');
   document.getElementById('tab-btn-learn').classList.toggle('active', view === 'learn');
   document.getElementById('tab-btn-quiz').classList.toggle('active', view === 'quiz');
-  if (view === 'learn') { renderUnitBar(); renderCards(); }
-  if (view === 'quiz' && quizQueue.length === 0) startNewQuiz();
+  playSfx('blip');
+  if (view === 'learn') { applyUnitTheme(currentUnit); renderCards(); }
+  if (view === 'quiz') {
+    const m = document.getElementById('quiz-mode').value;
+    if (UNIT_MAP[m]) applyUnitTheme(m);
+    if (quizQueue.length === 0) startNewQuiz();
+  }
 }
 
 function renderUnitBar() {
   const bar = document.getElementById('unit-bar');
+  const kw = (document.getElementById('search-input')?.value || '').trim();
   bar.innerHTML = UNITS.map(u => {
     const uCards = KNOWLEDGE_CARDS.filter(c => c.unit === u.id);
-    const doneCnt = uCards.filter(c => state.learnedIds.includes(c.id)).length;
-    const active = currentUnit === u.id && filterMode !== 'suspect';
-    return `<button type="button" class="unit-btn ${active ? 'active' : ''}" onclick="selectUnit('${u.id}')">
-      <span>${u.name}（${doneCnt}/${uCards.length}）</span>
-      <span class="unit-sub">${u.desc}</span>
+    const done = uCards.filter(c => state.learnedIds.includes(c.id)).length;
+    const active = currentUnit === u.id && filterMode !== 'suspect' && !kw;
+    return `<button type="button" class="unit-btn ${active ? 'active' : ''}" style="--btn-c:${u.color};" onclick="selectUnit('${u.id}')">
+      <div class="unit-code"><span>${u.code}</span><span>${done}/${uCards.length}</span></div>
+      <span>${escHtml(u.name)}</span>
+      <span class="unit-sub">${escHtml(u.desc)}</span>
     </button>`;
   }).join('');
 }
 
 function selectUnit(uId) {
   currentUnit = uId;
+  applyUnitTheme(uId);
   if (filterMode === 'suspect') {
     filterMode = 'all';
     document.getElementById('btn-suspect').classList.remove('active');
   }
-  renderUnitBar();
+  const sInp = document.getElementById('search-input');
+  if (sInp && sInp.value.trim()) sInp.value = '';
+  playSfx('blip');
   renderCards();
 }
 
 function toggleRedSheet() {
   redSheetOn = !redSheetOn;
   const btn = document.getElementById('btn-redsheet');
-  btn.classList.toggle('active', redSheetOn);
-  btn.textContent = redSheetOn ? '🟥 赤シート: ON（タップで表示）' : '🟥 赤シート: OFF';
+  btn.classList.toggle('red-active', redSheetOn);
+  btn.textContent = redSheetOn ? '🟥 赤シート: ON（語句タップで解読）' : '🟥 赤シート: OFF';
+  playSfx('blip');
   renderCards();
 }
 
@@ -730,7 +875,7 @@ function toggleFilter(mode) {
   filterMode = (filterMode === mode) ? 'all' : mode;
   document.getElementById('btn-must').classList.toggle('active', filterMode === 'must');
   document.getElementById('btn-suspect').classList.toggle('active', filterMode === 'suspect');
-  renderUnitBar();
+  playSfx('blip');
   renderCards();
 }
 
@@ -739,54 +884,47 @@ function resetFilters() {
   document.getElementById('search-input').value = '';
   document.getElementById('btn-must').classList.remove('active');
   document.getElementById('btn-suspect').classList.remove('active');
-  renderUnitBar();
   renderCards();
 }
 
 function toggleCardFlag(id, flag) {
-  const arrName = flag === 'learned' ? 'learnedIds' : 'suspectIds';
-  const set = new Set(state[arrName]);
-  if (set.has(id)) set.delete(id);
-  else set.add(id);
-  state[arrName] = [...set];
+  const key = flag === 'learned' ? 'learnedIds' : 'suspectIds';
+  const set = new Set(state[key]);
+  const added = !set.has(id);
+  if (added) set.add(id);
+  else set.delete(id);
+  state[key] = [...set];
+  if (flag === 'learned' && added) { playSfx('ok'); spawnBinaryBurst(10); }
+  else playSfx('blip');
   saveLocalState();
-  renderUnitBar();
   renderCards();
   syncProgress(false);
 }
 
-function formatPointParts(parts) {
-  if (!Array.isArray(parts)) return String(parts || '');
-  return parts.map(p => {
-    if (typeof p === 'string') return p;
-    if (Array.isArray(p)) {
-      const txt = p[0];
-      const cls = redSheetOn ? 'red-mask' : 'red-mask revealed';
-      return `<span class="${cls}" onclick="this.classList.toggle('revealed')">${txt}</span>`;
-    }
-    return String(p);
-  }).join('');
+function formatMasks(str) {
+  return escHtml(str).replace(/\{\{(.+?)\}\}/g, (_, word) => {
+    const cls = redSheetOn ? 'red-mask' : 'red-mask revealed';
+    return `<span class="${cls}" onclick="this.classList.toggle('revealed'); playSfx('blip');">${word}</span>`;
+  });
 }
 
 function renderCards() {
-  const total = KNOWLEDGE_CARDS.length;
-  const learnedCount = state.learnedIds.length;
-  const pct = total > 0 ? Math.round((learnedCount / total) * 100) : 0;
-  document.getElementById('progress-summary').textContent = `覚えた: ${learnedCount} / ${total}（${pct}%）`;
-  document.getElementById('suspect-summary').textContent = `⚠️ 怪しい: ${state.suspectIds.length}件 / 誤答クイズ: ${state.wrongQuizIds.length}問`;
-  document.getElementById('progress-bar').style.width = pct + '%';
+  updateHud();
+  renderUnitBar();
 
   const kw = (document.getElementById('search-input').value || '').trim().toLowerCase();
+  const showTag = !!kw || filterMode === 'suspect';
+
   const filtered = KNOWLEDGE_CARDS.filter(c => {
     if (filterMode === 'suspect') {
       if (!state.suspectIds.includes(c.id)) return false;
-    } else if (c.unit !== currentUnit) {
+    } else if (!kw && c.unit !== currentUnit) {
       return false;
     }
     if (filterMode === 'must' && c.star < 3) return false;
     if (kw) {
-      const hay = (c.title + ' ' + JSON.stringify(c.points) + ' ' + c.trap).toLowerCase();
-      if (!hay.includes(kw)) return false;
+      const plain = c.points.map(p => p.label + ' ' + p.text.replace(/\{\{|\}\}/g, '')).join(' ');
+      if (!(c.title + ' ' + plain + ' ' + c.trap).toLowerCase().includes(kw)) return false;
     }
     return true;
   });
@@ -798,36 +936,38 @@ function renderCards() {
   }
 
   grid.innerHTML = filtered.map(c => {
+    const u = UNIT_MAP[c.unit] || UNITS[0];
     const isL = state.learnedIds.includes(c.id);
     const isS = state.suspectIds.includes(c.id);
-    const cardCls = ['k-card', isL ? 'is-learned' : '', isS ? 'is-suspect' : ''].filter(Boolean).join(' ');
-    const stars = '★'.repeat(c.star);
-    return `<article class="${cardCls}">
+    const cls = ['k-card', isL ? 'is-learned' : '', isS ? 'is-suspect' : ''].filter(Boolean).join(' ');
+    const tagHtml = showTag ? `<span class="badge b-muted">${escHtml(u.short)}</span>` : '';
+    return `<article class="${cls}" style="--card-c:${u.color};">
       <div>
-        <div class="k-head">
-          <div class="k-title">${c.title}</div>
-          <span class="badge b-info">${stars}</span>
+        <div class="k-top">
+          <span class="k-code">[${c.code}] ${u.short}</span>
+          <div style="display:flex; gap:4px;">${tagHtml}<span class="badge b-info">${'★'.repeat(c.star)}</span></div>
         </div>
-        <ul class="k-points" style="margin-top:8px;">
-          ${c.points.map(pt => `<li>${formatPointParts(pt)}</li>`).join('')}
+        <div class="k-title">${escHtml(c.title)}</div>
+        <ul class="k-points">
+          ${c.points.map(p => `<li><span class="pt-label">${escHtml(p.label)}：</span>${formatMasks(p.text)}</li>`).join('')}
         </ul>
-        <div class="trap-box" style="margin-top:9px;">🚨 <b>ひっかけ注意:</b> ${c.trap}</div>
+        <div class="trap-box"><span class="trap-tag">[WARN]</span>${escHtml(c.trap)}</div>
       </div>
       <div class="k-foot">
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button type="button" class="mini" onclick="toggleCardFlag('${c.id}','learned')">${isL ? '✅ 覚えた済' : '✓ 覚えた'}</button>
-          <button type="button" class="mini" onclick="toggleCardFlag('${c.id}','suspect')">${isS ? '⚠️ 怪しい中' : '⚠️ 怪しい'}</button>
+          <button type="button" class="mini ${isL ? 'on-green' : ''}" onclick="toggleCardFlag('${c.id}','learned')">${isL ? '✅ 覚えた済' : '✓ 覚えた'}</button>
+          <button type="button" class="mini ${isS ? 'on-amber' : ''}" onclick="toggleCardFlag('${c.id}','suspect')">${isS ? '⚠️ 怪しい中' : '⚠️ 怪しい'}</button>
         </div>
-        <a class="yt-link" href="${c.yt.url}" target="_blank" rel="noopener noreferrer">▶ ${c.yt.label}</a>
+        <a class="yt-link" href="${escHtml(c.yt.url)}" target="_blank" rel="noopener noreferrer">▶ ${escHtml(c.yt.label)}</a>
       </div>
     </article>`;
   }).join('');
 }
 
-function startNewQuiz() {
-  const mode = document.getElementById('quiz-mode').value;
+/* 四択クイズ */
+function buildQuizPool(mode) {
   let pool = [...QUIZ_BANK];
-  if (mode === 'q1' || mode === 'q2' || mode === 'q3' || mode === 'q4') {
+  if (UNIT_MAP[mode]) {
     pool = pool.filter(q => q.unit === mode);
   } else if (mode === 'weak') {
     const weakUnits = new Set();
@@ -838,14 +978,23 @@ function startNewQuiz() {
     pool = [...new Set([...directWrong, ...unitPool])];
     if (pool.length === 0) pool = [...QUIZ_BANK];
   }
-
   for (let i = pool.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [pool[i], pool[j]] = [pool[j], pool[i]];
   }
-  quizQueue = (mode === 'all10') ? pool.slice(0, Math.min(10, pool.length)) : pool;
+  return (mode === 'all10') ? pool.slice(0, Math.min(10, pool.length)) : pool;
+}
+
+function startNewQuiz() {
+  const mode = document.getElementById('quiz-mode').value;
+  if (UNIT_MAP[mode]) applyUnitTheme(mode);
+  else applyUnitTheme('q1');
+  quizQueue = buildQuizPool(mode);
   quizIdx = 0;
   quizCorrect = 0;
+  quizCombo = 0;
+  endlessTotal = 0;
+  endlessCorrect = 0;
   quizAnswered = false;
   renderQuizQuestion();
 }
@@ -855,30 +1004,49 @@ function renderQuizQuestion() {
   const mode = document.getElementById('quiz-mode').value;
   if (quizIdx >= quizQueue.length) {
     if (mode === 'endless') {
-      startNewQuiz();
+      quizQueue = buildQuizPool('endless');
+      quizIdx = 0;
+    } else {
+      const rate = quizQueue.length > 0 ? Math.round((quizCorrect / quizQueue.length) * 100) : 0;
+      area.innerHTML = `<div class="quiz-box">
+        <div class="term-bar"><span class="term-dots"><span style="background:#ff5f56"></span><span style="background:#ffbd2e"></span><span style="background:#27c93f"></span></span><span>EXECUTION_COMPLETE</span></div>
+        <div class="quiz-q">🎉 セット完了！正解数: ${quizCorrect} / ${quizQueue.length}（${rate}%）</div>
+        <div class="status-text" style="margin-bottom:13px;">間違えた問題がある場合は「🔥 弱点だけ特訓」で潰し切ろう！</div>
+        <button type="button" class="primary" onclick="startNewQuiz()">🔄 もう1セット挑戦</button>
+      </div>`;
+      if (rate >= 80) spawnBinaryBurst(24);
       return;
     }
-    area.innerHTML = `<div class="quiz-box">
-      <div class="quiz-q">🎉 セット完了！正解数: ${quizCorrect} / ${quizQueue.length}</div>
-      <div class="status-text" style="margin-bottom:12px;">間違えた問題がある場合は「🔥 弱点だけ特訓」で復習しよう。</div>
-      <button type="button" class="primary" onclick="startNewQuiz()">もう一度挑戦する</button>
-    </div>`;
-    return;
   }
 
   const q = quizQueue[quizIdx];
-  const isWeakMark = state.wrongQuizIds.includes(q.id);
+  const u = UNIT_MAP[q.unit] || UNITS[0];
+  applyUnitTheme(q.unit);
+  const isWeak = state.wrongQuizIds.includes(q.id);
   quizAnswered = false;
 
+  const progressTxt = mode === 'endless' ? `ENDLESS #${endlessTotal + 1}` : `QUESTION ${quizIdx + 1} / ${quizQueue.length}`;
+  const scoreTxt = mode === 'endless' ? `累計: <b>${endlessCorrect}/${endlessTotal}</b>` : `正解数: <b>${quizCorrect}</b>`;
+  const comboHtml = quizCombo >= 2 ? `<span class="combo-pill">🔥 ${quizCombo} COMBO!</span>` : '';
+
   area.innerHTML = `
-    <div class="quiz-meta">
-      <span>問題 ${quizIdx + 1} / ${quizQueue.length} ${isWeakMark ? '<span class="badge b-warn">過去に誤答</span>' : ''}</span>
-      <span>現在の正解数: <b>${quizCorrect}</b></span>
+    <div class="quiz-hud">
+      <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+        <span class="badge b-info">${progressTxt}</span>
+        <span class="badge b-muted">${escHtml(u.short)}</span>
+        ${isWeak ? '<span class="badge b-warn">過去に誤答</span>' : ''}
+        ${comboHtml}
+      </div>
+      <span>${scoreTxt}</span>
     </div>
     <div class="quiz-box">
-      <div class="quiz-q">${q.q}</div>
+      <div class="term-bar">
+        <span class="term-dots"><span style="background:#ff5f56"></span><span style="background:#ffbd2e"></span><span style="background:#27c93f"></span></span>
+        <span>${u.code} // ${q.id.toUpperCase()}</span>
+      </div>
+      <div class="quiz-q">${escHtml(q.q)}</div>
       <div class="choice-list">
-        ${q.choices.map((ch, idx) => `<button type="button" class="choice-btn" id="ch-${idx}" onclick="answerQuiz(${idx})">${idx + 1}. ${ch}</button>`).join('')}
+        ${q.choices.map((ch, idx) => `<button type="button" class="choice-btn" id="ch-${idx}" onclick="answerQuiz(${idx})"><span class="choice-key">${idx + 1}</span><span>${escHtml(ch)}</span></button>`).join('')}
       </div>
       <div id="quiz-explain"></div>
     </div>`;
@@ -887,20 +1055,32 @@ function renderQuizQuestion() {
 function answerQuiz(chosenIdx) {
   if (quizAnswered) return;
   quizAnswered = true;
+  const mode = document.getElementById('quiz-mode').value;
   const q = quizQueue[quizIdx];
   const ok = chosenIdx === q.ans;
+  if (mode === 'endless') {
+    endlessTotal++;
+    if (ok) endlessCorrect++;
+  }
   if (ok) {
     quizCorrect++;
+    quizCombo++;
+    state.quizWins = (state.quizWins || 0) + 1;
     state.wrongQuizIds = state.wrongQuizIds.filter(id => id !== q.id);
+    playSfx('ok');
+    spawnBinaryBurst(quizCombo >= 3 ? 22 : 12);
   } else {
+    quizCombo = 0;
     if (!state.wrongQuizIds.includes(q.id)) state.wrongQuizIds.push(q.id);
+    playSfx('ng');
   }
   saveLocalState();
-  renderCards();
+  updateHud();
   syncProgress(false);
 
   q.choices.forEach((_, idx) => {
     const btn = document.getElementById('ch-' + idx);
+    if (!btn) return;
     btn.disabled = true;
     if (idx === q.ans) btn.classList.add('correct');
     else if (idx === chosenIdx && !ok) btn.classList.add('wrong');
@@ -908,14 +1088,15 @@ function answerQuiz(chosenIdx) {
 
   document.getElementById('quiz-explain').innerHTML = `
     <div class="explain-box">
-      <div style="margin-bottom:6px;">
-        <span class="badge ${ok ? 'b-good' : 'b-bad'}">${ok ? '⭕ 正解！' : '❌ もう一回！'}</span>
-        <span style="margin-left:8px; font-weight:700;">正解: ${q.ans + 1}番</span>
+      <div style="margin-bottom:7px; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <span class="badge ${ok ? 'b-good' : 'b-bad'}">${ok ? 'PASS // 正解！' : 'FAIL // もう一回！'}</span>
+        <span style="font-weight:800;">正解: [${q.ans + 1}]</span>
+        ${ok && quizCombo >= 2 ? `<span class="combo-pill">🔥 ${quizCombo} 連続正解</span>` : ''}
       </div>
-      <div style="margin-bottom:10px;">${q.exp}</div>
+      <div style="margin-bottom:11px; color:#e2e8f0;">${escHtml(q.exp)}</div>
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-        <a class="yt-link" href="${q.yt.url}" target="_blank" rel="noopener noreferrer">▶ ${q.yt.label} で見直す</a>
-        <button type="button" class="success" onclick="nextQuiz()">次の問題へ →</button>
+        <a class="yt-link" href="${escHtml(q.yt.url)}" target="_blank" rel="noopener noreferrer">▶ ${escHtml(q.yt.label)} で見直す</a>
+        <button type="button" class="success" onclick="nextQuiz()">次の問題へ [Enter] →</button>
       </div>
     </div>`;
 }
@@ -928,18 +1109,37 @@ function nextQuiz() {
 function clearWrongQuiz() {
   state.wrongQuizIds = [];
   saveLocalState();
-  renderCards();
+  updateHud();
   syncProgress(false);
-  alert('誤答履歴をクリアしたで！');
+  setSyncNote('誤答プールをクリアしました。');
 }
 
-renderUnitBar();
+/* キーボードショートカット（クイズ中のみ） */
+document.addEventListener('keydown', (e) => {
+  if (currentView !== 'quiz') return;
+  const tag = (document.activeElement && document.activeElement.tagName) || '';
+  if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+  if (!quizAnswered && ['1', '2', '3', '4'].includes(e.key)) {
+    const idx = Number(e.key) - 1;
+    if (quizQueue[quizIdx] && idx < quizQueue[quizIdx].choices.length) {
+      e.preventDefault();
+      answerQuiz(idx);
+    }
+  } else if (quizAnswered && e.key === 'Enter') {
+    e.preventDefault();
+    nextQuiz();
+  }
+});
+
+/* 初期化 */
+applyUnitTheme(currentUnit);
+renderSfxBtn();
 renderCards();
 if (GAS_URL) {
-  setSyncBadge('b-info', 'GAS接続中');
+  setSyncBadge('b-info', 'GAS...');
   pullFromGAS();
 } else {
-  setSyncBadge('b-muted', '端末保存のみ');
+  setSyncBadge('b-muted', 'LOCAL');
 }
 </script>
 </body>
