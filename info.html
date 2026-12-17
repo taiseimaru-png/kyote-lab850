@@ -360,37 +360,77 @@
   }
   .status-text { font-size: 0.78rem; color: var(--muted); }
   .hidden { display: none; }
-/* ===== 図解スライドプレイヤー ===== */
+/* ===== 図解スライドプレイヤー（主役仕様） ===== */
+  .lecture-hero {
+    background: linear-gradient(135deg, rgba(13,22,38,0.96), rgba(4,9,17,0.98));
+    border: 1px solid var(--border); border-left: 5px solid var(--accent);
+    border-radius: 12px; padding: 12px 15px; margin-bottom: 12px;
+  }
+  .lecture-title { font-size: 1.08rem; font-weight: 900; color: #fff; margin: 4px 0 3px; }
+  .lecture-lead { font-size: 0.8rem; color: var(--muted); }
+
   .slide-deck {
-    background: linear-gradient(180deg, rgba(8,18,34,0.98), rgba(2,6,15,0.99));
-    border: 1px solid var(--accent); border-radius: 14px; padding: 14px;
-    margin-bottom: 14px; box-shadow: 0 0 24px rgba(0,229,255,0.1);
-    scroll-margin-top: 122px;
+    background: linear-gradient(180deg, rgba(10,22,42,0.98), rgba(2,6,15,0.99));
+    border: 1.5px solid var(--accent); border-radius: 15px; padding: 15px;
+    margin-bottom: 16px; box-shadow: 0 0 30px var(--glow), 0 10px 28px rgba(0,0,0,0.45);
+    scroll-margin-top: 118px;
   }
   .slide-deck.is-full {
     position: fixed; inset: 0; z-index: 500; margin: 0; border-radius: 0;
-    overflow-y: auto; padding: 18px; display: flex; flex-direction: column; justify-content: center;
+    overflow-y: auto; padding: 20px; display: flex; flex-direction: column; justify-content: center;
   }
-  .slide-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .slide-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+  .slide-prog-track { width: 100%; height: 5px; background: #0f172a; border-radius: 999px; overflow: hidden; margin-bottom: 11px; }
+  .slide-prog-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--emerald)); transition: width 0.25s ease; }
   .slide-stage {
     background: #020617; border: 1px solid rgba(148,163,184,0.28); border-radius: 12px;
-    padding: 16px; min-height: 280px; touch-action: pan-y;
+    padding: 18px 16px; min-height: 310px; touch-action: pan-y;
   }
-  .slide-badge { font-family: var(--mono); font-size: 0.72rem; color: var(--accent); font-weight: 800; margin-bottom: 4px; }
-  .slide-title { font-size: 1.08rem; font-weight: 900; color: #fff; margin-bottom: 10px; }
-  .slide-svg { width: 100%; max-width: 660px; margin: 0 auto 12px; display: block; }
-  .slide-svg svg { width: 100%; height: auto; display: block; border-radius: 8px; background: #071020; border: 1px solid rgba(56,189,248,0.2); }
-  .slide-pts { padding-left: 18px; font-size: 0.88rem; color: #e2e8f0; }
-  .slide-pts li { margin-bottom: 6px; }
+  .slide-badge { font-family: var(--mono); font-size: 0.74rem; color: var(--accent); font-weight: 800; margin-bottom: 4px; letter-spacing: 0.03em; }
+  .slide-title { font-size: 1.14rem; font-weight: 900; color: #fff; margin-bottom: 12px; line-height: 1.4; }
+  .slide-big {
+    display: inline-block; font-family: var(--mono); font-size: 0.84rem; font-weight: 800;
+    padding: 5px 11px; border-radius: 8px; margin-bottom: 11px;
+    background: rgba(255,77,109,0.16); border: 1px solid rgba(255,77,109,0.5); color: #fda4af;
+  }
+  .slide-svg { width: 100%; max-width: 740px; margin: 0 auto 13px; display: block; }
+  .slide-svg svg { width: 100%; height: auto; display: block; border-radius: 10px; background: #071122; border: 1px solid rgba(56,189,248,0.25); }
+  .slide-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0 12px; }
+  @media (max-width: 640px) { .slide-compare { grid-template-columns: 1fr; } }
+  .sc-col { background: rgba(15,23,42,0.9); border: 1px solid rgba(148,163,184,0.28); border-radius: 10px; padding: 11px; }
+  .sc-col.good { border-top: 3px solid var(--emerald); }
+  .sc-col.warn { border-top: 3px solid var(--amber); }
+  .sc-col.bad { border-top: 3px solid var(--red); }
+  .sc-col.info { border-top: 3px solid var(--cyan); }
+  .sc-head { font-size: 0.86rem; font-weight: 800; color: #fff; margin-bottom: 5px; }
+  .sc-body { font-size: 0.82rem; color: #cbd5e1; white-space: pre-line; }
+  .slide-pts { list-style: none; padding-left: 0; display: flex; flex-direction: column; gap: 7px; font-size: 0.89rem; color: #f1f5f9; }
+  .slide-pts li {
+    background: rgba(15,23,42,0.72); border-left: 3px solid var(--accent);
+    padding: 7px 10px; border-radius: 0 8px 8px 0;
+  }
   .slide-note {
-    margin-top: 10px; padding: 8px 11px; border-radius: 8px;
-    background: rgba(255,176,32,0.12); border-left: 3px solid var(--amber);
-    font-size: 0.82rem; color: #fde68a; font-weight: 700;
+    margin-top: 11px; padding: 9px 12px; border-radius: 8px;
+    background: rgba(255,176,32,0.14); border: 1px solid rgba(255,176,32,0.35); border-left: 4px solid var(--amber);
+    font-size: 0.83rem; color: #fde68a; font-weight: 700;
   }
   .slide-ctrl { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
-  .slide-dots { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
-  .s-dot { width: 10px; height: 10px; border-radius: 50%; background: #334155; border: none; cursor: pointer; padding: 0; }
-  .s-dot.active { background: var(--accent); box-shadow: 0 0 8px var(--accent); transform: scale(1.2); }
+  .slide-dots { display: flex; gap: 7px; flex-wrap: wrap; justify-content: center; }
+  .s-dot { width: 11px; height: 11px; border-radius: 50%; background: #334155; border: none; cursor: pointer; padding: 0; transition: all 0.15s; }
+  .s-dot.active { background: var(--accent); box-shadow: 0 0 9px var(--accent); transform: scale(1.25); }
+
+  /* 補足テキスト解説アコーディオン（スライド補助用） */
+  .supp-details {
+    background: rgba(4,9,17,0.85); border: 1px dashed rgba(148,163,184,0.35);
+    border-radius: 12px; padding: 11px 14px; margin-bottom: 14px; scroll-margin-top: 118px;
+  }
+  .supp-details summary {
+    cursor: pointer; font-size: 0.88rem; font-weight: 800; color: var(--muted);
+    list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    user-select: none; min-height: 32px;
+  }
+  .supp-details summary::-webkit-details-marker { display: none; }
+  .supp-details[open] summary { color: var(--accent); margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid rgba(148,163,184,0.2); }
 </style>
 </head>
 <body>
@@ -1123,15 +1163,224 @@ function renderDrillView() {
     pillsEl.innerHTML = '';
     contentEl.innerHTML = `<div class="lec-block">
       <h3>🛠️ ${escHtml(u.name)} の集中特訓データ（<code>info_${drillUnit}.js</code>）はまだ未配置やで</h3>
-      <p class="lec-prose">次のステップで <code>info_${drillUnit}.js</code> をGitHubに追加すると、この大門のガッツリ講義・比較表・ミニ実験がここに自動で出現するで！</p>
-      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
-        <button type="button" class="primary" onclick="selectDrillUnit('q1')">① 大門1相当の集中特訓へ</button>
-        <button type="button" class="ghost" onclick="jumpToUnitQuiz('${drillUnit}')">🎯 ${escHtml(u.short)}の四択を解く</button>
-      </div>
+      <button type="button" class="primary" onclick="selectDrillUnit('q1')">① 大門1相当の集中特訓へ</button>
     </div>`;
     return;
   }
 
+  if (!unitChs.some(c => c.id === currentChId)) currentChId = unitChs[0].id;
+  const chIdx = unitChs.findIndex(c => c.id === currentChId);
+  const ch = unitChs[chIdx];
+  const isCleared = state.learnedIds.includes('ch:' + ch.id);
+  const slides = window.INFO_SLIDES && window.INFO_SLIDES[ch.id];
+  const hasSlides = Array.isArray(slides) && slides.length > 0;
+
+  pillsEl.innerHTML = unitChs.map((c, i) => {
+    const done = state.learnedIds.includes('ch:' + c.id);
+    const hasS = !!(window.INFO_SLIDES && window.INFO_SLIDES[c.id] && window.INFO_SLIDES[c.id].length);
+    const cls = ['ch-pill', c.id === ch.id ? 'active' : '', done ? 'cleared' : ''].filter(Boolean).join(' ');
+    return `<button type="button" class="${cls}" onclick="selectDrillChapter('${c.id}')">${done ? '✅' : (hasS ? '📽️' : (i + 1) + '.')} ${escHtml(c.shortTitle || c.title)}</button>`;
+  }).join('');
+
+  const tocLinks = [
+    hasSlides ? `<a class="toc-btn" href="#sec-slide">📽️ スライド(${slides.length}枚)</a>` : '',
+    ch.widget ? `<a class="toc-btn" href="#sec-lab">🎮 ミニ実験</a>` : '',
+    (ch.drills && ch.drills.length) ? `<a class="toc-btn" href="#sec-drill">🧪 確認問題</a>` : '',
+    (ch.traps && ch.traps.length) ? `<a class="toc-btn" href="#sec-trap">🚨 共テの罠</a>` : '',
+    ch.table ? `<a class="toc-btn" href="#sec-table">📊 比較表</a>` : '',
+    `<a class="toc-btn" href="#sec-core">📖 補足解説</a>`
+  ].filter(Boolean).join('');
+
+  const prevCh = chIdx > 0 ? unitChs[chIdx - 1] : null;
+  const nextCh = chIdx < unitChs.length - 1 ? unitChs[chIdx + 1] : null;
+
+  contentEl.innerHTML = `
+    <div class="toc-sticky">
+      <span class="mono-label" style="margin-right:4px;">JUMP:</span>
+      ${tocLinks}
+      <button type="button" class="mini ${isCleared ? 'on-green' : ''}" style="margin-left:auto;" onclick="toggleChapterCleared('${ch.id}')">${isCleared ? '✅ クリア済' : '✓ クリア'}</button>
+    </div>
+
+    <div class="lecture-hero">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+        <span class="badge b-info">${escHtml(ch.code || ch.id.toUpperCase())} // ${escHtml(u.short)} ${hasSlides ? '• スライド主役モード' : ''}</span>
+        ${ch.yt ? `<a class="yt-link" href="${escHtml(ch.yt.url)}" target="_blank" rel="noopener noreferrer">▶ ${escHtml(ch.yt.label)}</a>` : ''}
+      </div>
+      <div class="lecture-title">${escHtml(ch.title)}</div>
+      ${!hasSlides && ch.summary ? `<div class="lecture-lead">${escHtml(ch.summary)}</div>` : ''}
+    </div>
+
+    ${hasSlides ? `<div id="sec-slide" class="slide-deck"></div>` : ''}
+
+    ${ch.widget ? `
+      <div class="lec-block" id="sec-lab">
+        <h3>🎮 触ってわかるミニ実験ラボ</h3>
+        <div id="widget-mount"></div>
+      </div>
+    ` : ''}
+
+    ${(ch.drills && ch.drills.length) ? `
+      <div class="lec-block" id="sec-drill">
+        <h3>🧪 一度止めて考えてみよう（講義内ミニ演習）</h3>
+        ${ch.drills.map((d, i) => `
+          <div class="drill-card">
+            <div class="drill-q">Q${i + 1}. ${escHtml(d.q)}</div>
+            <button type="button" class="mini" onclick="toggleDrillAnswer(${i})">💡 思考プロセス＆答えを見る</button>
+            <div class="drill-ans hidden" id="drill-ans-${i}"><b>【答え】${escHtml(d.ans)}</b>\n${escHtml(d.exp)}</div>
+          </div>
+        `).join('')}
+      </div>
+    ` : ''}
+
+    ${(ch.traps && ch.traps.length) ? `
+      <div class="lec-block" id="sec-trap">
+        <h3>🚨 共通テストの問われ方 ＆ 受験生が落ちた罠</h3>
+        ${ch.traps.map(t => `<div class="trap-item">${t.rate ? `<span class="badge b-bad" style="margin-right:6px;">${escHtml(t.rate)}</span>` : ''}<b>${escHtml(t.title)}</b><div style="margin-top:3px; color:#fecdd3;">${escHtml(t.detail)}</div></div>`).join('')}
+      </div>
+    ` : ''}
+
+    ${ch.table ? `
+      <div class="lec-block" id="sec-table">
+        <h3>📊 一発整理・比較テーブル</h3>
+        <div class="tbl-wrap">
+          <table class="lec-tbl">
+            <thead><tr>${ch.table.headers.map(h => `<th>${escHtml(h)}</th>`).join('')}</tr></thead>
+            <tbody>${ch.table.rows.map(r => `<tr>${r.map(cell => `<td>${escHtml(cell)}</td>`).join('')}</tr>`).join('')}</tbody>
+          </table>
+        </div>
+      </div>
+    ` : ''}
+
+    <details class="supp-details" id="sec-core" ${hasSlides ? '' : 'open'}>
+      <summary>
+        <span>📖 補足テキスト解説（${hasSlides ? 'スライドの補助・詳しく読みたい時だけ開く' : '講義ノート'}）</span>
+        <span class="badge b-muted">${hasSlides ? 'タップで開閉' : '展開中'}</span>
+      </summary>
+      ${ch.summary && hasSlides ? `<div class="lec-prose" style="color:#94a3b8; font-size:0.82rem;">${escHtml(ch.summary)}</div>` : ''}
+      ${(ch.sections || []).map(s => `
+        <div style="margin-bottom:13px;">
+          <div style="font-weight:800; color:#f8fafc; font-size:0.9rem; margin-bottom:4px;">▸ ${escHtml(s.heading)}</div>
+          ${s.body ? `<div class="lec-prose">${escHtml(s.body)}</div>` : ''}
+          ${Array.isArray(s.bullets) ? `<ul class="lec-list">${s.bullets.map(b => `<li>${escHtml(b)}</li>`).join('')}</ul>` : ''}
+          ${s.diagram ? `<div class="ascii-box">${escHtml(s.diagram)}</div>` : ''}
+        </div>
+      `).join('')}
+    </details>
+
+    <div class="ch-nav-foot">
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        ${prevCh ? `<button type="button" class="ghost" onclick="selectDrillChapter('${prevCh.id}')">← ${escHtml(prevCh.shortTitle || '前の章')}</button>` : ''}
+        ${nextCh ? `<button type="button" class="primary" onclick="selectDrillChapter('${nextCh.id}')">次の章: ${escHtml(nextCh.shortTitle || '次へ')} →</button>` : ''}
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="mini ${isCleared ? 'on-green' : ''}" onclick="toggleChapterCleared('${ch.id}')">${isCleared ? '✅ 特訓クリア済 (+100XP)' : '✓ 特訓クリア (+100XP)'}</button>
+        <button type="button" class="success" onclick="jumpToUnitQuiz('${drillUnit}')">🎯 ${escHtml(u.short)}の四択へ</button>
+      </div>
+    </div>
+  `;
+
+  if (ch.widget) mountWidget(ch.widget);
+  mountSlideDeck(ch.id);
+}
+
+/* ===== 図解スライドプレイヤー制御（主役版） ===== */
+let curSlideChId = null, curSlideIdx = 0, slideTouchX = 0;
+
+function mountSlideDeck(chId) {
+  const slides = window.INFO_SLIDES && window.INFO_SLIDES[chId];
+  if (!slides || !slides.length) { curSlideChId = null; return; }
+  if (curSlideChId !== chId) { curSlideChId = chId; curSlideIdx = 0; }
+  renderSlideCard();
+}
+
+function renderSlideCard() {
+  const deck = document.getElementById('sec-slide');
+  const slides = window.INFO_SLIDES && window.INFO_SLIDES[curSlideChId];
+  if (!deck || !slides || !slides.length) return;
+  const s = slides[curSlideIdx];
+  const isFull = deck.classList.contains('is-full');
+  const pct = Math.round(((curSlideIdx + 1) / slides.length) * 100);
+  const isLast = curSlideIdx === slides.length - 1;
+
+  const cmpHtml = Array.isArray(s.compare) ? `<div class="slide-compare">${s.compare.map(c => `
+    <div class="sc-col ${escHtml(c.tone || 'info')}">
+      <div class="sc-head">${escHtml(c.head)}</div>
+      <div class="sc-body">${escHtml(c.body)}</div>
+    </div>`).join('')}</div>` : '';
+
+  deck.innerHTML = `
+    <div class="slide-top">
+      <span class="mono-label">📽️ MAIN SLIDE // ${curSlideIdx + 1} / ${slides.length}</span>
+      <div style="display:flex; gap:6px; align-items:center;">
+        <span class="code-hint">スワイプ / ← → キー</span>
+        <button type="button" class="mini" onclick="toggleSlideFull()">${isFull ? '✕ 閉じる' : '⛶ 全画面'}</button>
+      </div>
+    </div>
+    <div class="slide-prog-track"><div class="slide-prog-fill" style="width:${pct}%;"></div></div>
+    <div class="slide-stage" id="slide-stage">
+      <div class="slide-badge">${escHtml(s.tag || 'SLIDE ' + (curSlideIdx + 1))}</div>
+      <div class="slide-title">${escHtml(s.title)}</div>
+      ${s.bigBadge ? `<div class="slide-big">${escHtml(s.bigBadge)}</div>` : ''}
+      ${s.svg ? `<div class="slide-svg">${s.svg}</div>` : ''}
+      ${cmpHtml}
+      ${Array.isArray(s.points) ? `<ul class="slide-pts">${s.points.map(p => `<li>${p}</li>`).join('')}</ul>` : ''}
+      ${s.note ? `<div class="slide-note">💡 ${escHtml(s.note)}</div>` : ''}
+    </div>
+    <div class="slide-ctrl">
+      <button type="button" class="ghost" onclick="moveSlide(-1)" ${curSlideIdx === 0 ? 'disabled' : ''}>← 前へ</button>
+      <div class="slide-dots">${slides.map((_, i) => `<button type="button" class="s-dot ${i === curSlideIdx ? 'active' : ''}" onclick="goSlide(${i})"></button>`).join('')}</div>
+      ${isLast
+        ? `<button type="button" class="success" onclick="finishSlideDeck()">✅ スライド完了！次へ</button>`
+        : `<button type="button" class="primary" onclick="moveSlide(1)">次へ →</button>`}
+    </div>
+  `;
+
+  const st = document.getElementById('slide-stage');
+  if (st) {
+    st.ontouchstart = (e) => { slideTouchX = e.changedTouches[0].clientX; };
+    st.ontouchend = (e) => {
+      const dx = e.changedTouches[0].clientX - slideTouchX;
+      if (Math.abs(dx) > 45) moveSlide(dx < 0 ? 1 : -1);
+    };
+  }
+}
+
+function moveSlide(delta) {
+  const slides = window.INFO_SLIDES && window.INFO_SLIDES[curSlideChId];
+  if (!slides) return;
+  const next = curSlideIdx + delta;
+  if (next < 0 || next >= slides.length) return;
+  curSlideIdx = next;
+  playSfx('blip');
+  renderSlideCard();
+}
+function goSlide(idx) { curSlideIdx = idx; playSfx('blip'); renderSlideCard(); }
+function finishSlideDeck() {
+  const d = document.getElementById('sec-slide');
+  if (d && d.classList.contains('is-full')) d.classList.remove('is-full');
+  playSfx('ok');
+  spawnBinaryBurst(14);
+  const nextTarget = document.getElementById('sec-lab') || document.getElementById('sec-drill') || document.getElementById('sec-trap');
+  if (nextTarget) nextTarget.scrollIntoView({ behavior: 'smooth' });
+}
+function toggleSlideFull() {
+  const d = document.getElementById('sec-slide');
+  if (!d) return;
+  d.classList.toggle('is-full');
+  playSfx('blip');
+  renderSlideCard();
+}
+document.addEventListener('keydown', (e) => {
+  if (currentView !== 'drill' || !curSlideChId) return;
+  const t = (document.activeElement && document.activeElement.tagName) || '';
+  if (t === 'INPUT' || t === 'SELECT' || t === 'TEXTAREA') return;
+  if (e.key === 'ArrowRight') { e.preventDefault(); moveSlide(1); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); moveSlide(-1); }
+  else if (e.key === 'Escape') {
+    const d = document.getElementById('sec-slide');
+    if (d && d.classList.contains('is-full')) toggleSlideFull();
+  }
+});
   if (!unitChs.some(c => c.id === currentChId)) currentChId = unitChs[0].id;
   const chIdx = unitChs.findIndex(c => c.id === currentChId);
   const ch = unitChs[chIdx];
