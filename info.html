@@ -22,7 +22,7 @@
     --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     --sans: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
   body {
     font-family: var(--sans);
@@ -157,6 +157,7 @@
   button.mini { background: rgba(0,229,255,0.11); color: #7dd3fc; border: 1px solid rgba(0,229,255,0.38); border-radius: 7px; padding: 6px 10px; cursor: pointer; font-size: 0.74rem; font-weight: 700; min-height: 34px; }
   button.mini.on-green { background: rgba(0,230,153,0.2); color: #6ee7b7; border-color: var(--emerald); }
   button.mini.on-amber { background: rgba(255,176,32,0.2); color: #fcd34d; border-color: var(--amber); }
+  button:disabled { opacity: 0.38; cursor: not-allowed; }
 
   .badge { display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 0.7rem; font-weight: 700; white-space: nowrap; font-family: var(--mono); }
   .b-good { background: rgba(0,230,153,0.18); color: #6ee7b7; border: 1px solid rgba(0,230,153,0.35); }
@@ -203,7 +204,7 @@
   }
   .yt-link:hover { background: rgba(255,77,109,0.28); color: #fff; }
 
-  /* ===== 集中特訓（パターン①：縦スクロール講義ノート＋章内ジャンプ） ===== */
+  /* 集中特訓ナビ＆ブロック */
   .ch-pills {
     display: flex; gap: 7px; overflow-x: auto; -webkit-overflow-scrolling: touch;
     padding: 4px 2px 10px; margin-bottom: 10px; scrollbar-width: thin;
@@ -235,12 +236,12 @@
   .toc-btn:hover { border-color: var(--accent); color: var(--accent); }
 
   .lecture-hero {
-    background: linear-gradient(135deg, rgba(13,22,38,0.98), rgba(4,9,17,0.98));
+    background: linear-gradient(135deg, rgba(13,22,38,0.96), rgba(4,9,17,0.98));
     border: 1px solid var(--border); border-left: 5px solid var(--accent);
-    border-radius: 13px; padding: 16px; margin-bottom: 14px;
+    border-radius: 12px; padding: 12px 15px; margin-bottom: 12px;
   }
-  .lecture-title { font-size: 1.16rem; font-weight: 900; color: #fff; margin: 4px 0 6px; }
-  .lecture-lead { font-size: 0.88rem; color: #cbd5e1; }
+  .lecture-title { font-size: 1.08rem; font-weight: 900; color: #fff; margin: 4px 0 3px; }
+  .lecture-lead { font-size: 0.8rem; color: var(--muted); }
 
   .lec-block {
     background: var(--deep); border: 1px solid rgba(148,163,184,0.22);
@@ -266,7 +267,6 @@
     overflow-x: auto; white-space: pre; line-height: 1.5; margin: 10px 0;
   }
 
-  /* 講義内ミニ確認問題 */
   .drill-card {
     background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(56,189,248,0.3);
     border-radius: 10px; padding: 13px; margin-bottom: 10px;
@@ -278,7 +278,6 @@
     font-size: 0.85rem; color: #d1fae5; white-space: pre-line;
   }
 
-  /* 共テリアル罠リスト */
   .trap-item {
     background: rgba(255,77,109,0.1); border: 1px solid rgba(255,77,109,0.3);
     border-left: 4px solid var(--red); border-radius: 9px; padding: 10px 12px; margin-bottom: 8px;
@@ -360,15 +359,8 @@
   }
   .status-text { font-size: 0.78rem; color: var(--muted); }
   .hidden { display: none; }
-/* ===== 図解スライドプレイヤー（主役仕様） ===== */
-  .lecture-hero {
-    background: linear-gradient(135deg, rgba(13,22,38,0.96), rgba(4,9,17,0.98));
-    border: 1px solid var(--border); border-left: 5px solid var(--accent);
-    border-radius: 12px; padding: 12px 15px; margin-bottom: 12px;
-  }
-  .lecture-title { font-size: 1.08rem; font-weight: 900; color: #fff; margin: 4px 0 3px; }
-  .lecture-lead { font-size: 0.8rem; color: var(--muted); }
 
+  /* 図解スライドプレイヤー（主役仕様） */
   .slide-deck {
     background: linear-gradient(180deg, rgba(10,22,42,0.98), rgba(2,6,15,0.99));
     border: 1.5px solid var(--accent); border-radius: 15px; padding: 15px;
@@ -419,7 +411,7 @@
   .s-dot { width: 11px; height: 11px; border-radius: 50%; background: #334155; border: none; cursor: pointer; padding: 0; transition: all 0.15s; }
   .s-dot.active { background: var(--accent); box-shadow: 0 0 9px var(--accent); transform: scale(1.25); }
 
-  /* 補足テキスト解説アコーディオン（スライド補助用） */
+  /* 補足テキスト解説アコーディオン */
   .supp-details {
     background: rgba(4,9,17,0.85); border: 1px dashed rgba(148,163,184,0.35);
     border-radius: 12px; padding: 11px 14px; margin-bottom: 14px; scroll-margin-top: 118px;
@@ -440,7 +432,7 @@
 <header>
   <div class="brand">
     <span class="sys-dot"></span>
-    <h1>INFO-I LAB <span class="brand-tag">v2 // 集中特訓対応</span></h1>
+    <h1>INFO-I LAB <span class="brand-tag">v2 // スライド主役仕様</span></h1>
   </div>
   <div class="header-actions">
     <button type="button" class="mini" id="btn-radix" onclick="toggleRadixDrawer()">🧮 進数</button>
@@ -493,7 +485,7 @@
   <!-- 3モード切替タブ -->
   <div class="mode-tabs">
     <button type="button" class="mode-btn active" id="tab-btn-learn" onclick="switchView('learn')">📖 1. 知識ターミナル</button>
-    <button type="button" class="mode-btn" id="tab-btn-drill" onclick="switchView('drill')">🔥 2. 集中特訓（講義）</button>
+    <button type="button" class="mode-btn" id="tab-btn-drill" onclick="switchView('drill')">🔥 2. 集中特訓（スライド）</button>
     <button type="button" class="mode-btn" id="tab-btn-quiz" onclick="switchView('quiz')">🎯 3. 四択＆弱点特訓</button>
   </div>
 
@@ -516,11 +508,11 @@
     </div>
   </section>
 
-  <!-- VIEW 2: 集中特訓（ガッツリ講義ノート型） -->
+  <!-- VIEW 2: 集中特訓（スライド主役） -->
   <section id="view-drill" class="hidden">
     <div class="card">
       <div class="sec-head">
-        <h2>集中特訓（のろうさぎ講義準拠・単元別ジャンプ）</h2>
+        <h2>集中特訓（SVGスライド主役・単元別ジャンプ）</h2>
         <span class="code-hint" id="drill-loaded-hint">// 大門・章を自由自在に切替</span>
       </div>
       <div class="unit-bar" id="drill-unit-bar"></div>
@@ -554,18 +546,18 @@
   </section>
 </div>
 
-<!-- 分割データ読込（未配置ファイルがあってもエラーにならない安全ロード） -->
+<!-- 分割データ読込 -->
 <script>window.INFO_MODULES = window.INFO_MODULES || {};</script>
 <script src="./info_q1.js?v=2"></script>
 <script src="./info_q2.js?v=2"></script>
 <script src="./info_q3.js?v=2"></script>
 <script src="./info_q4.js?v=2"></script>
 <script>window.INFO_SLIDES = window.INFO_SLIDES || {};</script>
-<script src="./info_slides_q1a.js?v=1"></script>
-<script src="./info_slides_q1b.js?v=1"></script>
-<script src="./info_slides_q2.js?v=1"></script>
-<script src="./info_slides_q3.js?v=1"></script>
-<script src="./info_slides_q4.js?v=1"></script>
+<script src="./info_slides_q1a.js?v=2"></script>
+<script src="./info_slides_q1b.js?v=2"></script>
+<script src="./info_slides_q2.js?v=2"></script>
+<script src="./info_slides_q3.js?v=2"></script>
+<script src="./info_slides_q4.js?v=2"></script>
 
 <script>
 const SUBJECT_KEY = 'info_norausagi_v1';
@@ -778,6 +770,9 @@ let redSheetOn = false;
 let quizQueue = [], quizIdx = 0, quizCorrect = 0, quizCombo = 0, endlessTotal = 0, endlessCorrect = 0, quizAnswered = false;
 let audioCtx = null;
 
+/* スライド状態 */
+let curSlideChId = null, curSlideIdx = 0, slideTouchX = 0;
+
 /* ミニ実験用ステート */
 let maskB = [1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1];
 let maskM = [1,1,1,1, 1,0,0,1, 1,0,0,1, 1,1,1,1];
@@ -811,7 +806,6 @@ function applyUnitTheme(unitId) {
   document.documentElement.style.setProperty('--glow', u.glow);
 }
 
-/* 8bit効果音 */
 function playSfx(type) {
   if (!sfxOn) return;
   try {
@@ -1102,7 +1096,7 @@ function renderCards() {
   }).join('');
 }
 
-/* ===== VIEW 2: 集中特訓（講義ノート＋章内ジャンプ＋ミニ実験） ===== */
+/* ===== VIEW 2: 集中特訓（スライド主役＋補足折りたたみ＋ミニ実験） ===== */
 function renderDrillUnitBar() {
   const bar = document.getElementById('drill-unit-bar');
   bar.innerHTML = UNITS.map(u => {
@@ -1284,8 +1278,6 @@ function renderDrillView() {
 }
 
 /* ===== 図解スライドプレイヤー制御（主役版） ===== */
-let curSlideChId = null, curSlideIdx = 0, slideTouchX = 0;
-
 function mountSlideDeck(chId) {
   const slides = window.INFO_SLIDES && window.INFO_SLIDES[chId];
   if (!slides || !slides.length) { curSlideChId = null; return; }
@@ -1381,191 +1373,6 @@ document.addEventListener('keydown', (e) => {
     if (d && d.classList.contains('is-full')) toggleSlideFull();
   }
 });
-  if (!unitChs.some(c => c.id === currentChId)) currentChId = unitChs[0].id;
-  const chIdx = unitChs.findIndex(c => c.id === currentChId);
-  const ch = unitChs[chIdx];
-  const isCleared = state.learnedIds.includes('ch:' + ch.id);
-
-  pillsEl.innerHTML = unitChs.map((c, i) => {
-    const done = state.learnedIds.includes('ch:' + c.id);
-    const cls = ['ch-pill', c.id === ch.id ? 'active' : '', done ? 'cleared' : ''].filter(Boolean).join(' ');
-    return `<button type="button" class="${cls}" onclick="selectDrillChapter('${c.id}')">${done ? '✅' : (i + 1) + '.'} ${escHtml(c.shortTitle || c.title)}</button>`;
-  }).join('');
-
-  const tocLinks = [
-    `<a class="toc-btn" href="#sec-core">📐 仕組み</a>`,
-    ch.table ? `<a class="toc-btn" href="#sec-table">📊 比較表</a>` : '',
-    ch.widget ? `<a class="toc-btn" href="#sec-lab">🎮 ミニ実験</a>` : '',
-    (ch.drills && ch.drills.length) ? `<a class="toc-btn" href="#sec-drill">🧪 確認問題</a>` : '',
-    (ch.traps && ch.traps.length) ? `<a class="toc-btn" href="#sec-trap">🚨 共テの罠</a>` : ''
-  ].filter(Boolean).join('');
-
-  const prevCh = chIdx > 0 ? unitChs[chIdx - 1] : null;
-  const nextCh = chIdx < unitChs.length - 1 ? unitChs[chIdx + 1] : null;
-
-  contentEl.innerHTML = `
-    <div class="toc-sticky">
-      <span class="mono-label" style="margin-right:4px;">JUMP:</span>
-      ${tocLinks}
-      <button type="button" class="mini ${isCleared ? 'on-green' : ''}" style="margin-left:auto;" onclick="toggleChapterCleared('${ch.id}')">${isCleared ? '✅ 特訓クリア済' : '✓ この章をクリア'}</button>
-    </div>
-
-    <div class="lecture-hero">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
-        <span class="badge b-info">${escHtml(ch.code || ch.id.toUpperCase())} // ${escHtml(u.short)}</span>
-        ${ch.yt ? `<a class="yt-link" href="${escHtml(ch.yt.url)}" target="_blank" rel="noopener noreferrer">▶ ${escHtml(ch.yt.label)}</a>` : ''}
-      </div>
-      <div class="lecture-title">${escHtml(ch.title)}</div>
-      <div class="lecture-lead">${escHtml(ch.summary || '')}</div>
-    </div>
-
-    <div class="lec-block" id="sec-core">
-      <h3>📐 1. 仕組みを根本から理解する</h3>
-      ${(ch.sections || []).map(s => `
-        <div style="margin-bottom:13px;">
-          <div style="font-weight:800; color:#f8fafc; font-size:0.92rem; margin-bottom:4px;">▸ ${escHtml(s.heading)}</div>
-          ${s.body ? `<div class="lec-prose">${escHtml(s.body)}</div>` : ''}
-          ${Array.isArray(s.bullets) ? `<ul class="lec-list">${s.bullets.map(b => `<li>${escHtml(b)}</li>`).join('')}</ul>` : ''}
-          ${s.diagram ? `<div class="ascii-box">${escHtml(s.diagram)}</div>` : ''}
-        </div>
-      `).join('')}
-    </div>
-
-    ${ch.table ? `
-      <div class="lec-block" id="sec-table">
-        <h3>📊 2. 一発整理・比較テーブル</h3>
-        <div class="tbl-wrap">
-          <table class="lec-tbl">
-            <thead><tr>${ch.table.headers.map(h => `<th>${escHtml(h)}</th>`).join('')}</tr></thead>
-            <tbody>${ch.table.rows.map(r => `<tr>${r.map(cell => `<td>${escHtml(cell)}</td>`).join('')}</tr>`).join('')}</tbody>
-          </table>
-        </div>
-      </div>
-    ` : ''}
-
-    ${ch.widget ? `
-      <div class="lec-block" id="sec-lab">
-        <h3>🎮 触ってわかるミニ実験ラボ</h3>
-        <div id="widget-mount"></div>
-      </div>
-    ` : ''}
-
-    ${(ch.drills && ch.drills.length) ? `
-      <div class="lec-block" id="sec-drill">
-        <h3>🧪 一度止めて考えてみよう（講義内ミニ演習）</h3>
-        ${ch.drills.map((d, i) => `
-          <div class="drill-card">
-            <div class="drill-q">Q${i + 1}. ${escHtml(d.q)}</div>
-            <button type="button" class="mini" onclick="toggleDrillAnswer(${i})">💡 思考プロセス＆答えを見る</button>
-            <div class="drill-ans hidden" id="drill-ans-${i}"><b>【答え】${escHtml(d.ans)}</b>\n${escHtml(d.exp)}</div>
-          </div>
-        `).join('')}
-      </div>
-    ` : ''}
-
-    ${(ch.traps && ch.traps.length) ? `
-      <div class="lec-block" id="sec-trap">
-        <h3>🚨 共通テストの問われ方 ＆ 受験生が落ちた罠</h3>
-        ${ch.traps.map(t => `<div class="trap-item">${t.rate ? `<span class="badge b-bad" style="margin-right:6px;">${escHtml(t.rate)}</span>` : ''}<b>${escHtml(t.title)}</b><div style="margin-top:3px; color:#fecdd3;">${escHtml(t.detail)}</div></div>`).join('')}
-      </div>
-    ` : ''}
-
-    <div class="ch-nav-foot">
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        ${prevCh ? `<button type="button" class="ghost" onclick="selectDrillChapter('${prevCh.id}')">← ${escHtml(prevCh.shortTitle || '前の章')}</button>` : ''}
-        ${nextCh ? `<button type="button" class="primary" onclick="selectDrillChapter('${nextCh.id}')">次の章: ${escHtml(nextCh.shortTitle || '次へ')} →</button>` : ''}
-      </div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button type="button" class="mini ${isCleared ? 'on-green' : ''}" onclick="toggleChapterCleared('${ch.id}')">${isCleared ? '✅ 特訓クリア済 (+100XP)' : '✓ 特訓クリアにする (+100XP)'}</button>
-        <button type="button" class="success" onclick="jumpToUnitQuiz('${drillUnit}')">🎯 ${escHtml(u.short)}の四択に挑戦</button>
-      </div>
-    </div>
-  `;
-
-  if (ch.widget) mountWidget(ch.widget);
-mountSlideDeck(ch.id);
-}
-/* ===== 図解スライドプレイヤー制御 ===== */
-let curSlideChId = null, curSlideIdx = 0, slideTouchX = 0;
-
-function mountSlideDeck(chId) {
-  const slides = window.INFO_SLIDES && window.INFO_SLIDES[chId];
-  const coreEl = document.getElementById('sec-core');
-  if (!slides || !slides.length || !coreEl) return;
-  if (curSlideChId !== chId) { curSlideChId = chId; curSlideIdx = 0; }
-
-  const toc = document.querySelector('.toc-sticky');
-  if (toc && !document.getElementById('toc-slide-link')) {
-    const a = document.createElement('a');
-    a.id = 'toc-slide-link'; a.className = 'toc-btn'; a.href = '#sec-slide'; a.textContent = '📽️ スライド';
-    toc.insertBefore(a, toc.children[1] || null);
-  }
-
-  let deck = document.getElementById('sec-slide');
-  if (!deck) {
-    deck = document.createElement('div');
-    deck.id = 'sec-slide'; deck.className = 'slide-deck';
-    coreEl.parentNode.insertBefore(deck, coreEl);
-  }
-  renderSlideCard();
-}
-
-function renderSlideCard() {
-  const deck = document.getElementById('sec-slide');
-  const slides = window.INFO_SLIDES && window.INFO_SLIDES[curSlideChId];
-  if (!deck || !slides || !slides.length) return;
-  const s = slides[curSlideIdx];
-  const isFull = deck.classList.contains('is-full');
-
-  deck.innerHTML = `
-    <div class="slide-top">
-      <span class="mono-label">📽️ HIGH-DENSITY SLIDE // ${curSlideIdx + 1} / ${slides.length}</span>
-      <div style="display:flex; gap:6px;">
-        <span class="code-hint">スワイプ / 矢印対応</span>
-        <button type="button" class="mini" onclick="toggleSlideFull()">${isFull ? '✕ 閉じる' : '⛶ 全画面'}</button>
-      </div>
-    </div>
-    <div class="slide-stage" id="slide-stage">
-      <div class="slide-badge">${escHtml(s.tag || 'SLIDE ' + (curSlideIdx + 1))}</div>
-      <div class="slide-title">${escHtml(s.title)}</div>
-      ${s.svg ? `<div class="slide-svg">${s.svg}</div>` : ''}
-      ${Array.isArray(s.points) ? `<ul class="slide-pts">${s.points.map(p => `<li>${p}</li>`).join('')}</ul>` : ''}
-      ${s.note ? `<div class="slide-note">💡 ${escHtml(s.note)}</div>` : ''}
-    </div>
-    <div class="slide-ctrl">
-      <button type="button" class="ghost" onclick="moveSlide(-1)" ${curSlideIdx === 0 ? 'disabled' : ''}>← 前へ</button>
-      <div class="slide-dots">${slides.map((_, i) => `<button type="button" class="s-dot ${i === curSlideIdx ? 'active' : ''}" onclick="goSlide(${i})"></button>`).join('')}</div>
-      <button type="button" class="primary" onclick="moveSlide(1)" ${curSlideIdx === slides.length - 1 ? 'disabled' : ''}>次へ →</button>
-    </div>
-  `;
-
-  const st = document.getElementById('slide-stage');
-  if (st) {
-    st.ontouchstart = (e) => { slideTouchX = e.changedTouches[0].clientX; };
-    st.ontouchend = (e) => {
-      const dx = e.changedTouches[0].clientX - slideTouchX;
-      if (Math.abs(dx) > 45) moveSlide(dx < 0 ? 1 : -1);
-    };
-  }
-}
-
-function moveSlide(delta) {
-  const slides = window.INFO_SLIDES && window.INFO_SLIDES[curSlideChId];
-  if (!slides) return;
-  const next = curSlideIdx + delta;
-  if (next < 0 || next >= slides.length) return;
-  curSlideIdx = next;
-  playSfx('blip');
-  renderSlideCard();
-}
-function goSlide(idx) { curSlideIdx = idx; playSfx('blip'); renderSlideCard(); }
-function toggleSlideFull() {
-  const d = document.getElementById('sec-slide');
-  if (!d) return;
-  d.classList.toggle('is-full');
-  playSfx('blip');
-  renderSlideCard();
-}
 
 /* ===== 触れるミニ実験エンジン（全6種内蔵） ===== */
 function mountWidget(type) {
