@@ -114,6 +114,24 @@
   .qbox { font-size: 1.08rem; font-weight: 700; line-height: 1.55; }
   .tag { display: inline-block; font-size: .72rem; font-family: var(--mono); color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 1px 6px; margin-bottom: 6px; }
   .tag.retry { color: var(--warn); border-color: var(--warn); }
+  /* 経路穴埋め・構造決定ラボ */
+  .pctx { margin: 8px 0 10px; display: grid; gap: 4px; }
+  .pedge { font-size: .92rem; line-height: 1.6; padding: 6px 8px; border-radius: 8px; background: var(--panel2); border: 1px solid transparent; overflow-wrap: anywhere; }
+  .pedge.hit { border-color: var(--unit); }
+  .parrow { color: var(--muted); font-size: .84rem; }
+  .blank { display: inline-block; min-width: 3.2em; text-align: center; font-weight: 800; color: var(--unit); border-bottom: 2px solid var(--unit); }
+  .ans { color: var(--good); font-weight: 800; }
+  .labsw { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+  .labsw .btn.on { background: var(--unit); border-color: var(--unit); color: #fff; }
+  .cand { display: block; width: 100%; text-align: left; min-height: 48px; padding: 8px 12px; margin-top: 6px; border-radius: 12px; border: 1px solid var(--border); background: var(--panel2); color: var(--text); font: inherit; }
+  .cand .rf { font-family: var(--mono); font-size: .86rem; color: var(--muted); display: block; }
+  .cand.dead { opacity: .45; }
+  .cand.dead .nm { text-decoration: line-through; }
+  .cand.pick { border-color: var(--unit); box-shadow: 0 0 0 1px var(--unit) inset; }
+  .cand.ok { border-color: var(--good); }
+  .cand.ng { border-color: var(--bad); }
+  .tbtn { display: block; width: 100%; text-align: left; min-height: 44px; padding: 8px 12px; margin-top: 6px; border-radius: 12px; border: 1px solid var(--border); background: var(--panel); color: var(--text); font: inherit; font-size: .92rem; }
+  .logrow { border-left: 3px solid var(--unit); padding: 4px 0 4px 10px; margin-top: 8px; font-size: .92rem; }
   .ansbox { margin-top: 12px; padding: 12px; border-radius: 12px; background: var(--panel2); }
   .ansbox .a { font-size: 1.05rem; font-weight: 800; }
   .choices { display: grid; gap: 8px; margin-top: 12px; }
@@ -184,6 +202,7 @@
 
 <script src="./chem_inorg.js?v=3"></script>
 <script src="./chem_org.js?v=1"></script>
+<script src="./chem_org_ex.js?v=1"></script>
 <script src="./chem_poly.js?v=1"></script>
 <script src="./chem_theory1.js?v=1"></script>
 <script src="./chem_theory2.js?v=1"></script>
@@ -202,18 +221,48 @@ const CONF_SET_SIZE = 10;
 const RETRY_GAP = 3;
 
 const MODULES = Object.values(window.CHEM_MODULES || {});
-const FACTS = MODULES.flatMap(m => m.facts.map(f => ({ ...f, unit: m.unit })));
+/* 反応経路（m.paths）から「穴埋め」の fact を自動生成する。データを二重に持たない。
+ *  ・生成物の穴埋め：  出発 —（試薬・条件）→ ［？］   答え＝生成物。誤答＝同じ経路の他の化合物
+ *  ・試薬の穴埋め：    出発 —［？］→ 生成物           答え＝試薬・条件。誤答＝反応の大分類(type)が違うものだけ */
+function buildPathFacts(m) {
+  const out = [];
+  const paths = m.paths || [];
+  const allEdges = paths.flatMap(p => p.edges.map(e => ({ p, e })));
+  const uniq = a => [...new Set(a)];
+  const rnd = a => a.slice().sort(() => Math.random() - .5);
+  paths.forEach(p => {
+    const names = Object.values(p.nodes);
+    const seen = new Set();
+    p.edges.forEach((e, i) => {
+      const from = p.nodes[e.f], to = p.nodes[e.t];
+      const base = { ch: p.ch, cat: 'path', path: p.id, unit: m.unit, why: e.why, eq: e.eq, yt: e.yt };
+      out.push({ ...base, id: p.id + '-t' + i, pool: p.id + ':node', blank: { kind: 'node', edge: i },
+        q: from + ' —（' + e.label + '）→ ［？］', a: to, wrong: names.filter(n => n !== to) });
+      if (seen.has(e.label)) return;
+      seen.add(e.label);
+      const ok = allEdges.filter(x => x.e.type !== e.type && x.e.label !== e.label);
+      let wrong = uniq(ok.filter(x => x.p.id === p.id).map(x => x.e.label));
+      if (wrong.length < 4) wrong = uniq([...wrong, ...rnd(ok.filter(x => x.p.id !== p.id).map(x => x.e.label))]).slice(0, 4);
+      out.push({ ...base, id: p.id + '-r' + i, pool: 'path:label', blank: { kind: 'label', edge: i },
+        q: from + ' —［？］→ ' + to, a: e.label, wrong });
+    });
+  });
+  return out;
+}
+const FACTS = MODULES.flatMap(m => [...m.facts.map(f => ({ ...f, unit: m.unit })), ...buildPathFacts(m)]);
 const FACT = Object.fromEntries(FACTS.map(f => [f.id, f]));
 const ALL_CHAPTERS = MODULES.flatMap(m => m.chapters.map(c => ({ ...c, unit: m.unit })));
 const ALL_CONFS = MODULES.flatMap(m => (m.confusables || []).map(c => ({ ...c, unit: m.unit })));
 /* 現在の単元（無機・有機・高分子…） */
 let U = MODULES[0] ? MODULES[0].unit : null;
 let MOD = MODULES[0] || null;
-let UFACTS = [], CHAPTERS = [], CONFS = [];
+let UFACTS = [], UPATH = [], CHAPTERS = [], CONFS = [];
 function setUnit(u) {
   MOD = MODULES.find(m => m.unit === u) || MODULES[0];
   U = MOD.unit;
-  UFACTS = FACTS.filter(f => f.unit === U);
+  UFACTS = FACTS.filter(f => f.unit === U && !f.path);
+  UPATH = FACTS.filter(f => f.unit === U && f.path);
+  SL = null;
   CHAPTERS = ALL_CHAPTERS.filter(c => c.unit === U);
   CONFS = ALL_CONFS.filter(c => c.unit === U);
   document.documentElement.style.setProperty('--unit', MOD.color);
@@ -383,6 +432,7 @@ function renderHome() {
         <button class="btn block" data-mode="quiz">✅ 四択</button>
       </div>
       <button class="btn block" data-mode="conf" style="margin-top:8px">⚔️ 混同キラー（2択・高速）</button>
+      ${UPATH.length ? `<button class="btn block" data-mode="path" style="margin-top:8px">🧩 経路穴埋め（反応の流れ・${UPATH.length}問）</button>` : ''}
       <p class="muted small" style="margin-top:8px">おすすめは逆引きカード。答えを頭に浮かべてからめくると、選んで答えるより記憶に残りやすい。</p>
     </div>
     <div class="card">
@@ -445,12 +495,14 @@ function renderKnow() {
  * mode: card（逆引き） | quiz（四択） | conf（混同キラー）
  * 間違えたらセッション内で RETRY_GAP 問後にもう一度出す（各問 1 回まで） */
 let S = null;
-function poolFor(range) {
+function poolFor(range, mode) {
+  const isPath = mode === 'path';
+  const kindOk = id => FACT[id] && (isPath ? !!FACT[id].path : !FACT[id].path);
   let ids;
-  if (range === 'today') ids = todayIds();
-  else if (range === 'wrong') ids = state.wrongQuizIds.filter(id => FACT[id] && FACT[id].unit === U);
-  else if (range === 'all') ids = UFACTS.map(f => f.id);
-  else ids = UFACTS.filter(f => f.ch === range).map(f => f.id);
+  if (range === 'today') ids = isPath ? todayIds().filter(id => FACT[id].path) : todayIds();
+  else if (range === 'wrong') ids = state.wrongQuizIds.filter(id => kindOk(id) && FACT[id].unit === U);
+  else if (range === 'all') ids = (isPath ? UPATH : UFACTS).map(f => f.id);
+  else ids = (isPath ? UPATH : UFACTS).filter(f => f.ch === range).map(f => f.id);
   const rank = id => has('wrongQuizIds', id) ? 0 : has('suspectIds', id) ? 1 : has('learnedIds', id) ? 3 : 2;
   return shuffle(ids).sort((a, b) => rank(a) - rank(b));
 }
@@ -464,7 +516,7 @@ function startSession(mode, range) {
     rest = shuffle(confs).map(c => { const side = Math.random() < .5 ? 'left' : 'right'; return { conf: c.id, id: c[side] }; });
     while (rest.length < CONF_SET_SIZE && confs.length) rest.push(...shuffle(confs).map(c => ({ conf: c.id, id: c[Math.random() < .5 ? 'left' : 'right'] })));
   } else {
-    rest = poolFor(range).map(id => ({ id }));
+    rest = poolFor(range, mode).map(id => ({ id }));
   }
   if (!rest.length) { toast('この範囲に問題がないで'); return; }
   S = { mode, range, rest, queue: [], idx: 0, ok: 0, ng: 0, answered: false, choice: null, flipped: false, done: false, log: [] };
@@ -480,7 +532,7 @@ function nextSet() {
 function prepItem() {
   S.answered = false; S.flipped = false; S.picked = null;
   const it = S.queue[S.idx];
-  if (it && S.mode === 'quiz') it.choices = buildChoices(FACT[it.id]);
+  if (it && (S.mode === 'quiz' || S.mode === 'path')) it.choices = buildChoices(FACT[it.id]);
   if (it && S.mode === 'conf') {
     const c = ALL_CONFS.find(x => x.id === it.conf);
     it.choices = shuffle([FACT[c.left].a, FACT[c.right].a]);
@@ -518,7 +570,7 @@ function advance() {
 function renderDrill() {
   const el = document.getElementById('v-drill');
   if (!S) { el.innerHTML = `<div class="card"><p class="muted">ホームでモードを選んでな。</p><button class="btn primary block" onclick="go('home')">ホームへ</button></div>`; return; }
-  const modeName = { card: '逆引きカード', quiz: '四択', conf: '混同キラー' }[S.mode];
+  const modeName = { card: '逆引きカード', quiz: '四択', conf: '混同キラー', path: '経路穴埋め' }[S.mode];
   if (S.done) {
     const total = S.ok + S.ng;
     const misses = [...new Set(S.log.filter(l => !l.ok).map(l => l.id))];
@@ -563,7 +615,7 @@ function renderDrill() {
     body = `<div class="card">
       ${it.retry ? '<span class="tag retry">さっき間違えた問題</span>' : ''}
       ${conf ? `<span class="tag">${esc(conf.title)}</span>` : ''}
-      <div class="qbox">${esc(f.q)}</div>
+      ${S.mode === 'path' ? pathCtx(f, S.answered) : `<div class="qbox">${esc(f.q)}</div>`}
       <div class="choices">${it.choices.map((c, i) => {
         let cls = '';
         if (S.answered) { if (c === correct) cls = 'ok'; else if (i === S.picked) cls = 'ng'; }
@@ -603,6 +655,7 @@ function newUnknown() {
 }
 function renderLab() {
   const el = document.getElementById('v-lab');
+  if (MOD.slab && (LABSEL === 'struct' || !MOD.lab)) { renderStructLab(el); return; }
   const lab = MOD.lab;
   if (!lab) {
     const o = MODULES.find(m => m.lab);
@@ -655,6 +708,7 @@ function renderLab() {
         : `<button class="btn primary block" id="checkGuess" style="margin-top:8px">答え合わせ</button>`}
     </div>` : '';
   el.innerHTML = `
+    ${labSwitch()}
     <div class="card">
       <h2>${esc(lab.title)}</h2>
       <div class="grid2" style="margin:8px 0">
@@ -668,12 +722,134 @@ function renderLab() {
       <button class="btn ghost block" id="resetLab" style="margin-top:8px">${walk ? '最初から' : '新しい未知試料'}</button>
     </div>
     ${guessHtml}`;
+  bindLabSwitch(el);
   el.querySelector('#mWalk').onclick = () => { LAB.mode = 'walk'; LAB.stepIdx = 0; renderLab(); };
   el.querySelector('#mUnknown').onclick = () => { LAB.mode = 'unknown'; newUnknown(); renderLab(); };
   const add = el.querySelector('#addReagent'); if (add) add.onclick = () => { LAB.stepIdx++; renderLab(); };
   el.querySelector('#resetLab').onclick = () => { if (walk) LAB.stepIdx = 0; else newUnknown(); renderLab(); };
   el.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { const g = b.dataset.g; LAB.guess.has(g) ? LAB.guess.delete(g) : LAB.guess.add(g); renderLab(); });
   const cg = el.querySelector('#checkGuess'); if (cg) cg.onclick = () => { LAB.checked = true; renderLab(); };
+}
+
+/* ===== 経路穴埋め：文脈の表示 =====
+ * 答えが他の矢印にも出てくる化合物（例：酢酸が「生成物」にも「出発物」にもなる）は、全部の行で隠す */
+function pathCtx(f, shown) {
+  const p = MOD.paths.find(x => x.id === f.path);
+  const N = p.nodes, b = f.blank;
+  const hideName = b.kind === 'node' ? f.a : null;
+  const nm = k => N[k] === hideName
+    ? (shown ? `<b class="ans">${esc(N[k])}</b>` : '<span class="blank">［？］</span>')
+    : `<b>${esc(N[k])}</b>`;
+  const lines = p.edges.map((e, i) => {
+    const hit = i === b.edge;
+    const lab = (b.kind === 'label' && hit)
+      ? (shown ? `<span class="ans">${esc(e.label)}</span>` : '<span class="blank">［？］</span>')
+      : esc(e.label);
+    return `<div class="pedge ${hit ? 'hit' : ''}">${nm(e.f)}<span class="parrow"> —（</span>${lab}<span class="parrow">）→ </span>${nm(e.t)}</div>`;
+  }).join('');
+  return `<div class="muted small">${esc(p.title)}</div>
+    <div class="qbox" style="font-size:1rem">枠で囲んだ矢印の ［？］ に入るのは？</div>
+    <div class="pctx">${lines}</div>`;
+}
+
+/* ===== ラボ：構造決定（分子式 → 実験 → 候補を絞る） ===== */
+let LABSEL = 'ext';
+let SL = null;
+const SUBD = '₀₁₂₃₄₅₆₇₈₉';
+const asc = t => String(t).replace(/[₀-₉]/g, c => SUBD.indexOf(c));
+function formulaDoU(formula) {
+  const m = {};
+  asc(formula).replace(/([A-Z][a-z]?)(\d*)/g, (_, e, n) => { m[e] = (m[e] || 0) + (n === '' ? 1 : Number(n)); });
+  const C = m.C || 0, H = m.H || 0, N = m.N || 0, X = (m.F || 0) + (m.Cl || 0) + (m.Br || 0) + (m.I || 0);
+  return { C, H, N, X, v: (2 * C + 2 + N - H - X) / 2 };
+}
+function slabResult(c, tid) {
+  const t = MOD.slab.tests[tid];
+  for (const r of t.rules) if (r.tags.some(x => c.tags.includes(x))) return r.res;
+  return t.none;
+}
+function slabMin(pz, ansC) {
+  const ids = pz.tests, others = pz.cands.filter(c => c !== ansC);
+  const go = (start, k, chosen) => {
+    if (chosen.length === k) return others.every(b => chosen.some(t => slabResult(ansC, t) !== slabResult(b, t)));
+    for (let i = start; i < ids.length; i++) if (go(i + 1, k, [...chosen, ids[i]])) return true;
+    return false;
+  };
+  for (let k = 1; k <= ids.length; k++) if (go(0, k, [])) return k;
+  return ids.length;
+}
+function newStruct() {
+  const P = MOD.slab.puzzles;
+  let pi;
+  do { pi = Math.floor(Math.random() * P.length); } while (P.length > 1 && SL && pi === SL.pi);
+  const pz = P[pi];
+  SL = { pi, ans: pz.cands[Math.floor(Math.random() * pz.cands.length)].id, run: [], pick: null, checked: false };
+}
+function labSwitch() {
+  if (!MOD.slab) return '';
+  return `<div class="labsw"><button class="btn ${LABSEL === 'ext' ? 'on' : ''}" id="lsExt">${esc(MOD.lab ? MOD.lab.title.replace(/（.*）/, '') : 'ラボ')}</button><button class="btn ${LABSEL === 'struct' ? 'on' : ''}" id="lsStruct">${esc(MOD.slab.title)}</button></div>`;
+}
+function bindLabSwitch(el) {
+  const a = el.querySelector('#lsExt'), b = el.querySelector('#lsStruct');
+  if (a) a.onclick = () => { LABSEL = 'ext'; renderLab(); };
+  if (b) b.onclick = () => { LABSEL = 'struct'; renderLab(); };
+}
+function renderStructLab(el) {
+  const sl = MOD.slab;
+  if (!SL) newStruct();
+  const pz = sl.puzzles[SL.pi];
+  const ans = pz.cands.find(c => c.id === SL.ans);
+  const dou = formulaDoU(pz.formula);
+  const douTxt = dou.v === 0 ? '二重結合も環もない（飽和）'
+    : dou.v === 1 ? '二重結合または環が1つ'
+    : dou.v === 4 ? 'ベンゼン環（不飽和度4）を疑う' : '';
+  const alive = pz.cands.filter(c => SL.run.every(t => slabResult(c, t) === slabResult(ans, t)));
+  const why = c => { const t = SL.run.find(t => slabResult(c, t) !== slabResult(ans, t)); return t ? `「${sl.tests[t].label}」で外れた` : ''; };
+  const st = state.stats['lab:struct'] || { ok: 0, ng: 0 };
+  const candsHtml = pz.cands.map(c => {
+    const dead = !alive.includes(c);
+    let cls = dead ? 'dead' : '';
+    if (SL.checked) { if (c.id === SL.ans) cls = 'ok'; else if (c.id === SL.pick) cls = 'ng'; }
+    else if (c.id === SL.pick) cls = 'pick';
+    return `<button class="cand ${cls}" data-c="${c.id}" ${dead || SL.checked ? 'disabled' : ''}><span class="nm"><b>${esc(c.name)}</b></span><span class="rf">${esc(c.rf)}</span>${dead ? `<span class="small muted">${esc(why(c))}</span>` : ''}</button>`;
+  }).join('');
+  const testsHtml = pz.tests.filter(t => !SL.run.includes(t)).map(t => `<button class="tbtn" data-t="${t}" ${SL.checked ? 'disabled' : ''}>🧪 ${esc(sl.tests[t].label)}</button>`).join('');
+  const logHtml = SL.run.map(t => `<div class="logrow"><div class="small muted">${esc(sl.tests[t].label)}</div><div><b>${esc(slabResult(ans, t))}</b></div></div>`).join('');
+  let verdict = '';
+  if (SL.checked) {
+    const ok = SL.pick === SL.ans, min = slabMin(pz, ans);
+    verdict = `<div class="verdict ${ok ? 'ok' : 'ng'}">${ok ? '⭕ 正解！' : '❌ 不正解'}</div>
+      <div class="small" style="margin-top:6px">正体は <b>${esc(ans.name)}</b>（${esc(ans.rf)}）。実験は ${SL.run.length} 回、最短なら ${min} 回で決まる問題やった。</div>
+      ${pz.note ? `<div class="muted small" style="margin-top:4px">${esc(pz.note)}</div>` : ''}
+      <details open><summary>他の候補は、この実験でどうなる？</summary>${pz.cands.filter(c => c !== ans).map(c => `<div class="small" style="margin-top:6px"><b>${esc(c.name)}</b>：${SL.run.map(t => `${esc(sl.tests[t].label)} → ${esc(slabResult(c, t))}`).join(' ／ ') || '（実験なし）'}</div>`).join('')}</details>`;
+  }
+  el.innerHTML = `
+    ${labSwitch()}
+    <div class="card">
+      <h2>${esc(sl.title)}</h2>
+      <p class="muted small">未知の化合物の分子式は <b style="font-size:1.1rem">${esc(pz.formula)}</b>。実験の結果を見て、正体の候補を絞ってな。</p>
+      <div class="eq">不飽和度 ＝ (2×${dou.C}＋2${dou.N ? '＋' + dou.N : ''}−${dou.H}${dou.X ? '−' + dou.X : ''})÷2 ＝ ${dou.v}${douTxt ? '　→ ' + esc(douTxt) : ''}</div>
+      <div style="margin-top:6px">${ytA(sl.yt)}</div>
+      <div class="muted small" style="margin-top:6px">これまで：正解 ${st.ok} ／ ${st.ok + st.ng} 問</div>
+    </div>
+    <div class="card"><h3>候補（残り ${alive.length}）</h3>${candsHtml}</div>
+    ${SL.checked ? '' : `<div class="card"><h3>実験する</h3>${testsHtml || '<p class="muted small">全部やったで。</p>'}${logHtml ? `<div style="margin-top:10px"><h3 style="margin:0">結果</h3>${logHtml}</div>` : ''}</div>`}
+    ${SL.checked ? `<div class="card">${verdict}${logHtml ? `<div style="margin-top:10px"><h3 style="margin:0">やった実験</h3>${logHtml}</div>` : ''}</div>` : ''}
+    <div class="actionbar"><div class="grid2">
+      <button class="btn" id="slNew">新しい問題</button>
+      <button class="btn primary" id="slCheck" ${SL.checked || !SL.pick ? 'disabled' : ''}>${SL.pick ? 'これで答え合わせ' : '候補を選んでな'}</button>
+    </div></div>`;
+  bindLabSwitch(el);
+  el.querySelector('#slNew').onclick = () => { newStruct(); renderStructLab(el); window.scrollTo(0, 0); };
+  el.querySelector('#slCheck').onclick = () => {
+    if (!SL.pick || SL.checked) return;
+    SL.checked = true;
+    const s2 = state.stats['lab:struct'] || (state.stats['lab:struct'] = { ok: 0, ng: 0 });
+    SL.pick === SL.ans ? s2.ok++ : s2.ng++;
+    commit(); renderStructLab(el);
+  };
+  el.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { SL.run.push(b.dataset.t); if (SL.pick && !pz.cands.filter(c => SL.run.every(t => slabResult(c, t) === slabResult(ans, t))).some(c => c.id === SL.pick)) SL.pick = null; renderStructLab(el); });
+  el.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { SL.pick = b.dataset.c; renderStructLab(el); });
 }
 
 /* ===== 進捗 ===== */
@@ -695,7 +871,9 @@ function renderStats() {
       <p class="muted small"><span class="stateDot l"></span>覚えた <span class="stateDot s"></span>怪しい <span class="stateDot w"></span>間違えた</p>
       ${rows}
       <div class="statrow"><div>今日の復習対象（全単元）</div><div><b>${todayIds().length}</b></div></div>
-      ${MODULES.map(m => { const ids = FACTS.filter(f => f.unit === m.unit); const l = ids.filter(f => stateCls(f.id) === 'l').length; return `<div class="statrow"><div>${esc(m.title)} 覚えた</div><div><b>${l}</b> / ${ids.length}</div></div>`; }).join('')}
+      ${MODULES.map(m => { const ids = FACTS.filter(f => f.unit === m.unit && !f.path); const l = ids.filter(f => stateCls(f.id) === 'l').length; return `<div class="statrow"><div>${esc(m.title)} 覚えた</div><div><b>${l}</b> / ${ids.length}</div></div>`; }).join('')}
+      ${UPATH.length ? (() => { const t = UPATH.filter(f => state.touched[f.id]), ok = t.filter(f => !has('wrongQuizIds', f.id)).length; return `<div class="statrow"><div>経路穴埋め（${esc(MOD.title)}）挑戦済み・正解中</div><div><b>${ok}</b> / ${UPATH.length}</div></div>`; })() : ''}
+      ${MOD.slab ? (() => { const q = state.stats['lab:struct'] || { ok: 0, ng: 0 }; return `<div class="statrow"><div>構造決定ラボ 正解</div><div><b>${q.ok}</b> / ${q.ok + q.ng}</div></div>`; })() : ''}
       <div class="statrow"><div>復習スケジュール中</div><div><b>${Object.keys(state.srs).filter(id => FACT[id]).length}</b></div></div>
     </div>
     <div class="card">
