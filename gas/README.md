@@ -11,7 +11,10 @@
 
 既存の learnedIds / suspectIds / wrongQuizIds の扱い（受信値で上書き）、既存5列、`action:'saveKnowledge'` / `mode:'no-cors'` は変更なし。
 
-## 適用手順（`knowledge_sync_patch.gs` の【1】〜【3】）
+## 適用手順（かんたん版：`gas/Code.gs` を丸ごと貼る）
+0. GASエディタのコードを全部消して、`gas/Code.gs` の中身を丸ごと貼り付ける。→ 手順4へ。
+
+### （参考）部分差し替えする場合：`knowledge_sync_patch.gs` の【1】〜【3】
 1. `getOrCreateSheets()` の知識進捗シート部分を【1】に差し替え（6列目の見出しを追加）。
 2. `upsertKnowledgeProgress()` を【2】に差し替え（`mergeExtras_` も一緒に貼る）。
 3. `doGet()` の「5. 基礎知識進捗読込」を【3】に差し替え。
