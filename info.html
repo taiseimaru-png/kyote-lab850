@@ -484,12 +484,53 @@
   .st-topcard { text-align:left; background:var(--panel); border:1px solid var(--accent); border-radius:10px; padding:11px 12px; color:var(--text); cursor:pointer; display:flex; flex-direction:column; gap:4px; min-height:44px; }
   .st-topcard span { color:var(--muted); font-size:0.76rem; }
   .st-row { display:grid; grid-template-columns:minmax(120px,1.6fr) 1.4fr auto auto; gap:8px; align-items:center; padding:7px 4px; border-bottom:1px solid rgba(56,189,248,0.12); font-size:0.82rem; }
+  @media (max-width:640px) { .st-row { grid-template-columns: 1fr auto auto; } .st-row .st-name { grid-column: 1 / -1; white-space: normal; } }
   .st-name { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .st-bar { display:inline-block; width:70px; height:8px; background:rgba(255,255,255,0.1); border-radius:4px; overflow:hidden; vertical-align:middle; margin-right:6px; }
   .st-bar span { display:block; height:100%; }
   .st-ago { color:var(--muted); font-size:0.76rem; min-width:48px; text-align:right; }
   .st-ago.warn { color:#ffb020; font-weight:800; }
   .st-note { color:var(--muted); font-size:0.74rem; margin-top:12px; }
+  /* ===== 視覚中心スライド（v4） ===== */
+  .slide-stage { background: radial-gradient(120% 90% at 50% 0%, rgba(0,229,255,0.07), #020617 60%); }
+  .slide-title { font-size: 1.3rem; letter-spacing: 0.01em; }
+  .slide-svg svg { box-shadow: 0 0 24px rgba(0,229,255,0.12), inset 0 0 0 1px rgba(0,229,255,0.08); animation: svgIn .45s ease both; }
+  @keyframes svgIn { from { opacity: 0; transform: translateY(8px) scale(.985); } to { opacity: 1; transform: none; } }
+  @keyframes ptIn { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; } }
+  .svg-hint { text-align: right; font-size: 0.66rem; color: var(--muted); font-family: var(--mono); margin-top: 3px; }
+  .slide-svg.zoom { overflow-x: auto; max-width: none; }
+  .slide-svg.zoom svg { min-width: 820px; }
+  .pt-list { display: flex; flex-direction: column; gap: 9px; margin-top: 4px; }
+  .pt-card {
+    display: flex; gap: 11px; align-items: flex-start; cursor: pointer;
+    background: linear-gradient(90deg, rgba(0,229,255,0.09), rgba(15,23,42,0.75) 55%);
+    border: 1px solid rgba(0,229,255,0.28); border-radius: 12px; padding: 11px 12px;
+    animation: ptIn .35s ease both; animation-delay: calc(var(--i) * 70ms); min-height: 44px;
+  }
+  .pt-card.bad { background: linear-gradient(90deg, rgba(255,77,109,0.15), rgba(15,23,42,0.75) 55%); border-color: rgba(255,77,109,0.45); }
+  .pt-card.good { background: linear-gradient(90deg, rgba(0,230,153,0.14), rgba(15,23,42,0.75) 55%); border-color: rgba(0,230,153,0.42); }
+  .pt-ico {
+    flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+    font-weight: 900; font-size: 0.95rem; color: #031018; background: var(--accent); box-shadow: 0 0 12px var(--glow);
+  }
+  .pt-card.bad .pt-ico { background: #ff4d6d; color: #fff; box-shadow: 0 0 12px rgba(255,77,109,.5); }
+  .pt-card.good .pt-ico { background: #00e699; box-shadow: 0 0 12px rgba(0,230,153,.5); }
+  .pt-main { flex: 1; min-width: 0; }
+  .pt-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
+  .pt-chip {
+    font-weight: 900; font-size: 1.02rem; color: #fff; padding: 3px 10px; border-radius: 999px;
+    background: rgba(0,229,255,0.16); border: 1px solid rgba(0,229,255,0.5);
+  }
+  .pt-card.bad .pt-chip { background: rgba(255,77,109,0.18); border-color: rgba(255,77,109,0.6); }
+  .pt-card.good .pt-chip { background: rgba(0,230,153,0.17); border-color: rgba(0,230,153,0.55); }
+  .pt-text { font-size: 0.87rem; color: #dbe6f5; line-height: 1.6; }
+  .pt-text b, .pt-text strong { color: #fff; background: rgba(255,176,32,0.22); padding: 0 3px; border-radius: 3px; }
+  .pt-card.collapsed .pt-text { display: none; }
+  .pt-more { font-size: 0.68rem; color: var(--muted); font-family: var(--mono); }
+  .pt-card:not(.collapsed) .pt-more { display: none; }
+  body.font-lg .pt-text { font-size: 1.02rem; }
+  body.font-lg .pt-chip { font-size: 1.12rem; }
+  @media (prefers-reduced-motion: reduce) { .pt-card, .slide-svg svg { animation: none; } }
 </style>
 </head>
 <body>
@@ -887,6 +928,8 @@ let state = loadLocalState();
 let sfxOn = localStorage.getItem(SFX_KEY) === '1';
 let largeFontOn = localStorage.getItem(FONT_KEY) === '1';
 let slideMaskOn = false;
+const SLIDE_FOCUS_KEY = 'kyote_info_slide_focus';
+let slideFocusOn = localStorage.getItem(SLIDE_FOCUS_KEY) !== '0'; // 既定: 図とキーワード中心
 let currentView = 'learn';
 let currentUnit = 'q1';
 let drillUnit = 'q1';
@@ -1701,6 +1744,35 @@ function applySlideMaskHtml(rawHtml) {
   return s;
 }
 
+function toggleSlideFocus() {
+  slideFocusOn = !slideFocusOn;
+  try { localStorage.setItem(SLIDE_FOCUS_KEY, slideFocusOn ? '1' : '0'); } catch (e) {}
+  playSfx('blip');
+  renderSlideCard();
+}
+/* 要点を「カード＋キーワードチップ」に変換（視覚中心）。タップで本文を開閉 */
+function renderPointCards(points) {
+  const focus = slideFocusOn && !slideMaskOn;
+  const cards = points.map((p, i) => {
+    const raw = String(p);
+    const m = raw.match(/^\s*(❌|✖|×|✅|⭕|○|◎)\s*/);
+    const tone = m ? (/[❌✖×]/.test(m[1]) ? 'bad' : 'good') : '';
+    const body = m ? raw.slice(m[0].length) : raw;
+    const terms = [...body.matchAll(/<(?:b|strong)\b[^>]*>([\s\S]*?)<\/(?:b|strong)>/gi)].map(x => x[1]);
+    const hasChips = terms.length > 0;
+    const ico = tone === 'bad' ? '✕' : tone === 'good' ? '✓' : String(i + 1);
+    return `<div class="pt-card ${tone} ${focus && hasChips && !tone ? 'collapsed' : ''}" style="--i:${i}" onclick="this.classList.toggle('collapsed'); playSfx('blip');">
+      <span class="pt-ico">${ico}</span>
+      <div class="pt-main">
+        ${hasChips && !tone ? `<div class="pt-chips">${terms.map(t => `<span class="pt-chip">${t}</span>`).join('')}</div>` : ''}
+        <div class="pt-text">${applySlideMaskHtml(body)}</div>
+        ${focus && hasChips && !tone ? '<div class="pt-more">タップで説明を表示</div>' : ''}
+      </div>
+    </div>`;
+  }).join('');
+  return `<div class="pt-list">${cards}</div>`;
+}
+
 function toggleSlideMask() {
   slideMaskOn = !slideMaskOn;
   playSfx('blip');
@@ -1726,6 +1798,7 @@ function renderSlideCard() {
     <div class="slide-top">
       <span class="mono-label">📽️ MAIN SLIDE // ${curSlideIdx + 1} / ${slides.length}</span>
       <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+        <button type="button" class="mini ${slideFocusOn && !slideMaskOn ? 'on-purple' : ''}" onclick="toggleSlideFocus()">${slideFocusOn ? '👁 図＋キーワード' : '📖 文章も表示'}</button>
         <button type="button" class="mini ${slideMaskOn ? 'on-red' : ''}" onclick="toggleSlideMask()">${slideMaskOn ? '🟥 暗記:ON' : '🟥 暗記:OFF'}</button>
         <button type="button" class="mini" onclick="toggleSlideFull()">${isFull ? '✕ 閉じる' : '⛶ 全画面'}</button>
       </div>
@@ -1735,9 +1808,9 @@ function renderSlideCard() {
       <div class="slide-badge">${escHtml(s.tag || 'SLIDE ' + (curSlideIdx + 1))}</div>
       <div class="slide-title">${escHtml(s.title)}</div>
       ${s.bigBadge ? `<div class="slide-big">${escHtml(s.bigBadge)}</div>` : ''}
-      ${s.svg ? `<div class="slide-svg">${s.svg}</div>` : ''}
+      ${s.svg ? `<div class="slide-svg" onclick="this.classList.toggle('zoom'); event.stopPropagation();">${s.svg}<div class="svg-hint">🔍 図をタップで拡大／縮小</div></div>` : ''}
       ${cmpHtml}
-      ${Array.isArray(s.points) ? `<ul class="slide-pts">${s.points.map(p => `<li>${applySlideMaskHtml(p)}</li>`).join('')}</ul>` : ''}
+      ${Array.isArray(s.points) ? renderPointCards(s.points) : ''}
       ${s.note ? `<div class="slide-note">💡 ${escHtml(s.note)}</div>` : ''}
       <div class="slide-tap-hint">
         <span>◀ 左端タップで前へ</span>
@@ -1770,7 +1843,7 @@ function renderSlideCard() {
     };
     st.onclick = (e) => {
       if (Date.now() - lastSwipeAt < 380) return;
-      if (e.target.closest('button, a, .slide-mask, input, select')) return;
+      if (e.target.closest('button, a, .slide-mask, .pt-card, .slide-svg, input, select')) return;
       const rect = st.getBoundingClientRect();
       const ratio = (e.clientX - rect.left) / rect.width;
       if (ratio < 0.24) moveSlide(-1);
