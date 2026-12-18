@@ -189,16 +189,17 @@
       { id: 'cf-h2so4', title: '濃硫酸の性質', left: 'r-h2so4', right: 'g-hcl', point: '黒くするのは脱水作用、HClを追い出すのは不揮発性' }
     ],
 
-    /* ラボ：金属イオンの系統分離（簡易版。試薬ボタン→沈殿の色→次の分岐） */
+    /* ラボ：金属イオンの系統分離（簡易版。試薬ボタン→沈殿の色→次の分岐）
+     subtests: 同じ色の沈殿を見分けるための追加の確認（そのイオンがあるときだけ表示） */
     lab: {
       id: 'lab-sep',
       title: '系統分離ラボ',
       ions: ['Ag⁺', 'Pb²⁺', 'Cu²⁺', 'Fe³⁺', 'Al³⁺', 'Zn²⁺', 'Ca²⁺', 'Na⁺'],
       yt: yt('3:11:34', '系統分析'),
       steps: [
-        { id: 's1', reagent: '希塩酸（HCl）', precipitate: [{ ion: 'Ag⁺', solid: 'AgCl', color: '#f4f4f0', colorName: '白' }, { ion: 'Pb²⁺', solid: 'PbCl₂', color: '#f4f4f0', colorName: '白' }], why: 'Cl⁻で沈むのはAg⁺とPb²⁺。PbCl₂は少し水に溶けるので、Pb²⁺の一部はろ液に残ることがある。', next: 'ろ液へ' },
+        { id: 's1', reagent: '希塩酸（HCl）', precipitate: [{ ion: 'Ag⁺', solid: 'AgCl', color: '#f4f4f0', colorName: '白' }, { ion: 'Pb²⁺', solid: 'PbCl₂', color: '#f4f4f0', colorName: '白' }], subtests: [{ ion: 'Pb²⁺', text: '沈殿に熱水を加えると、溶ける部分があった（PbCl₂）' }, { ion: 'Ag⁺', text: '沈殿にアンモニア水を加えると、溶ける部分があった（AgCl → [Ag(NH₃)₂]⁺）' }], why: 'Cl⁻で沈むのはAg⁺とPb²⁺。PbCl₂は少し水に溶けるので、Pb²⁺の一部はろ液に残ることがある。', next: 'ろ液へ' },
         { id: 's2', reagent: '酸性のまま H₂S を通じる', precipitate: [{ ion: 'Cu²⁺', solid: 'CuS', color: '#1c1c1c', colorName: '黒' }], why: '酸性ではS²⁻が少なく、溶解度積がとても小さいCuSだけが沈む（残ったPb²⁺もPbSとして沈む）。', next: 'ろ液を煮沸してH₂Sを追い出し、希硝酸を加える' },
-        { id: 's3', reagent: '煮沸・希硝酸のあと、アンモニア水を過剰に', precipitate: [{ ion: 'Fe³⁺', solid: '水酸化鉄(III)', color: '#9a4a24', colorName: '赤褐' }, { ion: 'Al³⁺', solid: 'Al(OH)₃', color: '#f4f4f0', colorName: '白' }], why: 'H₂SでFe³⁺がFe²⁺に還元されているので、希硝酸でFe³⁺に戻す。Zn²⁺は[Zn(NH₃)₄]²⁺となって溶けたまま。', next: 'ろ液へ（沈殿はNaOH過剰でAlだけ溶かして分けられる）' },
+        { id: 's3', reagent: '煮沸・希硝酸のあと、アンモニア水を過剰に', precipitate: [{ ion: 'Fe³⁺', solid: '水酸化鉄(III)', color: '#9a4a24', colorName: '赤褐' }, { ion: 'Al³⁺', solid: 'Al(OH)₃', color: '#f4f4f0', colorName: '白' }], subtests: [{ ion: 'Al³⁺', text: '沈殿にNaOH水溶液を過剰に加えると、溶ける部分があった（Al(OH)₃ → [Al(OH)₄]⁻）' }], why: 'H₂SでFe³⁺がFe²⁺に還元されているので、希硝酸でFe³⁺に戻す。Zn²⁺は[Zn(NH₃)₄]²⁺となって溶けたまま。', next: 'ろ液へ（沈殿はNaOH過剰でAlだけ溶かして分けられる）' },
         { id: 's4', reagent: '塩基性で H₂S を通じる', precipitate: [{ ion: 'Zn²⁺', solid: 'ZnS', color: '#f4f4f0', colorName: '白' }], why: '塩基性ではS²⁻が多いので、ZnSも沈殿する。', next: 'ろ液へ' },
         { id: 's5', reagent: '炭酸アンモニウム（(NH₄)₂CO₃）', precipitate: [{ ion: 'Ca²⁺', solid: 'CaCO₃', color: '#f4f4f0', colorName: '白' }], why: '炭酸塩で沈むのは2族のCa²⁺（Ba²⁺も）。', next: 'ろ液へ' },
         { id: 's6', reagent: '炎色反応', precipitate: [], flame: { ion: 'Na⁺', color: '#ffc914', colorName: '黄' }, why: 'Na⁺はどの試薬でも沈まないので、最後に炎色反応で確かめる。' }
