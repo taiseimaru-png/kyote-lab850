@@ -1231,7 +1231,10 @@ async function syncProgress(isManual = false) {
       body: JSON.stringify({
         action: 'saveKnowledge',
         subjectKey: SUBJECT_KEY,
-        progress: { learnedIds: state.learnedIds, suspectIds: state.suspectIds, wrongQuizIds: state.wrongQuizIds }
+        progress: {
+          learnedIds: state.learnedIds, suspectIds: state.suspectIds, wrongQuizIds: state.wrongQuizIds,
+          srs: state.srs, stats: state.stats, touched: state.touched, updatedAt: Date.now()
+        }
       })
     });
     setSyncBadge('b-good', 'GAS OK');
@@ -1239,6 +1242,31 @@ async function syncProgress(isManual = false) {
   } catch (e) {
     setSyncBadge('b-bad', 'ERR');
     if (isManual) setSyncNote('❌ 送信エラー（端末には保存済）: ' + e.message);
+  }
+}
+/* 複数端末マージ: srs=新しい方(at)を採用 / stats=ok・ngそれぞれ最大 / touched=最大。旧GAS（フィールド無し）では何もしない */
+function mergeRemoteExtras(r) {
+  if (r.srs && typeof r.srs === 'object') {
+    Object.keys(r.srs).forEach(id => {
+      const rv = r.srs[id];
+      if (!rv || typeof rv !== 'object') return;
+      const lv = state.srs[id];
+      if (!lv || (Number(rv.at) || 0) > (Number(lv.at) || 0)) state.srs[id] = rv;
+    });
+  }
+  if (r.stats && typeof r.stats === 'object') {
+    Object.keys(r.stats).forEach(k => {
+      const rv = r.stats[k];
+      if (!rv || typeof rv !== 'object') return;
+      const lv = state.stats[k] || (state.stats[k] = { ok: 0, ng: 0 });
+      lv.ok = Math.max(Number(lv.ok) || 0, Number(rv.ok) || 0);
+      lv.ng = Math.max(Number(lv.ng) || 0, Number(rv.ng) || 0);
+    });
+  }
+  if (r.touched && typeof r.touched === 'object') {
+    Object.keys(r.touched).forEach(k => {
+      state.touched[k] = Math.max(Number(state.touched[k]) || 0, Number(r.touched[k]) || 0);
+    });
   }
 }
 async function pullFromGAS() {
@@ -1251,6 +1279,7 @@ async function pullFromGAS() {
       if (Array.isArray(r.learnedIds)) state.learnedIds = [...new Set(r.learnedIds.map(String))];
       if (Array.isArray(r.suspectIds)) state.suspectIds = [...new Set(r.suspectIds.map(String))];
       if (Array.isArray(r.wrongQuizIds)) state.wrongQuizIds = [...new Set(r.wrongQuizIds.map(String))];
+      mergeRemoteExtras(r);
       saveLocalState();
       renderCards();
       if (currentView === 'drill') renderDrillView();
@@ -1350,7 +1379,7 @@ function renderStats() {
       <span>${r.t ? fmtAgo(r.t) + 'に学習' : 'まだ未学習'} ／ 正答率 ${r.a === null ? '—' : r.a + '%'}</span></button>`).join('')}</div>
     <h3 class="st-h">大問ごとの正答率</h3>${unitRows}
     <h3 class="st-h">章ごとの状況</h3>${chRows}
-    <p class="st-note">※復習の予定と正答率は、この端末のブラウザに保存されます（GASへは同期しません）。</p>`;
+    <p class="st-note">※復習の予定と正答率は、この端末に保存され、GAS接続時は他の端末とも同期されます。</p>`;
 }
 function startDueQuiz() {
   switchView('quiz');
@@ -2120,11 +2149,12 @@ const DAY_MS = 86400000;
 function srsRecord(q, ok) {
   const now = Date.now();
   const cur = state.srs[q.id];
-  if (!ok) state.srs[q.id] = { step: 0, due: now + SRS_DAYS[0] * DAY_MS };
-  else if (cur) {
+  if (!ok) state.srs[q.id] = { step: 0, due: now + SRS_DAYS[0] * DAY_MS, at: now };
+  else if (cur && !cur.done) {
     const next = (cur.step || 0) + 1;
-    if (next >= SRS_DAYS.length) delete state.srs[q.id];
-    else state.srs[q.id] = { step: next, due: now + SRS_DAYS[next] * DAY_MS };
+    /* 完了は削除せず done の印を残す（削除すると他端末の古い記録で復活してしまうため） */
+    if (next >= SRS_DAYS.length) state.srs[q.id] = { done: true, at: now };
+    else state.srs[q.id] = { step: next, due: now + SRS_DAYS[next] * DAY_MS, at: now };
   }
   [['u:' + q.unit], q.chId ? ['c:' + q.chId] : null].filter(Boolean).forEach(([k]) => {
     const t = state.stats[k] || (state.stats[k] = { ok: 0, ng: 0 });
@@ -2133,7 +2163,7 @@ function srsRecord(q, ok) {
 }
 function srsDueIds() {
   const now = Date.now();
-  return QUIZ_BANK.filter(q => state.srs[q.id] && state.srs[q.id].due <= now).map(q => q.id);
+  return QUIZ_BANK.filter(q => state.srs[q.id] && !state.srs[q.id].done && state.srs[q.id].due <= now).map(q => q.id);
 }
 function refreshDueOption() {
   const o = document.getElementById('quiz-opt-due');
