@@ -624,6 +624,26 @@
       <div class="table-wrap"><table id="matrix-table"></table></div>
     </div>
 
+    <div class="card" style="border-color: var(--accent);" id="mock-card">
+      <h2>📝 模試・リハーサル 素点記録（素点のみ・偏差値なし）</h2>
+      <div style="font-size:0.8rem; color:var(--muted); margin-bottom:10px;">
+        河合塾の共通テストリハーサルなど、模試の<b>素点だけ</b>を科目ごとに記録します。受けた科目だけ入力でOK（空欄は保存しません）。同じ模試名で保存し直すと最新値で上書き表示されます。
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:8px; margin-bottom:10px;">
+        <div style="grid-column: 1 / -1;">
+          <label>模試名</label>
+          <input type="text" id="mock-name" list="mock-name-list" value="河合塾 共通テストリハーサル(2026/12)" oninput="fillMockInputs()">
+          <datalist id="mock-name-list"></datalist>
+        </div>
+        <div id="mock-inputs" style="display:contents;"></div>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <button class="primary" onclick="submitMockScores()">💾 素点を保存</button>
+        <span id="mock-save-status" class="status-bar" style="margin:0;"></span>
+      </div>
+      <div class="table-wrap" style="margin-top:12px;"><table id="mock-table"></table></div>
+    </div>
+
     <div class="card" style="border-color: var(--accent);">
       <h2>⚖️ 2026年換算点フェア比較（年度間の難易度ブレを完全補正）</h2>
       <div style="font-size:0.8rem; color:var(--muted); margin-bottom:10px;">
@@ -2355,6 +2375,113 @@ function getBestSubjectMap(year) {
   return map;
 }
 
+
+/* ===== 模試・リハーサル 素点記録 ===== */
+const MOCK_YEAR = '模試・予想';
+function getMockNames() {
+  const names = [];
+  allLogs.filter(l => String(l.year) === MOCK_YEAR).forEach(l => {
+    const n = l.examType || '';
+    if (n && !names.includes(n)) names.push(n);
+  });
+  return names;
+}
+function getMockLatest(name) {
+  const map = {};
+  allLogs.forEach(l => {
+    if (String(l.year) === MOCK_YEAR && (l.examType || '') === name) map[l.subject] = l;
+  });
+  return map;
+}
+function renderMockInputs() {
+  const box = document.getElementById('mock-inputs');
+  if (!box) return;
+  if (!box.dataset.built) {
+    box.innerHTML = SUBJECT_LIST.map(sub => `<div>
+      <label>${sub}（/${SUBJECT_MASTER[sub].maxScore}）</label>
+      <input type="number" inputmode="numeric" id="mock-in-${sub}" min="0" max="${SUBJECT_MASTER[sub].maxScore}" placeholder="-">
+    </div>`).join('');
+    box.dataset.built = '1';
+    fillMockInputs();
+  }
+  const dl = document.getElementById('mock-name-list');
+  if (dl) dl.innerHTML = getMockNames().map(n => `<option value="${escHtml(n)}"></option>`).join('');
+}
+function fillMockInputs() {
+  const name = document.getElementById('mock-name').value.trim();
+  const latest = getMockLatest(name);
+  SUBJECT_LIST.forEach(sub => {
+    const el = document.getElementById(`mock-in-${sub}`);
+    if (el) el.value = latest[sub] ? latest[sub].inTimeScore : '';
+  });
+}
+async function submitMockScores() {
+  const st = document.getElementById('mock-save-status');
+  const name = document.getElementById('mock-name').value.trim();
+  if (!name) { st.textContent = '⚠️ 模試名を入力してください。'; return; }
+  const entries = [];
+  for (const sub of SUBJECT_LIST) {
+    const raw = document.getElementById(`mock-in-${sub}`).value;
+    if (raw === '') continue;
+    const v = Number(raw), max = SUBJECT_MASTER[sub].maxScore;
+    if (!Number.isFinite(v) || v < 0 || v > max) { st.textContent = `⚠️ ${sub}は0〜${max}で入力してください。`; return; }
+    const prev = getMockLatest(name)[sub];
+    if (prev && Number(prev.inTimeScore) === v) continue;
+    entries.push({ sub, v, max });
+  }
+  if (!entries.length) { st.textContent = '⚠️ 保存する新しい素点がありません。'; return; }
+  entries.forEach(({ sub, v, max }, i) => {
+    allLogs.push({
+      id: 'LOCAL_' + Date.now() + '_' + i, date: new Date().toLocaleString('ja-JP'),
+      year: MOCK_YEAR, examType: name, subject: sub, timeLimitMin: SUBJECT_MASTER[sub].timeLimitMin,
+      totalElapsedSec: 0, inTimeScore: v, overTimeScore: 0, totalScore: v, maxScore: max,
+      sections: [{ name: '素点', targetMin: 0, elapsedSec: 0, inScore: v, outScore: 0, max }],
+      memo: '模試素点', missedQuestions: []
+    });
+  });
+  localStorage.setItem('kyote_logs_cache', JSON.stringify(allLogs));
+  renderDashboard();
+  if (!gasUrl) { st.textContent = `⚠️ GAS未設定のため端末内にのみ保存（${entries.length}科目）`; return; }
+  st.textContent = '⏳ スプレッドシートへ送信中...';
+  try {
+    for (const { sub, v, max } of entries) {
+      const payload = {
+        year: MOCK_YEAR, examType: name, subject: sub, timeLimitMin: SUBJECT_MASTER[sub].timeLimitMin,
+        totalElapsedSec: 0, inTimeScore: v, overTimeScore: 0, totalScore: v, maxScore: max,
+        sections: [{ name: '素点', targetMin: 0, elapsedSec: 0, inScore: v, outScore: 0, max }],
+        memo: '模試素点', missedQuestions: []
+      };
+      await fetch(gasUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'saveLog', data: payload }) });
+    }
+    st.textContent = `✅ 保存完了（${entries.length}科目）`;
+    setTimeout(loadFromGAS, 1200);
+  } catch (err) {
+    st.textContent = '❌ 送信エラー: ' + err.message;
+  }
+}
+function renderMockTable() {
+  const t = document.getElementById('mock-table');
+  if (!t) return;
+  renderMockInputs();
+  const names = getMockNames();
+  if (!names.length) { t.innerHTML = '<tbody><tr><td style="color:var(--muted);">模試の記録はまだありません</td></tr></tbody>'; return; }
+  let html = `<thead><tr><th class="sticky-col">模試</th>${SUBJECT_LIST.map(s => `<th>${s}</th>`).join('')}<th>合計</th></tr></thead><tbody>`;
+  names.forEach(n => {
+    const m = getMockLatest(n);
+    let sum = 0, cnt = 0, mx = 0;
+    const cells = SUBJECT_LIST.map(sub => {
+      const r = m[sub];
+      if (!r) return '<td style="color:var(--muted);">-</td>';
+      sum += Number(r.inTimeScore) || 0; mx += SUBJECT_MASTER[sub].maxScore; cnt++;
+      const rate = r.inTimeScore / SUBJECT_MASTER[sub].maxScore;
+      const cls = rate >= 0.85 ? 'b-good' : (rate >= 0.7 ? 'b-warn' : 'b-bad');
+      return `<td><span class="badge ${cls}">${r.inTimeScore}</span></td>`;
+    }).join('');
+    html += `<tr><td class="sticky-col" style="font-weight:700;">${escHtml(n)}</td>${cells}<td style="font-weight:800; color:var(--accent);">${cnt ? `${sum}/${mx}` : '-'}</td></tr>`;
+  });
+  t.innerHTML = html + '</tbody>';
+}
+
 function renderDashboard() {
   const years = ['2026', '2025', '2024', '2023', '2022', '2021', '2020'];
   let html = `<thead><tr><th class="sticky-col">年度</th>${SUBJECT_LIST.map(s => `<th>${s}</th>`).join('')}<th>総合</th><th>率</th></tr></thead><tbody>`;
@@ -2416,6 +2543,7 @@ function renderDashboard() {
   html += '</tbody>';
   fairHtml += '</tbody>';
   document.getElementById('matrix-table').innerHTML = html;
+  renderMockTable();
   document.getElementById('fair-compare-table').innerHTML = fairHtml;
 
   document.getElementById('history-tbody').innerHTML = [...allLogs].reverse().map(l => {
