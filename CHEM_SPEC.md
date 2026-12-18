@@ -97,5 +97,5 @@
 ## 11. 図エンジン（chem_figs.js）と無機の講義
 - `window.CHEM_FIGS[name](opts)` が SVG 文字列を返す。講義では `{ k: 'fig', name, cap, kind?|mode? }`（全幅ブロック）。色は CSS 変数でテーマ追従（CSS は chem.html の v4 ブロック）。
 - 図：heat（加熱曲線）・vapor（蒸気圧曲線）・titr（滴定曲線）・solub（溶解度曲線）・energy（活性化エネルギー）・hess（ヘス）・eq（平衡）・phscale・ptable・lattice（kind: sc/bcc/fcc/nacl/cscl/zns/fluorite/diamond）・fccface・bccdiag・gasgen（mode: solid/cold/heat）・collect・distill・filter・daniell・elec・haworth。
-- 実験装置と格子は模式図（寸法は正確ではない）。構造式の wedge/dash 表示は未対応（α/β・L体は haworth 図と文章で補う）。
+- 実験装置と格子は模式図（寸法は正確ではない）。構造式は wedge/dash 対応（chem_mols_gen.py が結合の 5 番目に 1=くさび・2=破線 を出す。SMILES の @ / @@ で立体を指定）。
 - 無機の講義 `chem_inorg_lec.js` + `chem_inorg_lec2.js`：のろうさぎ無機（RYY97IS7R2M）の全21章を14講義86枚にまとめた。yt は概要欄の章時刻だけ。

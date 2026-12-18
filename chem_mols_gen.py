@@ -11,6 +11,7 @@ for smi in smis:
     assert m, smi
     rdDepictor.SetPreferCoordGen(True)
     rdDepictor.Compute2DCoords(m)
+    Chem.WedgeMolBonds(m,m.GetConformer())
     Chem.Kekulize(m,clearAromaticFlags=True)
     conf=m.GetConformer()
     ri=m.GetRingInfo()
@@ -40,7 +41,12 @@ for smi in smis:
                     x1,y1,x2,y2=atoms[i][1],atoms[i][2],atoms[j][1],atoms[j][2]
                     nx,ny=-(y2-y1),(x2-x1)
                     side=1 if ((atoms[k][1]-x1)*nx+(atoms[k][2]-y1)*ny)>0 else -1
-        bonds.append([i,j,o,side])
+        st=0
+        if o==1:
+            d=b.GetBondDir()
+            if d==Chem.BondDir.BEGINWEDGE: st=1
+            elif d==Chem.BondDir.BEGINDASH: st=2
+        bonds.append([i,j,o,side]+([st] if st else []))
     data[smi]={'a':atoms,'b':bonds}
 js="/* 自動生成：chem_*_lec.js の smi から RDKit で作った2D座標。手で編集しない（chem_mols_gen.py） */\nwindow.CHEM_MOLS = "+json.dumps(data,ensure_ascii=False,separators=(',',':'))+";\n"
 open('./chem_mols.js','w',encoding='utf-8').write(js)

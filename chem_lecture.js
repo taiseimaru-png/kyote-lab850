@@ -22,14 +22,16 @@ function molSVG(smi) {
   const P = i => [(m.a[i][1] - minx) * K + PAD, (m.a[i][2] - miny) * K + PAD];
   const labeled = i => m.a[i][0] !== 'C' || m.a.length === 1;
   let g = '';
-  m.b.forEach(([i, j, o, side]) => {
+  m.b.forEach(([i, j, o, side, st]) => {
     let [x1, y1] = P(i), [x2, y2] = P(j);
     const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1, ux = dx / len, uy = dy / len, nx = -uy, ny = ux;
     if (labeled(i)) { x1 += ux * 9; y1 += uy * 9; }
     if (labeled(j)) { x2 -= ux * 9; y2 -= uy * 9; }
     const ln = (a, b, c, d) => `<line x1="${a.toFixed(1)}" y1="${b.toFixed(1)}" x2="${c.toFixed(1)}" y2="${d.toFixed(1)}"/>`;
     const off = d => ln(x1 + nx * d, y1 + ny * d, x2 + nx * d, y2 + ny * d);
-    if (o === 1) g += ln(x1, y1, x2, y2);
+    if (st === 1) { const w = 4.4; g += `<polygon class="wg" points="${x1.toFixed(1)},${y1.toFixed(1)} ${(x2 + nx * w).toFixed(1)},${(y2 + ny * w).toFixed(1)} ${(x2 - nx * w).toFixed(1)},${(y2 - ny * w).toFixed(1)}"/>`; }
+    else if (st === 2) { const N = 6; for (let k = 1; k <= N; k++) { const t = k / (N + 1), w = 0.8 + 4.2 * t, cx = x1 + dx * t * (1 - 0.0), cy = y1 + dy * t; g += ln(cx - nx * w, cy - ny * w, cx + nx * w, cy + ny * w); } }
+    else if (o === 1) g += ln(x1, y1, x2, y2);
     else if (o === 3) g += off(-3.6) + ln(x1, y1, x2, y2) + off(3.6);
     else if (side === 0) g += off(-2.6) + off(2.6);
     else {
