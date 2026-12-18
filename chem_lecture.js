@@ -82,7 +82,7 @@ const SR = {
 
 /* 講義の章ごとのスライド列。手作りがなければ chapters から自動で作る */
 function autoSlides(ch) {
-  const facts = FACTS.filter(f => f.ch === ch.id && !f.path);
+  const facts = FACTS.filter(f => f.ch === ch.id && !f.path && !f.ox);
   const out = [{ k: 'lead', h: ch.title, text: ch.summary }];
   (ch.sections || []).forEach(sec => {
     const sentences = sec.body.split('。').map(x => x.trim()).filter(Boolean).map(x => x + '。');
@@ -97,7 +97,7 @@ const hasHand = ch => !!(window.CHEM_LEC || {})[ch.id];
 /* ───────── 進み具合・苦手判定 ───────── */
 function lecSeen(ch) { return (LECP[ch.id] || {}).seen || 0; }
 function weakScore(ch) {
-  const ids = FACTS.filter(f => f.ch === ch.id && !f.path).map(f => f.id);
+  const ids = FACTS.filter(f => f.ch === ch.id && !f.path && !f.ox).map(f => f.id);
   if (!ids.length) return 0;
   const w = ids.filter(id => has('wrongQuizIds', id)).length, s = ids.filter(id => has('suspectIds', id)).length;
   const st = state.stats['c:' + ch.id] || { ok: 0, ng: 0 };
