@@ -558,7 +558,7 @@
       </div>
       <div class="unit-bar" id="unit-bar"></div>
       <div class="toolbar">
-        <input type="text" id="search-input" style="flex:1; min-width:200px;" placeholder="🔍 全大門を横断検索（CIA / 補数 / 稼働率 / 二分探索 / 残差）" oninput="renderCards()">
+        <input type="text" id="search-input" style="flex:1; min-width:200px;" placeholder="🔍 全大問を横断検索（CIA / 補数 / 稼働率 / 二分探索 / 残差）" oninput="renderCards()">
         <button type="button" class="filter-chip" id="btn-redsheet" onclick="toggleRedSheet()">🟥 赤シート: OFF</button>
         <button type="button" class="filter-chip" id="btn-must" onclick="toggleFilter('must')">★3必出</button>
         <button type="button" class="filter-chip" id="btn-suspect" onclick="toggleFilter('suspect')">⚠️ 怪しいだけ</button>
@@ -590,10 +590,10 @@
       </div>
       <div class="toolbar">
         <select id="quiz-mode" onchange="startNewQuiz()">
-          <option value="q1">大門1相当：社会・法規・表現・論理・ネット</option>
-          <option value="q2">大門2相当：システム・DB・稼働率・モデル・UI</option>
-          <option value="q3">大門3相当：プログラム・トレース・探索＆整列</option>
-          <option value="q4">大門4相当：データの活用・尺度・分布・相関＆回帰</option>
+          <option value="q1">大問1相当：社会・法規・表現・論理・ネット</option>
+          <option value="q2">大問2相当：システム・DB・稼働率・モデル・UI</option>
+          <option value="q3">大問3相当：プログラム・トレース・探索＆整列</option>
+          <option value="q4">大問4相当：データの活用・尺度・分布・相関＆回帰</option>
           <option value="all10">⚡ 全範囲 ランダム10問</option>
           <option value="weak">🔥 弱点だけ特訓（誤答・怪しい単元）</option>
           <option value="endless">♾️ エンドレス演習</option>
@@ -641,10 +641,10 @@ const LAST_POS_KEY = 'kyote_info_last_pos_v3';
 const GAS_URL = localStorage.getItem('kyote_gas_url') || '';
 
 const UNITS = [
-  { id: 'q1', code: 'UNIT_01 // SEC & BIT', short: '大門1相当', color: '#00e5ff', glow: 'rgba(0,229,255,0.22)', name: '① 大門1相当', desc: '五大装置・ネット・2/16進・音画像・圧縮・論理・CIA・暗号・知財' },
-  { id: 'q2', code: 'UNIT_02 // SYS & DB', short: '大門2相当', color: '#00e699', glow: 'rgba(0,230,153,0.22)', name: '② 大門2相当', desc: 'システム図・RDB・稼働率・モデルと乱数・待ち行列・デザイン/UD' },
-  { id: 'q3', code: 'UNIT_03 // CODE & ALGO', short: '大門3相当', color: '#c084fc', glow: 'rgba(192,132,252,0.22)', name: '③ 大門3相当', desc: '代入/演算・ループ・添字0/1・典型15パターン・探索＆整列・回数' },
-  { id: 'q4', code: 'UNIT_04 // DATA & STAT', short: '大門4相当', color: '#ffb020', glow: 'rgba(255,176,32,0.22)', name: '④ 大門4相当', desc: '4尺度・オープンデータ・前処理・箱ひげ・分散・相関/回帰/残差' }
+  { id: 'q1', code: 'UNIT_01 // SEC & BIT', short: '大問1相当', color: '#00e5ff', glow: 'rgba(0,229,255,0.22)', name: '① 大問1相当', desc: '五大装置・ネット・2/16進・音画像・圧縮・論理・CIA・暗号・知財' },
+  { id: 'q2', code: 'UNIT_02 // SYS & DB', short: '大問2相当', color: '#00e699', glow: 'rgba(0,230,153,0.22)', name: '② 大問2相当', desc: 'システム図・RDB・稼働率・モデルと乱数・待ち行列・デザイン/UD' },
+  { id: 'q3', code: 'UNIT_03 // CODE & ALGO', short: '大問3相当', color: '#c084fc', glow: 'rgba(192,132,252,0.22)', name: '③ 大問3相当', desc: '代入/演算・ループ・添字0/1・典型15パターン・探索＆整列・回数' },
+  { id: 'q4', code: 'UNIT_04 // DATA & STAT', short: '大問4相当', color: '#ffb020', glow: 'rgba(255,176,32,0.22)', name: '④ 大問4相当', desc: '4尺度・オープンデータ・前処理・箱ひげ・分散・相関/回帰/残差' }
 ];
 const UNIT_MAP = Object.fromEntries(UNITS.map(u => [u.id, u]));
 
@@ -1072,10 +1072,10 @@ function renderLabDrawer() {
 
   const filterBtns = [
     { id: 'all', label: `すべて(${catalog.length})` },
-    { id: 'q1', label: '大門1' },
-    { id: 'q2', label: '大門2' },
-    { id: 'q3', label: '大門3' },
-    { id: 'q4', label: '大門4' }
+    { id: 'q1', label: '大問1' },
+    { id: 'q2', label: '大問2' },
+    { id: 'q3', label: '大問3' },
+    { id: 'q4', label: '大問4' }
   ].map(f => `<button type="button" class="mini ${labDrawerFilter === f.id ? 'on-green' : ''}" onclick="setLabFilter('${f.id}')">${f.label}</button>`).join('');
 
   el.innerHTML = `
@@ -1450,7 +1450,7 @@ function renderDrillView() {
     pillsEl.innerHTML = '';
     contentEl.innerHTML = `<div class="lec-block">
       <h3>🛠️ ${escHtml(u.name)} の集中特訓データ（<code>info_${drillUnit}.js</code>）はまだ未配置やで</h3>
-      <button type="button" class="primary" onclick="selectDrillUnit('q1')">① 大門1相当の集中特訓へ</button>
+      <button type="button" class="primary" onclick="selectDrillUnit('q1')">① 大問1相当の集中特訓へ</button>
     </div>`;
     return;
   }
