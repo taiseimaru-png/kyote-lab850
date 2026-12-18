@@ -1,4 +1,4 @@
-/* INFO-I LAB v3 // 外付けミニ実験エンジン（大門1〜4 基礎力強化＋全10種カタログ） */
+/* INFO-I LAB v3 // 外付けミニ実験エンジン（大問1〜4 基礎力強化＋全10種カタログ） */
 (function () {
   'use strict';
 
@@ -52,7 +52,7 @@
   ];
 
   /* =========================================================
-     1. 大門1：論理回路＆半加算器ラボ (logic_gate)
+     1. 大問1：論理回路＆半加算器ラボ (logic_gate)
      ========================================================= */
   function mountLogicGate(el, sfx) {
     let mode = 'half'; // 'basic' | 'half'
@@ -131,7 +131,7 @@
           </tbody></table>`;
 
       el.innerHTML = `<div class="lab-box">
-        <div class="lab-head">// 論理回路＆半加算器 ライブ点灯ラボ（大門1基礎）</div>
+        <div class="lab-head">// 論理回路＆半加算器 ライブ点灯ラボ（大問1基礎）</div>
         <div class="v3-tabs">
           <button type="button" class="v3-seg ${mode==='half'?'active':''}" data-mode="half">⚡ 半加算器（AND＋XOR）</button>
           <button type="button" class="v3-seg ${mode==='basic'?'active':''}" data-mode="basic">🔌 基本4ゲート比較</button>
@@ -158,7 +158,7 @@
   }
 
   /* =========================================================
-     2. 大門2（＆大門1ネット）：DNS〜HTTPパケット＆TCP/UDPラボ (net_packet)
+     2. 大問2（＆大問1ネット）：DNS〜HTTPパケット＆TCP/UDPラボ (net_packet)
      ========================================================= */
   function mountNetPacket(el, sfx) {
     let tab = 'route'; // 'route' | 'tcpudp'
@@ -301,7 +301,7 @@
   }
 
   /* =========================================================
-     3. 大門3：探索＆ソート可視化ラボ (algo_viz)
+     3. 大問3：探索＆ソート可視化ラボ (algo_viz)
      ========================================================= */
   function mountAlgoViz(el, sfx) {
     let tab = 'search'; // 'search' | 'sort'
@@ -421,7 +421,7 @@
         }).join('');
 
         el.innerHTML = `<div class="lab-box">
-          <div class="lab-head">// 探索＆ソート 可視化ラボ（大門3アルゴリズム基礎）</div>
+          <div class="lab-head">// 探索＆ソート 可視化ラボ（大問3アルゴリズム基礎）</div>
           <div class="v3-tabs">
             <button type="button" class="v3-seg active" data-tab="search">🔍 線形 vs 二分探索 対決</button>
             <button type="button" class="v3-seg" data-tab="sort">↕️ 選択 vs バブルソート</button>
@@ -464,7 +464,7 @@
         }).join('');
 
         el.innerHTML = `<div class="lab-box">
-          <div class="lab-head">// 探索＆ソート 可視化ラボ（大門3アルゴリズム基礎）</div>
+          <div class="lab-head">// 探索＆ソート 可視化ラボ（大問3アルゴリズム基礎）</div>
           <div class="v3-tabs">
             <button type="button" class="v3-seg" data-tab="search">🔍 線形 vs 二分探索 対決</button>
             <button type="button" class="v3-seg active" data-tab="sort">↕️ 選択 vs バブルソート</button>
@@ -508,7 +508,7 @@
   }
 
   /* =========================================================
-     4. 大門4：箱ひげ図↔ヒストグラム連動ラボ (boxplot_hist)
+     4. 大問4：箱ひげ図↔ヒストグラム連動ラボ (boxplot_hist)
      ========================================================= */
   function mountBoxplotHist(el, sfx) {
     let preset = 'right'; // 'sym' | 'right' | 'left' | 'bimodal'
@@ -598,7 +598,7 @@
       </svg>`;
 
       el.innerHTML = `<div class="lab-box">
-        <div class="lab-head">// 箱ひげ図 ↔ ヒストグラム 同一軸連動ラボ（大門4基礎）</div>
+        <div class="lab-head">// 箱ひげ図 ↔ ヒストグラム 同一軸連動ラボ（大問4基礎）</div>
         <div class="v3-tabs">
           <button type="button" class="v3-seg ${preset==='sym'?'active':''}" data-pre="sym">左右対称</button>
           <button type="button" class="v3-seg ${preset==='right'?'active':''}" data-pre="right">右裾長</button>

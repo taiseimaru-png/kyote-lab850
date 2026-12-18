@@ -156,7 +156,7 @@ window.INFO_SLIDES['q1-02'] = [
       <text x="107" y="124" fill="#fda4af" font-size="12" font-weight="bold" text-anchor="middle">① @後ろ(ドメイン)不在</text>
       <text x="107" y="148" fill="#fff" font-size="12" text-anchor="middle">→ 送信側サーバがエラー</text>
       <rect x="212" y="102" width="175" height="66" rx="8" fill="rgba(255,176,32,0.14)" stroke="#ffb020"/>
-      <text x="299" y="124" fill="#fde68a" font-size="12" font-weight="bold" text-anchor="middle">② @前(ユーザ名)不在</text>
+      <text x="299" y="124" fill="#fde68a" font-size="12" font-weight="bold" text-anchor="middle">② @前(ユーザー名)不在</text>
       <text x="299" y="148" fill="#fff" font-size="12" text-anchor="middle">→ 受信側サーバがエラー</text>
       <rect x="404" y="102" width="176" height="66" rx="8" fill="rgba(56,189,248,0.14)" stroke="#38bdf8"/>
       <text x="492" y="124" fill="#7dd3fc" font-size="12" font-weight="bold" text-anchor="middle">③ 実在する別人の宛先</text>
