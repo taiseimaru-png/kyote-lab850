@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-theme="dark">
+<html lang="ja" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -16,8 +16,8 @@
     --border: #2a3340; --mask: #3a4350; --good: #3fb68b; --warn: #d9a441; --bad: #d9665b; --chipline: rgba(255,255,255,.55);
   }
   html[data-theme="light"] {
-    --bg: #f4f2ee; --panel: #ffffff; --panel2: #f0ede8; --text: #1d232b; --muted: #5f6b78;
-    --border: #d9d4cc; --mask: #c9c3ba; --good: #2a8f6a; --warn: #a8791f; --bad: #b8483e; --chipline: rgba(0,0,0,.45);
+    --bg: #f6f1e7; --panel: #fffdf8; --panel2: #f1eadc; --text: #2a2620; --muted: #6d6557;
+    --border: #e2d8c4; --mask: #d6cbb4; --good: #2f8f66; --warn: #b07a1a; --bad: #bb4b3f; --chipline: rgba(0,0,0,.45);
   }
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -50,7 +50,7 @@
     background: var(--panel); border-top: 1px solid var(--border);
     padding-bottom: env(safe-area-inset-bottom);
   }
-  nav.tabs .row { max-width: 680px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); height: var(--tabh); }
+  nav.tabs .row { max-width: 680px; margin: 0 auto; display: grid; grid-template-columns: repeat(6, 1fr); height: var(--tabh); }
   nav.tabs button { background: none; border: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: .72rem; color: var(--muted); min-height: 44px; }
   nav.tabs button .ic { font-size: 1.2rem; line-height: 1; }
   nav.tabs button.on { color: var(--unit); font-weight: 700; }
@@ -168,6 +168,188 @@
   .hidden { display: none !important; }
   .toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--tabh) + env(safe-area-inset-bottom) + 16px); background: var(--text); color: var(--bg); padding: 8px 14px; border-radius: 10px; font-size: .88rem; z-index: 50; opacity: 0; transition: opacity .2s; pointer-events: none; }
   .toast.on { opacity: 1; }
+  /* ===== v2 デザイン：ノート風・図解・iPad対応 ===== */
+  :root { --unit-ink: color-mix(in srgb, var(--unit) 72%, #000); --r: 18px; }
+  html[data-theme="dark"] { --unit-ink: color-mix(in srgb, var(--unit) 70%, #fff); }
+  html[data-theme="light"] body {
+    background-image: repeating-linear-gradient(to bottom, transparent 0 31px, rgba(140,120,80,.10) 31px 32px);
+    background-attachment: local;
+  }
+  a { color: var(--unit-ink); }
+  button.badge { cursor: pointer; background: var(--panel); font-size: .95rem; min-height: 32px; min-width: 36px; }
+  header { background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); }
+  .logo { font-size: 1.15rem; }
+  .logo b { color: var(--unit-ink); }
+  .unitbar button { min-height: 42px; border-radius: 12px; border-width: 1.5px; }
+  .unitbar button.on { box-shadow: 0 3px 10px color-mix(in srgb, var(--unit) 40%, transparent); }
+  nav.tabs { box-shadow: 0 -4px 18px rgba(60,45,20,.06); }
+  nav.tabs button.on { color: var(--unit-ink); }
+  nav.tabs button.on .ic { transform: scale(1.18); }
+  .card { border-radius: var(--r); padding: 16px; border-color: var(--border); box-shadow: 0 1px 0 rgba(0,0,0,.03), 0 8px 22px rgba(80,60,20,.06); }
+  html[data-theme="dark"] .card { box-shadow: none; }
+  .card.hero { border-left: 7px solid var(--unit); background: linear-gradient(135deg, color-mix(in srgb, var(--unit) 10%, var(--panel)), var(--panel)); }
+  .eyebrow { font-size: .74rem; font-weight: 800; letter-spacing: .12em; color: var(--unit-ink); margin-bottom: 2px; }
+  .bignum { font-size: 3rem; font-weight: 900; line-height: 1.1; font-family: var(--mono); color: var(--unit-ink); }
+  .bignum span { font-size: 1rem; color: var(--muted); font-weight: 700; }
+  .sechead { margin: 14px 2px 8px; font-size: 1.02rem; }
+  .btn { border-radius: 14px; border-width: 1.5px; }
+  .btn.primary { box-shadow: 0 3px 10px color-mix(in srgb, var(--unit) 35%, transparent); }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; margin-top: 8px; }
+  .tile { border: 1px solid var(--border); border-radius: 14px; padding: 12px; background: var(--panel2); }
+  .tile .tt { font-weight: 800; margin-bottom: 6px; font-size: .95rem; }
+  .tile .bar { margin-bottom: 4px; }
+  .lbul { list-style: none; display: grid; gap: 9px; padding: 0; }
+  .lbul li { position: relative; padding-left: 22px; font-size: 1.05rem; line-height: 1.65; }
+  .lbul li::before { content: ''; position: absolute; left: 4px; top: .6em; width: 9px; height: 9px; border-radius: 50%; background: var(--unit); }
+  .lbul.sm li { font-size: .95rem; }
+  .sec { padding: 8px 0; border-top: 1px dashed var(--border); }
+  .sec:first-of-type { border-top: 0; }
+  .sec h4 { font-size: 1rem; margin-bottom: 6px; color: var(--unit-ink); }
+
+  /* 講義一覧 */
+  .lgrid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+  .lcard { display: flex; gap: 12px; text-align: left; padding: 14px; border-radius: var(--r); border: 1px solid var(--border); background: var(--panel); box-shadow: 0 6px 16px rgba(80,60,20,.05); min-height: 96px; }
+  html[data-theme="dark"] .lcard { box-shadow: none; }
+  .lnum { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: var(--unit); color: #fff; display: grid; place-items: center; font-weight: 900; font-size: 1.1rem; }
+  .lbody { flex: 1; min-width: 0; }
+  .ltitle { font-weight: 800; font-size: 1.02rem; }
+  .lsum { color: var(--muted); font-size: .84rem; margin: 3px 0 6px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .ltags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tg { font-size: .72rem; border-radius: 999px; padding: 1px 9px; border: 1px solid var(--border); color: var(--muted); background: var(--panel2); }
+  .tg.hand { color: var(--unit-ink); border-color: var(--unit); background: color-mix(in srgb, var(--unit) 12%, var(--panel)); font-weight: 700; }
+  .tg.weak { color: var(--bad); border-color: var(--bad); font-weight: 700; }
+  .lprog { height: 5px; background: var(--panel2); border-radius: 999px; margin-top: 8px; overflow: hidden; }
+  .lprog > div { height: 100%; background: var(--unit); }
+
+  /* スライド */
+  .ptop { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .ptop .btn { min-height: 40px; padding: 4px 12px; }
+  .ptitle { flex: 1; font-weight: 800; font-size: .95rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pcount { font-family: var(--mono); color: var(--muted); font-size: .85rem; }
+  .dots { display: flex; gap: 6px; margin-bottom: 10px; }
+  .dots i { flex: 1; height: 8px; border-radius: 999px; background: var(--panel2); border: 1px solid var(--border); cursor: pointer; }
+  .dots i.past { background: color-mix(in srgb, var(--unit) 45%, var(--panel2)); border-color: transparent; }
+  .dots i.on { background: var(--unit); border-color: transparent; }
+  .slide { background: var(--panel); border: 1px solid var(--border); border-radius: 22px; padding: 20px 18px; min-height: 56vh; box-shadow: 0 10px 28px rgba(80,60,20,.07); }
+  html[data-theme="dark"] .slide { box-shadow: none; }
+  .sh { font-size: 1.3rem; line-height: 1.4; margin-bottom: 14px; padding-left: 10px; border-left: 6px solid var(--unit); }
+  .ltext { font-size: 1.08rem; margin-bottom: 14px; line-height: 1.75; }
+  .lnote { margin-top: 16px; padding: 12px 14px; border-radius: 14px; border-left: 5px solid var(--unit); background: color-mix(in srgb, var(--unit) 11%, var(--panel)); font-size: 1rem; line-height: 1.7; }
+  .lyt { margin-top: 10px; }
+  .molbox svg { display: block; margin: 0 auto; max-width: 100%; height: auto; color: var(--text); }
+  .molbox.sm svg { max-height: 74px; width: auto; }
+  .mol .mb { stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; fill: none; }
+  .mol .mbg { fill: var(--panel); }
+  .mol .ml text { font: 700 15px var(--sans); text-anchor: middle; dominant-baseline: central; }
+  .fname { font-weight: 800; font-size: .95rem; text-align: center; line-height: 1.35; }
+  .fsub { font-size: .78rem; color: var(--muted); text-align: center; line-height: 1.4; }
+  .mgal { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  .mcard, .fn { background: var(--panel2); border: 1px solid var(--border); border-radius: 14px; padding: 8px 6px 8px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2px; }
+  .frow { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 4px; margin-bottom: 12px; }
+  .fn { flex: 0 1 140px; min-width: 112px; }
+  .far { flex: 1 1 84px; min-width: 84px; max-width: 170px; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 0 2px; }
+  .fal { font-size: .78rem; font-weight: 800; text-align: center; color: var(--unit-ink); line-height: 1.35; }
+  .fline { position: relative; width: 100%; height: 3px; background: var(--unit); border-radius: 3px; margin: 7px 8px 7px 0; }
+  .fline::after { content: ''; position: absolute; right: -6px; top: -6px; border-left: 11px solid var(--unit); border-top: 7.5px solid transparent; border-bottom: 7.5px solid transparent; }
+  .fork { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: center; }
+  .fbrs { display: grid; gap: 10px; }
+  .fbr { display: flex; align-items: center; gap: 4px; }
+  .fbar { flex: 1 1 120px; display: flex; flex-direction: column; align-items: center; min-width: 100px; }
+  .fbr .fn { flex: 0 0 150px; }
+  .tscroll { overflow-x: auto; }
+  .ltab { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .92rem; }
+  .ltab th { background: color-mix(in srgb, var(--unit) 16%, var(--panel)); text-align: left; padding: 9px 10px; border-bottom: 2px solid var(--unit); white-space: nowrap; }
+  .ltab td { padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .ltab td.t0 { font-weight: 800; white-space: nowrap; }
+  .cmp { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+  .cmpc { background: var(--panel2); border: 1px solid var(--border); border-radius: 16px; padding: 12px; }
+  .cmpt { font-weight: 800; margin-bottom: 6px; text-align: center; color: var(--unit-ink); }
+  .ladder { display: flex; gap: 10px; }
+  .lside { display: flex; flex-direction: column; align-items: center; justify-content: space-between; font-size: .78rem; font-weight: 800; color: var(--muted); }
+  .lside i { flex: 1; width: 3px; margin: 6px 0; background: linear-gradient(var(--unit), var(--border)); border-radius: 3px; }
+  .lsteps { flex: 1; display: grid; gap: 8px; }
+  .lstep { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--border); background: color-mix(in srgb, var(--unit) var(--a), var(--panel)); }
+  .lsn { width: 28px; height: 28px; border-radius: 50%; background: var(--unit); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: .85rem; flex: 0 0 auto; }
+  .reag { display: inline-block; margin-bottom: 12px; padding: 6px 14px; border-radius: 999px; font-weight: 800; background: var(--panel2); border: 1.5px dashed var(--unit); }
+  .lay { border-radius: 16px; padding: 12px 14px; margin-bottom: 10px; border: 1px solid var(--border); }
+  .lay.up { background: color-mix(in srgb, var(--warn) 13%, var(--panel)); }
+  .lay.dn { background: color-mix(in srgb, #5b86b5 14%, var(--panel)); }
+  .layt { font-weight: 800; font-size: .85rem; color: var(--muted); margin-bottom: 6px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill { padding: 6px 14px; border-radius: 999px; background: var(--panel); border: 1px solid var(--border); font-weight: 700; }
+  .pill.hot { border-color: var(--unit); background: color-mix(in srgb, var(--unit) 14%, var(--panel)); }
+  .micbox { display: flex; justify-content: center; }
+  .mic { max-width: 100%; height: auto; }
+  .mic .moil { fill: color-mix(in srgb, var(--warn) 30%, var(--panel)); stroke: var(--warn); stroke-width: 2; }
+  .mic .mtail { stroke: var(--muted); stroke-width: 3; stroke-linecap: round; }
+  .mic .mhead { fill: var(--unit); stroke: var(--panel); stroke-width: 2; }
+  .mic .mtx { font: 800 16px var(--sans); fill: var(--text); }
+  .mic .mtx2 { font: 600 11px var(--sans); fill: var(--muted); }
+  .chipsrow { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  .bigchip { width: 104px; padding: 14px 6px; border-radius: 18px; text-align: center; background: color-mix(in srgb, var(--unit) 14%, var(--panel)); border: 2px solid var(--unit); }
+  .bigchip .bc { font-size: 2.2rem; font-weight: 900; font-family: var(--mono); color: var(--unit-ink); line-height: 1.1; }
+  .bigchip .bs { font-weight: 700; font-size: .9rem; margin-top: 4px; }
+  .qres { text-align: center; padding: 16px 0; }
+
+  /* 演習 */
+  .choice { font-size: 1.02rem; border-radius: 14px; border-width: 1.5px; }
+  .qbox { font-size: 1.15rem; }
+
+  /* iPad・横長 */
+  @media (min-width: 820px) {
+    html { font-size: 18px; }
+    .wrap { max-width: 1100px; padding: 16px 24px; }
+    .unitbar button { min-height: 48px; font-size: 1rem; }
+    #v-home, #v-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+    #v-home > .full, #v-stats > .full { grid-column: 1 / -1; }
+    #v-home > .hero { grid-column: 1 / -1; }
+    #v-know { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+    #v-know > .chtabs, #v-know > .btn { grid-column: 1 / -1; }
+    #v-know > .card { margin-bottom: 0; }
+    #v-drill, #v-lab { max-width: 900px; margin: 0 auto; }
+    .choices { grid-template-columns: 1fr 1fr; }
+    .choice { min-height: 64px; }
+    .molbox { zoom: 1.25; }
+    .slide { padding: 30px 34px; min-height: 60vh; }
+    .sh { font-size: 1.6rem; }
+    .lnote { font-size: 1.05rem; }
+    #v-lec { max-width: 1000px; margin: 0 auto; }
+  }
+  @media (min-width: 900px) {
+    :root { --rail: 104px; }
+    body { padding-left: var(--rail); padding-bottom: 28px; }
+    nav.tabs { top: 0; bottom: auto; height: 100vh; right: auto; width: var(--rail); border-top: 0; border-right: 1px solid var(--border); padding: 16px 0; box-shadow: 4px 0 18px rgba(60,45,20,.05); }
+    nav.tabs .row { display: flex; flex-direction: column; height: auto; gap: 8px; max-width: none; padding: 0 8px; }
+    nav.tabs button { min-height: 78px; border-radius: 16px; font-size: .82rem; }
+    nav.tabs button.on { background: color-mix(in srgb, var(--unit) 14%, var(--panel)); }
+    nav.tabs button .ic { font-size: 1.6rem; }
+    .actionbar { bottom: 12px; }
+    .toast { bottom: 28px; }
+  }
+  @media (max-width: 600px) {
+    .frow { flex-direction: column; flex-wrap: nowrap; gap: 4px; }
+    .frow .fn { flex: 0 0 auto; width: 100%; max-width: 280px; }
+    .frow .far { flex: 0 0 auto; max-width: none; flex-direction: row; gap: 8px; justify-content: center; }
+    .frow .far .fal { order: 2; text-align: left; }
+    .frow .far .fsub { order: 3; }
+    .frow .far .fline { order: 1; width: 3px; height: 26px; margin: 0; flex: 0 0 3px; }
+    .frow .far .fline::after { right: auto; left: -6px; top: auto; bottom: -8px; border-left: 7.5px solid transparent; border-right: 7.5px solid transparent; border-top: 11px solid var(--unit); border-bottom: 0; }
+    .fork { grid-template-columns: 1fr; }
+    .fbr { flex-direction: column; }
+    .fbr .fn { flex: 0 0 auto; width: 100%; max-width: 280px; }
+    .fbar { flex-direction: row; gap: 8px; width: 100%; justify-content: center; }
+    .fbar .fal { order: 2; }
+    .fbar .fline { width: 3px; height: 26px; margin: 0 0 0 0; order: 1; }
+    .fbar .fline::after { right: auto; left: -6px; top: auto; bottom: -8px; border-left: 7.5px solid transparent; border-right: 7.5px solid transparent; border-top: 11px solid var(--unit); border-bottom: 0; }
+    .fbar { flex: 0 0 auto; }
+    .ltab, .ltab tbody, .ltab tr, .ltab td { display: block; width: 100%; }
+    .ltab thead { display: none; }
+    .ltab tr { border: 1px solid var(--border); border-radius: 14px; margin-bottom: 10px; padding: 6px 4px; background: var(--panel2); }
+    .ltab td { border: 0; padding: 4px 10px; white-space: normal; }
+    .ltab td.t0 { font-size: 1rem; color: var(--unit-ink); white-space: normal; }
+    .ltab td:not(.t0)::before { content: attr(data-l) '　'; font-size: .74rem; font-weight: 800; color: var(--muted); }
+    .ltab td.t0[data-l=""] { display: none; }
+  }
 </style>
 </head>
 <body>
@@ -176,6 +358,7 @@
     <a href="./index.html" class="badge" style="text-decoration:none" aria-label="共テラボへ戻る">←</a>
     <div class="logo">化学<b>ラボ</b></div>
     <div class="spacer"></div>
+    <button class="badge" id="themeTop" aria-label="テーマ切替">🌙</button>
     <span class="badge" id="syncBadge">LOCAL</span>
   </div>
   <div class="wrap" style="padding-top:0;padding-bottom:8px"><div class="unitbar" id="unitBar"></div></div>
@@ -183,6 +366,7 @@
 
 <main class="wrap">
   <section id="v-home"></section>
+  <section id="v-lec" class="hidden"></section>
   <section id="v-know" class="hidden"></section>
   <section id="v-drill" class="hidden"></section>
   <section id="v-lab" class="hidden"></section>
@@ -192,6 +376,7 @@
 <nav class="tabs" aria-label="メニュー">
   <div class="row">
     <button data-v="home" class="on"><span class="ic">🏠</span>ホーム</button>
+    <button data-v="lec"><span class="ic">🎓</span>講義</button>
     <button data-v="know"><span class="ic">📖</span>知識</button>
     <button data-v="drill"><span class="ic">🎯</span>演習</button>
     <button data-v="lab"><span class="ic">🧪</span>ラボ</button>
@@ -207,6 +392,9 @@
 <script src="./chem_theory1.js?v=1"></script>
 <script src="./chem_theory2.js?v=1"></script>
 <script src="./chem_ox.js?v=1"></script>
+<script src="./chem_mols.js?v=1"></script>
+<script src="./chem_org_lec.js?v=1"></script>
+<script src="./chem_lecture.js?v=1"></script>
 <script>
 'use strict';
 /* ===== 定数・保存キー（GAS 同期プロトコルは info.html と同一） ===== */
@@ -419,6 +607,7 @@ function go(v) {
 }
 function render() {
   if (view === 'home') renderHome();
+  else if (view === 'lec') renderLecture();
   else if (view === 'know') renderKnow();
   else if (view === 'drill') renderDrill();
   else if (view === 'lab') renderLab();
@@ -430,16 +619,35 @@ function renderHome() {
   const t = todayIds().length;
   const learned = UFACTS.filter(f => has('learnedIds', f.id)).length;
   const byUnit = MODULES.map(m => [m.title, todayIds().filter(id => FACT[id].unit === m.unit).length]).filter(x => x[1]);
+  const weak = weakestChapter();
   const el = document.getElementById('v-home');
+  const tile = c => {
+    const ids = UFACTS.filter(f => f.ch === c.id), n = ids.length || 1;
+    const l = ids.filter(f => has('learnedIds', f.id)).length, w = ids.filter(f => has('wrongQuizIds', f.id)).length;
+    return `<div class="tile"><div class="tt">${esc(c.shortTitle)}</div>
+      <div class="bar"><span style="width:${l / n * 100}%;background:var(--good)"></span><span style="width:${w / n * 100}%;background:var(--bad)"></span></div>
+      <div class="muted small">覚えた ${l} / ${ids.length}${w ? ` ・ 間違い ${w}` : ''}</div>
+      <div class="grid2" style="margin-top:8px;gap:6px"><button class="btn small" data-lec="${c.id}">🎓 講義</button><button class="btn small" data-drill="${c.id}">🎯 演習</button></div></div>`;
+  };
   el.innerHTML = `
-    <div class="card">
-      <h2>今日の一手</h2>
-      <p class="muted">全単元から、復習の期限が来た問題と「怪しい」の問題を${SET_SIZE}問ずつ出すで。</p>
-      <div style="margin:10px 0" class="small">対象 <b style="font-size:1.3rem">${t}</b> 問 ${byUnit.length ? '（' + byUnit.map(x => esc(x[0]) + ' ' + x[1]).join('・') + '）' : ''}<br>${esc(MOD.title)}で覚えた ${learned} / ${UFACTS.length}</div>
-      <button class="btn primary block" id="todayBtn" ${t ? '' : 'disabled'}>${t ? '▶ 今日の一手をはじめる' : '今日の復習はなし。下のモードで新しい問題へ'}</button>
+    <div class="card hero">
+      <div class="eyebrow">今日の一手</div>
+      <div class="bignum">${t}<span> 問</span></div>
+      <p class="muted small">${byUnit.length ? byUnit.map(x => esc(x[0]) + ' ' + x[1]).join('・') : '復習の期限が来た問題はなし'}　／　${esc(MOD.title)}で覚えた ${learned} / ${UFACTS.length}</p>
+      <button class="btn primary block" id="todayBtn" ${t ? '' : 'disabled'}>${t ? '▶ 復習をはじめる（5問ずつ）' : '今日の復習はなし。下から新しい問題へ'}</button>
+    </div>
+    <div class="card full">
+      <div class="eyebrow">苦手から学ぶ</div>
+      <h2>${esc(weak.title)}</h2>
+      <p class="muted small">${weakScore(weak) > 0 ? 'ここの間違いが多めやで。まず講義で図を見て、そのあと演習。' : 'まだ記録がないので、最初の章からおすすめ。'}</p>
+      <div class="grid2" style="margin-top:8px"><button class="btn primary" id="weakLec">🎓 講義で学ぶ</button><button class="btn" id="weakDrill">🎯 演習する</button></div>
+    </div>
+    <div class="card full">
+      <h2>${esc(MOD.title)}の章</h2>
+      <div class="tiles">${CHAPTERS.map(tile).join('')}</div>
     </div>
     <div class="card">
-      <h2>モードを選ぶ</h2>
+      <h2>演習モード</h2>
       <label class="muted small" for="rangeSel">範囲</label>
       <select id="rangeSel" style="margin:4px 0 10px">
         <option value="all">${esc(MOD.title)} すべて</option>
@@ -453,15 +661,20 @@ function renderHome() {
       <button class="btn block" data-mode="conf" style="margin-top:8px">⚔️ 混同キラー（2択・高速）</button>
       ${UPATH.length ? `<button class="btn block" data-mode="path" style="margin-top:8px">🧩 経路穴埋め（反応の流れ・${UPATH.length}問）</button>` : ''}
       ${UOX.length ? `<button class="btn block" data-mode="ox" style="margin-top:8px">⭕ ○×早押し（1問${OX_SECONDS}秒・${UOX.length}問）</button>` : ''}
-      <p class="muted small" style="margin-top:8px">おすすめは逆引きカード。答えを頭に浮かべてからめくると、選んで答えるより記憶に残りやすい。</p>
+      <p class="muted small" style="margin-top:8px">おすすめは逆引きカード。答えを頭に浮かべてからめくると、選ぶより記憶に残る。</p>
     </div>
     <div class="card">
-      <h3>講義動画</h3>
-      <p class="muted small">${esc(MOD.video.title)}</p>
-      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">${CHAPTERS.map(c => ytA({ label: c.shortTitle, url: c.yt.url })).join('')}</div>
+      <details><summary>講義動画へのリンク</summary>
+        <p class="muted small" style="margin-top:6px">${esc(MOD.video.title)}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">${CHAPTERS.map(c => ytA({ label: c.shortTitle, url: c.yt.url })).join('')}</div>
+      </details>
     </div>`;
   el.querySelector('#todayBtn').onclick = () => startSession('card', 'today');
   el.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => startSession(b.dataset.mode, el.querySelector('#rangeSel').value));
+  el.querySelectorAll('[data-lec]').forEach(b => b.onclick = () => openLecture(b.dataset.lec, 0));
+  el.querySelectorAll('[data-drill]').forEach(b => b.onclick = () => startSession('card', b.dataset.drill));
+  el.querySelector('#weakLec').onclick = () => openLecture(weak.id, 0);
+  el.querySelector('#weakDrill').onclick = () => startSession('card', weak.id);
 }
 
 /* ===== 知識ターミナル（赤シート） ===== */
@@ -475,7 +688,8 @@ function renderKnow() {
       <h2>${esc(ch.title)}</h2>
       <p class="muted">${esc(ch.summary)}</p>
       <div style="margin-top:8px">${ytA(ch.yt)}</div>
-      ${ch.sections.map(s => `<details><summary>${esc(s.heading)}</summary><div class="why">${esc(s.body)}</div>${s.yt ? `<div style="margin-top:6px">${ytA(s.yt)}</div>` : ''}</details>`).join('')}
+      ${ch.sections.map(sec => `<div class="sec"><h4>${esc(sec.heading)}</h4><ul class="lbul sm">${sec.body.split('。').filter(x => x.trim()).map(x => `<li>${esc(x)}。</li>`).join('')}</ul>${sec.yt ? `<div style="margin-top:6px">${ytA(sec.yt)}</div>` : ''}</div>`).join('')}
+      <button class="btn primary block" id="knowLec" style="margin-top:10px">🎓 この章を講義で学ぶ</button>
     </div>
     <div class="card">
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
@@ -509,6 +723,7 @@ function renderKnow() {
     commit(); renderKnow();
   });
   el.querySelector('#chDrill').onclick = () => startSession('card', ch.id);
+  el.querySelector('#knowLec').onclick = () => openLecture(ch.id, 0);
 }
 
 /* ===== 演習セッション =====
@@ -933,15 +1148,17 @@ function renderStats() {
 }
 
 /* ===== 起動 ===== */
-function setTheme(t) { document.documentElement.dataset.theme = t; try { localStorage.setItem(THEME_KEY, t); } catch (e) {} }
+function setTheme(t) { document.documentElement.dataset.theme = t; try { localStorage.setItem(THEME_KEY, t); } catch (e) {} const b = document.getElementById('themeTop'); if (b) b.textContent = t === 'dark' ? '☀️' : '🌙'; }
 (function init() {
   try { const t = localStorage.getItem(THEME_KEY); if (t === 'light' || t === 'dark') setTheme(t); } catch (e) {}
   if (!MODULES.length) { document.querySelector('main').innerHTML = '<div class="card">chem_*.js が読み込まれてへんで。ファイルがあるか確認してな。</div>'; return; }
   document.querySelectorAll('nav.tabs button').forEach(b => b.onclick = () => go(b.dataset.v));
+  document.getElementById('themeTop').onclick = () => { setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'); if (view === 'stats') renderStats(); };
+  setTheme(document.documentElement.dataset.theme);
   let last = null;
   try { last = JSON.parse(localStorage.getItem(LAST_KEY) || 'null'); } catch (e) {}
   setUnit(last && last.unit ? last.unit : U);
-  if (last) { if (CHAPTERS.some(c => c.id === last.knowCh)) knowCh = last.knowCh; if (['home', 'know', 'lab', 'stats'].includes(last.view)) view = last.view; }
+  if (last) { if (CHAPTERS.some(c => c.id === last.knowCh)) knowCh = last.knowCh; if (['home', 'lec', 'know', 'lab', 'stats'].includes(last.view)) view = last.view; }
   checkChoices();
   go(view);
   if (GAS_URL) { setSync('warn', 'GAS...'); pullFromGAS(); }

@@ -82,3 +82,13 @@
   - 間違えると wrongQuizIds・SRS に入り、「今日の一手」にも出る（そのときは時間制限なしの2択で出る）。
   - 起動時の checkChoices で、全文の章 ID が実在するかを確認する。
 
+
+## 10. v2：講義モード・ノート風デザイン・iPad対応（2026-12-18）
+- **デザイン**：既定は明るいノート風（罫線の背景・クリーム色の紙）。ダークは右上の🌙/☀️で切替。幅820px以上でホーム・知識・進捗は2カラム、900px以上は下タブが左のレールになる（iPad縦横対応）。
+- **講義タブ（🎓）**：スライド式。ホームの「苦手から学ぶ」「章タイルの🎓講義」、知識タブの「この章を講義で学ぶ」からも入れる。進み具合は localStorage `kyote_chem_lec_v1`（GAS同期なし）。苦手判定は `weakScore()`（間違い×2＋怪しい＋累計不正解×0.5 を問題数で割る）。
+- **スライドの作り方**：`window.CHEM_LEC['<章ID>'] = [スライド,...]`。手作りがない章は、`chapters` の sections から自動で作る（要点＋確認クイズ）。種類 `k`：
+  - `lead`（本文＋構造式ギャラリー `mols:[{smi,name,note}]`）、`chips`、`point`（`bullets`）、`flow`（`rows:[[node|{ar,sub}…]]`）、`fork`（`root`＋`forks:[{ar,name,smi}]`）、`table`（`head`,`rows`）、`compare`（`cols`）、`ladder`（`items`,`top`,`bottom`）、`layers`（抽出：`reagent`,`upper`,`lower`）、`micelle`、`quiz`（`ids:[factId]`）。
+  - 共通：`h`（見出し）、`note`（下の囲み。`**太字**`可）、`yt`（動画リンク）。node は `{name, smi?, sub?}`。
+  - `quiz` は既存 fact を四択で出し、結果は演習と同じ記録（SRS・間違い一覧）に入る。
+- **構造式**：スライドの `smi`（SMILES）を `chem_mols_gen.py`（RDKit）で2D座標にして `chem_mols.js` に出力する。`chem_org_lec.js` を変えたら `python3 chem_mols_gen.py` を実行して再生成する。描画は `chem_lecture.js` の `molSVG()`（骨格式。N・Oなどだけ文字）。
+- **ファイル**：`chem_lecture.js`（エンジン）、`chem_mols.js`（自動生成）、`chem_org_lec.js`（有機：5章・計38枚）。他の単元の図解スライドは未作成（自動の要点スライドで動く）。次は苦手な単元から `chem_<単元>_lec.js` を足す。
