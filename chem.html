@@ -390,6 +390,44 @@
     .sbody { grid-template-columns: 1fr 1fr; align-items: start; }
     .blk.full { grid-column: 1 / -1; }
   }
+
+  /* ===== v4: 図（chem_figs.js） ===== */
+  .figbox { margin: 4px 0 2px; grid-column: 1 / -1; }
+  .figbox figcaption { text-align: center; font-size: 12.5px; color: var(--muted); margin-top: 4px; font-weight: 600; }
+  svg.fig { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; }
+  svg.fig text { font-family: var(--sans); paint-order: stroke; stroke: var(--panel); stroke-width: 3.5px; stroke-linejoin: round; }
+  .fig .ft { font-size: 13px; font-weight: 800; fill: var(--text); }
+  .fig .fm { font-size: 12px; font-weight: 600; fill: var(--muted); }
+  .fig .sm { font-size: 10.5px; } .fig .ph { fill: var(--text); font-size: 11px; stroke: none !important; }
+  .fig .c1 { fill: var(--unit-ink); } .fig .c2 { fill: var(--warn); } .fig .c3 { fill: var(--good); } .fig .c3s { fill: var(--good); }
+  .fig .ax { stroke: var(--muted); stroke-width: 2; fill: none; stroke-linecap: round; }
+  .fig .gl { stroke: var(--muted); stroke-width: 1.4; stroke-dasharray: 4 4; opacity: .55; fill: none; }
+  .fig .cv { stroke: var(--unit); stroke-width: 3.6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .fig .cv2 { stroke: var(--warn); stroke-width: 3.6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .fig .cv3 { stroke: var(--good); stroke-width: 3.6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .fig .pt { fill: var(--unit); stroke: var(--panel); stroke-width: 2; } .fig .pt2 { fill: var(--warn); stroke: var(--panel); stroke-width: 2; }
+  .fig .fh { fill: var(--muted); }
+  .fig .fl { stroke: var(--text); stroke-width: 2; fill: none; } .fig .fl2 { stroke: var(--unit-ink); stroke-width: 2.2; fill: none; }
+  .fig .lv { stroke: var(--text); stroke-width: 3.4; stroke-linecap: round; }
+  .fig .bandA { fill: color-mix(in srgb, var(--unit) 24%, transparent); } .fig .bandB { fill: color-mix(in srgb, var(--warn) 24%, transparent); }
+  .fig .pe { stroke: var(--border); stroke-width: 1; fill: var(--panel2); }
+  .fig .pe0 { fill: color-mix(in srgb, var(--muted) 30%, var(--panel)); } .fig .pe1 { fill: color-mix(in srgb, var(--warn) 45%, var(--panel)); } .fig .pe2 { fill: color-mix(in srgb, var(--warn) 22%, var(--panel)); }
+  .fig .pe3 { fill: color-mix(in srgb, var(--unit) 32%, var(--panel)); } .fig .pe4 { fill: var(--panel2); } .fig .pe7 { fill: color-mix(in srgb, var(--good) 40%, var(--panel)); } .fig .pe8 { fill: color-mix(in srgb, var(--muted) 38%, var(--panel)); }
+  .fig .pt-s { font-size: 9px; font-weight: 800; fill: var(--text); }
+  .fig .cube { stroke: var(--muted); stroke-width: 1.7; fill: none; } .fig .cube.bk { stroke-dasharray: 4 3; opacity: .65; }
+  .fig .diag { stroke: var(--unit-ink); stroke-width: 2.6; stroke-dasharray: 6 3; }
+  .fig .lat { stroke: var(--panel); stroke-width: 1.4; } .fig .la { fill: color-mix(in srgb, var(--warn) 78%, var(--panel)); } .fig .lb { fill: var(--unit); }
+  .fig .lat.o50 { fill-opacity: .5; stroke: var(--text); stroke-width: 1.6; }
+  .fig .glass { fill: color-mix(in srgb, var(--panel2) 55%, transparent); stroke: var(--text); stroke-width: 2; stroke-linejoin: round; }
+  .fig .liq { fill: color-mix(in srgb, var(--unit) 30%, transparent); } .fig .liq.l2 { fill: color-mix(in srgb, var(--good) 34%, transparent); } .fig .liq.l3 { fill: color-mix(in srgb, var(--unit) 14%, var(--panel2)); } .fig .liq.l0 { fill: color-mix(in srgb, var(--muted) 18%, transparent); }
+  .fig .water { fill: color-mix(in srgb, var(--unit) 20%, var(--panel)); stroke: var(--text); stroke-width: 1.6; } .fig .water2 { fill: color-mix(in srgb, var(--unit) 28%, transparent); } .fig .acid { fill: color-mix(in srgb, var(--warn) 38%, transparent); }
+  .fig .gasf { stroke: none; } .fig .g1 { fill: color-mix(in srgb, var(--good) 26%, transparent); } .fig .g2 { fill: color-mix(in srgb, var(--warn) 30%, transparent); } .fig .g3 { fill: color-mix(in srgb, var(--muted) 20%, transparent); }
+  .fig .metal { fill: color-mix(in srgb, var(--muted) 55%, var(--panel)); stroke: var(--text); stroke-width: 1.6; } .fig .flame { fill: var(--warn); } .fig .solid { fill: var(--muted); } .fig .stop { fill: var(--muted); }
+  .fig .tubeln { stroke: var(--text); stroke-width: 3; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+  .fig .wire { stroke: var(--text); stroke-width: 2.6; fill: none; stroke-linejoin: round; } .fig .meter { fill: var(--panel2); stroke: var(--text); stroke-width: 2; }
+  .fig .bridge { stroke: var(--muted); stroke-width: 9; fill: none; stroke-linejoin: round; opacity: .65; } .fig .rod { fill: var(--panel2); stroke: var(--text); stroke-width: 1.6; } .fig .paperf { fill: var(--panel); stroke: var(--muted); } .fig .therm { fill: var(--panel); stroke: var(--text); stroke-width: 1.6; } .fig .bulb { fill: var(--bad); }
+  .fig .ring { stroke: var(--text); stroke-width: 2.4; fill: none; stroke-linejoin: round; stroke-linecap: round; } .fig .ringb { stroke: var(--text); stroke-width: 6; stroke-linecap: round; }
+  .mol .wg { fill: currentColor; stroke: currentColor; stroke-width: 1; stroke-linejoin: round; }
 </style>
 </head>
 <body>
@@ -437,6 +475,7 @@
 <script src="./chem_poly_lec.js?v=1"></script>
 <script src="./chem_theory1_lec.js?v=1"></script>
 <script src="./chem_theory2_lec.js?v=1"></script>
+<script src="./chem_figs.js?v=1"></script>
 <script src="./chem_lecture.js?v=1"></script>
 <script>
 'use strict';

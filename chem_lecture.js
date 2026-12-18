@@ -79,9 +79,10 @@ const SR = {
   trap: s => `<div class="trapb"><div class="bh">⚠️ 共テのひっかけ</div>${s.items.map(x => `<div class="trow"><div class="tng"><span class="tmk">✕</span>${rich(x.ng)}</div><div class="tok"><span class="tmk">○</span>${rich(x.ok)}</div></div>`).join('')}</div>`,
   steps: s => `<ol class="stp">${s.items.map(x => `<li>${rich(x)}</li>`).join('')}</ol>`,
   calc: s => `<div class="calc">${s.lines.map(x => `<div>${rich(x)}</div>`).join('')}</div>`,
+  fig: s => `<figure class="figbox">${(window.CHEM_FIGS && window.CHEM_FIGS[s.name]) ? window.CHEM_FIGS[s.name](s) : ''}${s.cap ? `<figcaption>${rich(s.cap)}</figcaption>` : ''}</figure>`,
   kv: s => `<dl class="kv">${s.items.map(x => `<dt>${rich(x.t)}</dt><dd>${rich(x.d)}</dd>`).join('')}</dl>`
 };
-const FULL = new Set(['flow', 'fork', 'table', 'lead', 'compare']);
+const FULL = new Set(['flow', 'fork', 'table', 'lead', 'compare', 'fig']);
 
 /* ───────── 講義の章リスト（手作り CHEM_LECS[unit] → なければ chapters から自動） ───────── */
 function autoSlides(ch) {

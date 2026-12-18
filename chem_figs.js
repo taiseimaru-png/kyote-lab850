@@ -1,0 +1,256 @@
+/* chem_figs.js — 講義用の図（SVG）。window.CHEM_FIGS[name](opts) が SVG 文字列を返す。
+ * 講義データでは { k: 'fig', name: 'heat', cap: '説明' } のように使う。色は CSS 変数（テーマに追従）。スタイルは chem.html の .fig ○○。
+ * 立体の概念図（結晶格子など）は斜投影。実験装置は模式図（寸法は正確ではない）。
+ */
+(function () {
+  const F = (window.CHEM_FIGS = {});
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const n1 = v => (Math.round(v * 10) / 10).toString();
+  const svg = (w, h, inner, label) => `<svg class="fig" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label || '図')}"><defs><marker id="fgar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fh"/></marker></defs>${inner}</svg>`;
+  const tx = (x, y, s, c, a) => `<text x="${n1(x)}" y="${n1(y)}" class="${c || 'ft'}"${a ? ` text-anchor="${a}"` : ''}>${esc(s)}</text>`;
+  const ln = (x1, y1, x2, y2, c, ex) => `<line x1="${n1(x1)}" y1="${n1(y1)}" x2="${n1(x2)}" y2="${n1(y2)}" class="${c || 'ax'}"${ex || ''}/>`;
+  const arrow = (x1, y1, x2, y2, c) => ln(x1, y1, x2, y2, c || 'fl', ' marker-end="url(#fgar)"');
+  const pth = (d, c) => `<path d="${d}" class="${c}"/>`;
+  const dot = (x, y, r, c) => `<circle cx="${n1(x)}" cy="${n1(y)}" r="${r}" class="${c || 'pt'}"/>`;
+  const rect = (x, y, w, h, c, r) => `<rect x="${n1(x)}" y="${n1(y)}" width="${n1(w)}" height="${n1(h)}" class="${c}"${r ? ` rx="${r}"` : ''}/>`;
+  const poly = (pts, c) => `<polyline points="${pts.map(p => n1(p[0]) + ',' + n1(p[1])).join(' ')}" class="${c}"/>`;
+  // 点列をなめらかな曲線にする（Catmull-Rom → Bezier）
+  const smooth = pts => {
+    let d = `M${n1(pts[0][0])},${n1(pts[0][1])}`;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+      d += ` C${n1(p1[0] + (p2[0] - p0[0]) / 6)},${n1(p1[1] + (p2[1] - p0[1]) / 6)} ${n1(p2[0] - (p3[0] - p1[0]) / 6)},${n1(p2[1] - (p3[1] - p1[1]) / 6)} ${n1(p2[0])},${n1(p2[1])}`;
+    }
+    return d;
+  };
+  const axes = (x0, y0, x1, y1, xl, yl) => arrow(x0, y0, x1, y0, 'ax') + arrow(x0, y0, x0, y1, 'ax') + tx(x1 - 2, y0 + 20, xl, 'fm', 'end') + tx(x0 + 6, y1 + 4, yl, 'fm');
+
+  /* ───────── グラフ ───────── */
+  F.heat = () => svg(380, 230,
+    axes(50, 195, 360, 20, '加えた熱量', '温度') +
+    ln(50, 150, 145, 150, 'gl') + ln(50, 100, 235, 100, 'gl') + tx(44, 154, '融点', 'fm', 'end') + tx(44, 104, '沸点', 'fm', 'end') +
+    poly([[55, 185], [100, 150], [150, 150], [195, 100], [275, 100], [335, 45]], 'cv') +
+    tx(66, 140, '固体', 'ft') + tx(112, 168, '融解', 'fm') + tx(112, 180, '固＋液', 'fm') + tx(160, 130, '液体', 'ft') + tx(212, 92, '沸騰', 'fm') + tx(212, 118, '液＋気', 'fm') + tx(298, 62, '気体', 'ft'), '加熱曲線');
+
+  F.vapor = o => {
+    o = o || {}; const nm = o.names || ['エタノール', '水'];
+    const X0 = 50, Y0 = 195, W = 290, H = 165;
+    const yv = (t, k) => Y0 - (Math.pow(t, 2.1) * (k === 0 ? 250 : 165) + 6);
+    const cur = k => { const p = []; for (let i = 0; i <= 24; i++) { const t = i / 24; p.push([X0 + t * W, yv(t, k)]); } return poly(p, k === 0 ? 'cv' : 'cv2'); };
+    const yl = 110; const cross = k => { let lo = 0, hi = 1; for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (yv(m, k) > yl) lo = m; else hi = m; } return X0 + lo * W; };
+    const xa = cross(0), xb = cross(1);
+    return svg(380, 235, axes(X0, Y0, 360, 20, '温度', '蒸気圧') + ln(X0, yl, 350, yl, 'gl') + tx(X0 - 4, yl + 4, '外圧', 'fm', 'end') +
+      cur(0) + cur(1) + ln(xa, yl, xa, Y0, 'gl') + ln(xb, yl, xb, Y0, 'gl') + dot(xa, yl, 5) + dot(xb, yl, 5, 'pt2') +
+      tx(xa - 14, Y0 + 16, '沸点', 'fm', 'middle') + tx(xb + 14, Y0 + 16, '沸点', 'fm', 'middle') + tx(xa - 50, 52, nm[0], 'ft c1', 'end') + tx(xb + 40, 120, nm[1], 'ft c2', 'start'), '蒸気圧曲線');
+  };
+
+  F.titr = () => {
+    const X0 = 50, X1 = 340, Y0 = 190, YT = 14, px = f => X0 + f * (X1 - X0), py = ph => Y0 - ph / 14 * (Y0 - YT);
+    const S = [[0, 1], [0.3, 1.4], [0.45, 1.9], [0.49, 2.8], [0.5, 7], [0.51, 11.3], [0.55, 11.9], [0.8, 12.3], [1, 12.5]];
+    const W = [[0, 2.9], [0.03, 3.8], [0.25, 4.8], [0.45, 5.8], [0.49, 6.9], [0.5, 8.8], [0.51, 10.6], [0.55, 11.8], [1, 12.5]];
+    return svg(380, 240, axes(X0, Y0, 362, 14, '滴下量', 'pH') +
+      rect(X0, py(4.4), X1 - X0, py(3.1) - py(4.4), 'bandA') + rect(X0, py(9.8), X1 - X0, py(8) - py(9.8), 'bandB') +
+      tx(X1 + 4, py(3.75) + 4, 'MO', 'fm') + tx(X1 + 4, py(8.9) + 4, 'PP', 'fm') +
+      ln(X0, py(7), X1, py(7), 'gl') + tx(X0 - 4, py(7) + 4, '7', 'fm', 'end') + ln(px(0.5), py(0), px(0.5), Y0, 'gl') + tx(px(0.5), Y0 + 16, '中和点', 'fm', 'middle') +
+      pth(smooth(S.map(p => [px(p[0]), py(p[1])])), 'cv') + pth(smooth(W.map(p => [px(p[0]), py(p[1])])), 'cv2') +
+      tx(px(0.56), py(1.6), '強酸＋強塩基', 'ft c1') + tx(px(0.04), py(6.6), '弱酸＋強塩基', 'ft c2'), '中和滴定曲線');
+  };
+
+  F.solub = () => {
+    const X0 = 50, Y0 = 195;
+    const cur = (f, c) => { const p = []; for (let i = 0; i <= 12; i++) { const t = i / 12; p.push([X0 + t * 290, Y0 - f(t)]); } return poly(p, c); };
+    return svg(380, 235, axes(X0, Y0, 360, 20, '温度[℃]', '溶解度[g/100 g水]') +
+      cur(t => 15 + 150 * Math.pow(t, 2.2), 'cv') + cur(t => 38 + 8 * t, 'cv2') + cur(t => 60 - 48 * t, 'cv3') +
+      tx(300, 38, '硝酸カリウム', 'ft c1', 'end') + tx(330, 122, '塩化ナトリウム', 'ft c2', 'end') + tx(60, 112, '気体（高温ほど小さい）', 'ft c3', 'start'), '溶解度曲線');
+  };
+
+  F.energy = o => {
+    o = o || {}; const endo = o.endo;
+    const yR = endo ? 150 : 110, yP = endo ? 110 : 150;
+    const hump = (peak, c) => pth(`M60,${yR} L110,${yR} C150,${yR} 150,${peak} 200,${peak} C250,${peak} 250,${yP} 290,${yP} L340,${yP}`, c);
+    return svg(380, 230, axes(40, 200, 360, 14, '反応の進み方', 'エネルギー') +
+      ln(60, yR, 120, yR, 'gl') + ln(290, yP, 340, yP, 'gl') +
+      hump(40, 'cv') + hump(78, 'cv3') +
+      tx(66, yR - 6, '反応物', 'ft') + tx(300, yP + (endo ? -6 : 16), '生成物', 'ft') +
+      arrow(200, yR, 200, 42, 'fl') + tx(188, 86, 'Ea', 'ft c1', 'end') +
+      arrow(236, yR, 236, 80, 'fl2') + tx(244, 112, 'Ea′', 'ft c3') +
+      arrow(322, yR + 2, 322, yP - 2, 'fl') + tx(318, (yR + yP) / 2 + 4, 'ΔH', 'ft', 'end') +
+      tx(238, 38, '触媒なし', 'fm') + tx(256, 72, '触媒あり', 'fm c3s'), '活性化エネルギー');
+  };
+
+  F.hess = () => svg(440, 230,
+    ln(30, 32, 200, 32, 'lv') + ln(30, 92, 200, 92, 'lv') + ln(30, 200, 200, 200, 'lv') +
+    tx(32, 24, 'C(黒鉛) ＋ 2H₂ ＋ 2O₂', 'ft') + tx(32, 84, 'CH₄ ＋ 2O₂', 'ft') + tx(32, 192, 'CO₂ ＋ 2H₂O（液）', 'ft') +
+    arrow(215, 34, 215, 90, 'fl') + tx(224, 58, 'ΔH₁（求める）', 'ft c1') + tx(224, 74, '＝ −75 kJ', 'fm') +
+    arrow(215, 94, 215, 198, 'fl') + tx(224, 140, '燃焼', 'fm') + tx(224, 156, 'ΔH ＝ −891 kJ', 'ft') +
+    arrow(410, 34, 410, 198, 'fl2') + tx(402, 108, '−394', 'fm', 'end') + tx(402, 124, '＋2×(−286)', 'fm', 'end') + tx(402, 140, '＝ −966 kJ', 'ft', 'end') +
+    tx(220, 224, '図の長さは目安。始めと終わりが同じなら ΔH の合計は同じ', 'fm sm', 'middle'), 'ヘスの法則のエンタルピー図');
+
+  F.eq = () => svg(380, 220, axes(50, 190, 360, 16, '時間', '濃度') +
+    pth('M55,40 C90,100 120,125 175,135 L340,138', 'cv2') + pth('M55,186 C90,150 120,142 175,138 L340,136', 'cv') +
+    ln(175, 30, 175, 190, 'gl') + tx(180, 40, '平衡に達する', 'fm') + tx(250, 128, '反応物', 'ft c2') + tx(250, 160, '生成物', 'ft c1') +
+    '', '平衡への到達');
+
+  F.phscale = () => {
+    const X0 = 25, W = 330, x = ph => X0 + ph / 14 * W; let seg = '';
+    for (let i = 0; i < 14; i++) seg += `<rect x="${n1(x(i))}" y="60" width="${n1(W / 14 + 0.6)}" height="30" fill="hsl(${Math.round(8 + i / 13 * 262)},38%,${i < 7 ? 62 : 58}%)"/>`;
+    const eg = [[1.5, '胃液', 'u1'], [2.4, 'レモン', 'd1'], [5.6, '雨水', 'u1'], [7, '純水', 'd1'], [7.4, '血液', 'u2'], [8.1, '海水', 'd2'], [10.5, '石けん水', 'u1'], [11.5, 'アンモニア水', 'd1']];
+    let m = ''; eg.forEach(e => { const u = e[2][0] === 'u', lv = +e[2][1], yy = u ? 56 - lv * 16 : 82 + lv * 16 + 6; m += ln(x(e[0]), u ? yy + 4 : 90, x(e[0]), u ? 60 : yy - 12, 'ax') + tx(x(e[0]), yy, e[1], 'fm', 'middle'); });
+    let t = ''; for (let i = 0; i <= 14; i += 2) t += `<text x="${n1(x(i))}" y="79" class="ft ph" text-anchor="middle">${i}</text>`;
+    return svg(380, 190, seg + m + t + tx(x(0), 158, '← 酸性（強）', 'ft', 'start') + tx(x(7), 158, '中性', 'ft', 'middle') + tx(x(14), 158, '塩基性（強）→', 'ft', 'end') + tx(x(7), 178, '[H⁺] が 10 倍になるごとに pH は 1 小さくなる', 'fm', 'middle'), 'pH の目盛り');
+  };
+
+  /* ───────── 周期表（第1〜4周期） ───────── */
+  F.ptable = o => {
+    o = o || {};
+    const rows = [
+      { 1: 'H', 18: 'He' },
+      { 1: 'Li', 2: 'Be', 13: 'B', 14: 'C', 15: 'N', 16: 'O', 17: 'F', 18: 'Ne' },
+      { 1: 'Na', 2: 'Mg', 13: 'Al', 14: 'Si', 15: 'P', 16: 'S', 17: 'Cl', 18: 'Ar' },
+      { 1: 'K', 2: 'Ca', 3: 'Sc', 4: 'Ti', 5: 'V', 6: 'Cr', 7: 'Mn', 8: 'Fe', 9: 'Co', 10: 'Ni', 11: 'Cu', 12: 'Zn', 13: 'Ga', 14: 'Ge', 15: 'As', 16: 'Se', 17: 'Br', 18: 'Kr' }
+    ];
+    const cls = (g, sym) => sym === 'H' ? 'pe0' : g === 1 ? 'pe1' : g === 2 ? 'pe2' : g >= 3 && g <= 12 ? 'pe3' : g === 17 ? 'pe7' : g === 18 ? 'pe8' : 'pe4';
+    const S = 19, X0 = 10, Y0 = 26; let g = '';
+    rows.forEach((r, i) => Object.keys(r).forEach(k => { const x = X0 + (k - 1) * S, y = Y0 + i * S; g += `<rect x="${x}" y="${y}" width="${S - 1.5}" height="${S - 1.5}" rx="3" class="pe ${cls(+k, r[k])}"/>${tx(x + (S - 1.5) / 2, y + 10.5, r[k], 'pt-s', 'middle')}`; }));
+    for (let k = 1; k <= 18; k++) g += tx(X0 + (k - 1) * S + 8.5, 20, k, 'fm sm', 'middle');
+    const leg = [['pe1', '1族 アルカリ金属'], ['pe2', '2族'], ['pe3', '3〜12族 遷移元素'], ['pe7', '17族 ハロゲン'], ['pe8', '18族 貴ガス']];
+    leg.forEach((l, i) => g += `<rect x="${X0 + (i % 3) * 112}" y="${118 + Math.floor(i / 3) * 18}" width="11" height="11" rx="2" class="pe ${l[0]}"/>` + tx(X0 + (i % 3) * 112 + 16, 128 + Math.floor(i / 3) * 18, l[1], 'fm sm'));
+    if (o.trend) g += arrow(300, 100, 330, 30, 'fl') + tx(314, 112, '電気陰性度・', 'fm sm', 'middle') + tx(314, 123, 'イオン化E 大', 'fm sm', 'middle');
+    return svg(356, 160, g, '周期表（第1〜4周期）');
+  };
+
+  /* ───────── 結晶格子（斜投影） ───────── */
+  const FCC = [[0, 0, 0], [1, 0, 0], [0, 1, 0], [1, 1, 0], [0, 0, 1], [1, 0, 1], [0, 1, 1], [1, 1, 1], [.5, .5, 0], [.5, .5, 1], [.5, 0, .5], [.5, 1, .5], [0, .5, .5], [1, .5, .5]];
+  const CORN = FCC.slice(0, 8), EDGE = [[.5, 0, 0], [.5, 1, 0], [.5, 0, 1], [.5, 1, 1], [0, .5, 0], [1, .5, 0], [0, .5, 1], [1, .5, 1], [0, 0, .5], [1, 0, .5], [0, 1, .5], [1, 1, .5]];
+  const TET = [[.25, .25, .25], [.75, .75, .25], [.75, .25, .75], [.25, .75, .75]], TET8 = TET.concat([[.75, .25, .25], [.25, .75, .25], [.25, .25, .75], [.75, .75, .75]]);
+  const LAT = {
+    sc: { name: '単純立方格子', at: CORN.map(p => [p, 'a', .13]), leg: [['a', '原子']], note: '原子 1 個／配位数 6' },
+    bcc: { name: '体心立方格子', at: CORN.map(p => [p, 'a', .12]).concat([[[.5, .5, .5], 'b', .14]]), leg: [['a', '頂点（1/8 ずつ）'], ['b', '中心（1個）']], note: '原子 2 個／配位数 8' },
+    fcc: { name: '面心立方格子', at: CORN.map(p => [p, 'a', .1]).concat(FCC.slice(8).map(p => [p, 'b', .1])), leg: [['a', '頂点（1/8 ずつ）'], ['b', '面の中心（1/2 ずつ）']], note: '原子 4 個／配位数 12' },
+    nacl: { name: '塩化ナトリウム型', at: FCC.map(p => [p, 'a', .12]).concat(EDGE.map(p => [p, 'b', .07])).concat([[[.5, .5, .5], 'b', .07]]), leg: [['a', 'Cl⁻'], ['b', 'Na⁺']], note: 'Na⁺ 4 個・Cl⁻ 4 個／配位数 6' },
+    cscl: { name: '塩化セシウム型', at: CORN.map(p => [p, 'a', .1]).concat([[[.5, .5, .5], 'b', .15]]), leg: [['a', 'Cl⁻'], ['b', 'Cs⁺']], note: 'Cs⁺ 1 個・Cl⁻ 1 個／配位数 8' },
+    zns: { name: '閃亜鉛鉱型（ZnS）', at: FCC.map(p => [p, 'a', .1]).concat(TET.map(p => [p, 'b', .08])), leg: [['a', 'S²⁻'], ['b', 'Zn²⁺']], note: 'Zn²⁺ 4 個・S²⁻ 4 個／配位数 4' },
+    fluorite: { name: '蛍石型（CaF₂）', at: FCC.map(p => [p, 'b', .12]).concat(TET8.map(p => [p, 'a', .07])), leg: [['b', 'Ca²⁺'], ['a', 'F⁻']], note: 'Ca²⁺ 4 個・F⁻ 8 個' },
+    diamond: { name: 'ダイヤモンド型', at: FCC.map(p => [p, 'a', .09]).concat(TET.map(p => [p, 'b', .09])), leg: [['a', '格子点の C'], ['b', '内部の C']], note: 'C 8 個／配位数 4' }
+  };
+  F.lattice = o => {
+    const L = LAT[o.kind]; const S = 104, ox = 34, oy = 150, kx = 0.5, ky = 0.3;
+    const P = p => [ox + S * (p[0] + kx * p[2]), oy - S * (p[1] + ky * p[2])];
+    let g = '';
+    const edges = [[[0, 0, 0], [1, 0, 0]], [[0, 1, 0], [1, 1, 0]], [[0, 0, 0], [0, 1, 0]], [[1, 0, 0], [1, 1, 0]], [[0, 0, 1], [1, 0, 1]], [[0, 1, 1], [1, 1, 1]], [[0, 0, 1], [0, 1, 1]], [[1, 0, 1], [1, 1, 1]], [[0, 0, 0], [0, 0, 1]], [[1, 0, 0], [1, 0, 1]], [[0, 1, 0], [0, 1, 1]], [[1, 1, 0], [1, 1, 1]]];
+    edges.forEach(e => { const a = P(e[0]), b = P(e[1]); const back = e[0][2] === 1 && e[1][2] === 1 || (e[0][2] !== e[1][2] && (e[0][0] === 0 && e[0][1] === 0)); g += ln(a[0], a[1], b[0], b[1], 'cube' + (back ? ' bk' : '')); });
+    const at = L.at.slice().sort((a, b) => b[0][2] - a[0][2]);
+    at.forEach(a => { const p = P(a[0]); g += `<circle cx="${n1(p[0])}" cy="${n1(p[1])}" r="${n1(a[2] * S * 0.9)}" class="lat ${a[1] === 'a' ? 'la' : 'lb'}"/>`; });
+    let lg = ''; L.leg.forEach((l, i) => lg += `<circle cx="226" cy="${60 + i * 22}" r="7" class="lat ${l[0] === 'a' ? 'la' : 'lb'}"/>` + tx(240, 65 + i * 22, l[1], 'ft sm'));
+    return svg(360, 200, g + tx(226, 30, L.name, 'ft') + lg + tx(226, 60 + L.leg.length * 22 + 10, L.note.split('／')[0], 'fm') + (L.note.indexOf('／') > 0 ? tx(226, 60 + L.leg.length * 22 + 26, L.note.split('／')[1], 'fm') : ''), L.name);
+  };
+  // 原子が接している方向（断面図）
+  F.fccface = () => {
+    const x0 = 60, y0 = 46, a = 130, r = a * Math.SQRT2 / 4;
+    let g = rect(x0, y0, a, a, 'cube');
+    g += ln(x0, y0 + a, x0 + a, y0, 'diag');
+    [[0, 0], [a, 0], [0, a], [a, a], [a / 2, a / 2]].forEach(p => g += `<circle cx="${x0 + p[0]}" cy="${y0 + p[1]}" r="${n1(r)}" class="lat la o50"/>`);
+    g += tx(x0 + a / 2 - 22, y0 + a / 2 - 14, '√2 a ＝ 4r', 'ft c1') + tx(x0 + a / 2, y0 + a + r + 18, 'a', 'ft', 'middle') + tx(285, 60, '面心立方格子', 'ft') + tx(285, 82, '原子は「面の対角線」で接する', 'fm') + tx(285, 98, '（辺の上では接しない）', 'fm');
+    return svg(520, 250, g, '面心立方格子の断面');
+  };
+  F.bccdiag = () => {
+    const x0 = 70, y0 = 44, a = 100, h = a * Math.SQRT2, r = a * Math.sqrt(3) / 4;
+    let g = rect(x0, y0, a, h, 'cube') + ln(x0, y0 + h, x0 + a, y0, 'diag');
+    [[0, 0], [a, 0], [0, h], [a, h], [a / 2, h / 2]].forEach(p => g += `<circle cx="${x0 + p[0]}" cy="${y0 + p[1]}" r="${n1(r)}" class="lat la o50"/>`);
+    g += tx(x0 + a / 2 + 8, y0 + h / 2 - 8, '√3 a ＝ 4r', 'ft c1') + tx(x0 + a / 2, y0 + h + r + 14, 'a', 'ft', 'middle') + tx(x0 - 12, y0 + h / 2, '√2 a', 'ft', 'end') + tx(285, 60, '体心立方格子', 'ft') + tx(285, 82, '原子は「体対角線」で接する', 'fm') + tx(285, 98, '（断面は a × √2a の長方形）', 'fm');
+    return svg(520, 260, g, '体心立方格子の断面');
+  };
+
+  /* ───────── 実験装置（模式図） ───────── */
+  const flask = (cx, cy, w, h, liq, c) => { // 丸底フラスコ風：首＋球
+    const r = w / 2, nk = w * 0.16; const top = cy - h / 2;
+    const body = `M${cx - nk},${top} L${cx - nk},${top + h * 0.28} A${r},${r} 0 1 0 ${cx + nk},${top + h * 0.28} L${cx + nk},${top} Z`;
+    return `<path d="${body}" class="glass"/>` + (liq ? `<path d="M${cx - r + 4},${cy + 6} A${r - 4},${r - 4} 0 0 0 ${cx + r - 4},${cy + 6} Z" class="liq ${c || ''}"/>` : '');
+  };
+  const burner = (x, y) => rect(x - 7, y, 14, 26, 'metal', 2) + `<path d="M${x},${y - 20} C${x + 10},${y - 8} ${x + 8},${y - 2} ${x},${y} C${x - 8},${y - 2} ${x - 10},${y - 8} ${x},${y - 20}Z" class="flame"/>`;
+  const tube = pts => poly(pts, 'tubeln');
+  const jar = (x, y, w, h, up, gas) => `<path d="M${x},${y} L${x},${y + h} L${x + w},${y + h} L${x + w},${y}" class="glass" ${up ? '' : ''}/>` + (gas ? rect(x + 2, y + 2, w - 4, h - 4, 'gasf ' + gas) : '');
+
+  F.collect = () => {
+    const col = (x, title, sub) => tx(x, 192, title, 'ft', 'middle') + tx(x, 208, sub, 'fm sm', 'middle');
+    // 上方置換：びんを逆さに、管は上から
+    let g = '';
+    g += `<path d="M30,50 L30,150 L110,150 L110,50" class="glass" transform="translate(0,0)"/>` + `<path d="M30,50 L110,50" class="glass"/>` + rect(32, 52, 76, 96, 'gasf g1') + tube([[70, 190], [70, 62]]) + arrow(70, 120, 70, 90, 'fl2');
+    g += col(70, '上方置換', '軽い・水に溶ける');
+    g += `<path d="M150,50 L150,150 L230,150 L230,50" class="glass"/>` + rect(152, 54, 76, 94, 'gasf g2') + tube([[100 + 90, 30], [190, 138]]) + tube([[190, 138], [190, 138]]) + arrow(190, 76, 190, 110, 'fl2');
+    g += col(190, '下方置換', '重い・水に溶ける');
+    g += rect(250, 120, 120, 56, 'water', 4) + `<path d="M285,48 L285,150 L355,150 L355,48 Z" class="glass"/>` + rect(287, 100, 66, 48, 'water2') + rect(287, 52, 66, 48, 'gasf g3') + tube([[250 + 40, 176 - 8], [320, 140]]);
+    g += tube([[270, 176], [320, 176], [320, 128]]);
+    g += col(310, '水上置換', '水に溶けにくい');
+    g += tx(70, 222, 'NH₃', 'fm sm', 'middle') + tx(190, 222, 'Cl₂・CO₂・SO₂', 'fm sm', 'middle') + tx(310, 222, 'H₂・O₂・NO', 'fm sm', 'middle');
+    return svg(380, 232, g, '気体の捕集法');
+  };
+
+  F.gasgen = o => {
+    const m = o.mode;
+    if (m === 'solid') { // NH3 など：固体を加熱（試験管の口を少し下げる）
+      return svg(380, 220,
+        `<g transform="rotate(10 120 100)">${rect(40, 80, 150, 40, 'glass', 18)}${rect(46, 88, 60, 24, 'solid', 8)}<rect x="188" y="92" width="14" height="16" class="stop"/></g>` +
+        burner(70, 150) + tube([[198, 112], [250, 120], [250, 40]]) + `<path d="M235,40 L235,150 L305,150 L305,40" class="glass"/>` + rect(237, 44, 66, 104, 'gasf g1') +
+        tx(105, 62, 'NH₄Cl ＋ Ca(OH)₂', 'ft') + tx(30, 192, '試験管の口を少し下げる', 'ft sm', 'start') + tx(30, 208, '（生じた水が加熱部に流れて割れるのを防ぐ）', 'fm sm', 'start') + tx(270, 30, '上方置換', 'ft', 'middle'), '固体の加熱による気体発生');
+    }
+    if (m === 'cold') { // 液体＋固体（加熱なし）：ふたまた・滴下ろうと
+      return svg(380, 230,
+        flask(100, 130, 100, 130, true, 'l1') + tx(100, 170, '固体', 'ft', 'middle') + rect(94, 30, 12, 20, 'glass') +
+        `<path d="M78,30 L122,30 L106,56 L94,56 Z" class="glass"/>` + tx(150, 40, '滴下ろうと（液体）', 'fm') + rect(98, 56, 4, 40, 'tubeln') +
+        tube([[116, 80], [160, 80], [160, 172], [255, 172], [255, 150]]) + rect(190, 120, 130, 62, 'water', 4) + `<path d="M220,60 L220,160 L290,160 L290,60" class="glass"/>` + rect(222, 120, 66, 38, 'water2') + rect(222, 64, 66, 56, 'gasf g3') +
+        tx(255, 205, '水上置換', 'ft', 'middle') + tx(20, 224, '例：Zn＋希硫酸（H₂）／石灰石＋塩酸（CO₂）／H₂O₂＋MnO₂（O₂）', 'fm sm', 'start'), '加熱しない気体発生');
+    }
+    // heatliquid: MnO2 + 濃HCl → Cl2、洗気びん2つ、下方置換
+    return svg(400, 240,
+      flask(60, 126, 84, 108, true, 'l2') + burner(60, 196) + rect(54, 20, 12, 30, 'glass') + `<path d="M40,20 L80,20 L66,44 L54,44 Z" class="glass"/>` + tx(10, 14, '濃塩酸', 'fm sm', 'start') + tx(22, 130, 'MnO₂', 'ft sm', 'start') +
+      tube([[76, 50], [110, 50], [110, 150]]) + rect(96, 120, 44, 60, 'glass', 4) + rect(98, 140, 40, 38, 'water2') + tube([[118, 150], [118, 140]]) + tx(118, 196, '水', 'fm', 'middle') + tx(118, 210, 'HCl を除く', 'fm sm', 'middle') +
+      tube([[140, 135], [170, 135], [170, 150]]) + rect(156, 120, 44, 60, 'glass', 4) + rect(158, 140, 40, 38, 'acid') + tx(178, 196, '濃硫酸', 'fm', 'middle') + tx(178, 210, '水蒸気を除く', 'fm sm', 'middle') +
+      tube([[200, 135], [240, 135], [240, 190], [330, 190], [330, 110]]) + `<path d="M300,60 L300,170 L370,170 L370,60" class="glass"/>` + rect(302, 100, 66, 68, 'gasf g2') + tx(335, 50, '下方置換', 'ft', 'middle') + tx(335, 205, 'Cl₂（黄緑色）', 'fm', 'middle') + tx(335, 222, '加熱が必要', 'fm sm', 'middle'), 'Cl2 の発生装置');
+  };
+
+  F.distill = () => svg(420, 230,
+    flask(70, 130, 96, 120, true, 'l1') + burner(70, 200) + `<path d="M64,20 L64,76" class="tubeln"/>` + rect(60, 18, 10, 60, 'therm') + dot(65, 77, 4, 'bulb') + tx(80, 36, '温度計', 'fm sm', 'start') + tx(80, 50, '（球は枝の付け根）', 'fm sm', 'start') +
+    tube([[86, 82], [150, 82], [330, 112]]) + `<path d="M150,64 L330,94 L330,132 L150,102 Z" class="glass"/>` + tube([[330, 112], [330, 112]]) +
+    arrow(190, 134, 190, 112, 'fl2') + tx(196, 150, '冷却水（入）', 'fm sm', 'start') + arrow(260, 74, 260, 58, 'fl2') + tx(190, 52, '冷却水（出）', 'fm sm', 'start') +
+    tube([[330, 110], [360, 118], [360, 150]]) + `<path d="M335,160 L335,200 L385,200 L385,160" class="glass"/>` + rect(337, 182, 46, 16, 'liq l1') + tx(360, 218, '留出液', 'fm sm', 'middle') + tx(26, 226, '沸騰石を入れ、液量はフラスコの 1/2 以下。冷却水は下から上へ', 'fm sm', 'start'), '蒸留装置');
+
+  F.filter = () => svg(360, 220,
+    rect(150, 20, 6, 120, 'rod', 2) + `<path d="M100,80 L220,80 L170,150 L150,150 Z" class="glass"/>` + `<path d="M108,84 L212,84 L162,146 L158,146 Z" class="paperf"/>` +
+    `<path d="M100,150 L100,205 L230,205 L230,150" class="glass"/>` + rect(102, 180, 126, 23, 'liq l1') + ln(158, 150, 158, 180, 'tubeln') + arrow(158, 152, 158, 176, 'fl2') +
+    tx(232, 90, 'ガラス棒を伝わらせて', 'fm sm', 'start') + tx(232, 104, '液を注ぐ', 'fm sm', 'start') + tx(240, 160, '足の先を', 'fm sm', 'start') + tx(240, 174, '内壁につける', 'fm sm', 'start'), 'ろ過');
+
+  F.daniell = () => {
+    const cell = (x, title, ion, col, el) => `<path d="M${x},70 L${x},190 L${x + 110},190 L${x + 110},70" class="glass"/>` + rect(x + 2, 100, 106, 88, 'liq ' + col) + rect(x + 47, 48, 16, 100, 'metal', 2) + tx(x + 55, 42, el, 'ft', 'middle') + tx(x + 55, 210, title, 'fm', 'middle');
+    return svg(400, 235, cell(40, 'ZnSO₄ 水溶液', '', 'l0', 'Zn') + cell(250, 'CuSO₄ 水溶液', '', 'l3', 'Cu') +
+      poly([[95, 48], [95, 24], [305, 24], [305, 48]], 'wire') + rect(170, 14, 60, 20, 'meter', 4) + tx(200, 29, 'V  1.1', 'ft sm', 'middle') +
+      arrow(120, 20, 168, 20, 'fl2') + tx(140, 14, 'e⁻', 'fm sm', 'middle') +
+      `<path d="M150,70 L150,118 L250,118 L250,70" class="bridge"/>` + tx(200, 140, '素焼き板（塩橋）', 'fm sm', 'middle') +
+      tx(95, 76, '負極（酸化）', 'ft c1', 'middle') + tx(305, 76, '正極（還元）', 'ft c2', 'middle') +
+      tx(45, 228, 'Zn → Zn²⁺ ＋ 2e⁻', 'ft sm', 'start') + tx(255, 228, 'Cu²⁺ ＋ 2e⁻ → Cu', 'ft sm', 'start'), 'ダニエル電池');
+  };
+
+  F.elec = o => {
+    o = o || {};
+    return svg(400, 240,
+      `<path d="M120,80 L120,200 L280,200 L280,80" class="glass"/>` + rect(122, 110, 156, 88, 'liq l3') +
+      rect(150, 56, 14, 110, 'metal', 2) + rect(236, 56, 14, 110, 'metal', 2) + tx(157, 180, '陰極', 'ft c2', 'middle') + tx(243, 180, '陽極', 'ft c1', 'middle') +
+      poly([[157, 56], [157, 30], [175, 30]], 'wire') + poly([[243, 56], [243, 30], [225, 30]], 'wire') + rect(175, 16, 22, 28, 'meter', 3) + rect(203, 16, 22, 28, 'meter', 3) + tx(186, 34, '−', 'ft', 'middle') + tx(214, 34, '＋', 'ft', 'middle') +
+      tx(200, 12, '電源', 'fm sm', 'middle') +
+      tx(20, 110, '陰極：還元', 'ft c2', 'start') + tx(20, 128, o.c || 'Cu²⁺ ＋ 2e⁻ → Cu', 'fm', 'start') + tx(380, 110, '陽極：酸化', 'ft c1', 'end') + tx(380, 128, o.a || '2H₂O → O₂ ＋ 4H⁺ ＋ 4e⁻', 'fm', 'end') +
+      tx(200, 222, o.sol || 'CuSO₄ 水溶液（白金電極）', 'fm', 'middle') + arrow(190, 100, 157, 100, 'fl2'), '電気分解');
+  };
+
+  /* ───────── 立体：ハース投影（α・β-グルコース） ───────── */
+  F.haworth = () => {
+    const ring = (ox, ab) => {
+      const O = [ox + 82, 64], C1 = [ox + 124, 88], C2 = [ox + 104, 122], C3 = [ox + 44, 122], C4 = [ox + 24, 88], C5 = [ox + 44, 62];
+      const sub = (p, up, t, anchor) => ln(p[0], p[1], p[0], p[1] + (up ? -22 : 22), 'ax') + tx(p[0] + (anchor || 0), p[1] + (up ? -27 : 36), t, 'ft sm', 'middle');
+      let g = poly([O, C1, C2, C3, C4, C5, O], 'ring') + ln(C2[0], C2[1], C3[0], C3[1], 'ringb');
+      g += tx(O[0], O[1] - 6, 'O', 'ft sm', 'middle') + sub(C1, ab === 'b', 'OH') + sub(C2, false, 'OH') + sub(C3, true, 'OH') + sub(C4, false, 'OH') + sub(C5, true, 'CH₂OH', -6);
+      g += tx(C1[0] + 12, C1[1] + 6, '1', 'fm sm') + tx(C5[0] - 12, C5[1] + 2, '5', 'fm sm', 'end') + tx(C4[0] - 12, C4[1] + 6, '4', 'fm sm', 'end') + tx(C2[0] - 8, C2[1] - 8, '2', 'fm sm', 'end') + tx(C3[0] + 8, C3[1] - 8, '3', 'fm sm');
+      return g;
+    };
+    return svg(420, 200, ring(10, 'a') + ring(220, 'b') + tx(92, 188, 'α-グルコース（1位の OH が下）', 'ft sm', 'middle') + tx(302, 188, 'β-グルコース（1位の OH が上）', 'ft sm', 'middle'), 'α・β-グルコースのハース投影');
+  };
+})();
