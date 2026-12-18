@@ -93,3 +93,9 @@
 - **スライドの形**：`{ h, yt, note, blocks:[…] }` または `{ k:'quiz', ids:[factId…] }`。ブロック `k`：`lead`（text＋`mols:[{smi,name,note}]`）、`point`（bullets）、`flow`（rows）、`fork`（root,forks）、`table`（head,rows）、`compare`（cols）、`ladder`、`layers`（抽出）、`micelle`、`chips`、`why`（なぜ？の囲み）、`trap`（共テのひっかけ：`items:[{ng,ok}]`）、`steps`（番号つき手順）、`calc`（計算の黒板）、`kv`（用語と説明）。`flow/fork/table/lead/compare` は横幅いっぱい、それ以外は iPad で2列に並ぶ。`**太字**` 可。
 - **構造式**：`chem_mols_gen.py`（RDKit）が `chem_*_lec.js` の `smi` を全部集めて `chem_mols.js` を作る。講義データを変えたら `python3 chem_mols_gen.py`。
 - **端末間同期（GAS）**：従来の `saveKnowledge`（subjectKey `chem_norausagi_v1`、3配列）に加え、同じ形で subjectKey `chem_norausagi_v1_meta` に「復習スケジュール（srs）・正答率（stats）・挑戦記録（touched）・quizWins・講義の進み（kyote_chem_lec_v1）」を送る。中身は JSON を encodeURIComponent して 8000 文字ごとに `番号|断片` にし、`progress.learnedIds` に入れる（GAS 側の変更不要）。読み込み時は合体：srs は「最後にさわった端末」を採用、stats・講義は大きい方。
+
+## 11. 図エンジン（chem_figs.js）と無機の講義
+- `window.CHEM_FIGS[name](opts)` が SVG 文字列を返す。講義では `{ k: 'fig', name, cap, kind?|mode? }`（全幅ブロック）。色は CSS 変数でテーマ追従（CSS は chem.html の v4 ブロック）。
+- 図：heat（加熱曲線）・vapor（蒸気圧曲線）・titr（滴定曲線）・solub（溶解度曲線）・energy（活性化エネルギー）・hess（ヘス）・eq（平衡）・phscale・ptable・lattice（kind: sc/bcc/fcc/nacl/cscl/zns/fluorite/diamond）・fccface・bccdiag・gasgen（mode: solid/cold/heat）・collect・distill・filter・daniell・elec・haworth。
+- 実験装置と格子は模式図（寸法は正確ではない）。構造式の wedge/dash 表示は未対応（α/β・L体は haworth 図と文章で補う）。
+- 無機の講義 `chem_inorg_lec.js` + `chem_inorg_lec2.js`：のろうさぎ無機（RYY97IS7R2M）の全21章を14講義86枚にまとめた。yt は概要欄の章時刻だけ。
