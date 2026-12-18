@@ -206,6 +206,7 @@
 <script src="./chem_poly.js?v=1"></script>
 <script src="./chem_theory1.js?v=1"></script>
 <script src="./chem_theory2.js?v=1"></script>
+<script src="./chem_ox.js?v=1"></script>
 <script>
 'use strict';
 /* ===== 定数・保存キー（GAS 同期プロトコルは info.html と同一） ===== */
@@ -219,6 +220,10 @@ const DAY_MS = 86400000;
 const SET_SIZE = 5;
 const CONF_SET_SIZE = 10;
 const RETRY_GAP = 3;
+/* ○×早押し（chem_ox.js）：1問 OX_SECONDS 秒、1セット OX_SET_SIZE 問 */
+const OX_YES = '○ 正しい', OX_NO = '× 誤り';
+const OX_SECONDS = 8;
+const OX_SET_SIZE = 10;
 
 const MODULES = Object.values(window.CHEM_MODULES || {});
 /* 反応経路（m.paths）から「穴埋め」の fact を自動生成する。データを二重に持たない。
@@ -249,19 +254,30 @@ function buildPathFacts(m) {
   });
   return out;
 }
-const FACTS = MODULES.flatMap(m => [...m.facts.map(f => ({ ...f, unit: m.unit })), ...buildPathFacts(m)]);
+/* ○×（window.CHEM_OX）を fact の形にする。f.ox で区別し、通常の知識・逆引き・四択には混ぜない。
+ * 動画リンクは、その文が属する章の yt を使う。 */
+function buildOxFacts() {
+  return (window.CHEM_OX || []).map(o => {
+    const m = MODULES.find(x => x.unit === o.unit);
+    const c = m && m.chapters.find(x => x.id === o.ch);
+    if (!c) return null;
+    return { id: o.id, unit: o.unit, ch: o.ch, cat: 'ox', pool: 'ox', ox: true, q: o.s, a: o.ok ? OX_YES : OX_NO, why: o.why, yt: c.yt };
+  }).filter(Boolean);
+}
+const FACTS = MODULES.flatMap(m => [...m.facts.map(f => ({ ...f, unit: m.unit })), ...buildPathFacts(m)]).concat(buildOxFacts());
 const FACT = Object.fromEntries(FACTS.map(f => [f.id, f]));
 const ALL_CHAPTERS = MODULES.flatMap(m => m.chapters.map(c => ({ ...c, unit: m.unit })));
 const ALL_CONFS = MODULES.flatMap(m => (m.confusables || []).map(c => ({ ...c, unit: m.unit })));
 /* 現在の単元（無機・有機・高分子…） */
 let U = MODULES[0] ? MODULES[0].unit : null;
 let MOD = MODULES[0] || null;
-let UFACTS = [], UPATH = [], CHAPTERS = [], CONFS = [];
+let UFACTS = [], UPATH = [], UOX = [], CHAPTERS = [], CONFS = [];
 function setUnit(u) {
   MOD = MODULES.find(m => m.unit === u) || MODULES[0];
   U = MOD.unit;
-  UFACTS = FACTS.filter(f => f.unit === U && !f.path);
+  UFACTS = FACTS.filter(f => f.unit === U && !f.path && !f.ox);
   UPATH = FACTS.filter(f => f.unit === U && f.path);
+  UOX = FACTS.filter(f => f.unit === U && f.ox);
   SL = null;
   CHAPTERS = ALL_CHAPTERS.filter(c => c.unit === U);
   CONFS = ALL_CONFS.filter(c => c.unit === U);
@@ -380,10 +396,12 @@ function buildChoices(f) {
 }
 /* 開発用チェック：全 fact が 4 つの異なる選択肢になるか */
 function checkChoices() {
-  const bad = FACTS.filter(f => new Set(buildChoices(f)).size !== 4).map(f => f.id);
+  const bad = FACTS.filter(f => !f.ox && new Set(buildChoices(f)).size !== 4).map(f => f.id);
+  const badOx = (window.CHEM_OX || []).filter(o => !FACT[o.id]).map(o => o.id);
+  console.log(`[chem] ○×=${FACTS.filter(f => f.ox).length} 章が見つからないNG=${badOx.length}`, badOx);
   const badConf = ALL_CONFS.filter(c => !FACT[c.left] || !FACT[c.right] || FACT[c.left].a === FACT[c.right].a).map(c => c.id);
   console.log(`[chem] facts=${FACTS.length} 四択NG=${bad.length}`, bad, ` 混同ペアNG=${badConf.length}`, badConf);
-  return bad.length === 0 && badConf.length === 0;
+  return bad.length === 0 && badConf.length === 0 && badOx.length === 0;
 }
 
 /* ===== 画面切替 ===== */
@@ -393,6 +411,7 @@ let maskAll = true;
 const revealed = new Set();
 function saveLast() { try { localStorage.setItem(LAST_KEY, JSON.stringify({ view: view === 'drill' ? 'home' : view, knowCh, unit: U })); } catch (e) {} }
 function go(v) {
+  if (v !== 'drill' && S) S.deadline = null;
   view = v;
   document.querySelectorAll('main > section').forEach(s => s.classList.toggle('hidden', s.id !== 'v-' + v));
   document.querySelectorAll('nav.tabs button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
@@ -433,6 +452,7 @@ function renderHome() {
       </div>
       <button class="btn block" data-mode="conf" style="margin-top:8px">⚔️ 混同キラー（2択・高速）</button>
       ${UPATH.length ? `<button class="btn block" data-mode="path" style="margin-top:8px">🧩 経路穴埋め（反応の流れ・${UPATH.length}問）</button>` : ''}
+      ${UOX.length ? `<button class="btn block" data-mode="ox" style="margin-top:8px">⭕ ○×早押し（1問${OX_SECONDS}秒・${UOX.length}問）</button>` : ''}
       <p class="muted small" style="margin-top:8px">おすすめは逆引きカード。答えを頭に浮かべてからめくると、選んで答えるより記憶に残りやすい。</p>
     </div>
     <div class="card">
@@ -495,14 +515,18 @@ function renderKnow() {
  * mode: card（逆引き） | quiz（四択） | conf（混同キラー）
  * 間違えたらセッション内で RETRY_GAP 問後にもう一度出す（各問 1 回まで） */
 let S = null;
+let oxTimer = null;
+const setSize = () => S.mode === 'conf' ? CONF_SET_SIZE : S.mode === 'ox' ? OX_SET_SIZE : SET_SIZE;
 function poolFor(range, mode) {
-  const isPath = mode === 'path';
-  const kindOk = id => FACT[id] && (isPath ? !!FACT[id].path : !FACT[id].path);
+  const kind = f => f.path ? 'path' : f.ox ? 'ox' : 'fact';
+  const want = mode === 'path' ? 'path' : mode === 'ox' ? 'ox' : 'fact';
+  const src = want === 'path' ? UPATH : want === 'ox' ? UOX : UFACTS;
+  const kindOk = id => FACT[id] && kind(FACT[id]) === want;
   let ids;
-  if (range === 'today') ids = isPath ? todayIds().filter(id => FACT[id].path) : todayIds();
+  if (range === 'today') ids = want === 'fact' ? todayIds() : todayIds().filter(kindOk);
   else if (range === 'wrong') ids = state.wrongQuizIds.filter(id => kindOk(id) && FACT[id].unit === U);
-  else if (range === 'all') ids = (isPath ? UPATH : UFACTS).map(f => f.id);
-  else ids = (isPath ? UPATH : UFACTS).filter(f => f.ch === range).map(f => f.id);
+  else if (range === 'all') ids = src.map(f => f.id);
+  else ids = src.filter(f => f.ch === range).map(f => f.id);
   const rank = id => has('wrongQuizIds', id) ? 0 : has('suspectIds', id) ? 1 : has('learnedIds', id) ? 3 : 2;
   return shuffle(ids).sort((a, b) => rank(a) - rank(b));
 }
@@ -524,7 +548,7 @@ function startSession(mode, range) {
   go('drill');
 }
 function nextSet() {
-  const n = S.mode === 'conf' ? CONF_SET_SIZE : SET_SIZE;
+  const n = setSize();
   S.queue = S.rest.splice(0, n).map(x => ({ ...x, retry: false, retried: false }));
   S.idx = 0; S.ok = 0; S.ng = 0; S.done = false; S.log = [];
   prepItem();
@@ -532,7 +556,9 @@ function nextSet() {
 function prepItem() {
   S.answered = false; S.flipped = false; S.picked = null;
   const it = S.queue[S.idx];
-  if (it && (S.mode === 'quiz' || S.mode === 'path')) it.choices = buildChoices(FACT[it.id]);
+  S.deadline = null;
+  if (it && FACT[it.id].ox) it.choices = [OX_YES, OX_NO];
+  else if (it && (S.mode === 'quiz' || S.mode === 'path')) it.choices = buildChoices(FACT[it.id]);
   if (it && S.mode === 'conf') {
     const c = ALL_CONFS.find(x => x.id === it.conf);
     it.choices = shuffle([FACT[c.left].a, FACT[c.right].a]);
@@ -552,7 +578,7 @@ function judge(ok, kind) {
   ok ? S.ok++ : S.ng++;
   S.log.push({ id, ok });
   srsRecord(id, ok);
-  if (S.mode === 'card') {
+  if (S.mode === 'card' && !FACT[id].ox) {
     if (kind === 'good') { addTo('learnedIds', id); delFrom('suspectIds', id); delFrom('wrongQuizIds', id); }
     else if (kind === 'sus') { addTo('suspectIds', id); delFrom('learnedIds', id); }
     else { addTo('wrongQuizIds', id); delFrom('learnedIds', id); }
@@ -570,7 +596,8 @@ function advance() {
 function renderDrill() {
   const el = document.getElementById('v-drill');
   if (!S) { el.innerHTML = `<div class="card"><p class="muted">ホームでモードを選んでな。</p><button class="btn primary block" onclick="go('home')">ホームへ</button></div>`; return; }
-  const modeName = { card: '逆引きカード', quiz: '四択', conf: '混同キラー', path: '経路穴埋め' }[S.mode];
+  clearInterval(oxTimer); oxTimer = null;
+  const modeName = { card: '逆引きカード', quiz: '四択', conf: '混同キラー', path: '経路穴埋め', ox: '○×早押し' }[S.mode];
   if (S.done) {
     const total = S.ok + S.ng;
     const misses = [...new Set(S.log.filter(l => !l.ok).map(l => l.id))];
@@ -583,7 +610,7 @@ function renderDrill() {
       ${misses.length ? `<div class="card"><h3>見直し</h3>${misses.map(id => { const f = FACT[id]; return `<div class="fact"><div class="q">${esc(f.q)}</div><div style="margin-top:4px"><b>${esc(f.a)}</b> ${chip(f.color)}</div>${factDetail(f)}</div>`; }).join('')}</div>` : ''}
       <div class="actionbar"><div class="grid2">
         <button class="btn" id="toHome">ホーム</button>
-        <button class="btn primary" id="nextSet" ${S.rest.length ? '' : 'disabled'}>${S.rest.length ? `次の${S.mode === 'conf' ? CONF_SET_SIZE : SET_SIZE}問へ` : 'この範囲は全部やった'}</button>
+        <button class="btn primary" id="nextSet" ${S.rest.length ? '' : 'disabled'}>${S.rest.length ? `次の${setSize()}問へ` : 'この範囲は全部やった'}</button>
       </div></div>`;
     el.querySelector('#toHome').onclick = () => go('home');
     el.querySelector('#nextSet').onclick = () => { nextSet(); renderDrill(); };
@@ -598,7 +625,8 @@ function renderDrill() {
     </div>
     <div class="prog"><div style="width:${(S.idx / S.queue.length) * 100}%"></div></div>`;
   let body = '', actions = '';
-  if (S.mode === 'card') {
+  const timed = S.mode === 'ox' && f.ox && !S.answered;
+  if (S.mode === 'card' && !f.ox) {
     body = `<div class="card">
       ${it.retry ? '<span class="tag retry">さっき間違えた問題</span>' : ''}
       <div class="qbox">${esc(f.q)}</div>
@@ -615,13 +643,15 @@ function renderDrill() {
     body = `<div class="card">
       ${it.retry ? '<span class="tag retry">さっき間違えた問題</span>' : ''}
       ${conf ? `<span class="tag">${esc(conf.title)}</span>` : ''}
+      ${f.ox ? '<span class="tag">○×</span>' : ''}
       ${S.mode === 'path' ? pathCtx(f, S.answered) : `<div class="qbox">${esc(f.q)}</div>`}
+      ${timed ? `<div class="prog" style="margin-top:10px"><div id="oxBar" style="width:100%;background:var(--warn)"></div></div>` : ''}
       <div class="choices">${it.choices.map((c, i) => {
         let cls = '';
         if (S.answered) { if (c === correct) cls = 'ok'; else if (i === S.picked) cls = 'ng'; }
         return `<button class="choice ${cls}" data-i="${i}" ${S.answered ? 'disabled' : ''}>${esc(c)}</button>`;
       }).join('')}</div>
-      ${S.answered ? `<div class="verdict ${it.choices[S.picked] === correct ? 'ok' : 'ng'}">${it.choices[S.picked] === correct ? '⭕ 正解' : '❌ 不正解（3問後にもう一回出るで）'}</div>
+      ${S.answered ? `<div class="verdict ${it.choices[S.picked] === correct ? 'ok' : 'ng'}">${it.choices[S.picked] === correct ? '⭕ 正解' : (S.picked == null ? '⏱ 時間切れ' : '❌ 不正解') + '（3問後にもう一回出るで）'}</div>
         ${f.color ? `<div style="margin-top:6px">${chip(f.color, true)}</div>` : ''}
         ${conf ? `<div class="why"><b>ポイント：</b>${esc(conf.point)}</div>` : ''}
         ${factDetail(f)}` : ''}
@@ -629,6 +659,17 @@ function renderDrill() {
     actions = S.answered ? `<button class="btn primary block" id="next">次へ</button>` : '';
   }
   el.innerHTML = head + body + (actions ? `<div class="actionbar">${actions}</div>` : '');
+  if (timed) {
+    if (!S.deadline) S.deadline = Date.now() + OX_SECONDS * 1000;
+    const cur = it;
+    oxTimer = setInterval(() => {
+      if (view !== 'drill' || !S || S.answered || S.queue[S.idx] !== cur) { clearInterval(oxTimer); oxTimer = null; return; }
+      const left = S.deadline - Date.now();
+      const bar = document.getElementById('oxBar');
+      if (bar) bar.style.width = Math.max(0, left / (OX_SECONDS * 10)) + '%';
+      if (left <= 0) { clearInterval(oxTimer); oxTimer = null; S.picked = null; judge(false); renderDrill(); }
+    }, 100);
+  }
   el.querySelector('#quit').onclick = () => { S = null; go('home'); };
   const flip = el.querySelector('#flip'); if (flip) flip.onclick = () => { S.flipped = true; renderDrill(); };
   const nx = el.querySelector('#next'); if (nx) nx.onclick = advance;
@@ -871,8 +912,9 @@ function renderStats() {
       <p class="muted small"><span class="stateDot l"></span>覚えた <span class="stateDot s"></span>怪しい <span class="stateDot w"></span>間違えた</p>
       ${rows}
       <div class="statrow"><div>今日の復習対象（全単元）</div><div><b>${todayIds().length}</b></div></div>
-      ${MODULES.map(m => { const ids = FACTS.filter(f => f.unit === m.unit && !f.path); const l = ids.filter(f => stateCls(f.id) === 'l').length; return `<div class="statrow"><div>${esc(m.title)} 覚えた</div><div><b>${l}</b> / ${ids.length}</div></div>`; }).join('')}
+      ${MODULES.map(m => { const ids = FACTS.filter(f => f.unit === m.unit && !f.path && !f.ox); const l = ids.filter(f => stateCls(f.id) === 'l').length; return `<div class="statrow"><div>${esc(m.title)} 覚えた</div><div><b>${l}</b> / ${ids.length}</div></div>`; }).join('')}
       ${UPATH.length ? (() => { const t = UPATH.filter(f => state.touched[f.id]), ok = t.filter(f => !has('wrongQuizIds', f.id)).length; return `<div class="statrow"><div>経路穴埋め（${esc(MOD.title)}）挑戦済み・正解中</div><div><b>${ok}</b> / ${UPATH.length}</div></div>`; })() : ''}
+      ${UOX.length ? (() => { const t = UOX.filter(f => state.touched[f.id]), ok = t.filter(f => !has('wrongQuizIds', f.id)).length; return `<div class="statrow"><div>○×早押し（${esc(MOD.title)}）挑戦済み・正解中</div><div><b>${ok}</b> / ${UOX.length}</div></div>`; })() : ''}
       ${MOD.slab ? (() => { const q = state.stats['lab:struct'] || { ok: 0, ng: 0 }; return `<div class="statrow"><div>構造決定ラボ 正解</div><div><b>${q.ok}</b> / ${q.ok + q.ng}</div></div>`; })() : ''}
       <div class="statrow"><div>復習スケジュール中</div><div><b>${Object.keys(state.srs).filter(id => FACT[id]).length}</b></div></div>
     </div>
