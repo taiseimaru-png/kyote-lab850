@@ -253,4 +253,27 @@
     };
     return svg(420, 200, ring(10, 'a') + ring(220, 'b') + tx(92, 188, 'α-グルコース（1位の OH が下）', 'ft sm', 'middle') + tx(302, 188, 'β-グルコース（1位の OH が上）', 'ft sm', 'middle'), 'α・β-グルコースのハース投影');
   };
+
+  /* ───────── 有機用の図 ───────── */
+  F.sepfunnel = () => svg(440, 250,
+    `<path d="M150,60 L250,60 L215,150 L215,185 L185,185 L185,150 Z" class="glass"/>` + rect(190, 185, 20, 16, 'metal', 2) +
+    `<path d="M158,84 L242,84 L214,150 L186,150 Z" class="liq l1"/>` + `<path d="M186,150 L214,150 L215,185 L185,185 Z" class="liq l1"/>` +
+    `<path d="M153,72 L247,72 L242,84 L158,84 Z" class="acid"/>` + rect(190, 40, 20, 20, 'stop', 3) +
+    ln(154, 84, 246, 84, 'gl') +
+    tx(262, 76, '上層：エーテル層', 'ft sm', 'start') + tx(262, 92, '（密度が小さい・有機物）', 'fm sm', 'start') +
+    tx(262, 130, '下層：水層', 'ft sm', 'start') + tx(262, 146, '（密度が大きい・塩など）', 'fm sm', 'start') +
+    tx(120, 36, 'ふた（栓）', 'fm sm', 'end') + arrow(124, 38, 188, 48, 'fl2') + tx(150, 214, 'コック', 'fm sm', 'end') + arrow(154, 212, 186, 194, 'fl2') +
+    tx(220, 238, '振って混ぜ、静置して2層に分けてから下層を先に出す', 'fm sm', 'middle'), '分液漏斗');
+
+  F.benzene = () => {
+    const hex = (cx, cy, r, kek, ring) => {
+      const P = [0, 1, 2, 3, 4, 5].map(k => [cx + r * Math.cos(Math.PI / 6 + k * Math.PI / 3 * -1 + Math.PI / 3), cy - r * Math.sin(Math.PI / 6 + k * Math.PI / 3 * -1 + Math.PI / 3)]);
+      let g = poly(P.concat([P[0]]), 'ring');
+      if (kek !== undefined) for (let k = 0; k < 6; k += 2) { const a = P[(k + kek) % 6], b = P[(k + kek + 1) % 6]; const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, ux = (cx - mx), uy = (cy - my), l = Math.hypot(ux, uy); g += ln(a[0] + ux / l * 7, a[1] + uy / l * 7, b[0] + ux / l * 7, b[1] + uy / l * 7, 'ax'); }
+      if (ring) g += `<circle cx="${cx}" cy="${cy}" r="${r * 0.58}" class="ring" fill="none"/>`;
+      return g;
+    };
+    return svg(420, 190, hex(70, 80, 42, 0) + tx(125, 86, '⟷', 'ft', 'middle') + hex(180, 80, 42, 1) + tx(235, 86, '＝', 'ft', 'middle') + hex(320, 80, 42, undefined, true) +
+      tx(125, 150, '二重結合の位置が違う2つの式', 'fm sm', 'middle') + tx(125, 166, '（実際にはどちらでもない）', 'fm sm', 'middle') + tx(320, 150, '6本の C−C が全部同じ長さ', 'fm sm', 'middle') + tx(320, 166, '（単結合と二重結合の中間）', 'fm sm', 'middle'), 'ベンゼンの共鳴');
+  };
 })();
