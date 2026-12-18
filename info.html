@@ -145,7 +145,7 @@
   .lab-chip-desc { font-size: 0.71rem; color: var(--muted); }
 
   /* 4モード切替タブ */
-  .mode-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+  .mode-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 14px; }
   @media (max-width: 780px) { .mode-tabs { grid-template-columns: repeat(2, 1fr); } }
   .mode-btn {
     background: var(--panel); color: var(--muted); border: 1px solid var(--border); border-radius: 10px;
@@ -474,6 +474,22 @@
   }
   .supp-details summary::-webkit-details-marker { display: none; }
   .supp-details[open] summary { color: var(--accent); margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid rgba(148,163,184,0.2); }
+  .st-hero { display:flex; justify-content:space-between; align-items:center; gap:12px; background:rgba(0,229,255,0.07); border:1px solid var(--border); border-radius:12px; padding:14px 16px; margin-bottom:14px; }
+  .st-big { font-size:2.4rem; font-weight:900; color:var(--accent); line-height:1; }
+  .st-big small { font-size:1rem; margin-left:3px; color:var(--text); }
+  .st-cap { color:var(--muted); font-size:0.8rem; margin-top:4px; }
+  .st-h { font-size:0.95rem; margin:16px 0 8px; color:var(--text); }
+  .st-top { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  @media (max-width:780px) { .st-top { grid-template-columns:1fr; } }
+  .st-topcard { text-align:left; background:var(--panel); border:1px solid var(--accent); border-radius:10px; padding:11px 12px; color:var(--text); cursor:pointer; display:flex; flex-direction:column; gap:4px; min-height:44px; }
+  .st-topcard span { color:var(--muted); font-size:0.76rem; }
+  .st-row { display:grid; grid-template-columns:minmax(120px,1.6fr) 1.4fr auto auto; gap:8px; align-items:center; padding:7px 4px; border-bottom:1px solid rgba(56,189,248,0.12); font-size:0.82rem; }
+  .st-name { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .st-bar { display:inline-block; width:70px; height:8px; background:rgba(255,255,255,0.1); border-radius:4px; overflow:hidden; vertical-align:middle; margin-right:6px; }
+  .st-bar span { display:block; height:100%; }
+  .st-ago { color:var(--muted); font-size:0.76rem; min-width:48px; text-align:right; }
+  .st-ago.warn { color:#ffb020; font-weight:800; }
+  .st-note { color:var(--muted); font-size:0.74rem; margin-top:12px; }
 </style>
 </head>
 <body>
@@ -541,12 +557,13 @@
   <!-- 前回の続きから再開バナー -->
   <div id="resume-bar" class="resume-bar hidden"></div>
 
-  <!-- 4モード切替タブ -->
+  <!-- 5モード切替タブ -->
   <div class="mode-tabs">
     <button type="button" class="mode-btn active" id="tab-btn-learn" onclick="switchView('learn')">📖 1. 知識ターミナル</button>
     <button type="button" class="mode-btn" id="tab-btn-drill" onclick="switchView('drill')">🔥 2. 集中特訓</button>
     <button type="button" class="mode-btn" id="tab-btn-quiz" onclick="switchView('quiz')">🎯 3. 四択＆弱点</button>
     <button type="button" class="mode-btn" id="tab-btn-dncl" onclick="switchView('dncl')">💻 4. DNCLラボ</button>
+    <button type="button" class="mode-btn" id="tab-btn-stats" onclick="switchView('stats')">📊 5. 進捗</button>
   </div>
 
   <!-- VIEW 1: 知識ターミナル -->
@@ -595,6 +612,7 @@
           <option value="q3">大問3相当：プログラム・トレース・探索＆整列</option>
           <option value="q4">大問4相当：データの活用・尺度・分布・相関＆回帰</option>
           <option value="all10">⚡ 全範囲 ランダム10問</option>
+          <option value="due" id="quiz-opt-due">📅 今日の復習（期限が来た問題）</option>
           <option value="weak">🔥 弱点だけ特訓（誤答・怪しい単元）</option>
           <option value="endless">♾️ エンドレス演習</option>
         </select>
@@ -602,6 +620,17 @@
         <button type="button" class="ghost" onclick="clearWrongQuiz()">誤答クリア</button>
       </div>
       <div id="quiz-area"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 5: 進捗ダッシュボード -->
+  <section id="view-stats" class="hidden">
+    <div class="card">
+      <div class="sec-head">
+        <h2>進捗ダッシュボード</h2>
+        <span class="code-hint">// 今日やることと、後回しになっている章がひと目で分かる</span>
+      </div>
+      <div id="stats-area"></div>
     </div>
   </section>
 
@@ -883,11 +912,14 @@ function loadLocalState() {
         learnedIds: Array.isArray(raw.learnedIds) ? [...new Set(raw.learnedIds.map(String))] : [],
         suspectIds: Array.isArray(raw.suspectIds) ? [...new Set(raw.suspectIds.map(String))] : [],
         wrongQuizIds: Array.isArray(raw.wrongQuizIds) ? [...new Set(raw.wrongQuizIds.map(String))] : [],
-        quizWins: Number(raw.quizWins) || 0
+        quizWins: Number(raw.quizWins) || 0,
+        srs: (raw.srs && typeof raw.srs === 'object') ? raw.srs : {},
+        stats: (raw.stats && typeof raw.stats === 'object') ? raw.stats : {},
+        touched: (raw.touched && typeof raw.touched === 'object') ? raw.touched : {}
       };
     }
   } catch (e) {}
-  return { learnedIds: [], suspectIds: [], wrongQuizIds: [], quizWins: 0 };
+  return { learnedIds: [], suspectIds: [], wrongQuizIds: [], quizWins: 0, srs: {}, stats: {}, touched: {} };
 }
 function saveLocalState() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
@@ -903,6 +935,7 @@ function loadLastPos() {
 }
 function saveLastPos(chId, slideIdx) {
   if (!chId) return;
+  try { state.touched[chId] = Date.now(); saveLocalState(); } catch (e) {}
   try {
     localStorage.setItem(LAST_POS_KEY, JSON.stringify({ chId, slideIdx: Number(slideIdx) || 0, ts: Date.now() }));
   } catch (e) {}
@@ -1203,7 +1236,7 @@ function mountDnclView() {
 /* タブ切替＆相互ジャンプ */
 function switchView(view) {
   currentView = view;
-  ['learn', 'drill', 'quiz', 'dncl'].forEach(v => {
+  ['learn', 'drill', 'quiz', 'dncl', 'stats'].forEach(v => {
     const sec = document.getElementById('view-' + v);
     const btn = document.getElementById('tab-btn-' + v);
     if (sec) sec.classList.toggle('hidden', v !== view);
@@ -1221,6 +1254,65 @@ function switchView(view) {
     applyUnitTheme('q3');
     mountDnclView();
   }
+  if (view === 'stats') renderStats();
+  if (view === 'quiz') refreshDueOption();
+}
+
+/* ===== VIEW 5: 進捗ダッシュボード ===== */
+function fmtAgo(ts) {
+  if (!ts) return '未学習';
+  const d = Math.floor((Date.now() - ts) / DAY_MS);
+  return d <= 0 ? '今日' : d + '日前';
+}
+function accOf(key) {
+  const t = state.stats[key];
+  if (!t || (t.ok + t.ng) === 0) return null;
+  return Math.round(t.ok / (t.ok + t.ng) * 100);
+}
+function accBar(a) {
+  if (a === null) return '<span style="color:var(--muted);">—</span>';
+  const col = a >= 80 ? '#00e699' : a >= 60 ? '#ffb020' : '#ff5c7a';
+  return `<span class="st-bar"><span style="width:${a}%;background:${col};"></span></span><b style="color:${col};">${a}%</b>`;
+}
+function renderStats() {
+  const area = document.getElementById('stats-area');
+  if (!area) return;
+  const due = srsDueIds().length;
+  const now = Date.now();
+  const rows = ALL_CHAPTERS.map(c => {
+    const cleared = state.learnedIds.includes('ch:' + c.id);
+    const t = state.touched[c.id] || 0;
+    const a = accOf('c:' + c.id);
+    const days = t ? (now - t) / DAY_MS : 999;
+    // 優先度: 未学習 > 正答率が低い > 最後に触れてから日が空いている
+    const pri = (t ? 0 : 1000) + (a === null ? 0 : (100 - a)) + Math.min(days, 30) + (cleared ? -50 : 0);
+    return { c, cleared, t, a, pri };
+  });
+  const top3 = [...rows].sort((x, y) => y.pri - x.pri).slice(0, 3);
+  const unitRows = UNITS.map(u => `<div class="st-row"><span class="st-name">${escHtml(u.short)}</span><span>${accBar(accOf('u:' + u.id))}</span></div>`).join('');
+  const chRows = rows.map(r => `<div class="st-row">
+      <span class="st-name">${r.cleared ? '✅' : '⬜'} ${escHtml(r.c.shortTitle)}</span>
+      <span>${accBar(r.a)}</span>
+      <span class="st-ago ${(!r.t || (now - r.t) > 7 * DAY_MS) ? 'warn' : ''}">${fmtAgo(r.t)}</span>
+      <button type="button" class="mini" onclick="jumpToChapter('${r.c.id}')">開く</button>
+    </div>`).join('');
+  area.innerHTML = `
+    <div class="st-hero">
+      <div><div class="st-big">${due}<small>問</small></div><div class="st-cap">今日の復習</div></div>
+      <button type="button" class="${due ? 'primary' : 'ghost'}" onclick="startDueQuiz()">${due ? '📅 復習を始める' : '復習は空っぽ'}</button>
+    </div>
+    <h3 class="st-h">🎯 次にやる章（おすすめ3つ）</h3>
+    <div class="st-top">${top3.map(r => `<button type="button" class="st-topcard" onclick="jumpToChapter('${r.c.id}')">
+      <b>${escHtml(r.c.shortTitle)}</b>
+      <span>${r.t ? fmtAgo(r.t) + 'に学習' : 'まだ未学習'} ／ 正答率 ${r.a === null ? '—' : r.a + '%'}</span></button>`).join('')}</div>
+    <h3 class="st-h">大問ごとの正答率</h3>${unitRows}
+    <h3 class="st-h">章ごとの状況</h3>${chRows}
+    <p class="st-note">※復習の予定と正答率は、この端末のブラウザに保存されます（GASへは同期しません）。</p>`;
+}
+function startDueQuiz() {
+  switchView('quiz');
+  document.getElementById('quiz-mode').value = 'due';
+  startNewQuiz();
 }
 
 function jumpToDnclLab() {
@@ -1949,9 +2041,39 @@ function mountScatterOutlier(m) {
 }
 
 /* ===== VIEW 3: 四択コンソール ===== */
+/* ===== 復習スケジュール（間隔反復）: 間違い→翌日→3日後→7日後→14日後 ===== */
+const SRS_DAYS = [1, 3, 7, 14];
+const DAY_MS = 86400000;
+function srsRecord(q, ok) {
+  const now = Date.now();
+  const cur = state.srs[q.id];
+  if (!ok) state.srs[q.id] = { step: 0, due: now + SRS_DAYS[0] * DAY_MS };
+  else if (cur) {
+    const next = (cur.step || 0) + 1;
+    if (next >= SRS_DAYS.length) delete state.srs[q.id];
+    else state.srs[q.id] = { step: next, due: now + SRS_DAYS[next] * DAY_MS };
+  }
+  [['u:' + q.unit], q.chId ? ['c:' + q.chId] : null].filter(Boolean).forEach(([k]) => {
+    const t = state.stats[k] || (state.stats[k] = { ok: 0, ng: 0 });
+    if (ok) t.ok++; else t.ng++;
+  });
+}
+function srsDueIds() {
+  const now = Date.now();
+  return QUIZ_BANK.filter(q => state.srs[q.id] && state.srs[q.id].due <= now).map(q => q.id);
+}
+function refreshDueOption() {
+  const o = document.getElementById('quiz-opt-due');
+  if (o) o.textContent = `📅 今日の復習（期限が来た問題 ${srsDueIds().length}問）`;
+}
+
 function buildQuizPool(mode) {
   let pool = [...QUIZ_BANK];
   if (UNIT_MAP[mode]) pool = pool.filter(q => q.unit === mode);
+  else if (mode === 'due') {
+    const due = new Set(srsDueIds());
+    pool = pool.filter(q => due.has(q.id));
+  }
   else if (mode === 'weak') {
     const weakUnits = new Set();
     KNOWLEDGE_CARDS.filter(c => state.suspectIds.includes(c.id)).forEach(c => weakUnits.add(c.unit));
@@ -1972,6 +2094,11 @@ function startNewQuiz() {
   applyUnitTheme(UNIT_MAP[mode] ? mode : 'q1');
   quizQueue = buildQuizPool(mode);
   quizIdx = 0; quizCorrect = 0; quizCombo = 0; endlessTotal = 0; endlessCorrect = 0; quizAnswered = false;
+  refreshDueOption();
+  if (mode === 'due' && !quizQueue.length) {
+    document.getElementById('quiz-area').innerHTML = `<div class="quiz-box"><div class="quiz-q">✅ 今日の復習はありません！</div><div style="color:var(--muted);">間違えた問題は、翌日・3日後・7日後・14日後に、ここへ自動で出てきます。</div></div>`;
+    return;
+  }
   renderQuizQuestion();
 }
 function renderQuizQuestion() {
@@ -2034,7 +2161,8 @@ function answerQuiz(chosenIdx) {
     if (!state.wrongQuizIds.includes(q.id)) state.wrongQuizIds.push(q.id);
     playSfx('ng');
   }
-  saveLocalState(); updateHud(); syncProgress(false);
+  srsRecord(q, ok);
+  saveLocalState(); updateHud(); syncProgress(false); refreshDueOption();
   q.choices.forEach((_, idx) => {
     const b = document.getElementById('ch-' + idx); if (!b) return;
     b.disabled = true;
