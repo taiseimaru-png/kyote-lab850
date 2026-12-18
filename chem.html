@@ -37,6 +37,9 @@
   .logo b { color: var(--unit); }
   .spacer { flex: 1; }
   .badge { font-family: var(--mono); font-size: .72rem; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); white-space: nowrap; }
+  .unitbar { display: flex; gap: 6px; flex: 1; }
+  .unitbar button { flex: 1; white-space: nowrap; min-height: 38px; border-radius: 10px; border: 1px solid var(--border); background: var(--panel); font-size: .88rem; font-weight: 700; color: var(--muted); }
+  .unitbar button.on { color: #fff; border-color: transparent; }
   .badge.good { color: var(--good); border-color: var(--good); }
   .badge.warn { color: var(--warn); border-color: var(--warn); }
   .badge.bad { color: var(--bad); border-color: var(--bad); }
@@ -152,11 +155,12 @@
 <body>
 <header>
   <div class="wrap">
+    <a href="./index.html" class="badge" style="text-decoration:none" aria-label="共テラボへ戻る">←</a>
     <div class="logo">化学<b>ラボ</b></div>
-    <span class="badge" id="unitBadge">無機</span>
     <div class="spacer"></div>
     <span class="badge" id="syncBadge">LOCAL</span>
   </div>
+  <div class="wrap" style="padding-top:0;padding-bottom:8px"><div class="unitbar" id="unitBar"></div></div>
 </header>
 
 <main class="wrap">
@@ -178,7 +182,9 @@
 </nav>
 <div class="toast" id="toast"></div>
 
-<script src="./chem_inorg.js?v=2"></script>
+<script src="./chem_inorg.js?v=3"></script>
+<script src="./chem_org.js?v=1"></script>
+<script src="./chem_poly.js?v=1"></script>
 <script>
 'use strict';
 /* ===== 定数・保存キー（GAS 同期プロトコルは info.html と同一） ===== */
@@ -194,11 +200,30 @@ const CONF_SET_SIZE = 10;
 const RETRY_GAP = 3;
 
 const MODULES = Object.values(window.CHEM_MODULES || {});
-const MOD = MODULES[0] || null;
 const FACTS = MODULES.flatMap(m => m.facts.map(f => ({ ...f, unit: m.unit })));
 const FACT = Object.fromEntries(FACTS.map(f => [f.id, f]));
-const CHAPTERS = MODULES.flatMap(m => m.chapters.map(c => ({ ...c, unit: m.unit })));
-const CONFS = MODULES.flatMap(m => m.confusables || []);
+const ALL_CHAPTERS = MODULES.flatMap(m => m.chapters.map(c => ({ ...c, unit: m.unit })));
+const ALL_CONFS = MODULES.flatMap(m => (m.confusables || []).map(c => ({ ...c, unit: m.unit })));
+/* 現在の単元（無機・有機・高分子…） */
+let U = MODULES[0] ? MODULES[0].unit : null;
+let MOD = MODULES[0] || null;
+let UFACTS = [], CHAPTERS = [], CONFS = [];
+function setUnit(u) {
+  MOD = MODULES.find(m => m.unit === u) || MODULES[0];
+  U = MOD.unit;
+  UFACTS = FACTS.filter(f => f.unit === U);
+  CHAPTERS = ALL_CHAPTERS.filter(c => c.unit === U);
+  CONFS = ALL_CONFS.filter(c => c.unit === U);
+  document.documentElement.style.setProperty('--unit', MOD.color);
+  if (!CHAPTERS.some(c => c.id === knowCh)) knowCh = (CHAPTERS[0] || {}).id;
+  LAB = { mode: 'walk', stepIdx: 0, unknown: null, guess: new Set(), checked: false };
+  renderUnitBar();
+}
+function renderUnitBar() {
+  const bar = document.getElementById('unitBar');
+  bar.innerHTML = MODULES.map(m => `<button data-u="${m.unit}" class="${m.unit === U ? 'on' : ''}" style="${m.unit === U ? 'background:' + m.color : ''}">${esc(m.title)}</button>`).join('');
+  bar.querySelectorAll('[data-u]').forEach(b => b.onclick = () => { if (b.dataset.u === U) return; setUnit(b.dataset.u); if (view === 'drill') S = null; go(view === 'drill' ? 'home' : view); });
+}
 
 /* ===== 状態 ===== */
 function loadState() {
@@ -280,7 +305,7 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&a
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const chip = (c, big) => c ? `<span class="chip${big ? ' big' : ''}"><i style="background:${esc(c.hex)}"></i>${esc(c.name)}</span>` : '';
 const ytA = y => y ? `<a class="ytlink" href="${esc(y.url)}" target="_blank" rel="noopener">▶ ${esc(y.label)}</a>` : '';
-const chName = id => (CHAPTERS.find(c => c.id === id) || {}).shortTitle || '';
+const chName = id => { const c = ALL_CHAPTERS.find(c => c.id === id); return c ? (MODULES.find(m => m.unit === c.unit) || {}).title + ' ' + c.shortTitle : ''; };
 function stateCls(id) { return has('wrongQuizIds', id) ? 'w' : has('suspectIds', id) ? 's' : has('learnedIds', id) ? 'l' : ''; }
 function toast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('on'), 1800); }
 function factDetail(f) {
@@ -297,24 +322,25 @@ function buildChoices(f) {
   const seen = new Set([f.a]);
   const add = x => { if (pick.length < 3 && x && !seen.has(x)) { seen.add(x); pick.push(x); } };
   shuffle(f.wrong || []).forEach(add);
-  shuffle(FACTS.filter(g => g.id !== f.id && g.pool === f.pool)).forEach(g => add(g.a));
-  shuffle(FACTS.filter(g => g.id !== f.id && g.cat === f.cat)).forEach(g => add(g.a));
+  const same = FACTS.filter(g => g.unit === f.unit && g.id !== f.id);
+  shuffle(same.filter(g => g.pool === f.pool)).forEach(g => add(g.a));
+  shuffle(same.filter(g => g.cat === f.cat)).forEach(g => add(g.a));
   return shuffle([f.a, ...pick]);
 }
 /* 開発用チェック：全 fact が 4 つの異なる選択肢になるか */
 function checkChoices() {
   const bad = FACTS.filter(f => new Set(buildChoices(f)).size !== 4).map(f => f.id);
-  const badConf = CONFS.filter(c => !FACT[c.left] || !FACT[c.right] || FACT[c.left].a === FACT[c.right].a).map(c => c.id);
+  const badConf = ALL_CONFS.filter(c => !FACT[c.left] || !FACT[c.right] || FACT[c.left].a === FACT[c.right].a).map(c => c.id);
   console.log(`[chem] facts=${FACTS.length} 四択NG=${bad.length}`, bad, ` 混同ペアNG=${badConf.length}`, badConf);
   return bad.length === 0 && badConf.length === 0;
 }
 
 /* ===== 画面切替 ===== */
 let view = 'home';
-let knowCh = (CHAPTERS[0] || {}).id;
+let knowCh = null;
 let maskAll = true;
 const revealed = new Set();
-function saveLast() { try { localStorage.setItem(LAST_KEY, JSON.stringify({ view: view === 'drill' ? 'home' : view, knowCh })); } catch (e) {} }
+function saveLast() { try { localStorage.setItem(LAST_KEY, JSON.stringify({ view: view === 'drill' ? 'home' : view, knowCh, unit: U })); } catch (e) {} }
 function go(v) {
   view = v;
   document.querySelectorAll('main > section').forEach(s => s.classList.toggle('hidden', s.id !== 'v-' + v));
@@ -332,22 +358,23 @@ function render() {
 /* ===== ホーム ===== */
 function renderHome() {
   const t = todayIds().length;
-  const learned = FACTS.filter(f => has('learnedIds', f.id)).length;
+  const learned = UFACTS.filter(f => has('learnedIds', f.id)).length;
+  const byUnit = MODULES.map(m => [m.title, todayIds().filter(id => FACT[id].unit === m.unit).length]).filter(x => x[1]);
   const el = document.getElementById('v-home');
   el.innerHTML = `
     <div class="card">
       <h2>今日の一手</h2>
-      <p class="muted">復習の期限が来た問題と「怪しい」の問題を、${SET_SIZE}問ずつ出すで。</p>
-      <div style="margin:10px 0" class="small">対象 <b style="font-size:1.3rem">${t}</b> 問 ／ 覚えた ${learned} / ${FACTS.length}</div>
+      <p class="muted">全単元から、復習の期限が来た問題と「怪しい」の問題を${SET_SIZE}問ずつ出すで。</p>
+      <div style="margin:10px 0" class="small">対象 <b style="font-size:1.3rem">${t}</b> 問 ${byUnit.length ? '（' + byUnit.map(x => esc(x[0]) + ' ' + x[1]).join('・') + '）' : ''}<br>${esc(MOD.title)}で覚えた ${learned} / ${UFACTS.length}</div>
       <button class="btn primary block" id="todayBtn" ${t ? '' : 'disabled'}>${t ? '▶ 今日の一手をはじめる' : '今日の復習はなし。下のモードで新しい問題へ'}</button>
     </div>
     <div class="card">
       <h2>モードを選ぶ</h2>
       <label class="muted small" for="rangeSel">範囲</label>
       <select id="rangeSel" style="margin:4px 0 10px">
-        <option value="all">無機 すべて</option>
+        <option value="all">${esc(MOD.title)} すべて</option>
         ${CHAPTERS.map(c => `<option value="${c.id}">${esc(c.shortTitle)}</option>`).join('')}
-        <option value="wrong">間違えた問題だけ（${state.wrongQuizIds.filter(id => FACT[id]).length}）</option>
+        <option value="wrong">間違えた問題だけ（${state.wrongQuizIds.filter(id => FACT[id] && FACT[id].unit === U).length}）</option>
       </select>
       <div class="grid2" style="gap:8px">
         <button class="btn block" data-mode="card">🃏 逆引きカード</button>
@@ -358,7 +385,7 @@ function renderHome() {
     </div>
     <div class="card">
       <h3>講義動画</h3>
-      <p class="muted small">${esc(MOD ? MOD.video.title : '')}</p>
+      <p class="muted small">${esc(MOD.video.title)}</p>
       <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">${CHAPTERS.map(c => ytA({ label: c.shortTitle, url: c.yt.url })).join('')}</div>
     </div>`;
   el.querySelector('#todayBtn').onclick = () => startSession('card', 'today');
@@ -369,7 +396,7 @@ function renderHome() {
 function renderKnow() {
   const el = document.getElementById('v-know');
   const ch = CHAPTERS.find(c => c.id === knowCh) || CHAPTERS[0];
-  const facts = FACTS.filter(f => f.ch === ch.id);
+  const facts = UFACTS.filter(f => f.ch === ch.id);
   el.innerHTML = `
     <div class="chtabs">${CHAPTERS.map(c => `<button data-ch="${c.id}" class="${c.id === ch.id ? 'on' : ''}">${esc(c.shortTitle)}</button>`).join('')}</div>
     <div class="card">
@@ -401,7 +428,7 @@ function renderKnow() {
   el.querySelectorAll('.mask').forEach(b => b.onclick = () => {
     const id = b.dataset.id;
     revealed.has(id) ? revealed.delete(id) : revealed.add(id);
-    if (!maskAll) { maskAll = true; FACTS.filter(f => f.ch === ch.id && f.id !== id).forEach(f => revealed.add(f.id)); revealed.delete(id); }
+    if (!maskAll) { maskAll = true; UFACTS.filter(f => f.ch === ch.id && f.id !== id).forEach(f => revealed.add(f.id)); revealed.delete(id); }
     renderKnow();
   });
   el.querySelectorAll('[data-learn]').forEach(b => b.onclick = () => {
@@ -419,9 +446,9 @@ let S = null;
 function poolFor(range) {
   let ids;
   if (range === 'today') ids = todayIds();
-  else if (range === 'wrong') ids = state.wrongQuizIds.filter(id => FACT[id]);
-  else if (range === 'all') ids = FACTS.map(f => f.id);
-  else ids = FACTS.filter(f => f.ch === range).map(f => f.id);
+  else if (range === 'wrong') ids = state.wrongQuizIds.filter(id => FACT[id] && FACT[id].unit === U);
+  else if (range === 'all') ids = UFACTS.map(f => f.id);
+  else ids = UFACTS.filter(f => f.ch === range).map(f => f.id);
   const rank = id => has('wrongQuizIds', id) ? 0 : has('suspectIds', id) ? 1 : has('learnedIds', id) ? 3 : 2;
   return shuffle(ids).sort((a, b) => rank(a) - rank(b));
 }
@@ -453,7 +480,7 @@ function prepItem() {
   const it = S.queue[S.idx];
   if (it && S.mode === 'quiz') it.choices = buildChoices(FACT[it.id]);
   if (it && S.mode === 'conf') {
-    const c = CONFS.find(x => x.id === it.conf);
+    const c = ALL_CONFS.find(x => x.id === it.conf);
     it.choices = shuffle([FACT[c.left].a, FACT[c.right].a]);
   }
 }
@@ -530,7 +557,7 @@ function renderDrill() {
       : `<div class="grid3"><button class="btn bad" data-k="ng">ダメ</button><button class="btn warn" data-k="sus">怪しい</button><button class="btn good" data-k="good">わかった</button></div>`;
   } else {
     const correct = f.a;
-    const conf = S.mode === 'conf' ? CONFS.find(x => x.id === it.conf) : null;
+    const conf = S.mode === 'conf' ? ALL_CONFS.find(x => x.id === it.conf) : null;
     body = `<div class="card">
       ${it.retry ? '<span class="tag retry">さっき間違えた問題</span>' : ''}
       ${conf ? `<span class="tag">${esc(conf.title)}</span>` : ''}
@@ -575,12 +602,21 @@ function newUnknown() {
 function renderLab() {
   const el = document.getElementById('v-lab');
   const lab = MOD.lab;
+  if (!lab) {
+    const o = MODULES.find(m => m.lab);
+    el.innerHTML = `<div class="card"><h2>${esc(MOD.title)}のラボ</h2><p class="muted">この単元のラボはまだないで。混同キラーで紛らわしいところを仕分けるのがおすすめ。</p>
+      <div class="grid2" style="margin-top:10px"><button class="btn" id="labConf">⚔️ 混同キラー</button>${o ? `<button class="btn" id="labOther">${esc(o.title)}のラボへ</button>` : ''}</div></div>`;
+    el.querySelector('#labConf').onclick = () => startSession('conf', 'all');
+    const ob = el.querySelector('#labOther'); if (ob) ob.onclick = () => { setUnit(o.unit); renderLab(); saveLast(); };
+    return;
+  }
+  const ex = lab.kind === 'extraction';
   const steps = lab.steps;
   const walk = LAB.mode === 'walk';
   const sample = walk ? lab.ions : LAB.unknown;
   const ionsHtml = walk
     ? ionsAfter(LAB.stepIdx, lab.ions).map(x => `<span class="ion ${x.gone ? 'gone' : ''}">${esc(x.ion)}</span>`).join('')
-    : `<span class="muted small">未知の試料（2〜4種類）。各段の結果から、含まれるイオンを当ててな。</span>`;
+    : `<span class="muted small">${ex ? '未知の混合物（2〜4種類）のエーテル溶液。各段で水層に移るかどうかから、含まれる化合物を当ててな。' : '未知の試料（2〜4種類）。各段の結果から、含まれるイオンを当ててな。'}</span>`;
   const stepHtml = steps.map((s, i) => {
     if (i > LAB.stepIdx) return '';
     const doneStep = i < LAB.stepIdx;
@@ -594,7 +630,9 @@ function renderLab() {
       } else {
         res = s.flame
           ? (flameHit ? `<div class="tube"><span class="chip"><i style="background:${esc(s.flame.color)}"></i></span>炎の色：${esc(s.flame.colorName)}</div>` : `<div class="tube">炎色反応：特徴的な色なし</div>`)
-          : (ppt.length ? ppt.map(p => `<div class="tube"><span class="chip"><i style="background:${esc(p.color)}"></i></span>${esc(p.colorName)}色の沈殿</div>`).join('') : `<div class="tube">沈殿なし</div>`)
+          : ex
+            ? (ppt.length ? `<div class="tube">${i === steps.length - 1 ? 'エーテル層に残った物質がある' : '水層へ移った物質がある'}</div>` : `<div class="tube">${i === steps.length - 1 ? 'エーテル層には何も残らない' : '水層へ移った物質はない'}</div>`)
+            : (ppt.length ? ppt.map(p => `<div class="tube"><span class="chip"><i style="background:${esc(p.color)}"></i></span>${esc(p.colorName)}色の沈殿</div>`).join('') : `<div class="tube">沈殿なし</div>`)
         res += (s.subtests || []).filter(t => sample.includes(t.ion)).map(t => `<div class="tube small">🔎 ${esc(t.text)}</div>`).join('');
       }
     }
@@ -602,12 +640,12 @@ function renderLab() {
       <div class="st">STEP ${i + 1}</div>
       <div><b>${esc(s.reagent)}</b></div>
       ${doneStep ? `<div class="result">${res}</div>${walk || LAB.checked ? `<div class="why small">💡 ${esc(s.why)}</div>${s.next ? `<div class="muted small">→ ${esc(s.next)}</div>` : ''}` : ''}`
-                 : `<button class="btn primary" style="margin-top:6px" id="addReagent">${s.flame ? '🔥 炎色反応を見る' : '💧 試薬を加える'}</button>`}
+                 : `<button class="btn primary" style="margin-top:6px" id="addReagent">${s.flame ? '🔥 炎色反応を見る' : ex ? '🫙 この操作をする' : '💧 試薬を加える'}</button>`}
     </div>`;
   }).join('');
   const finished = LAB.stepIdx >= steps.length;
   const guessHtml = (!walk && finished) ? `
-    <div class="card"><h3>含まれていたイオンは？</h3>
+    <div class="card"><h3>含まれていた${ex ? '化合物' : 'イオン'}は？</h3>
       <div class="ionrow">${lab.ions.map(i => `<button class="ion ${LAB.guess.has(i) ? 'pick' : ''}" data-g="${esc(i)}" ${LAB.checked ? 'disabled' : ''}>${esc(i)}</button>`).join('')}</div>
       ${LAB.checked
         ? (() => { const ans = new Set(LAB.unknown); const ok = ans.size === LAB.guess.size && [...ans].every(x => LAB.guess.has(x));
@@ -640,7 +678,7 @@ function renderLab() {
 function renderStats() {
   const el = document.getElementById('v-stats');
   const rows = CHAPTERS.map(c => {
-    const ids = FACTS.filter(f => f.ch === c.id).map(f => f.id);
+    const ids = UFACTS.filter(f => f.ch === c.id).map(f => f.id);
     const n = ids.length || 1;
     const l = ids.filter(id => stateCls(id) === 'l').length, s = ids.filter(id => stateCls(id) === 's').length, w = ids.filter(id => stateCls(id) === 'w').length;
     const st = state.stats['c:' + c.id] || { ok: 0, ng: 0 };
@@ -651,10 +689,11 @@ function renderStats() {
   const theme = document.documentElement.dataset.theme;
   el.innerHTML = `
     <div class="card">
-      <h2>進捗（無機）</h2>
+      <h2>進捗（${esc(MOD.title)}）</h2>
       <p class="muted small"><span class="stateDot l"></span>覚えた <span class="stateDot s"></span>怪しい <span class="stateDot w"></span>間違えた</p>
       ${rows}
-      <div class="statrow"><div>今日の復習対象</div><div><b>${todayIds().length}</b></div></div>
+      <div class="statrow"><div>今日の復習対象（全単元）</div><div><b>${todayIds().length}</b></div></div>
+      ${MODULES.map(m => { const ids = FACTS.filter(f => f.unit === m.unit); const l = ids.filter(f => stateCls(f.id) === 'l').length; return `<div class="statrow"><div>${esc(m.title)} 覚えた</div><div><b>${l}</b> / ${ids.length}</div></div>`; }).join('')}
       <div class="statrow"><div>復習スケジュール中</div><div><b>${Object.keys(state.srs).filter(id => FACT[id]).length}</b></div></div>
     </div>
     <div class="card">
@@ -675,10 +714,12 @@ function renderStats() {
 function setTheme(t) { document.documentElement.dataset.theme = t; try { localStorage.setItem(THEME_KEY, t); } catch (e) {} }
 (function init() {
   try { const t = localStorage.getItem(THEME_KEY); if (t === 'light' || t === 'dark') setTheme(t); } catch (e) {}
-  if (!MOD) { document.querySelector('main').innerHTML = '<div class="card">chem_inorg.js が読み込まれてへんで。ファイルがあるか確認してな。</div>'; return; }
-  document.documentElement.style.setProperty('--unit', MOD.color);
+  if (!MODULES.length) { document.querySelector('main').innerHTML = '<div class="card">chem_*.js が読み込まれてへんで。ファイルがあるか確認してな。</div>'; return; }
   document.querySelectorAll('nav.tabs button').forEach(b => b.onclick = () => go(b.dataset.v));
-  try { const last = JSON.parse(localStorage.getItem(LAST_KEY) || 'null'); if (last) { if (CHAPTERS.some(c => c.id === last.knowCh)) knowCh = last.knowCh; if (['home', 'know', 'lab', 'stats'].includes(last.view)) view = last.view; } } catch (e) {}
+  let last = null;
+  try { last = JSON.parse(localStorage.getItem(LAST_KEY) || 'null'); } catch (e) {}
+  setUnit(last && last.unit ? last.unit : U);
+  if (last) { if (CHAPTERS.some(c => c.id === last.knowCh)) knowCh = last.knowCh; if (['home', 'know', 'lab', 'stats'].includes(last.view)) view = last.view; }
   checkChoices();
   go(view);
   if (GAS_URL) { setSync('warn', 'GAS...'); pullFromGAS(); }

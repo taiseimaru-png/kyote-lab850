@@ -186,7 +186,7 @@
       { id: 'cf-mno2', title: 'MnO₂の役割', left: 'g-cl2', right: 'g-o2', point: 'Cl₂の製法では酸化剤、O₂の製法では触媒' },
       { id: 'cf-cuhno3', title: '銅と硝酸', left: 'g-no', right: 'g-no2', point: '希硝酸はNO（無色）、濃硝酸はNO₂（赤褐）' },
       { id: 'cf-flame-red', title: '赤っぽい炎色', left: 'f-li', right: 'f-sr', point: 'Liは赤、Srは紅（深赤）、Caは橙赤' },
-      { id: 'cf-h2so4', title: '濃硫酸の性質', left: 'r-h2so4', right: 'g-hcl', point: '黒くするのは脱水作用、HClを追い出すのは不揮発性' }
+      { id: 'cf-store', title: '試薬の保存', left: 'r-na', right: 'r-p4', point: 'Naは水と反応するので石油中、黄リンは空気で発火するので水中' }
     ],
 
     /* ラボ：金属イオンの系統分離（簡易版。試薬ボタン→沈殿の色→次の分岐）
