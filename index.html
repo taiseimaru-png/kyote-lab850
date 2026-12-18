@@ -1453,7 +1453,7 @@ function convertScoreFrom2026(year, sub, score2026) {
     let minDiff = Infinity;
     for (let pt = maxS; pt >= 0; pt--) {
       cum += (st.dist[pt] || 0);
-      const pct = (cum / st26.examinees) * 100;
+      const pct = (cum / st.examinees) * 100;
       const diff = Math.abs(pct - rk26.topPctNum);
       if (diff < minDiff) {
         minDiff = diff;
