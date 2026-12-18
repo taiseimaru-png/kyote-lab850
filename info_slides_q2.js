@@ -5,7 +5,7 @@ window.INFO_SLIDES = window.INFO_SLIDES || {};
  * ========================================================= */
 window.INFO_SLIDES['q2-01'] = [
   {
-    tag: 'SLIDE 1/6 // 第2問A（15点）初見システム図の読み方',
+    tag: 'SLIDE 1/7 // 第2問A（15点）初見システム図の読み方',
     title: '初見の情報システム図は「鉄板5手順」で丸裸にする',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -54,7 +54,7 @@ window.INFO_SLIDES['q2-01'] = [
     note: '▶ 講義 2:06:49 ｜ 問題文と図を行ったり来たりするとき、矢印の番号①②③に丸をつけると迷子ゼロ！'
   },
   {
-    tag: 'SLIDE 2/6 // 実戦例：ロッカー受取コードの仕組みと罠',
+    tag: 'SLIDE 2/7 // 実戦例：ロッカー受取コードの仕組みと罠',
     title: 'コードに「氏名・住所」は入れない！流出時はなりすましリスク',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -106,7 +106,7 @@ window.INFO_SLIDES['q2-01'] = [
     note: '「コード自体に何が入っていて、サーバDB側に何があるか」を切り分ければ第2問Aは楽勝！'
   },
   {
-    tag: 'SLIDE 3/6 // POSバーコード ＆ トレーサビリティ',
+    tag: 'SLIDE 3/7 // POSバーコード ＆ トレーサビリティ',
     title: 'バーコードに値段は入っていない！特売はDBの1箇所変更',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -160,7 +160,7 @@ window.INFO_SLIDES['q2-01'] = [
     note: '▶ クイズ(POS) 1:50:49 ｜ 「バーコードに定価が記録されている」は超定番のひっかけ誤答！'
   },
   {
-    tag: 'SLIDE 4/6 // リレーショナルデータベース (RDB) の構造',
+    tag: 'SLIDE 4/7 // リレーショナルデータベース (RDB) の構造',
     title: '行=レコード・列=フィールド・主キー(重複/空NG)＆排他制御',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -213,7 +213,7 @@ window.INFO_SLIDES['q2-01'] = [
     note: '「レコード(横)はレコード盤が横に回る」「フィールド(縦)は項目列」とイメージで覚えよう！'
   },
   {
-    tag: 'SLIDE 5/6 // RDBの3大操作（選択・射影・結合）',
+    tag: 'SLIDE 5/7 // RDBの3大操作（選択・射影・結合）',
     title: '選択＝「行」を絞る ／ 射影＝「列」を抜く ／ 結合＝表をつなぐ',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -255,7 +255,7 @@ window.INFO_SLIDES['q2-01'] = [
     note: '▶ RDB操作 2:11:31 ｜ 「しゃえい＝縦に光が射(さ)す＝縦の列！」と覚えたら一生間違わない！'
   },
   {
-    tag: 'SLIDE 6/6 // DBMSの限界とまとめ',
+    tag: 'SLIDE 6/7 // DBMSの限界とまとめ',
     title: 'DBMSは「形式チェック」はできても「事実の正誤」は判別不可！',
     compare: [
       { head: 'DBMSが自動で防げること', body: '・主キーの重複・空(NULL)入力\n・数値欄に文字を入れる型ミス\n・同時更新によるデータ破壊(排他制御)', tone: 'good' },
@@ -274,7 +274,7 @@ window.INFO_SLIDES['q2-01'] = [
  * ========================================================= */
 window.INFO_SLIDES['q2-02'] = [
   {
-    tag: 'SLIDE 1/5 // 信頼性の3大設計思想',
+    tag: 'SLIDE 1/6 // 信頼性の3大設計思想',
     title: '止まらない(FT)・安全に止まる(FS)・間違えさせない(FP)',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -316,7 +316,7 @@ window.INFO_SLIDES['q2-02'] = [
     note: '▶ 講義 2:13:32 / クイズ(フールプルーフ) 1:01:03 ｜ 英語の Fail(故障) と Fool(うっかり) で秒殺！'
   },
   {
-    tag: 'SLIDE 2/5 // 直列システムの稼働率',
+    tag: 'SLIDE 2/6 // 直列システムの稼働率',
     title: '直列は「全部動いて初めてOK」→ 掛け算 A × B で必ず下がる',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -348,7 +348,7 @@ window.INFO_SLIDES['q2-02'] = [
     note: 'リレーのバトンと同じ！1人でも転んだら失格だから、全員成功する確率を掛け算するよ。'
   },
   {
-    tag: 'SLIDE 3/5 // 並列システムの稼働率（超頻出）',
+    tag: 'SLIDE 3/6 // 並列システムの稼働率（超頻出）',
     title: '並列は「両方止まる確率」を1から引く：1 − (1−A)(1−B)',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -392,7 +392,7 @@ window.INFO_SLIDES['q2-02'] = [
     note: '▶ 稼働率と冗長化 2:14:11 ｜ 3台並列なら 1 − (1−A)(1−B)(1−C)。何台になっても「全員故障を1から引く」だけ！'
   },
   {
-    tag: 'SLIDE 4/5 // 複合システムの計算手順',
+    tag: 'SLIDE 4/6 // 複合システムの計算手順',
     title: '並列のかたまりを「1つの箱」に潰してから直列で掛ける！',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -433,7 +433,7 @@ window.INFO_SLIDES['q2-02'] = [
     note: '▶ 複合稼働率 2:15:07 ｜ 「どこを並列化すれば一番効率よく上がるか？」＝一番稼働率が低い直列部分を並列化！'
   },
   {
-    tag: 'SLIDE 5/5 // 実戦チェック＆ミニ実験へ',
+    tag: 'SLIDE 5/6 // 実戦チェック＆ミニ実験へ',
     title: '稼働率スライダーで「直列の落ち込み vs 並列の伸び」を体感',
     compare: [
       { head: '直列の性質（A × B）', body: '・一番弱い装置よりさらに下がる\n・単一障害点(SPOF)が生まれやすい', tone: 'warn' },
@@ -452,7 +452,7 @@ window.INFO_SLIDES['q2-02'] = [
  * ========================================================= */
 window.INFO_SLIDES['q2-03'] = [
   {
-    tag: 'SLIDE 1/6 // モデルの3つの分類軸',
+    tag: 'SLIDE 1/7 // モデルの3つの分類軸',
     title: '物理/論理・静的/動的・確定/確率的を「具体例」で一発分類',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -485,7 +485,7 @@ window.INFO_SLIDES['q2-03'] = [
     note: '▶ 講義 2:16:05 / モデル分類 2:17:17 ｜ 「ランダム・ばらつき・乱数」の文字があれば即「確率的モデル」！'
   },
   {
-    tag: 'SLIDE 2/6 // 試行回数と条件比較の鉄則',
+    tag: 'SLIDE 2/7 // 試行回数と条件比較の鉄則',
     title: '10回はブレ大→1000回で安定！条件比較は「同一乱数」を使う',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -518,7 +518,7 @@ window.INFO_SLIDES['q2-03'] = [
     note: '▶ 試行回数・待ち行列 2:17:42 ｜ 確率的シミュレーションで「必ず」「絶対に」と言い切る選択肢は全部アウト！'
   },
   {
-    tag: 'SLIDE 3/6 // 2025本試型 お釣り問題①（途中最小値の罠）',
+    tag: 'SLIDE 3/7 // 2025本試型 お釣り問題①（途中最小値の罠）',
     title: '必要初期枚数は最終値(+5)ではなく「途中の最小値(-2)」で決まる！',
     bigBadge: '2025本試型 超頻出：最終累計と途中最小値のすり替え罠',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
@@ -553,7 +553,7 @@ window.INFO_SLIDES['q2-03'] = [
     note: 'グラフで「一番下に谷が沈んでいる深さ」＝最初にレジへ入れておくべき準備金（初期枚数）！'
   },
   {
-    tag: 'SLIDE 4/6 // 2025本試型 お釣り問題②（不足5%以下ライン）',
+    tag: 'SLIDE 4/7 // 2025本試型 お釣り問題②（不足5%以下ライン）',
     title: '1000回ヒストグラムで「不足5%以下」→ 右端から足して50回以内！',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -603,7 +603,7 @@ window.INFO_SLIDES['q2-03'] = [
     note: '左から950回足すのは時間のムダ！ 絶対に「右端の大きい側から5%（50回）を数える」テクを使え！'
   },
   {
-    tag: 'SLIDE 5/6 // 2026本試型 待ち行列の鉄板公式',
+    tag: 'SLIDE 5/7 // 2026本試型 待ち行列の鉄板公式',
     title: '開始＝max(到着, 前終了) ／ 待ち＝開始 − 到着 を帯図で描く！',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -640,7 +640,7 @@ window.INFO_SLIDES['q2-03'] = [
     note: '2026本試でも出題！表の数字だけで混乱したら、上の図みたいに横棒（帯図）をサッと描けば100%合う！'
   },
   {
-    tag: 'SLIDE 6/6 // 状態遷移図のトレース術',
+    tag: 'SLIDE 6/7 // 状態遷移図のトレース術',
     title: '状態（○）とイベント（矢印）を1入力ずつ指でなぞる',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -694,7 +694,7 @@ window.INFO_SLIDES['q2-03'] = [
  * ========================================================= */
 window.INFO_SLIDES['q2-04'] = [
   {
-    tag: 'SLIDE 1/6 // 情報デザインの3手法 ＆ 4原則',
+    tag: 'SLIDE 1/7 // 情報デザインの3手法 ＆ 4原則',
     title: '抽象化・構造化・可視化 ＆ レイアウト4原則（近・整・反・対）',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -741,7 +741,7 @@ window.INFO_SLIDES['q2-04'] = [
     note: '▶ 講義 3:34:08 ｜ 地下鉄路線図＝正確な距離を捨てて乗換関係だけ見せた「抽象化＋構造化＋可視化」の傑作！'
   },
   {
-    tag: 'SLIDE 2/6 // 色の三属性・コントラスト・CUD',
+    tag: 'SLIDE 2/7 // 色の三属性・コントラスト・CUD',
     title: '無彩色は「明度のみ」！読みやすさは補色より「明度差」',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -777,7 +777,7 @@ window.INFO_SLIDES['q2-04'] = [
     note: '▶ クイズ(非同期・無彩色) 0:48:27 ｜ 「補色なら明度差ゼロでも読みやすい」は完全にウソ（目がチカチカする）！'
   },
   {
-    tag: 'SLIDE 3/6 // UD・A11y・UI/UX・アフォーダンス',
+    tag: 'SLIDE 3/7 // UD・A11y・UI/UX・アフォーダンス',
     title: '混同しやすい横文字6用語を3ペアで一発整理！',
     compare: [
       { head: '① UD vs バリアフリー vs A11y', body: '・UD：最初から誰にでも使いやすく設計\n・バリアフリー：既存の障壁を後から除去\n・アクセシビリティ(A11y)：情報への到達しやすさ', tone: 'info' },
@@ -790,7 +790,7 @@ window.INFO_SLIDES['q2-04'] = [
     note: 'ドアの「PUSH」の貼り紙やボタンの立体的な影＝操作の合図(Sign)だから「シグニファイア」！'
   },
   {
-    tag: 'SLIDE 4/6 // 2025フィッツの法則 ＆ 2026スクロール初期値',
+    tag: 'SLIDE 4/7 // 2025フィッツの法則 ＆ 2026スクロール初期値',
     title: '近い＆大きい＆画面端が最速 ／ 移動合計最小は「中央値」！',
     bigBadge: '2025本試 フィッツの法則 ／ 2026本試 スクロール初期値（平均値の罠！）',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
@@ -830,7 +830,7 @@ window.INFO_SLIDES['q2-04'] = [
     note: '▶ スクロール初期値 3:38:09 ｜ 例：データ[1, 1, 100]なら、初期値1(中央値)だと合計移動99、平均34だと合計132で損！'
   },
   {
-    tag: 'SLIDE 5/6 // 問題解決プロセス・PDCA・ブレスト',
+    tag: 'SLIDE 5/7 // 問題解決プロセス・PDCA・ブレスト',
     title: '「問題」はギャップ、「課題」は具体策！ブレストは批判厳禁',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -865,7 +865,7 @@ window.INFO_SLIDES['q2-04'] = [
     note: 'ブレストで案を出した（発散）あとに、KJ法でグルーピング（収束）する流れもセットで覚えておこう！'
   },
   {
-    tag: 'SLIDE 6/6 // 情報リテラシー ＆ グラフ選択の罠',
+    tag: 'SLIDE 6/7 // 情報リテラシー ＆ グラフ選択の罠',
     title: '同じ元記事の写しは独立検証NG！複数回答は棒グラフ一択',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -905,3 +905,139 @@ window.INFO_SLIDES['q2-04'] = [
     note: '大問2は知識＋現場読解のハイブリッド！ ここまで来たら次は第3弾 info_slides_q3.js（大問3・プログラミング）へ！'
   }
 ];
+
+/* ===== q2-01：本番ではこう問われる（追加スライド） ===== */
+window.INFO_SLIDES['q2-01'].push({
+  tag: 'SLIDE 7/7 // 本番ではこう問われる',
+  title: "【本番ではこう問われる】選択＝行、射影＝列、結合＝表をつなぐ",
+  svg: `<svg viewBox="0 0 600 306" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+      <rect width="600" height="306" rx="12" fill="#071122"/>
+      <rect x="14" y="10" width="572" height="68" rx="8" fill="#0f1d36" stroke="#38bdf8" stroke-width="1.5"/>
+      <text x="28" y="28" fill="#38bdf8" font-size="10" font-weight="bold">🎯 出題パターン</text>
+      <text x="28" y="47" fill="#f1f5f9" font-size="12" font-weight="bold">商品表（商品コード・商品名・単価）から、単価が</text>
+      <text x="28" y="65" fill="#f1f5f9" font-size="12" font-weight="bold">100円以上の商品名だけを取り出す操作は？</text>
+      <rect x="14" y="88" width="572" height="40" rx="7" fill="#0f2942" stroke="#38bdf8" stroke-width="1.5"/>
+      <circle cx="34" cy="108" r="11" fill="#38bdf8"/>
+      <text x="34" y="113" fill="#071122" font-size="13" font-weight="bold" text-anchor="middle">1</text>
+      <text x="56" y="105" fill="#f1f5f9" font-size="11" font-weight="bold">①行を絞る（単価≧100の行だけ残す）＝ 選択</text>
+      <text x="56" y="120" fill="#94a3b8" font-size="10">　　（条件に合う「行」を取り出す）</text>
+      <rect x="14" y="134" width="572" height="40" rx="7" fill="#0f2942" stroke="#00e699" stroke-width="1.5"/>
+      <circle cx="34" cy="154" r="11" fill="#00e699"/>
+      <text x="34" y="159" fill="#071122" font-size="13" font-weight="bold" text-anchor="middle">2</text>
+      <text x="56" y="151" fill="#f1f5f9" font-size="11" font-weight="bold">②列を抜く（商品名の列だけ残す）＝ 射影</text>
+      <text x="56" y="166" fill="#94a3b8" font-size="10">　　（指定した「列」を取り出す）</text>
+      <rect x="14" y="180" width="572" height="40" rx="7" fill="#0f2942" stroke="#ffb020" stroke-width="1.5"/>
+      <circle cx="34" cy="200" r="11" fill="#ffb020"/>
+      <text x="34" y="205" fill="#071122" font-size="13" font-weight="bold" text-anchor="middle">3</text>
+      <text x="56" y="197" fill="#f1f5f9" font-size="11" font-weight="bold">③別の表と共通項目でつなぐ ＝ 結合</text>
+      <text x="56" y="212" fill="#94a3b8" font-size="10">　　（主キーと外部キーで対応づける）</text>
+      <rect x="14" y="228" width="572" height="32" rx="7" fill="#062e24" stroke="#00e699" stroke-width="1.5"/>
+      <text x="300" y="249" fill="#6ee7b7" font-size="12" font-weight="bold" text-anchor="middle">答え：選択（行）と射影（列）の組合せ</text>
+      <rect x="14" y="266" width="572" height="30" rx="7" fill="#2d1020" stroke="#ff4d6d" stroke-width="1.5"/>
+      <text x="300" y="286" fill="#ff8da1" font-size="11" font-weight="bold" text-anchor="middle">罠：選択と射影を逆に覚える。「選＝行／射＝列」</text>
+    </svg>`,
+  points: ["システム図は<b>「誰が・何を・どの順で渡すか」</b>を矢印で追う","主キーは<b>重複も空(NULL)も不可</b>","DBMSは形式チェックはできても、<b>事実の正誤までは判別できない</b>"],
+  note: "語呂：「選ぶのは行」「射影は列に光を当てて抜く」で固定！"
+});
+
+/* ===== q2-02：本番ではこう問われる（追加スライド） ===== */
+window.INFO_SLIDES['q2-02'].push({
+  tag: 'SLIDE 6/6 // 本番ではこう問われる',
+  title: "【本番ではこう問われる】並列を1つの箱にしてから直列で掛ける",
+  svg: `<svg viewBox="0 0 600 306" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+      <rect width="600" height="306" rx="12" fill="#071122"/>
+      <rect x="14" y="10" width="572" height="68" rx="8" fill="#0f1d36" stroke="#38bdf8" stroke-width="1.5"/>
+      <text x="28" y="28" fill="#38bdf8" font-size="10" font-weight="bold">🎯 出題パターン</text>
+      <text x="28" y="47" fill="#f1f5f9" font-size="12" font-weight="bold">稼働率0.8の装置を2台並列にした塊に、稼働率0.9の</text>
+      <text x="28" y="65" fill="#f1f5f9" font-size="12" font-weight="bold">装置を直列につないだ。全体の稼働率は？</text>
+      <rect x="14" y="88" width="572" height="40" rx="7" fill="#0f2942" stroke="#38bdf8" stroke-width="1.5"/>
+      <circle cx="34" cy="108" r="11" fill="#38bdf8"/>
+      <text x="34" y="113" fill="#071122" font-size="13" font-weight="bold" text-anchor="middle">1</text>
+      <text x="56" y="105" fill="#f1f5f9" font-size="11" font-weight="bold">①並列は先に1つの箱に：1 −（1−0.8）（1−0.8）</text>
+      <text x="56" y="120" fill="#94a3b8" font-size="10">　　＝ 1 − 0.04 ＝ 0.96</text>
+      <rect x="14" y="134" width="572" height="40" rx="7" fill="#0f2942" stroke="#00e699" stroke-width="1.5"/>
+      <circle cx="34" cy="154" r="11" fill="#00e699"/>
+      <text x="34" y="159" fill="#071122" font-size="13" font-weight="bold" text-anchor="middle">2</text>
+      <text x="56" y="151" fill="#f1f5f9" font-size="11" font-weight="bold">②直列は掛け算：0.96 × 0.9</text>
+      <text x="56" y="166" fill="#94a3b8" font-size="10">　　（箱とみなして直列計算）</text>
+      <rect x="14" y="180" width="572" height="40" rx="7" fill="#0f2942" stroke="#ffb020" stroke-width="1.5"/>
+      <circle cx="34" cy="200" r="11" fill="#ffb020"/>
+      <text x="34" y="205" fill="#071122" font-size="13" font-weight="bold" text-anchor="middle">3</text>
+      <text x="56" y="197" fill="#f1f5f9" font-size="11" font-weight="bold">③計算結果：0.96 × 0.9 ＝ 0.864</text>
+      <text x="56" y="212" fill="#94a3b8" font-size="10">　　（直列なので 0.9 より必ず小さくなる）</text>
+      <rect x="14" y="228" width="572" height="32" rx="7" fill="#062e24" stroke="#00e699" stroke-width="1.5"/>
+      <text x="300" y="249" fill="#6ee7b7" font-size="12" font-weight="bold" text-anchor="middle">答え：0.864</text>
+      <rect x="14" y="266" width="572" height="30" rx="7" fill="#2d1020" stroke="#ff4d6d" stroke-width="1.5"/>
+      <text x="300" y="286" fill="#ff8da1" font-size="11" font-weight="bold" text-anchor="middle">罠：確率を足す／直列を先に処理する</text>
+    </svg>`,
+  points: ["<b>直列＝全部動く必要 → 掛け算</b>（必ず下がる）","<b>並列＝1−（全部止まる確率）</b>（必ず上がる）","複合は<b>並列のかたまりを1つの箱</b>にしてから直列へ"],
+  note: "答えが各部品の稼働率より大きいか小さいかで、直列・並列の取り違えを検算できる！"
+});
+
+/* ===== q2-03：本番ではこう問われる（追加スライド） ===== */
+window.INFO_SLIDES['q2-03'].push({
+  tag: 'SLIDE 7/7 // 本番ではこう問われる',
+  title: "【本番ではこう問われる】待ち行列：開始＝max(到着, 前の終了)",
+  svg: `<svg viewBox="0 0 600 306" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+      <rect width="600" height="306" rx="12" fill="#071122"/>
+      <rect x="14" y="10" width="572" height="68" rx="8" fill="#0f1d36" stroke="#38bdf8" stroke-width="1.5"/>
+      <text x="28" y="28" fill="#38bdf8" font-size="10" font-weight="bold">🎯 出題パターン</text>
+      <text x="28" y="47" fill="#f1f5f9" font-size="12" font-weight="bold">窓口で客1：到着0分・処理3分、客2：到着1分・処理3分、</text>
+      <text x="28" y="65" fill="#f1f5f9" font-size="12" font-weight="bold">客3：到着7分・処理2分。客3の待ち時間は？</text>
+      <rect x="14" y="88" width="572" height="40" rx="7" fill="#0f2942" stroke="#38bdf8" stroke-width="1.5"/>
+      <circle cx="34" cy="108" r="11" fill="#38bdf8"/>
+      <text x="34" y="113" fill="#071122" font-size="13" font-weight="bold" text-anchor="middle">1</text>
+      <text x="56" y="105" fill="#f1f5f9" font-size="11" font-weight="bold">①客1：開始0 → 終了3</text>
+      <text x="56" y="120" fill="#94a3b8" font-size="10">　　（誰も待っていないので到着と同時に開始）</text>
+      <rect x="14" y="134" width="572" height="40" rx="7" fill="#0f2942" stroke="#00e699" stroke-width="1.5"/>
+      <circle cx="34" cy="154" r="11" fill="#00e699"/>
+      <text x="34" y="159" fill="#071122" font-size="13" font-weight="bold" text-anchor="middle">2</text>
+      <text x="56" y="151" fill="#f1f5f9" font-size="11" font-weight="bold">②客2：開始＝max(到着1, 前の終了3)＝3 → 終了6</text>
+      <text x="56" y="166" fill="#94a3b8" font-size="10">　　待ち ＝ 開始 − 到着 ＝ 2分</text>
+      <rect x="14" y="180" width="572" height="40" rx="7" fill="#0f2942" stroke="#ffb020" stroke-width="1.5"/>
+      <circle cx="34" cy="200" r="11" fill="#ffb020"/>
+      <text x="34" y="205" fill="#071122" font-size="13" font-weight="bold" text-anchor="middle">3</text>
+      <text x="56" y="197" fill="#f1f5f9" font-size="11" font-weight="bold">③客3：開始＝max(到着7, 前の終了6)＝7</text>
+      <text x="56" y="212" fill="#94a3b8" font-size="10">　　待ち ＝ 7 − 7 ＝ 0分（終了は9）</text>
+      <rect x="14" y="228" width="572" height="32" rx="7" fill="#062e24" stroke="#00e699" stroke-width="1.5"/>
+      <text x="300" y="249" fill="#6ee7b7" font-size="12" font-weight="bold" text-anchor="middle">答え：客3の待ち時間は0分</text>
+      <rect x="14" y="266" width="572" height="30" rx="7" fill="#2d1020" stroke="#ff4d6d" stroke-width="1.5"/>
+      <text x="300" y="286" fill="#ff8da1" font-size="11" font-weight="bold" text-anchor="middle">罠：前の終了を使わず「到着＝開始」と置く</text>
+    </svg>`,
+  points: ["<b>開始＝max(到着, 前の人の終了)</b>、<b>待ち＝開始−到着</b>","帯図（時間軸のバー）を描くと<b>空き時間と待ちが見える</b>","乱数シミュレーションは<b>試行回数を増やすほど安定</b>する"],
+  note: "前の人が終わっていれば待ちは0。「遅く着いたら待たない」を忘れずに！"
+});
+
+/* ===== q2-04：本番ではこう問われる（追加スライド） ===== */
+window.INFO_SLIDES['q2-04'].push({
+  tag: 'SLIDE 7/7 // 本番ではこう問われる',
+  title: "【本番ではこう問われる】移動距離の合計が最小なのは「中央値」",
+  svg: `<svg viewBox="0 0 600 306" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+      <rect width="600" height="306" rx="12" fill="#071122"/>
+      <rect x="14" y="10" width="572" height="68" rx="8" fill="#0f1d36" stroke="#38bdf8" stroke-width="1.5"/>
+      <text x="28" y="28" fill="#38bdf8" font-size="10" font-weight="bold">🎯 出題パターン</text>
+      <text x="28" y="47" fill="#f1f5f9" font-size="12" font-weight="bold">直線道路の1km・2km・9km の位置に家がある。1か所に</text>
+      <text x="28" y="65" fill="#f1f5f9" font-size="12" font-weight="bold">集会所を建てて移動距離の合計を最小にする位置は？</text>
+      <rect x="14" y="88" width="572" height="40" rx="7" fill="#0f2942" stroke="#38bdf8" stroke-width="1.5"/>
+      <circle cx="34" cy="108" r="11" fill="#38bdf8"/>
+      <text x="34" y="113" fill="#071122" font-size="13" font-weight="bold" text-anchor="middle">1</text>
+      <text x="56" y="105" fill="#f1f5f9" font-size="11" font-weight="bold">①位置を小さい順に並べる：1, 2, 9</text>
+      <text x="56" y="120" fill="#94a3b8" font-size="10">　　（真ん中の値が中央値＝2）</text>
+      <rect x="14" y="134" width="572" height="40" rx="7" fill="#0f2942" stroke="#00e699" stroke-width="1.5"/>
+      <circle cx="34" cy="154" r="11" fill="#00e699"/>
+      <text x="34" y="159" fill="#071122" font-size="13" font-weight="bold" text-anchor="middle">2</text>
+      <text x="56" y="151" fill="#f1f5f9" font-size="11" font-weight="bold">②合計移動距離を最小にする点は「中央値」</text>
+      <text x="56" y="166" fill="#94a3b8" font-size="10">　　位置2 → 1 ＋ 0 ＋ 7 ＝ 8km</text>
+      <rect x="14" y="180" width="572" height="40" rx="7" fill="#0f2942" stroke="#ffb020" stroke-width="1.5"/>
+      <circle cx="34" cy="200" r="11" fill="#ffb020"/>
+      <text x="34" y="205" fill="#071122" font-size="13" font-weight="bold" text-anchor="middle">3</text>
+      <text x="56" y="197" fill="#f1f5f9" font-size="11" font-weight="bold">③平均(4km)に建てると 3 ＋ 2 ＋ 5 ＝ 10km</text>
+      <text x="56" y="212" fill="#94a3b8" font-size="10">　　中央値より大きいので平均は最適ではない</text>
+      <rect x="14" y="228" width="572" height="32" rx="7" fill="#062e24" stroke="#00e699" stroke-width="1.5"/>
+      <text x="300" y="249" fill="#6ee7b7" font-size="12" font-weight="bold" text-anchor="middle">答え：位置2km（合計8km）</text>
+      <rect x="14" y="266" width="572" height="30" rx="7" fill="#2d1020" stroke="#ff4d6d" stroke-width="1.5"/>
+      <text x="300" y="286" fill="#ff8da1" font-size="11" font-weight="bold" text-anchor="middle">罠：平均が最適と思い込む。外れ値(9km)に引っ張られる</text>
+    </svg>`,
+  points: ["移動距離の<b>合計最小は中央値</b>（2乗の合計が最小になるのが平均）","<b>フィッツの法則</b>：ターゲットが近く・大きいほどポイントしやすい","<b>アフォーダンス＝行動の可能性、シグニファイア＝操作の手がかり</b>"],
+  note: "データが偶数個のときは、中央の2値の間ならどこでも合計は最小になる！"
+});

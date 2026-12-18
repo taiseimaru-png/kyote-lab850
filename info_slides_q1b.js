@@ -5,7 +5,7 @@ window.INFO_SLIDES = window.INFO_SLIDES || {};
  * ========================================================= */
 window.INFO_SLIDES['q1-06'] = [
   {
-    tag: 'SLIDE 1/6 // 論理演算と半加算器',
+    tag: 'SLIDE 1/7 // 論理演算と半加算器',
     title: '基本4ゲートと「和=XOR・桁上=AND」',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -76,7 +76,7 @@ window.INFO_SLIDES['q1-06'] = [
     note: '▶ 講義 1:20:07 ｜ 1+1=10₂ → 下の位(S)が0で上の位(C)が1とイメージすれば絶対忘れない！'
   },
   {
-    tag: 'SLIDE 2/6 // 3入力回路の突破法',
+    tag: 'SLIDE 2/7 // 3入力回路の突破法',
     title: '途中の線に「P・Q・R」を振って1行ずつ追う',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -126,7 +126,7 @@ window.INFO_SLIDES['q1-06'] = [
     note: 'NOT の小さな丸（○）を見落とすミスが多発！最初に全部の ○ に赤丸をつけておこう。'
   },
   {
-    tag: 'SLIDE 3/6 // ビットマスクの4法則',
+    tag: 'SLIDE 3/7 // ビットマスクの4法則',
     title: 'ANDは「0で穴あけ」、ORは「1で塗りつぶし」',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -167,7 +167,7 @@ window.INFO_SLIDES['q1-06'] = [
     note: '下のミニ実験「マスク盤」で AND / OR をポチポチ切り替えて、穴あけと上塗りを体感しよう！'
   },
   {
-    tag: 'SLIDE 4/6 // 画像合成の鉄板式',
+    tag: 'SLIDE 4/7 // 画像合成の鉄板式',
     title: '背景に穴をあけてから合成：(B AND M) OR S',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -227,7 +227,7 @@ window.INFO_SLIDES['q1-06'] = [
     note: '▶ マスク画像合成 1:27:43 ｜ 対象Sの「背景以外」が0(黒)になっているのも大事な前提条件！'
   },
   {
-    tag: 'SLIDE 5/6 // 共テの罠＆リアル正答率',
+    tag: 'SLIDE 5/7 // 共テの罠＆リアル正答率',
     title: '2026本試 第2問B：ヒストグラム背景範囲の逆選択',
     bigBadge: '2026本試 画像合成 正答率 30〜45%（誤答17%が動物側を選択）',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
@@ -266,7 +266,7 @@ window.INFO_SLIDES['q1-06'] = [
     note: 'グラフの2つの山を見たら、すぐ余白に「左＝動物」「右＝背景」とデカく書き込もう！'
   },
   {
-    tag: 'SLIDE 6/6 // 例題の解法・1画素テスト',
+    tag: 'SLIDE 6/7 // 例題の解法・1画素テスト',
     title: '式選びで迷ったら「1画素に具体値代入」で一発検算',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -300,7 +300,7 @@ window.INFO_SLIDES['q1-06'] = [
  * ========================================================= */
 window.INFO_SLIDES['q1-07'] = [
   {
-    tag: 'SLIDE 1/6 // 情報セキュリティの3要素 (CIA)',
+    tag: 'SLIDE 1/7 // 情報セキュリティの3要素 (CIA)',
     title: '機密性・完全性・可用性の守備マップ',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -337,7 +337,7 @@ window.INFO_SLIDES['q1-07'] = [
     note: '▶ 講義 1:32:18 / CIA 1:32:42 ｜ 「DDoS攻撃→可用性」「Web改ざん→完全性」を即リンク！'
   },
   {
-    tag: 'SLIDE 2/6 // マルウェア6種の分類',
+    tag: 'SLIDE 2/7 // マルウェア6種の分類',
     title: '「寄生・単独・自己増殖なし・人質・遠隔」で見分ける',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -380,7 +380,7 @@ window.INFO_SLIDES['q1-07'] = [
     note: '▶ クイズ(マルウェア) 0:25:43 ｜ 名前と特徴が1対1で出るので、上の6マスを写真記憶しよう！'
   },
   {
-    tag: 'SLIDE 3/6 // 多層防御と対策の「穴」',
+    tag: 'SLIDE 3/7 // 多層防御と対策の「穴」',
     title: '最強の1個は存在しない！各対策の「防げない穴」を知る',
     bigBadge: '2026本試 セキュリティ総合 正答率 31%',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
@@ -419,7 +419,7 @@ window.INFO_SLIDES['q1-07'] = [
     note: '2026本試の正答率31%ゾーン！「○○を入れれば安全」系の言い切り選択肢はほぼ全部ウソと疑え！'
   },
   {
-    tag: 'SLIDE 4/6 // 認証の3要素と多要素認証',
+    tag: 'SLIDE 4/7 // 認証の3要素と多要素認証',
     title: '「知識・所持・生体」の異種ミックスだけが多要素！',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -459,7 +459,7 @@ window.INFO_SLIDES['q1-07'] = [
     note: '▶ 認証3要素 1:40:02 ｜ ワンタイムパスワードは「スマホを持っている証明」だから所持要素！'
   },
   {
-    tag: 'SLIDE 5/6 // 生体認証のトレードオフ',
+    tag: 'SLIDE 5/7 // 生体認証のトレードオフ',
     title: 'しきい値を厳しくすると「他人受入↓・本人拒否↑」',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -502,7 +502,7 @@ window.INFO_SLIDES['q1-07'] = [
     note: 'グラフ丸暗記不要！「審査が鬼厳しい＝他人も通らんが本人も弾かれる」で一発判定！'
   },
   {
-    tag: 'SLIDE 6/6 // サイバー関連法規',
+    tag: 'SLIDE 6/7 // サイバー関連法規',
     title: '不正アクセス禁止法 vs 刑法（ウイルス作成）の線引き',
     compare: [
       { head: '不正アクセス禁止法', body: '・他人のID/PWで無断ログイン\n ※見るだけ・操作なしでも違反！\n・フィッシングでID/PW入力要求\n・他人のID/PWを無断で第三者提供', tone: 'warn' },
@@ -522,7 +522,7 @@ window.INFO_SLIDES['q1-07'] = [
  * ========================================================= */
 window.INFO_SLIDES['q1-08'] = [
   {
-    tag: 'SLIDE 1/6 // 共通鍵 vs 公開鍵暗号',
+    tag: 'SLIDE 1/7 // 共通鍵 vs 公開鍵暗号',
     title: '鍵本数 n(n-1)/2 vs 2n ＆ ハイブリッド方式',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -577,7 +577,7 @@ window.INFO_SLIDES['q1-08'] = [
     note: '▶ 講義 1:43:48 ｜ 共通鍵の本数式 n(n-1)/2 は「リーグ戦の総当たり試合数」と全く同じ！'
   },
   {
-    tag: 'SLIDE 2/6 // ハッシュ関数',
+    tag: 'SLIDE 2/7 // ハッシュ関数',
     title: '一方向性・1文字違いで激変・復元不可の「デジタル指紋」',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -620,7 +620,7 @@ window.INFO_SLIDES['q1-08'] = [
     note: 'Webサービスがパスワードを保存するときも、生の文字列ではなくハッシュ値で保存するよ！'
   },
   {
-    tag: 'SLIDE 3/6 // 暗号化 vs デジタル署名（超頻出）',
+    tag: 'SLIDE 3/7 // 暗号化 vs デジタル署名（超頻出）',
     title: '使う鍵は完全に逆！「秘密鍵＝本人にしかできない操作」',
     bigBadge: '2025本試 デジタル署名 正答率 54%',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
@@ -664,7 +664,7 @@ window.INFO_SLIDES['q1-08'] = [
     note: '▶ 暗号と署名は逆 1:50:29 ｜ 暗号は「受信者の鍵ペア」、署名は「送信者の鍵ペア」を使う！'
   },
   {
-    tag: 'SLIDE 4/6 // デジタル署名の仕組みと2大トラップ',
+    tag: 'SLIDE 4/7 // デジタル署名の仕組みと2大トラップ',
     title: '署名は「本文を隠さない」＆「改ざんを止めるのではなく検知」',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -716,7 +716,7 @@ window.INFO_SLIDES['q1-08'] = [
     note: '「本文をハッシュ化する理由」＝本文丸ごと公開鍵暗号にかけると遅すぎるから高速化のため！'
   },
   {
-    tag: 'SLIDE 5/6 // 認証局 (CA) と電子証明書',
+    tag: 'SLIDE 5/7 // 認証局 (CA) と電子証明書',
     title: '公開鍵が「偽物（なりすまし）」でないことをCAが保証',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -757,7 +757,7 @@ window.INFO_SLIDES['q1-08'] = [
     note: 'パスポート（電子証明書）を国（CA）が発行して、本人（公開鍵）を証明するイメージ！'
   },
   {
-    tag: 'SLIDE 6/6 // HTTPS (TLS/SSL) の守備範囲',
+    tag: 'SLIDE 6/7 // HTTPS (TLS/SSL) の守備範囲',
     title: 'HTTPSは「通信経路」のみ保護！偽サイトでもHTTPSになる',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -798,7 +798,7 @@ window.INFO_SLIDES['q1-08'] = [
  * ========================================================= */
 window.INFO_SLIDES['q1-09'] = [
   {
-    tag: 'SLIDE 1/6 // 産業財産権 vs 著作権',
+    tag: 'SLIDE 1/7 // 産業財産権 vs 著作権',
     title: '登録が必要な「方式主義(4権)」と自動発生の「無方式主義」',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -844,7 +844,7 @@ window.INFO_SLIDES['q1-09'] = [
     note: '▶ 講義 1:54:54 / 知財・個人情報まとめ 1:55:11 ｜ 著作権は「©マークがなくても」自動発生する！'
   },
   {
-    tag: 'SLIDE 2/6 // 著作権の3本柱と保護対象',
+    tag: 'SLIDE 2/7 // 著作権の3本柱と保護対象',
     title: '人格権は譲渡不可・隣接権・現代語訳は別権利！',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -882,7 +882,7 @@ window.INFO_SLIDES['q1-09'] = [
     note: 'クラシック音楽（モーツァルト）自体は期限切れでも、市販CD音源には演奏者・レコード会社の隣接権70年がある！'
   },
   {
-    tag: 'SLIDE 3/6 // 許諾不要の4例外とNGの罠',
+    tag: 'SLIDE 3/7 // 許諾不要の4例外とNGの罠',
     title: '私的複製・引用・授業・非営利演奏の「やってはいけない線」',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -914,7 +914,7 @@ window.INFO_SLIDES['q1-09'] = [
     note: '「非営利だからSNSにアップしてもOK」は最頻出の罠！ネット公開＝公衆送信は原則アウト！'
   },
   {
-    tag: 'SLIDE 4/6 // クリエイティブ・コモンズ (CC)',
+    tag: 'SLIDE 4/7 // クリエイティブ・コモンズ (CC)',
     title: '4つの条件（BY・NC・ND・SA）を一瞬で読み解く',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -956,7 +956,7 @@ window.INFO_SLIDES['q1-09'] = [
     note: '改変禁止(ND)と改変後の条件継承(SA)は矛盾するので、絶対に一緒には付かないよ！'
   },
   {
-    tag: 'SLIDE 5/6 // 個人情報・要配慮・仮名/匿名加工',
+    tag: 'SLIDE 5/7 // 個人情報・要配慮・仮名/匿名加工',
     title: '個人データの4段階と「仮名加工 vs 匿名加工」の違い',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -1004,7 +1004,7 @@ window.INFO_SLIDES['q1-09'] = [
     note: '「仮名＝社内分析（外に出すな）」「匿名＝復元不可（外に出してOK）」の対比で即答！'
   },
   {
-    tag: 'SLIDE 6/6 // オプトイン/アウト ＆ SNS情報漏洩',
+    tag: 'SLIDE 6/7 // オプトイン/アウト ＆ SNS情報漏洩',
     title: '広告メールの原則と、写真メタデータ・映り込みのリスク',
     compare: [
       { head: 'オプトイン（事前同意）', body: '事前に「受け取る」と同意した人へ送信\n★ 広告・宣伝メールの原則ルール！', tone: 'good' },
@@ -1017,3 +1017,139 @@ window.INFO_SLIDES['q1-09'] = [
     note: 'オプトイン＝「In（自ら入って事前同意）」、オプトアウト＝「Out（嫌なら後から抜ける）」！'
   }
 ];
+
+/* ===== q1-06：本番ではこう問われる（追加スライド） ===== */
+window.INFO_SLIDES['q1-06'].push({
+  tag: 'SLIDE 7/7 // 本番ではこう問われる',
+  title: "【本番ではこう問われる】半加算器：和は XOR、桁上がりは AND",
+  svg: `<svg viewBox="0 0 600 306" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+      <rect width="600" height="306" rx="12" fill="#071122"/>
+      <rect x="14" y="10" width="572" height="68" rx="8" fill="#0f1d36" stroke="#38bdf8" stroke-width="1.5"/>
+      <text x="28" y="28" fill="#38bdf8" font-size="10" font-weight="bold">🎯 出題パターン</text>
+      <text x="28" y="47" fill="#f1f5f9" font-size="12" font-weight="bold">半加算器に A＝1、B＝1 を入力したとき、</text>
+      <text x="28" y="65" fill="#f1f5f9" font-size="12" font-weight="bold">和S と 桁上がりC の値は？</text>
+      <rect x="14" y="88" width="572" height="40" rx="7" fill="#0f2942" stroke="#38bdf8" stroke-width="1.5"/>
+      <circle cx="34" cy="108" r="11" fill="#38bdf8"/>
+      <text x="34" y="113" fill="#071122" font-size="13" font-weight="bold" text-anchor="middle">1</text>
+      <text x="56" y="105" fill="#f1f5f9" font-size="11" font-weight="bold">①和 S ＝ A XOR B （異なるとき1）</text>
+      <text x="56" y="120" fill="#94a3b8" font-size="10">　　1 XOR 1 ＝ 0</text>
+      <rect x="14" y="134" width="572" height="40" rx="7" fill="#0f2942" stroke="#00e699" stroke-width="1.5"/>
+      <circle cx="34" cy="154" r="11" fill="#00e699"/>
+      <text x="34" y="159" fill="#071122" font-size="13" font-weight="bold" text-anchor="middle">2</text>
+      <text x="56" y="151" fill="#f1f5f9" font-size="11" font-weight="bold">②桁上がり C ＝ A AND B （両方1のとき1）</text>
+      <text x="56" y="166" fill="#94a3b8" font-size="10">　　1 AND 1 ＝ 1</text>
+      <rect x="14" y="180" width="572" height="40" rx="7" fill="#0f2942" stroke="#ffb020" stroke-width="1.5"/>
+      <circle cx="34" cy="200" r="11" fill="#ffb020"/>
+      <text x="34" y="205" fill="#071122" font-size="13" font-weight="bold" text-anchor="middle">3</text>
+      <text x="56" y="197" fill="#f1f5f9" font-size="11" font-weight="bold">③検算：1＋1＝2 ＝ 2進数で「10」</text>
+      <text x="56" y="212" fill="#94a3b8" font-size="10">　　C＝1（上の桁）、S＝0（下の桁）で一致</text>
+      <rect x="14" y="228" width="572" height="32" rx="7" fill="#062e24" stroke="#00e699" stroke-width="1.5"/>
+      <text x="300" y="249" fill="#6ee7b7" font-size="12" font-weight="bold" text-anchor="middle">答え：S＝0、C＝1</text>
+      <rect x="14" y="266" width="572" height="30" rx="7" fill="#2d1020" stroke="#ff4d6d" stroke-width="1.5"/>
+      <text x="300" y="286" fill="#ff8da1" font-size="11" font-weight="bold" text-anchor="middle">罠：和をOR、桁上がりをXORと取り違える</text>
+    </svg>`,
+  points: ["<b>和＝XOR、桁上がり＝AND</b>が半加算器の合言葉","途中の線に名前を振って<b>具体値を1つずつ代入</b>する","画像合成は<b>1画素に具体値を入れて</b>式を検算すれば一発で選べる"],
+  note: "XORは「違うと1」、ANDは「両方1」、ORは「どちらか1」！"
+});
+
+/* ===== q1-07：本番ではこう問われる（追加スライド） ===== */
+window.INFO_SLIDES['q1-07'].push({
+  tag: 'SLIDE 7/7 // 本番ではこう問われる',
+  title: "【本番ではこう問われる】多要素認証は「種類」で数える",
+  svg: `<svg viewBox="0 0 600 306" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+      <rect width="600" height="306" rx="12" fill="#071122"/>
+      <rect x="14" y="10" width="572" height="68" rx="8" fill="#0f1d36" stroke="#38bdf8" stroke-width="1.5"/>
+      <text x="28" y="28" fill="#38bdf8" font-size="10" font-weight="bold">🎯 出題パターン</text>
+      <text x="28" y="47" fill="#f1f5f9" font-size="12" font-weight="bold">「ID・パスワード」に加えて「スマホアプリの</text>
+      <text x="28" y="65" fill="#f1f5f9" font-size="12" font-weight="bold">ワンタイムパスワード」を使う認証は多要素認証か？</text>
+      <rect x="14" y="88" width="572" height="40" rx="7" fill="#0f2942" stroke="#38bdf8" stroke-width="1.5"/>
+      <circle cx="34" cy="108" r="11" fill="#38bdf8"/>
+      <text x="34" y="113" fill="#071122" font-size="13" font-weight="bold" text-anchor="middle">1</text>
+      <text x="56" y="105" fill="#f1f5f9" font-size="11" font-weight="bold">①要素を分類：ID・パスワード ＝ 知っていること（知識）</text>
+      <text x="56" y="120" fill="#94a3b8" font-size="10">　　ワンタイムパスワード ＝ 持っているもの（所持）</text>
+      <rect x="14" y="134" width="572" height="40" rx="7" fill="#0f2942" stroke="#00e699" stroke-width="1.5"/>
+      <circle cx="34" cy="154" r="11" fill="#00e699"/>
+      <text x="34" y="159" fill="#071122" font-size="13" font-weight="bold" text-anchor="middle">2</text>
+      <text x="56" y="151" fill="#f1f5f9" font-size="11" font-weight="bold">②種類が2種類以上なら多要素認証</text>
+      <text x="56" y="166" fill="#94a3b8" font-size="10">　　知識 ＋ 所持 → 異種の組合せ</text>
+      <rect x="14" y="180" width="572" height="40" rx="7" fill="#0f2942" stroke="#ffb020" stroke-width="1.5"/>
+      <circle cx="34" cy="200" r="11" fill="#ffb020"/>
+      <text x="34" y="205" fill="#071122" font-size="13" font-weight="bold" text-anchor="middle">3</text>
+      <text x="56" y="197" fill="#f1f5f9" font-size="11" font-weight="bold">③逆に「パスワード＋秘密の質問」は</text>
+      <text x="56" y="212" fill="#94a3b8" font-size="10">　　どちらも知識 → 同種の重ね掛けで多要素ではない</text>
+      <rect x="14" y="228" width="572" height="32" rx="7" fill="#062e24" stroke="#00e699" stroke-width="1.5"/>
+      <text x="300" y="249" fill="#6ee7b7" font-size="12" font-weight="bold" text-anchor="middle">答え：多要素認証にあたる（知識＋所持）</text>
+      <rect x="14" y="266" width="572" height="30" rx="7" fill="#2d1020" stroke="#ff4d6d" stroke-width="1.5"/>
+      <text x="300" y="286" fill="#ff8da1" font-size="11" font-weight="bold" text-anchor="middle">罠：入力した回数ではなく、要素の種類で判定する</text>
+    </svg>`,
+  points: ["多要素＝<b>「知識・所持・生体」のうち異なる種類を2つ以上</b>","<b>回数ではなく種類</b>で数える（2回聞かれても同種なら多要素ではない）","暗号化＝<b>機密性</b>、改ざん検知＝<b>完全性</b>、冗長化＝<b>可用性</b>"],
+  note: "生体認証は、しきい値を厳しくすると他人受入↓・本人拒否↑になる！"
+});
+
+/* ===== q1-08：本番ではこう問われる（追加スライド） ===== */
+window.INFO_SLIDES['q1-08'].push({
+  tag: 'SLIDE 7/7 // 本番ではこう問われる',
+  title: "【本番ではこう問われる】鍵の本数 n(n−1)/2 と 2n、署名の向き",
+  svg: `<svg viewBox="0 0 600 306" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+      <rect width="600" height="306" rx="12" fill="#071122"/>
+      <rect x="14" y="10" width="572" height="68" rx="8" fill="#0f1d36" stroke="#38bdf8" stroke-width="1.5"/>
+      <text x="28" y="28" fill="#38bdf8" font-size="10" font-weight="bold">🎯 出題パターン</text>
+      <text x="28" y="47" fill="#f1f5f9" font-size="12" font-weight="bold">10人が互いに秘密の通信をするとき、必要な鍵の本数は</text>
+      <text x="28" y="65" fill="#f1f5f9" font-size="12" font-weight="bold">共通鍵方式と公開鍵方式でそれぞれ何本？</text>
+      <rect x="14" y="88" width="572" height="40" rx="7" fill="#0f2942" stroke="#38bdf8" stroke-width="1.5"/>
+      <circle cx="34" cy="108" r="11" fill="#38bdf8"/>
+      <text x="34" y="113" fill="#071122" font-size="13" font-weight="bold" text-anchor="middle">1</text>
+      <text x="56" y="105" fill="#f1f5f9" font-size="11" font-weight="bold">①共通鍵：2人に1本 → n(n−1)÷2</text>
+      <text x="56" y="120" fill="#94a3b8" font-size="10">　　10×9÷2 ＝ 45本</text>
+      <rect x="14" y="134" width="572" height="40" rx="7" fill="#0f2942" stroke="#00e699" stroke-width="1.5"/>
+      <circle cx="34" cy="154" r="11" fill="#00e699"/>
+      <text x="34" y="159" fill="#071122" font-size="13" font-weight="bold" text-anchor="middle">2</text>
+      <text x="56" y="151" fill="#f1f5f9" font-size="11" font-weight="bold">②公開鍵：1人が「公開鍵＋秘密鍵」の1組 → 2n</text>
+      <text x="56" y="166" fill="#94a3b8" font-size="10">　　2×10 ＝ 20本</text>
+      <rect x="14" y="180" width="572" height="40" rx="7" fill="#0f2942" stroke="#ffb020" stroke-width="1.5"/>
+      <circle cx="34" cy="200" r="11" fill="#ffb020"/>
+      <text x="34" y="205" fill="#071122" font-size="13" font-weight="bold" text-anchor="middle">3</text>
+      <text x="56" y="197" fill="#f1f5f9" font-size="11" font-weight="bold">③署名の向き：送信者の秘密鍵で作成</text>
+      <text x="56" y="212" fill="#94a3b8" font-size="10">　　→ 送信者の公開鍵で検証（暗号化とは逆）</text>
+      <rect x="14" y="228" width="572" height="32" rx="7" fill="#062e24" stroke="#00e699" stroke-width="1.5"/>
+      <text x="300" y="249" fill="#6ee7b7" font-size="12" font-weight="bold" text-anchor="middle">答え：共通鍵45本、公開鍵20本</text>
+      <rect x="14" y="266" width="572" height="30" rx="7" fill="#2d1020" stroke="#ff4d6d" stroke-width="1.5"/>
+      <text x="300" y="286" fill="#ff8da1" font-size="11" font-weight="bold" text-anchor="middle">罠：共通鍵は人数の2乗に比例して急増する</text>
+    </svg>`,
+  points: ["<b>共通鍵は n(n−1)/2、公開鍵は 2n</b>。人数が多いほど公開鍵が有利","暗号化は<b>受信者の公開鍵</b>で行い、<b>受信者の秘密鍵</b>で復号","署名は本文を隠さない。<b>改ざんの検知</b>と本人確認が目的"],
+  note: "実際のHTTPSは、公開鍵で共通鍵を安全に渡し、本文は速い共通鍵で暗号化（ハイブリッド）！"
+});
+
+/* ===== q1-09：本番ではこう問われる（追加スライド） ===== */
+window.INFO_SLIDES['q1-09'].push({
+  tag: 'SLIDE 7/7 // 本番ではこう問われる',
+  title: "【本番ではこう問われる】著作権の譲渡と人格権、CCの4記号",
+  svg: `<svg viewBox="0 0 600 306" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+      <rect width="600" height="306" rx="12" fill="#071122"/>
+      <rect x="14" y="10" width="572" height="68" rx="8" fill="#0f1d36" stroke="#38bdf8" stroke-width="1.5"/>
+      <text x="28" y="28" fill="#38bdf8" font-size="10" font-weight="bold">🎯 出題パターン</text>
+      <text x="28" y="47" fill="#f1f5f9" font-size="12" font-weight="bold">著作権を他人に譲渡したとき、著作者人格権はどうなる？</text>
+      <text x="28" y="65" fill="#f1f5f9" font-size="12" font-weight="bold">また CCライセンスの「ND」の意味は？</text>
+      <rect x="14" y="88" width="572" height="40" rx="7" fill="#0f2942" stroke="#38bdf8" stroke-width="1.5"/>
+      <circle cx="34" cy="108" r="11" fill="#38bdf8"/>
+      <text x="34" y="113" fill="#071122" font-size="13" font-weight="bold" text-anchor="middle">1</text>
+      <text x="56" y="105" fill="#f1f5f9" font-size="11" font-weight="bold">①著作権（財産権）は譲渡できる</text>
+      <text x="56" y="120" fill="#94a3b8" font-size="10">　　複製権・公衆送信権など</text>
+      <rect x="14" y="134" width="572" height="40" rx="7" fill="#0f2942" stroke="#00e699" stroke-width="1.5"/>
+      <circle cx="34" cy="154" r="11" fill="#00e699"/>
+      <text x="34" y="159" fill="#071122" font-size="13" font-weight="bold" text-anchor="middle">2</text>
+      <text x="56" y="151" fill="#f1f5f9" font-size="11" font-weight="bold">②著作者人格権は譲渡できず、著作者に残る</text>
+      <text x="56" y="166" fill="#94a3b8" font-size="10">　　公表権・氏名表示権・同一性保持権</text>
+      <rect x="14" y="180" width="572" height="40" rx="7" fill="#0f2942" stroke="#ffb020" stroke-width="1.5"/>
+      <circle cx="34" cy="200" r="11" fill="#ffb020"/>
+      <text x="34" y="205" fill="#071122" font-size="13" font-weight="bold" text-anchor="middle">3</text>
+      <text x="56" y="197" fill="#f1f5f9" font-size="11" font-weight="bold">③CC：BY＝表示、NC＝非営利、ND＝改変禁止、</text>
+      <text x="56" y="212" fill="#94a3b8" font-size="10">　　SA＝同じ条件で継承</text>
+      <rect x="14" y="228" width="572" height="32" rx="7" fill="#062e24" stroke="#00e699" stroke-width="1.5"/>
+      <text x="300" y="249" fill="#6ee7b7" font-size="12" font-weight="bold" text-anchor="middle">答え：人格権は著作者に残る／NDは改変禁止</text>
+      <rect x="14" y="266" width="572" height="30" rx="7" fill="#2d1020" stroke="#ff4d6d" stroke-width="1.5"/>
+      <text x="300" y="286" fill="#ff8da1" font-size="11" font-weight="bold" text-anchor="middle">罠：著作権の発生に登録は不要（無方式主義）。登録が必要なのは産業財産権</text>
+    </svg>`,
+  points: ["著作権は<b>無方式主義</b>。特許・実用新案・意匠・商標は<b>登録が必要（方式主義）</b>","<b>人格権は譲渡不可</b>。譲渡できるのは財産権の部分","CCの4記号は<b>BY・NC・ND・SA</b>。日本語に直して読む"],
+  note: "「非営利なら何でもOK」ではない。動画サイトへの配信（公衆送信）は別の利用行為！"
+});

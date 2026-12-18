@@ -5,7 +5,7 @@ window.INFO_SLIDES = window.INFO_SLIDES || {};
  * ========================================================= */
 window.INFO_SLIDES['q3-01'] = [
   {
-    tag: 'SLIDE 1/6 // 代入と上書き・型・比較演算',
+    tag: 'SLIDE 1/7 // 代入と上書き・型・比較演算',
     title: '代入は「右辺を計算して上書き」！上から下へ1回ずつ動く',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -47,7 +47,7 @@ window.INFO_SLIDES['q3-01'] = [
     note: '▶ プログ 0:02:52 / 代入上書き 0:05:22 ｜ 表計算ソフト(Excel)の数式と違い、プログラムは上の行へ戻らない！'
   },
   {
-    tag: 'SLIDE 2/6 // 割り算の3記号（/ ・ ÷ ・ %）',
+    tag: 'SLIDE 2/7 // 割り算の3記号（/ ・ ÷ ・ %）',
     title: '小数(/)・整数商(÷)・余り(%)で「時間換算＆桁取り出し」を秒殺',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -85,7 +85,7 @@ window.INFO_SLIDES['q3-01'] = [
     note: '「偶数判定：x % 2 == 0」「1の位：x % 10」「周期・曜日：x % 7」も全部 % のお家芸！'
   },
   {
-    tag: 'SLIDE 3/6 // 縦線・L字ブロック ＆ そうでなくもし',
+    tag: 'SLIDE 3/7 // 縦線・L字ブロック ＆ そうでなくもし',
     title: 'ブロック範囲は縦線で見極め！条件分岐は「上から1つだけ」実行',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -124,7 +124,7 @@ window.INFO_SLIDES['q3-01'] = [
     note: 'if の中か外かを見落とすケアレスミスが超多い！問題用紙の縦線に蛍光ペンや鉛筆で印をつけよう！'
   },
   {
-    tag: 'SLIDE 4/6 // 回数ループ vs 条件ループ',
+    tag: 'SLIDE 4/7 // 回数ループ vs 条件ループ',
     title: '回数ループは b−a+1 回 ／ 条件ループは「初めて偽になった値」で終了',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -159,7 +159,7 @@ window.INFO_SLIDES['q3-01'] = [
     note: '▶ 繰り返し・配列 0:34:34 / ループ回数 0:37:42 ｜ 1回多く判定する罠は2026本試の実行回数問題でも直撃！'
   },
   {
-    tag: 'SLIDE 5/6 // 配列の0始まり vs 1始まり ＆ 添字の罠',
+    tag: 'SLIDE 5/7 // 配列の0始まり vs 1始まり ＆ 添字の罠',
     title: 'Data[i-1] と Data[i]-1 は別世界！まず「0か1か」をメモ',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -199,7 +199,7 @@ window.INFO_SLIDES['q3-01'] = [
     note: '▶ 0始まり 0:59:58 ｜ 下のミニ実験「トレース実行器」で0始まり配列が1行ずつ足される動きを確認しよう！'
   },
   {
-    tag: 'SLIDE 6/6 // 関数：整数() と 乱数() の範囲変換',
+    tag: 'SLIDE 6/7 // 関数：整数() と 乱数() の範囲変換',
     title: '整数()＝切り捨て ／ サイコロ1〜6は「整数(乱数()*6) + 1」',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -244,7 +244,7 @@ window.INFO_SLIDES['q3-01'] = [
  * ========================================================= */
 window.INFO_SLIDES['q3-02'] = [
   {
-    tag: 'SLIDE 1/6 // 合計・条件平均・配列カウンタ',
+    tag: 'SLIDE 1/7 // 合計・条件平均・配列カウンタ',
     title: '0初期化の位置と、配列カウンタの「数[k] vs 数[i]」の罠',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -277,7 +277,7 @@ window.INFO_SLIDES['q3-02'] = [
     note: '▶ 講義 2:44:25 / プログ(典型) 1:17:34 ｜ 「数[◯]の ◯ は何の番号？」と毎回声に出して確認！'
   },
   {
-    tag: 'SLIDE 2/6 // 最大値・最小値とその位置',
+    tag: 'SLIDE 2/7 // 最大値・最小値とその位置',
     title: '最小値を「0初期化」すると破滅！ > は最初・>= は最後を取る',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -310,7 +310,7 @@ window.INFO_SLIDES['q3-02'] = [
     note: '値だけでなく「位置（添字）」も一緒に更新するのが定石！2025本試の「最も早い空き担当」でも `&lt;` か `&lt;=` が勝負を分けた！'
   },
   {
-    tag: 'SLIDE 3/6 // 値交換3行・逆順・隣同士比較',
+    tag: 'SLIDE 3/7 // 値交換3行・逆順・隣同士比較',
     title: '交換は temp 3行！逆順は「半分まで」・隣比較は「1つずらす」',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -352,7 +352,7 @@ window.INFO_SLIDES['q3-02'] = [
     note: '▶ 値交換 1:30:44 ｜ ジュース2杯の中身を入れ替えるには空のコップ(temp)が1個いる、とイメージすれば絶対忘れない！'
   },
   {
-    tag: 'SLIDE 4/6 // 連続カウント・周期(% n)・累積和',
+    tag: 'SLIDE 4/7 // 連続カウント・周期(% n)・累積和',
     title: '連続記録は「偽で0リセット」！周期は % n・累積和は1個前を足す',
     compare: [
       { head: '連続日数（最大連勝）', body: '・条件真：連続 = 連続 + 1\n → 最大連続より大きければ更新\n・条件偽：連続 = 0（リセット忘れ注意!）', tone: 'warn' },
@@ -365,7 +365,7 @@ window.INFO_SLIDES['q3-02'] = [
     note: '「連続が途切れた瞬間に0に戻し忘れる」とただの合計回数になってしまうので、そうでなければ節を必ずチェック！'
   },
   {
-    tag: 'SLIDE 5/6 // 2025本試 担当割当①（終了日と次空き日）',
+    tag: 'SLIDE 5/7 // 2025本試 担当割当①（終了日と次空き日）',
     title: '終了日は「開始 + 日数 − 1」、次空き日は「開始 + 日数」！',
     bigBadge: '2025本試 終了日の式 正答率 43%',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
@@ -406,7 +406,7 @@ window.INFO_SLIDES['q3-02'] = [
     note: '2025本試で正答率43%まで落ちた「1日ズレの罠」！抽象文字のまま考えず、必ず「開始=1, 日数=3」を代入！'
   },
   {
-    tag: 'SLIDE 6/6 // 2025本試 担当割当②（添字取り違え＆代入回数）',
+    tag: 'SLIDE 6/7 // 2025本試 担当割当②（添字取り違え＆代入回数）',
     title: '日数[工芸品] vs 日数[担当] の罠 ＆ 代入回数（正答率22%）',
     bigBadge: '2025本試 添字39%（18%が担当と誤答）／ 代入回数 正答率 22%',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
@@ -444,7 +444,7 @@ window.INFO_SLIDES['q3-02'] = [
  * ========================================================= */
 window.INFO_SLIDES['q3-03'] = [
   {
-    tag: 'SLIDE 1/6 // 線形探索 vs 二分探索',
+    tag: 'SLIDE 1/7 // 線形探索 vs 二分探索',
     title: '端から全部(線形) vs 半分に斬る(二分・100万件もたった20回!)',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -485,7 +485,7 @@ window.INFO_SLIDES['q3-03'] = [
     note: '▶ プログ 1:32:03 / 二分探索 1:38:54 ｜ 2¹⁰=1024 → 1000個は10回、2²⁰≒100万 → 100万個は20回を暗記！'
   },
   {
-    tag: 'SLIDE 2/6 // 二分探索の最重要コード（無限ループの罠）',
+    tag: 'SLIDE 2/7 // 二分探索の最重要コード（無限ループの罠）',
     title: '左 = 中央 + 1 ／ 右 = 中央 − 1 の「±1」を忘れると無限ループ！',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -526,7 +526,7 @@ window.INFO_SLIDES['q3-03'] = [
     note: '二分探索の空欄補充はほぼ100%「中央=(左+右)÷2」「左=中央+1」「右=中央-1」「左<=右」の4点セット！'
   },
   {
-    tag: 'SLIDE 3/6 // 選択ソート（1パスの動き）',
+    tag: 'SLIDE 3/7 // 選択ソート（1パスの動き）',
     title: '選択ソート：最小を探して左端と「1回だけ交換」（他は動かない！）',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -571,7 +571,7 @@ window.INFO_SLIDES['q3-03'] = [
     note: '▶ 選択ソート1パス 1:50:28 ｜ 途中の配列写真からソート法を当てる問題で「他が動いてない」のが最強の目印！'
   },
   {
-    tag: 'SLIDE 4/6 // バブルソート ＆ 比較回数の公式',
+    tag: 'SLIDE 4/7 // バブルソート ＆ 比較回数の公式',
     title: 'バブルは隣交換で右端確定！比較回数は両方 n(n-1)/2（10個→45回）',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -603,7 +603,7 @@ window.INFO_SLIDES['q3-03'] = [
     note: '▶ 比較回数 1:52:01 ｜ 共通鍵暗号の本数と同じ式 `n(n-1)/2`！10個なら45回と即答できるように！'
   },
   {
-    tag: 'SLIDE 5/6 // 累積相対度数による乱数割り当て',
+    tag: 'SLIDE 5/7 // 累積相対度数による乱数割り当て',
     title: '小さい区切りから順に並べて「未満(&lt;)」で判定！境界0.6に注意',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -640,7 +640,7 @@ window.INFO_SLIDES['q3-03'] = [
     note: '大きい順（r < 0.6 を上）に書くと、0.1もBに吸われてAが二度と出なくなるので必ず「小さい順」！'
   },
   {
-    tag: 'SLIDE 6/6 // 待ち行列プログラムの添字トラップ',
+    tag: 'SLIDE 6/7 // 待ち行列プログラムの添字トラップ',
     title: '「前の人の終了」は 終了[i-1]！終了[i] を書く超定番ミスを防ぐ',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -675,7 +675,7 @@ window.INFO_SLIDES['q3-03'] = [
  * ========================================================= */
 window.INFO_SLIDES['q3-04'] = [
   {
-    tag: 'SLIDE 1/5 // 第3問（25点）満点への4ステップ攻略',
+    tag: 'SLIDE 1/6 // 第3問（25点）満点への4ステップ攻略',
     title: 'いきなりコードを読むな！問1の手作業表が最強の答え合わせ',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -716,7 +716,7 @@ window.INFO_SLIDES['q3-04'] = [
     note: '▶ プログ 2:13:12 ｜ 迷ったら「最初・最後・同点」の3つの境目データでミニトレースすれば一発で絞れる！'
   },
   {
-    tag: 'SLIDE 2/5 // 2026本試：回数ループ → 条件ループ書き換え',
+    tag: 'SLIDE 2/6 // 2026本試：回数ループ → 条件ループ書き換え',
     title: '初期化(前)・条件(AND)・更新(ループ最後＆ifの外)の3点セット！',
     bigBadge: '2026本試 ループ書き換え 正答率 40%台',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
@@ -755,7 +755,7 @@ window.INFO_SLIDES['q3-04'] = [
     note: '▶ 条件ループ書き換え 3:00:23 ｜ 2026本試の40%台問題！「初期化・AND継続条件・外で+1」の3点セットで完封！'
   },
   {
-    tag: 'SLIDE 3/5 // 2026本試：実行回数の罠（超低正答率）',
+    tag: 'SLIDE 3/6 // 2026本試：実行回数の罠（超低正答率）',
     title: '表示が4行でも、5分目を計算して「10分以上」と知り停止→初期化は5回！',
     bigBadge: '2026本試 実行回数の罠 正答率 20%！',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
@@ -802,7 +802,7 @@ window.INFO_SLIDES['q3-04'] = [
     note: '実行回数問題は「表示の行数」ではなく、必ず「ループ先頭から停止条件までの行の順番」で数える！'
   },
   {
-    tag: 'SLIDE 4/5 // 2026追試①：0始まり ＆ 添字 i と b の分離',
+    tag: 'SLIDE 4/6 // 2026追試①：0始まり ＆ 添字 i と b の分離',
     title: '問題番号 i と 分野番号 b を混ぜるな！2つの添字を色分け管理',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -834,7 +834,7 @@ window.INFO_SLIDES['q3-04'] = [
     note: '2025本試（工芸品 vs 担当）も2026追試（問題 i vs 分野 b）も、正体はまったく同じ「2種類の添字の分離」！'
   },
   {
-    tag: 'SLIDE 5/5 // 2026追試②：AND条件 ＆ リセット位置',
+    tag: 'SLIDE 5/6 // 2026追試②：AND条件 ＆ リセット位置',
     title: '「未採用 かつ 上限未満」のAND条件 ＆ 冊子ごとの0リセット',
     compare: [
       { head: '採用できる条件（ANDで両方必須）', body: '① まだ使われていない：採用済[i] == 0\n  かつ（AND）\n② 分野の上限未満：採用数[b] < 最大数[b]', tone: 'info' },
@@ -847,3 +847,139 @@ window.INFO_SLIDES['q3-04'] = [
     note: '第3問は配点25点の最重要エリア！これで大問3コンプリート、ラストは第4弾 info_slides_q4.js（データ活用）だ！'
   }
 ];
+
+/* ===== q3-01：本番ではこう問われる（追加スライド） ===== */
+window.INFO_SLIDES['q3-01'].push({
+  tag: 'SLIDE 7/7 // 本番ではこう問われる',
+  title: "【本番ではこう問われる】添字0始まりのトレース表",
+  svg: `<svg viewBox="0 0 600 306" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+      <rect width="600" height="306" rx="12" fill="#071122"/>
+      <rect x="14" y="10" width="572" height="68" rx="8" fill="#0f1d36" stroke="#38bdf8" stroke-width="1.5"/>
+      <text x="28" y="28" fill="#38bdf8" font-size="10" font-weight="bold">🎯 出題パターン</text>
+      <text x="28" y="47" fill="#f1f5f9" font-size="12" font-weight="bold">配列 Data＝[3,8,5]（添字0始まり）。s←0 のあと</text>
+      <text x="28" y="65" fill="#f1f5f9" font-size="12" font-weight="bold">i を0〜2で s ← s ＋ Data[i]×i を繰り返す。sは？</text>
+      <rect x="14" y="88" width="572" height="40" rx="7" fill="#0f2942" stroke="#38bdf8" stroke-width="1.5"/>
+      <circle cx="34" cy="108" r="11" fill="#38bdf8"/>
+      <text x="34" y="113" fill="#071122" font-size="13" font-weight="bold" text-anchor="middle">1</text>
+      <text x="56" y="105" fill="#f1f5f9" font-size="11" font-weight="bold">①まず添字の始まりをメモ：Data[0]=3, Data[1]=8, Data[2]=5</text>
+      <text x="56" y="120" fill="#94a3b8" font-size="10">　　（回数は 2−0＋1 ＝ 3回）</text>
+      <rect x="14" y="134" width="572" height="40" rx="7" fill="#0f2942" stroke="#00e699" stroke-width="1.5"/>
+      <circle cx="34" cy="154" r="11" fill="#00e699"/>
+      <text x="34" y="159" fill="#071122" font-size="13" font-weight="bold" text-anchor="middle">2</text>
+      <text x="56" y="151" fill="#f1f5f9" font-size="11" font-weight="bold">②i=0 → s＝0＋3×0＝0 ／ i=1 → s＝0＋8×1＝8</text>
+      <text x="56" y="166" fill="#94a3b8" font-size="10">　　（1行ずつ手で動かす）</text>
+      <rect x="14" y="180" width="572" height="40" rx="7" fill="#0f2942" stroke="#ffb020" stroke-width="1.5"/>
+      <circle cx="34" cy="200" r="11" fill="#ffb020"/>
+      <text x="34" y="205" fill="#071122" font-size="13" font-weight="bold" text-anchor="middle">3</text>
+      <text x="56" y="197" fill="#f1f5f9" font-size="11" font-weight="bold">③i=2 → s＝8＋5×2＝18</text>
+      <text x="56" y="212" fill="#94a3b8" font-size="10">　　最後に s の値を読む</text>
+      <rect x="14" y="228" width="572" height="32" rx="7" fill="#062e24" stroke="#00e699" stroke-width="1.5"/>
+      <text x="300" y="249" fill="#6ee7b7" font-size="12" font-weight="bold" text-anchor="middle">答え：18</text>
+      <rect x="14" y="266" width="572" height="30" rx="7" fill="#2d1020" stroke="#ff4d6d" stroke-width="1.5"/>
+      <text x="300" y="286" fill="#ff8da1" font-size="11" font-weight="bold" text-anchor="middle">罠：Data[i-1] と Data[i]-1 の取り違え／添字を1始まりと誤認</text>
+    </svg>`,
+  points: ["最初に<b>「0始まりか1始まりか」</b>をメモしてからトレース","<b>回数ループは「終了−開始＋1」回</b>","<b>整数(x)は切り捨て</b>。サイコロ1〜6は 整数(乱数()*6)＋1"],
+  note: "トレース表は「変数ごとに列」を作ると、更新漏れが一目で見える！"
+});
+
+/* ===== q3-02：本番ではこう問われる（追加スライド） ===== */
+window.INFO_SLIDES['q3-02'].push({
+  tag: 'SLIDE 7/7 // 本番ではこう問われる',
+  title: "【本番ではこう問われる】最大値の添字：「＞」と「≧」で答えが変わる",
+  svg: `<svg viewBox="0 0 600 306" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+      <rect width="600" height="306" rx="12" fill="#071122"/>
+      <rect x="14" y="10" width="572" height="68" rx="8" fill="#0f1d36" stroke="#38bdf8" stroke-width="1.5"/>
+      <text x="28" y="28" fill="#38bdf8" font-size="10" font-weight="bold">🎯 出題パターン</text>
+      <text x="28" y="47" fill="#f1f5f9" font-size="12" font-weight="bold">Data＝[4,9,2,9,5]（添字1〜5）の最大値の添字を求める。</text>
+      <text x="28" y="65" fill="#f1f5f9" font-size="12" font-weight="bold">「Data[i]＞最大 なら 最大←Data[i]、添字←i」の結果は？</text>
+      <rect x="14" y="88" width="572" height="40" rx="7" fill="#0f2942" stroke="#38bdf8" stroke-width="1.5"/>
+      <circle cx="34" cy="108" r="11" fill="#38bdf8"/>
+      <text x="34" y="113" fill="#071122" font-size="13" font-weight="bold" text-anchor="middle">1</text>
+      <text x="56" y="105" fill="#f1f5f9" font-size="11" font-weight="bold">①初期化：最大 ← Data[1]＝4、添字 ← 1</text>
+      <text x="56" y="120" fill="#94a3b8" font-size="10">　　（最大を0で初期化すると負の値で破綻する）</text>
+      <rect x="14" y="134" width="572" height="40" rx="7" fill="#0f2942" stroke="#00e699" stroke-width="1.5"/>
+      <circle cx="34" cy="154" r="11" fill="#00e699"/>
+      <text x="34" y="159" fill="#071122" font-size="13" font-weight="bold" text-anchor="middle">2</text>
+      <text x="56" y="151" fill="#f1f5f9" font-size="11" font-weight="bold">②i=2：9＞4 → 最大9、添字2</text>
+      <text x="56" y="166" fill="#94a3b8" font-size="10">　　i=3：2＞9は偽、i=4：9＞9も偽 → 更新なし</text>
+      <rect x="14" y="180" width="572" height="40" rx="7" fill="#0f2942" stroke="#ffb020" stroke-width="1.5"/>
+      <circle cx="34" cy="200" r="11" fill="#ffb020"/>
+      <text x="34" y="205" fill="#071122" font-size="13" font-weight="bold" text-anchor="middle">3</text>
+      <text x="56" y="197" fill="#f1f5f9" font-size="11" font-weight="bold">③i=5：5＞9は偽 → 最後まで添字は2</text>
+      <text x="56" y="212" fill="#94a3b8" font-size="10">　　（もし「≧」なら i=4 でも更新され添字4）</text>
+      <rect x="14" y="228" width="572" height="32" rx="7" fill="#062e24" stroke="#00e699" stroke-width="1.5"/>
+      <text x="300" y="249" fill="#6ee7b7" font-size="12" font-weight="bold" text-anchor="middle">答え：最大9、添字2（最初に現れた最大）</text>
+      <rect x="14" y="266" width="572" height="30" rx="7" fill="#2d1020" stroke="#ff4d6d" stroke-width="1.5"/>
+      <text x="300" y="286" fill="#ff8da1" font-size="11" font-weight="bold" text-anchor="middle">罠：「＞」は最初の最大、「≧」は最後の最大を取る</text>
+    </svg>`,
+  points: ["最大・最小は<b>初期値を配列の先頭要素</b>にするのが安全","<b>「＞」は最初の最大、「≧」は最後の最大</b>を拾う","交換は<b>temp 3行</b>。逆順は半分まで、隣比較は1つずらす"],
+  note: "同じ値が複数あるデータで、どちらを拾うかが問われやすい！"
+});
+
+/* ===== q3-03：本番ではこう問われる（追加スライド） ===== */
+window.INFO_SLIDES['q3-03'].push({
+  tag: 'SLIDE 7/7 // 本番ではこう問われる',
+  title: "【本番ではこう問われる】二分探索：範囲の更新を1手ずつ追う",
+  svg: `<svg viewBox="0 0 600 306" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+      <rect width="600" height="306" rx="12" fill="#071122"/>
+      <rect x="14" y="10" width="572" height="68" rx="8" fill="#0f1d36" stroke="#38bdf8" stroke-width="1.5"/>
+      <text x="28" y="28" fill="#38bdf8" font-size="10" font-weight="bold">🎯 出題パターン</text>
+      <text x="28" y="47" fill="#f1f5f9" font-size="12" font-weight="bold">整列済み [3,7,12,18,25,31,40]（添字1〜7）から25を探す。</text>
+      <text x="28" y="65" fill="#f1f5f9" font-size="12" font-weight="bold">中央＝整数((左＋右)÷2)のとき、中央を何回見る？</text>
+      <rect x="14" y="88" width="572" height="40" rx="7" fill="#0f2942" stroke="#38bdf8" stroke-width="1.5"/>
+      <circle cx="34" cy="108" r="11" fill="#38bdf8"/>
+      <text x="34" y="113" fill="#071122" font-size="13" font-weight="bold" text-anchor="middle">1</text>
+      <text x="56" y="105" fill="#f1f5f9" font-size="11" font-weight="bold">①左1・右7 → 中央4（18）：18＜25なので 左←5</text>
+      <text x="56" y="120" fill="#94a3b8" font-size="10">　　（探す範囲を右半分へ）</text>
+      <rect x="14" y="134" width="572" height="40" rx="7" fill="#0f2942" stroke="#00e699" stroke-width="1.5"/>
+      <circle cx="34" cy="154" r="11" fill="#00e699"/>
+      <text x="34" y="159" fill="#071122" font-size="13" font-weight="bold" text-anchor="middle">2</text>
+      <text x="56" y="151" fill="#f1f5f9" font-size="11" font-weight="bold">②左5・右7 → 中央6（31）：31＞25なので 右←5</text>
+      <text x="56" y="166" fill="#94a3b8" font-size="10">　　（範囲を左半分へ）</text>
+      <rect x="14" y="180" width="572" height="40" rx="7" fill="#0f2942" stroke="#ffb020" stroke-width="1.5"/>
+      <circle cx="34" cy="200" r="11" fill="#ffb020"/>
+      <text x="34" y="205" fill="#071122" font-size="13" font-weight="bold" text-anchor="middle">3</text>
+      <text x="56" y="197" fill="#f1f5f9" font-size="11" font-weight="bold">③左5・右5 → 中央5（25）：一致で終了</text>
+      <text x="56" y="212" fill="#94a3b8" font-size="10">　　計3回で発見</text>
+      <rect x="14" y="228" width="572" height="32" rx="7" fill="#062e24" stroke="#00e699" stroke-width="1.5"/>
+      <text x="300" y="249" fill="#6ee7b7" font-size="12" font-weight="bold" text-anchor="middle">答え：3回（線形探索なら5回）</text>
+      <rect x="14" y="266" width="572" height="30" rx="7" fill="#2d1020" stroke="#ff4d6d" stroke-width="1.5"/>
+      <text x="300" y="286" fill="#ff8da1" font-size="11" font-weight="bold" text-anchor="middle">罠：「中央±1」を忘れて範囲が縮まず無限ループ</text>
+    </svg>`,
+  points: ["二分探索は<b>整列済みが前提</b>","範囲更新は<b>左←中央＋1／右←中央−1</b>","n個のとき最大でおよそ<b>log₂n回</b>（100万件でも約20回）"],
+  note: "選択ソート・バブルソートの比較回数は、どちらも n(n−1)/2。10個なら45回！"
+});
+
+/* ===== q3-04：本番ではこう問われる（追加スライド） ===== */
+window.INFO_SLIDES['q3-04'].push({
+  tag: 'SLIDE 6/6 // 本番ではこう問われる',
+  title: "【本番ではこう問われる】二重ループの実行回数を数える",
+  svg: `<svg viewBox="0 0 600 306" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+      <rect width="600" height="306" rx="12" fill="#071122"/>
+      <rect x="14" y="10" width="572" height="68" rx="8" fill="#0f1d36" stroke="#38bdf8" stroke-width="1.5"/>
+      <text x="28" y="28" fill="#38bdf8" font-size="10" font-weight="bold">🎯 出題パターン</text>
+      <text x="28" y="47" fill="#f1f5f9" font-size="12" font-weight="bold">i を1から3、その中で j を1から i まで繰り返す二重ループ。</text>
+      <text x="28" y="65" fill="#f1f5f9" font-size="12" font-weight="bold">内側の「合計←合計＋1」は全部で何回実行される？</text>
+      <rect x="14" y="88" width="572" height="40" rx="7" fill="#0f2942" stroke="#38bdf8" stroke-width="1.5"/>
+      <circle cx="34" cy="108" r="11" fill="#38bdf8"/>
+      <text x="34" y="113" fill="#071122" font-size="13" font-weight="bold" text-anchor="middle">1</text>
+      <text x="56" y="105" fill="#f1f5f9" font-size="11" font-weight="bold">①i＝1 のとき、内側は j＝1 の1回</text>
+      <text x="56" y="120" fill="#94a3b8" font-size="10">　　（内側の回数は i によって変わる）</text>
+      <rect x="14" y="134" width="572" height="40" rx="7" fill="#0f2942" stroke="#00e699" stroke-width="1.5"/>
+      <circle cx="34" cy="154" r="11" fill="#00e699"/>
+      <text x="34" y="159" fill="#071122" font-size="13" font-weight="bold" text-anchor="middle">2</text>
+      <text x="56" y="151" fill="#f1f5f9" font-size="11" font-weight="bold">②i＝2 のとき j＝1,2 の2回 ／ i＝3 のとき j＝1,2,3 の3回</text>
+      <text x="56" y="166" fill="#94a3b8" font-size="10">　　（外側の値ごとに書き出す）</text>
+      <rect x="14" y="180" width="572" height="40" rx="7" fill="#0f2942" stroke="#ffb020" stroke-width="1.5"/>
+      <circle cx="34" cy="200" r="11" fill="#ffb020"/>
+      <text x="34" y="205" fill="#071122" font-size="13" font-weight="bold" text-anchor="middle">3</text>
+      <text x="56" y="197" fill="#f1f5f9" font-size="11" font-weight="bold">③合計 1 ＋ 2 ＋ 3 ＝ 6回</text>
+      <text x="56" y="212" fill="#94a3b8" font-size="10">　　（3×3＝9回ではない）</text>
+      <rect x="14" y="228" width="572" height="32" rx="7" fill="#062e24" stroke="#00e699" stroke-width="1.5"/>
+      <text x="300" y="249" fill="#6ee7b7" font-size="12" font-weight="bold" text-anchor="middle">答え：6回</text>
+      <rect x="14" y="266" width="572" height="30" rx="7" fill="#2d1020" stroke="#ff4d6d" stroke-width="1.5"/>
+      <text x="300" y="286" fill="#ff8da1" font-size="11" font-weight="bold" text-anchor="middle">罠：内側の回数を一定と決めつけて 3×3＝9回とする</text>
+    </svg>`,
+  points: ["実行回数は<b>外側の値ごとに内側の回数を書き出して</b>足す","書き換えは<b>初期化（前）・条件（AND）・更新（ループ最後）</b>の3点セット","<b>i（問題番号）と b（分野番号）</b>など2つの添字を混ぜない"],
+  note: "「何行目が何回」は、表にして1行ずつ数えるのが最も確実！"
+});

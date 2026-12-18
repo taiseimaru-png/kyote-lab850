@@ -3,7 +3,7 @@ window.INFO_SLIDES = window.INFO_SLIDES || {};
 /* ===== 第1章：コンピュータの仕組み（5枚） ===== */
 window.INFO_SLIDES['q1-01'] = [
   {
-    tag: 'SLIDE 1/5 // 仕組みの全体像',
+    tag: 'SLIDE 1/6 // 仕組みの全体像',
     title: '五大装置とCPU：データの流れと命令の流れ',
     svg: `<svg viewBox="0 0 600 210" xmlns="http://www.w3.org/2000/svg">
       <rect x="18" y="75" width="100" height="54" rx="8" fill="#0f2942" stroke="#38bdf8" stroke-width="2"/>
@@ -31,7 +31,7 @@ window.INFO_SLIDES['q1-01'] = [
     note: 'アプリはOSを通してハードを操作し、個別機器はドライバが動かす！'
   },
   {
-    tag: 'SLIDE 2/5 // 2026本試 正答率28%',
+    tag: 'SLIDE 2/6 // 2026本試 正答率28%',
     title: '主記憶(RAM) vs 補助記憶(SSD/HDD) の決定的な違い',
     svg: `<svg viewBox="0 0 600 185" xmlns="http://www.w3.org/2000/svg">
       <rect x="20" y="18" width="265" height="150" rx="10" fill="#0c2438" stroke="#00e5ff" stroke-width="2"/>
@@ -51,7 +51,7 @@ window.INFO_SLIDES['q1-01'] = [
     note: '「CPUが補助記憶から直接命令を実行する」は共テ定番の誤文！'
   },
   {
-    tag: 'SLIDE 3/5 // 記憶階層ピラミッド',
+    tag: 'SLIDE 3/6 // 記憶階層ピラミッド',
     title: 'なぜ記憶装置を4段階に分けるのか？（速さ vs 容量）',
     svg: `<svg viewBox="0 0 600 190" xmlns="http://www.w3.org/2000/svg">
       <polygon points="300,14 235,52 365,52" fill="#7c3aed" stroke="#c084fc"/>
@@ -69,7 +69,7 @@ window.INFO_SLIDES['q1-01'] = [
     note: 'ROMは読み出し専用＆不揮発性（起動時の基本プログラムを保持）。'
   },
   {
-    tag: 'SLIDE 4/5 // 命令実行サイクル',
+    tag: 'SLIDE 4/6 // 命令実行サイクル',
     title: 'プログラム内蔵方式（ノイマン型）とクロック周波数',
     svg: `<svg viewBox="0 0 600 155" xmlns="http://www.w3.org/2000/svg">
       <rect x="24" y="42" width="155" height="68" rx="10" fill="#0f2942" stroke="#00e5ff" stroke-width="2"/>
@@ -88,7 +88,7 @@ window.INFO_SLIDES['q1-01'] = [
     note: '「クロック周波数が2倍なら処理時間は必ず半分」は言い過ぎ（コア数やキャッシュも影響）！'
   },
   {
-    tag: 'SLIDE 5/5 // 共テ実戦チェック',
+    tag: 'SLIDE 5/6 // 共テ実戦チェック',
     title: '第1章の鉄板ひっかけ3選',
     points: ['❌ 「主記憶装置は電源を切ってもデータが残り、長期保存に使う」→ <b>逆！それは補助記憶</b>', '❌ 「クロック周波数が2倍になれば、どんな処理も必ず半分の時間で終わる」→ <b>言い過ぎ！</b>', '⭕ 「プログラムを主記憶に読み込んで実行するため、プログラムを変えれば別の働きをする」→ <b>正解！</b>'],
     note: '迷ったら「作業机(RAM)と本棚(SSD)」の図を頭に浮かべよう！'
@@ -98,7 +98,7 @@ window.INFO_SLIDES['q1-01'] = [
 /* ===== 第2章：ネットワーク・メール・通信時間（5枚） ===== */
 window.INFO_SLIDES['q1-02'] = [
   {
-    tag: 'SLIDE 1/5 // 機器とパケット交換',
+    tag: 'SLIDE 1/6 // 機器とパケット交換',
     title: 'ルータ・スイッチ・AP と パケット交換の仕組み',
     svg: `<svg viewBox="0 0 600 175" xmlns="http://www.w3.org/2000/svg">
       <rect x="18" y="30" width="110" height="46" rx="8" fill="#0f2942" stroke="#38bdf8"/>
@@ -120,7 +120,7 @@ window.INFO_SLIDES['q1-02'] = [
     note: '「パケットは必ず送った順に届く」は誤り！'
   },
   {
-    tag: 'SLIDE 2/5 // TCP/IP 4階層とアドレス',
+    tag: 'SLIDE 2/6 // TCP/IP 4階層とアドレス',
     title: 'IPアドレス（住所）・ポート番号（部屋）・MAC（機器固有）',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg">
       <rect x="30" y="14" width="540" height="34" rx="6" fill="#0c2438" stroke="#00e5ff"/>
@@ -140,7 +140,7 @@ window.INFO_SLIDES['q1-02'] = [
     note: 'IPv6の個数はIPv4の「4倍」ではなく「2^32を4回掛けた数（2^128）」！'
   },
   {
-    tag: 'SLIDE 3/5 // 2026本試 正答率10%の核心！',
+    tag: 'SLIDE 3/6 // 2026本試 正答率10%の核心！',
     title: 'メール宛先エラー：誰が何を知っているかで100%解ける',
     svg: `<svg viewBox="0 0 600 185" xmlns="http://www.w3.org/2000/svg">
       <rect x="18" y="25" width="115" height="50" rx="8" fill="#0f2942" stroke="#38bdf8"/>
@@ -166,7 +166,7 @@ window.INFO_SLIDES['q1-02'] = [
     note: '受信者のスマホ電源が切れていても、受信側サーバのメールボックスには届く！'
   },
   {
-    tag: 'SLIDE 4/5 // 計算の鉄則',
+    tag: 'SLIDE 4/6 // 計算の鉄則',
     title: '通信時間計算：Byte→bitの「×8」と伝送効率',
     svg: `<svg viewBox="0 0 600 140" xmlns="http://www.w3.org/2000/svg">
       <rect x="22" y="22" width="175" height="92" rx="10" fill="#0c2438" stroke="#00e5ff" stroke-width="2"/>
@@ -186,7 +186,7 @@ window.INFO_SLIDES['q1-02'] = [
     note: '圧縮で「元の40%の大きさ」になったら通信時間も0.4倍！'
   },
   {
-    tag: 'SLIDE 5/5 // サブネット＆無線LAN',
+    tag: 'SLIDE 5/6 // サブネット＆無線LAN',
     title: 'ホスト部の台数計算と無線LANの守備範囲',
     points: ['<b>最大接続台数</b>＝2^(ホスト部のビット数) − 2（全0のネットワーク自体と全1の一斉送信を引く）', '例：サブネット255.255.255.0（先頭24bitがネット部）→ ホスト8bit → 256 − 2 ＝ <b>254台</b>', '無線LANの暗号化（WPA2/WPA3）が守るのは<b>端末〜アクセスポイント間の電波だけ</b>（その先はHTTPSで守る）'],
     note: 'WEPは短時間で解読されるため使用NG！'
@@ -196,7 +196,7 @@ window.INFO_SLIDES['q1-02'] = [
 /* ===== 第3章：2進・16進・2の補数・誤差（5枚） ===== */
 window.INFO_SLIDES['q1-03'] = [
   {
-    tag: 'SLIDE 1/5 // ビットと重み',
+    tag: 'SLIDE 1/6 // ビットと重み',
     title: '2進数の重み列は試験開始直後に余白へ書け！',
     svg: `<svg viewBox="0 0 600 135" xmlns="http://www.w3.org/2000/svg">
       ${[128,64,32,16,8,4,2,1].map((w,i)=>`
@@ -210,7 +210,7 @@ window.INFO_SLIDES['q1-03'] = [
     note: '8bit符号なし整数は 0〜255（256通り）。0も1通りに数えるのを忘れるな！'
   },
   {
-    tag: 'SLIDE 2/5 // 16進数と4桁区切り',
+    tag: 'SLIDE 2/6 // 16進数と4桁区切り',
     title: '2進 ↔ 16進は必ず「右から4桁」ずつ区切る！',
     svg: `<svg viewBox="0 0 600 145" xmlns="http://www.w3.org/2000/svg">
       <rect x="40" y="20" width="220" height="46" rx="8" fill="#0c2438" stroke="#00e5ff" stroke-width="2"/>
@@ -225,13 +225,13 @@ window.INFO_SLIDES['q1-03'] = [
     note: '16進数は人間が読み書きしやすい表現。内部の計算速度や容量は変わらない！'
   },
   {
-    tag: 'SLIDE 3/5 // 2026本試 正答率28%',
+    tag: 'SLIDE 3/6 // 2026本試 正答率28%',
     title: '16進図案（クロスステッチ）は必ず「図に書き戻す」',
     points: ['1行4マスを2進4桁（刺す＝1、刺さない＝0）→ 16進1文字で表す', '<b>左右反転</b>：各行の2進4桁を逆順（例：1000(8) → 0001(1)）', '<b>上下反転</b>：16進4文字の並びを逆順（例：8C8F → F8C8）', '上位層でも57%、全体28%まで落ちた原因は「頭の中だけで反転させた」こと！'],
     note: '1文字ずつ2進4桁に戻してマス目に描けば100%正解できる！'
   },
   {
-    tag: 'SLIDE 4/5 // 負の数：2の補数',
+    tag: 'SLIDE 4/6 // 負の数：2の補数',
     title: '2の補数＝「全ビット反転 ＋ 1」（下のミニ実験で体感！）',
     svg: `<svg viewBox="0 0 600 140" xmlns="http://www.w3.org/2000/svg">
       <text x="25" y="34" fill="#94a3b8" font-size="13">① +3 (4bit)</text>
@@ -249,7 +249,7 @@ window.INFO_SLIDES['q1-03'] = [
     note: '下の「2の補数ステップ変換マシン」でスライダーを動かして確かめよう！'
   },
   {
-    tag: 'SLIDE 5/5 // 小数と丸め誤差',
+    tag: 'SLIDE 5/6 // 小数と丸め誤差',
     title: 'なぜ 0.1 を10回足してもピッタリ 1 にならないのか？',
     points: ['2進数の小数点以下の重みは <b>0.5 (1/2), 0.25 (1/4), 0.125 (1/8)...</b>', '0.5 や 0.625 (=0.5+0.125) は正確に表せるが、<b>10進の 0.1 は無限小数</b>になる', '有限桁で打ち切るため必ず<b>丸め誤差</b>が生じる（ビット数を増やしても0にはならない！）'],
     note: 'プログラムで小数同士を「==」で比較すると丸め誤差で一致しないことがある！'
@@ -259,13 +259,13 @@ window.INFO_SLIDES['q1-03'] = [
 /* ===== 第4章：デジタル化（文字・音・画像）（5枚） ===== */
 window.INFO_SLIDES['q1-04'] = [
   {
-    tag: 'SLIDE 1/5 // 文字コード',
+    tag: 'SLIDE 1/6 // 文字コード',
     title: '文字コードと文字化けの正体',
     points: ['<b>ASCII</b>：7bit（128種）で英数字・記号。"0"=48, "A"=65, "a"=97（通常1Byteで保存）', '<b>Shift_JIS</b>：日本語の漢字を2Byteで表現 ／ <b>Unicode(UTF-8)</b>：世界中の文字を統一（半角英数1B・日本語多くは3B）', '<b>文字化け</b>はファイル破損ではなく、書き手と読み手の<b>文字コード不一致</b>が原因', '空白・改行・句読点もデータ量が増えるが、<b>画面の文字サイズ変更</b>ではデータ量は変わらない！'],
     note: '1文字何Byteかは問題文の約束に従って掛け算するだけ！'
   },
   {
-    tag: 'SLIDE 2/5 // 音の3ステップ',
+    tag: 'SLIDE 2/6 // 音の3ステップ',
     title: '音のデジタル化：標本化 → 量子化 → 符号化',
     svg: `<svg viewBox="0 0 600 155" xmlns="http://www.w3.org/2000/svg">
       <rect x="18" y="30" width="168" height="96" rx="9" fill="#0c2438" stroke="#00e5ff" stroke-width="2"/>
@@ -287,7 +287,7 @@ window.INFO_SLIDES['q1-04'] = [
     note: '量子化bitを8bit→9bitにしても段階は2倍、データ量は9/8倍！'
   },
   {
-    tag: 'SLIDE 3/5 // 音のデータ量公式',
+    tag: 'SLIDE 3/6 // 音のデータ量公式',
     title: '音のデータ量：4つ掛けて8で割る！',
     svg: `<svg viewBox="0 0 600 120" xmlns="http://www.w3.org/2000/svg">
       <rect x="18" y="22" width="564" height="74" rx="10" fill="#0c2438" stroke="#00e5ff" stroke-width="2"/>
@@ -298,7 +298,7 @@ window.INFO_SLIDES['q1-04'] = [
     note: '1KB＝1000Byte か 1024Byte かは問題文を必ず確認！'
   },
   {
-    tag: 'SLIDE 4/5 // 画像：RGB vs CMY・ラスタ vs ベクタ',
+    tag: 'SLIDE 4/6 // 画像：RGB vs CMY・ラスタ vs ベクタ',
     title: '画像のデジタル化と色表現の対比',
     svg: `<svg viewBox="0 0 600 155" xmlns="http://www.w3.org/2000/svg">
       <rect x="20" y="18" width="265" height="120" rx="10" fill="#0f172a" stroke="#00e5ff"/>
@@ -316,7 +316,7 @@ window.INFO_SLIDES['q1-04'] = [
     note: '画像データ量＝横画素×縦画素×色深度(bit)÷8。24bitなら画素数×3Byte！'
   },
   {
-    tag: 'SLIDE 5/5 // 動画とFPS',
+    tag: 'SLIDE 5/6 // 動画とFPS',
     title: '動画のデータ量とフレームレート（FPS）',
     points: ['<b>FPS</b>＝1秒間に表示する静止画（フレーム）の枚数', '30FPS → 60FPS にすると動きは滑らかになり、データ量は<b>2倍</b>（再生時間や画素数は変わらない）', '非圧縮動画は数GBと巨大になるため、通常はMPEG等で非可逆圧縮して保存する'],
     note: '画素数が同じまま面積だけ広げると「解像度(dpi/ppi)」が下がり荒く見える！'
@@ -326,7 +326,7 @@ window.INFO_SLIDES['q1-04'] = [
 /* ===== 第5章：圧縮と誤り検出（5枚） ===== */
 window.INFO_SLIDES['q1-05'] = [
   {
-    tag: 'SLIDE 1/5 // 可逆 vs 非可逆',
+    tag: 'SLIDE 1/6 // 可逆 vs 非可逆',
     title: '圧縮の2種類：元に戻るか戻らないか',
     svg: `<svg viewBox="0 0 600 150" xmlns="http://www.w3.org/2000/svg">
       <rect x="20" y="18" width="265" height="114" rx="10" fill="#064e3b" stroke="#00e699" stroke-width="2"/>
@@ -344,13 +344,13 @@ window.INFO_SLIDES['q1-05'] = [
     note: '文書や名簿の表を非可逆圧縮すると1文字変わって大惨事になるので必ず可逆！'
   },
   {
-    tag: 'SLIDE 2/5 // ランレングス圧縮',
+    tag: 'SLIDE 2/6 // ランレングス圧縮',
     title: 'ランレングス圧縮：逆に増えるパターンに注意！',
     points: ['同じ値が連続する部分を「値＋個数」にする：<b>AAAABBB → A4B3</b>（7文字→4文字）', 'しかし連続がない <b>ABCD → A1B1C1D1</b> は4文字→8文字へ<b>肥大化</b>！', '白黒画像で「先頭は必ず白から数える」約束のとき、黒スタート（11100...）なら先頭に<b>白0個（0, 3, 2...）</b>を書く！'],
     note: '「可逆圧縮ならどんなデータでも必ず小さくなる」は誤り！'
   },
   {
-    tag: 'SLIDE 3/5 // ハフマン符号化',
+    tag: 'SLIDE 3/6 // ハフマン符号化',
     title: 'ハフマン符号化：頻出文字ほど短く＆一意に読める',
     svg: `<svg viewBox="0 0 600 155" xmlns="http://www.w3.org/2000/svg">
       <rect x="20" y="20" width="260" height="116" rx="9" fill="#0c2438" stroke="#00e5ff"/>
@@ -369,15 +369,185 @@ window.INFO_SLIDES['q1-05'] = [
     note: '同じ回数の組み方によって符号の形は変わっても、合計ビット数は必ず同じ！'
   },
   {
-    tag: 'SLIDE 4/5 // パリティチェック',
+    tag: 'SLIDE 4/6 // パリティチェック',
     title: 'パリティチェックで「できること」と「できないこと」',
     points: ['データ末尾に1bit足して、全体の1の個数を偶数（偶数パリティ）または奇数に揃える', '⭕ <b>できる</b>：1ビット（奇数個）の反転誤りを「検出」すること', '❌ <b>できない①</b>：どのビットが誤ったか特定して「訂正」すること（水平垂直パリティなら1bit訂正可）', '❌ <b>できない②</b>：2ビット（偶数個）同時に反転した誤りの検出（1の個数が偶数のまま見逃す！）'],
     note: '「誤りが検出されなければデータは正しい」は言い過ぎで誤り！'
   },
   {
-    tag: 'SLIDE 5/5 // チェックディジット',
+    tag: 'SLIDE 5/6 // チェックディジット',
     title: 'チェックディジット（JANコード等）：隣接入替をなぜ防げる？',
     points: ['単純に各桁を足すだけだと、隣り合う数字を入れ替えても合計が変わらず気づけない', '左から重み <b>1, 3, 1, 3...</b> を交互に掛けて足し、1の位を10から引くことで隣接入替も検知！', 'ただし入れ替えた2数字の<b>差が5</b>（例：1と6）だと合計の差が10になり、1の位が変わらず見逃す'],
     note: '2025年本試で出題！問題文の重み計算ルールを具体例で1回なぞれば確実。'
   }
 ];
+
+/* ===== q1-01：本番ではこう問われる（追加スライド） ===== */
+window.INFO_SLIDES['q1-01'].push({
+  tag: 'SLIDE 6/6 // 本番ではこう問われる',
+  title: "【本番ではこう問われる】プログラム実行の流れ：補助記憶 → 主記憶 → CPU",
+  svg: `<svg viewBox="0 0 600 306" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+      <rect width="600" height="306" rx="12" fill="#071122"/>
+      <rect x="14" y="10" width="572" height="68" rx="8" fill="#0f1d36" stroke="#38bdf8" stroke-width="1.5"/>
+      <text x="28" y="28" fill="#38bdf8" font-size="10" font-weight="bold">🎯 出題パターン</text>
+      <text x="28" y="47" fill="#f1f5f9" font-size="12" font-weight="bold">プログラムを実行するときのデータの流れとして、</text>
+      <text x="28" y="65" fill="#f1f5f9" font-size="12" font-weight="bold">正しいものはどれ？（SSD・RAM・CPUの関係）</text>
+      <rect x="14" y="88" width="572" height="40" rx="7" fill="#0f2942" stroke="#38bdf8" stroke-width="1.5"/>
+      <circle cx="34" cy="108" r="11" fill="#38bdf8"/>
+      <text x="34" y="113" fill="#071122" font-size="13" font-weight="bold" text-anchor="middle">1</text>
+      <text x="56" y="105" fill="#f1f5f9" font-size="11" font-weight="bold">①プログラムは補助記憶(SSD/HDD)に保存されている</text>
+      <text x="56" y="120" fill="#94a3b8" font-size="10">　　（電源を切っても消えない＝不揮発）</text>
+      <rect x="14" y="134" width="572" height="40" rx="7" fill="#0f2942" stroke="#00e699" stroke-width="1.5"/>
+      <circle cx="34" cy="154" r="11" fill="#00e699"/>
+      <text x="34" y="159" fill="#071122" font-size="13" font-weight="bold" text-anchor="middle">2</text>
+      <text x="56" y="151" fill="#f1f5f9" font-size="11" font-weight="bold">②実行するとき、主記憶(RAM)へ読み込む（ロード）</text>
+      <text x="56" y="166" fill="#94a3b8" font-size="10">　　（CPUに対して補助記憶は遅いため）</text>
+      <rect x="14" y="180" width="572" height="40" rx="7" fill="#0f2942" stroke="#ffb020" stroke-width="1.5"/>
+      <circle cx="34" cy="200" r="11" fill="#ffb020"/>
+      <text x="34" y="205" fill="#071122" font-size="13" font-weight="bold" text-anchor="middle">3</text>
+      <text x="56" y="197" fill="#f1f5f9" font-size="11" font-weight="bold">③CPUが主記憶から命令を取り出して実行</text>
+      <text x="56" y="212" fill="#94a3b8" font-size="10">　　（制御装置が指示 → 演算装置が計算）</text>
+      <rect x="14" y="228" width="572" height="32" rx="7" fill="#062e24" stroke="#00e699" stroke-width="1.5"/>
+      <text x="300" y="249" fill="#6ee7b7" font-size="12" font-weight="bold" text-anchor="middle">答え：補助記憶 → 主記憶 → CPU の順に流れる</text>
+      <rect x="14" y="266" width="572" height="30" rx="7" fill="#2d1020" stroke="#ff4d6d" stroke-width="1.5"/>
+      <text x="300" y="286" fill="#ff8da1" font-size="11" font-weight="bold" text-anchor="middle">罠：「補助記憶の方が高速」「USBメモリは主記憶」はどちらも誤り</text>
+    </svg>`,
+  points: ["出題は<b>「どの装置がどの役割か」を文章の正誤で選ばせる</b>形が定番","選択肢の主語（主記憶／補助記憶）と<b>速さ・揮発性</b>が入れ替わっていないかを見る","CPU＝演算装置＋制御装置。<b>主記憶は揮発性、補助記憶は不揮発性</b>"],
+  note: "迷ったら「実行中のプログラムとデータは主記憶に載る」に戻る！"
+});
+
+/* ===== q1-02：本番ではこう問われる（追加スライド） ===== */
+window.INFO_SLIDES['q1-02'].push({
+  tag: 'SLIDE 6/6 // 本番ではこう問われる',
+  title: "【本番ではこう問われる】通信時間：×8 と 実効速度を順に処理",
+  svg: `<svg viewBox="0 0 600 306" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+      <rect width="600" height="306" rx="12" fill="#071122"/>
+      <rect x="14" y="10" width="572" height="68" rx="8" fill="#0f1d36" stroke="#38bdf8" stroke-width="1.5"/>
+      <text x="28" y="28" fill="#38bdf8" font-size="10" font-weight="bold">🎯 出題パターン</text>
+      <text x="28" y="47" fill="#f1f5f9" font-size="12" font-weight="bold">80MBのファイルを、回線速度100Mbpsで実効速度がその</text>
+      <text x="28" y="65" fill="#f1f5f9" font-size="12" font-weight="bold">80%の回線で送る。転送にかかる時間は？</text>
+      <rect x="14" y="88" width="572" height="40" rx="7" fill="#0f2942" stroke="#38bdf8" stroke-width="1.5"/>
+      <circle cx="34" cy="108" r="11" fill="#38bdf8"/>
+      <text x="34" y="113" fill="#071122" font-size="13" font-weight="bold" text-anchor="middle">1</text>
+      <text x="56" y="105" fill="#f1f5f9" font-size="11" font-weight="bold">①単位をそろえる：80MB × 8 ＝ 640Mbit</text>
+      <text x="56" y="120" fill="#94a3b8" font-size="10">　　（1Byte＝8bit。ここで×8を忘れる人が最多）</text>
+      <rect x="14" y="134" width="572" height="40" rx="7" fill="#0f2942" stroke="#00e699" stroke-width="1.5"/>
+      <circle cx="34" cy="154" r="11" fill="#00e699"/>
+      <text x="34" y="159" fill="#071122" font-size="13" font-weight="bold" text-anchor="middle">2</text>
+      <text x="56" y="151" fill="#f1f5f9" font-size="11" font-weight="bold">②実効速度：100Mbps × 0.8 ＝ 80Mbps</text>
+      <text x="56" y="166" fill="#94a3b8" font-size="10">　　（回線が出せる速さの80%しか使えない）</text>
+      <rect x="14" y="180" width="572" height="40" rx="7" fill="#0f2942" stroke="#ffb020" stroke-width="1.5"/>
+      <circle cx="34" cy="200" r="11" fill="#ffb020"/>
+      <text x="34" y="205" fill="#071122" font-size="13" font-weight="bold" text-anchor="middle">3</text>
+      <text x="56" y="197" fill="#f1f5f9" font-size="11" font-weight="bold">③時間 ＝ データ量 ÷ 速度 ＝ 640 ÷ 80</text>
+      <text x="56" y="212" fill="#94a3b8" font-size="10">　　＝ 8秒</text>
+      <rect x="14" y="228" width="572" height="32" rx="7" fill="#062e24" stroke="#00e699" stroke-width="1.5"/>
+      <text x="300" y="249" fill="#6ee7b7" font-size="12" font-weight="bold" text-anchor="middle">答え：8秒</text>
+      <rect x="14" y="266" width="572" height="30" rx="7" fill="#2d1020" stroke="#ff4d6d" stroke-width="1.5"/>
+      <text x="300" y="286" fill="#ff8da1" font-size="11" font-weight="bold" text-anchor="middle">罠：×8忘れ → 1秒／効率を掛け忘れ → 6.4秒（640÷100）</text>
+    </svg>`,
+  points: ["通信時間は<b>「データ量(bit) ÷ 実効速度(bps)」</b>の1本勝負","<b>MB(Byte)とMbps(bit)</b>は単位が別物。まずbitに揃える","「実効速度は〇%」とあれば<b>先に速度へ掛けて</b>から割る"],
+  note: "MB・Mbit・Mbps の M は同じ100万倍。MB → Mbit は「×8」だけ！"
+});
+
+/* ===== q1-03：本番ではこう問われる（追加スライド） ===== */
+window.INFO_SLIDES['q1-03'].push({
+  tag: 'SLIDE 6/6 // 本番ではこう問われる',
+  title: "【本番ではこう問われる】2進 → 10進 → 16進の三点検算",
+  svg: `<svg viewBox="0 0 600 306" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+      <rect width="600" height="306" rx="12" fill="#071122"/>
+      <rect x="14" y="10" width="572" height="68" rx="8" fill="#0f1d36" stroke="#38bdf8" stroke-width="1.5"/>
+      <text x="28" y="28" fill="#38bdf8" font-size="10" font-weight="bold">🎯 出題パターン</text>
+      <text x="28" y="47" fill="#f1f5f9" font-size="12" font-weight="bold">2進数 10110110 を10進数で表すと？</text>
+      <text x="28" y="65" fill="#f1f5f9" font-size="12" font-weight="bold">（検算に16進数を使ってよい）</text>
+      <rect x="14" y="88" width="572" height="40" rx="7" fill="#0f2942" stroke="#38bdf8" stroke-width="1.5"/>
+      <circle cx="34" cy="108" r="11" fill="#38bdf8"/>
+      <text x="34" y="113" fill="#071122" font-size="13" font-weight="bold" text-anchor="middle">1</text>
+      <text x="56" y="105" fill="#f1f5f9" font-size="11" font-weight="bold">①重みを書く： 128 64 32 16 8 4 2 1</text>
+      <text x="56" y="120" fill="#94a3b8" font-size="10">　　（試験開始直後に余白へ書く！）</text>
+      <rect x="14" y="134" width="572" height="40" rx="7" fill="#0f2942" stroke="#00e699" stroke-width="1.5"/>
+      <circle cx="34" cy="154" r="11" fill="#00e699"/>
+      <text x="34" y="159" fill="#071122" font-size="13" font-weight="bold" text-anchor="middle">2</text>
+      <text x="56" y="151" fill="#f1f5f9" font-size="11" font-weight="bold">②1のビットの重みだけ足す</text>
+      <text x="56" y="166" fill="#94a3b8" font-size="10">　　128 ＋ 32 ＋ 16 ＋ 4 ＋ 2 ＝ 182</text>
+      <rect x="14" y="180" width="572" height="40" rx="7" fill="#0f2942" stroke="#ffb020" stroke-width="1.5"/>
+      <circle cx="34" cy="200" r="11" fill="#ffb020"/>
+      <text x="34" y="205" fill="#071122" font-size="13" font-weight="bold" text-anchor="middle">3</text>
+      <text x="56" y="197" fill="#f1f5f9" font-size="11" font-weight="bold">③検算：右から4桁ずつ 1011｜0110 ＝ 16進 B6</text>
+      <text x="56" y="212" fill="#94a3b8" font-size="10">　　B6 ＝ 11×16 ＋ 6 ＝ 182 で一致</text>
+      <rect x="14" y="228" width="572" height="32" rx="7" fill="#062e24" stroke="#00e699" stroke-width="1.5"/>
+      <text x="300" y="249" fill="#6ee7b7" font-size="12" font-weight="bold" text-anchor="middle">答え：182</text>
+      <rect x="14" y="266" width="572" height="30" rx="7" fill="#2d1020" stroke="#ff4d6d" stroke-width="1.5"/>
+      <text x="300" y="286" fill="#ff8da1" font-size="11" font-weight="bold" text-anchor="middle">罠：桁を左から区切る／重みを 1,2,4,… と左から振る</text>
+    </svg>`,
+  points: ["10進化は<b>「重みの足し算」</b>。重みは右から 1,2,4,8,16,…","16進は<b>右から4桁</b>で区切る（A＝10 … F＝15）","2通りの方法で答えが一致すれば<b>検算完了</b>"],
+  note: "1ビット増えるごとに重みは2倍。8ビットで表せる値は 0〜255（256通り）！"
+});
+
+/* ===== q1-04：本番ではこう問われる（追加スライド） ===== */
+window.INFO_SLIDES['q1-04'].push({
+  tag: 'SLIDE 6/6 // 本番ではこう問われる',
+  title: "【本番ではこう問われる】音のデータ量：4つ掛けて ÷8",
+  svg: `<svg viewBox="0 0 600 306" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+      <rect width="600" height="306" rx="12" fill="#071122"/>
+      <rect x="14" y="10" width="572" height="68" rx="8" fill="#0f1d36" stroke="#38bdf8" stroke-width="1.5"/>
+      <text x="28" y="28" fill="#38bdf8" font-size="10" font-weight="bold">🎯 出題パターン</text>
+      <text x="28" y="47" fill="#f1f5f9" font-size="12" font-weight="bold">標本化周波数8kHz、量子化ビット数8ビット、</text>
+      <text x="28" y="65" fill="#f1f5f9" font-size="12" font-weight="bold">モノラルで10秒録音したときのデータ量は？</text>
+      <rect x="14" y="88" width="572" height="40" rx="7" fill="#0f2942" stroke="#38bdf8" stroke-width="1.5"/>
+      <circle cx="34" cy="108" r="11" fill="#38bdf8"/>
+      <text x="34" y="113" fill="#071122" font-size="13" font-weight="bold" text-anchor="middle">1</text>
+      <text x="56" y="105" fill="#f1f5f9" font-size="11" font-weight="bold">①4つ掛ける：8000 × 8 × 1 × 10 ＝ 640000bit</text>
+      <text x="56" y="120" fill="#94a3b8" font-size="10">　　（周波数 × ビット数 × チャンネル数 × 秒数）</text>
+      <rect x="14" y="134" width="572" height="40" rx="7" fill="#0f2942" stroke="#00e699" stroke-width="1.5"/>
+      <circle cx="34" cy="154" r="11" fill="#00e699"/>
+      <text x="34" y="159" fill="#071122" font-size="13" font-weight="bold" text-anchor="middle">2</text>
+      <text x="56" y="151" fill="#f1f5f9" font-size="11" font-weight="bold">②Byteにする：640000 ÷ 8 ＝ 80000Byte</text>
+      <text x="56" y="166" fill="#94a3b8" font-size="10">　　（最後に÷8）</text>
+      <rect x="14" y="180" width="572" height="40" rx="7" fill="#0f2942" stroke="#ffb020" stroke-width="1.5"/>
+      <circle cx="34" cy="200" r="11" fill="#ffb020"/>
+      <text x="34" y="205" fill="#071122" font-size="13" font-weight="bold" text-anchor="middle">3</text>
+      <text x="56" y="197" fill="#f1f5f9" font-size="11" font-weight="bold">③単位換算：80000Byte ＝ 80kB</text>
+      <text x="56" y="212" fill="#94a3b8" font-size="10">　　（1kB＝1000Byte として計算）</text>
+      <rect x="14" y="228" width="572" height="32" rx="7" fill="#062e24" stroke="#00e699" stroke-width="1.5"/>
+      <text x="300" y="249" fill="#6ee7b7" font-size="12" font-weight="bold" text-anchor="middle">答え：80kB（ステレオなら2倍で160kB）</text>
+      <rect x="14" y="266" width="572" height="30" rx="7" fill="#2d1020" stroke="#ff4d6d" stroke-width="1.5"/>
+      <text x="300" y="286" fill="#ff8da1" font-size="11" font-weight="bold" text-anchor="middle">罠：÷8を忘れて640kBにする／kHzを1000倍し忘れる</text>
+    </svg>`,
+  points: ["音のデータ量＝<b>周波数 × ビット数 × チャンネル数 × 秒数 ÷ 8</b>","標本化は「時間を刻む」、量子化は「大きさを刻む」。<b>ビットを1つ増やすと段階は2倍</b>","文字化けは<b>符号化と復号の文字コードが違う</b>ときに起きる"],
+  note: "1kB＝1000B か 1024B かは問題文の指定に従う（指定がなければ問題文の注を確認）！"
+});
+
+/* ===== q1-05：本番ではこう問われる（追加スライド） ===== */
+window.INFO_SLIDES['q1-05'].push({
+  tag: 'SLIDE 6/6 // 本番ではこう問われる',
+  title: "【本番ではこう問われる】ランレングス圧縮は「縮む／増える」の判定",
+  svg: `<svg viewBox="0 0 600 306" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+      <rect width="600" height="306" rx="12" fill="#071122"/>
+      <rect x="14" y="10" width="572" height="68" rx="8" fill="#0f1d36" stroke="#38bdf8" stroke-width="1.5"/>
+      <text x="28" y="28" fill="#38bdf8" font-size="10" font-weight="bold">🎯 出題パターン</text>
+      <text x="28" y="47" fill="#f1f5f9" font-size="12" font-weight="bold">文字列「AAAABBBCCD」をランレングス圧縮し、</text>
+      <text x="28" y="65" fill="#f1f5f9" font-size="12" font-weight="bold">「文字＋連続数」で表す。圧縮後の文字数は？</text>
+      <rect x="14" y="88" width="572" height="40" rx="7" fill="#0f2942" stroke="#38bdf8" stroke-width="1.5"/>
+      <circle cx="34" cy="108" r="11" fill="#38bdf8"/>
+      <text x="34" y="113" fill="#071122" font-size="13" font-weight="bold" text-anchor="middle">1</text>
+      <text x="56" y="105" fill="#f1f5f9" font-size="11" font-weight="bold">①同じ文字の連続をまとめる</text>
+      <text x="56" y="120" fill="#94a3b8" font-size="10">　　AAAA｜BBB｜CC｜D</text>
+      <rect x="14" y="134" width="572" height="40" rx="7" fill="#0f2942" stroke="#00e699" stroke-width="1.5"/>
+      <circle cx="34" cy="154" r="11" fill="#00e699"/>
+      <text x="34" y="159" fill="#071122" font-size="13" font-weight="bold" text-anchor="middle">2</text>
+      <text x="56" y="151" fill="#f1f5f9" font-size="11" font-weight="bold">②「文字＋回数」で書く：A4B3C2D1</text>
+      <text x="56" y="166" fill="#94a3b8" font-size="10">　　（Dは1回でも「D1」と書く約束）</text>
+      <rect x="14" y="180" width="572" height="40" rx="7" fill="#0f2942" stroke="#ffb020" stroke-width="1.5"/>
+      <circle cx="34" cy="200" r="11" fill="#ffb020"/>
+      <text x="34" y="205" fill="#071122" font-size="13" font-weight="bold" text-anchor="middle">3</text>
+      <text x="56" y="197" fill="#f1f5f9" font-size="11" font-weight="bold">③長さを比べる：元10文字 → 圧縮後8文字</text>
+      <text x="56" y="212" fill="#94a3b8" font-size="10">　　（連続が少ないと逆に長くなる）</text>
+      <rect x="14" y="228" width="572" height="32" rx="7" fill="#062e24" stroke="#00e699" stroke-width="1.5"/>
+      <text x="300" y="249" fill="#6ee7b7" font-size="12" font-weight="bold" text-anchor="middle">答え：A4B3C2D1（8文字）</text>
+      <rect x="14" y="266" width="572" height="30" rx="7" fill="#2d1020" stroke="#ff4d6d" stroke-width="1.5"/>
+      <text x="300" y="286" fill="#ff8da1" font-size="11" font-weight="bold" text-anchor="middle">罠：ABCD は A1B1C1D1 で 4文字 → 8文字に増える！</text>
+    </svg>`,
+  points: ["ランレングスは<b>同じ値が続くデータ（単色の多い画像など）に強い</b>","ランレングスは<b>可逆圧縮</b>（元に完全に戻る）。JPEGなどは非可逆","1ビットのパリティは<b>奇数個</b>の誤りを検出できるが、訂正はできない"],
+  note: "連続が少ないデータほど効かない。「向き・不向き」を問う選択肢が出やすい！"
+});

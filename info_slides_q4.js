@@ -5,7 +5,7 @@ window.INFO_SLIDES = window.INFO_SLIDES || {};
  * ========================================================= */
 window.INFO_SLIDES['q4-01'] = [
   {
-    tag: 'SLIDE 1/5 // 量的データ vs 質的データ',
+    tag: 'SLIDE 1/6 // 量的データ vs 質的データ',
     title: '数字で書いてあっても「足し算・平均に意味がなければ質的」！',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -36,7 +36,7 @@ window.INFO_SLIDES['q4-01'] = [
     note: '▶ 講義 3:41:11 ｜ 性別を「男=1, 女=2」とコード化しても、平均1.5に意味はないから質的データ！'
   },
   {
-    tag: 'SLIDE 2/5 // 3質問フローで4尺度を一発判定',
+    tag: 'SLIDE 2/6 // 3質問フローで4尺度を一発判定',
     title: '「時点＝間隔・長さ＝比例」！3つのYes/Noで迷いゼロ',
     bigBadge: '2025本試 4尺度水準の判定 正答率 29%！',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
@@ -102,7 +102,7 @@ window.INFO_SLIDES['q4-01'] = [
     note: '▶ 間隔尺度 3:43:10 ｜ 「テストの偏差値」も0が基準点じゃないから間隔尺度！'
   },
   {
-    tag: 'SLIDE 3/5 // オープンデータの3条件',
+    tag: 'SLIDE 3/6 // オープンデータの3条件',
     title: '二次利用可・機械判読(CSV等)・無償！利用申請必須はウソ',
     bigBadge: '2026本試 オープンデータ：41%が「利用申請必須」と誤答！',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
@@ -138,7 +138,7 @@ window.INFO_SLIDES['q4-01'] = [
     note: '「オープン(開かれた)データ」＝いちいち許可申請しなくていいからアプリや研究にガンガン使える！'
   },
   {
-    tag: 'SLIDE 4/5 // データ前処理（クレンジング）の罠',
+    tag: 'SLIDE 4/6 // データ前処理（クレンジング）の罠',
     title: '欠損値を「0埋め」すると平均が歪む！表記揺れ・異常値も整える',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -171,7 +171,7 @@ window.INFO_SLIDES['q4-01'] = [
     note: '▶ 前処理と分布 3:46:20 ｜ 「0」は「データ無し」ではなく「数値のゼロ」として計算されてしまう！'
   },
   {
-    tag: 'SLIDE 5/5 // 外れ値 vs 異常値の正しい扱い',
+    tag: 'SLIDE 5/6 // 外れ値 vs 異常値の正しい扱い',
     title: '外れ値は「即削除」厳禁！まず原因を確認し、あり/なし両方で比較',
     compare: [
       { head: '× よくある誤答（NG対応）', body: '・他の値と離れているから理由も調べず即削除\n・「外れ値は常に測定ミスだから除外すべき」', tone: 'bad' },
@@ -190,7 +190,7 @@ window.INFO_SLIDES['q4-01'] = [
  * ========================================================= */
 window.INFO_SLIDES['q4-02'] = [
   {
-    tag: 'SLIDE 1/6 // 度数分布表 ＆ ヒストグラムの注意点',
+    tag: 'SLIDE 1/7 // 度数分布表 ＆ ヒストグラムの注意点',
     title: '階級にまとめると「正確な平均・最大最小」は復元できない！',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -233,7 +233,7 @@ window.INFO_SLIDES['q4-02'] = [
     note: '▶ 講義 3:48:32 ｜ 2つのヒストグラムを比べるときは「横軸の階級幅」と「縦軸の目盛り」が揃っているか即チェック！'
   },
   {
-    tag: 'SLIDE 2/6 // クロス集計表の「分母すり替え罠」',
+    tag: 'SLIDE 2/7 // クロス集計表の「分母すり替え罠」',
     title: '人数が違う群は割合で比較！ただし「行と列のどっちが分母か」厳確認',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -277,7 +277,7 @@ window.INFO_SLIDES['q4-02'] = [
     note: '▶ クロス集計割合 3:50:44 ｜ 「AのうちBの割合」と「BのうちAの割合」のすり替えは共通テスト大問4の常連！'
   },
   {
-    tag: 'SLIDE 3/6 // 右裾長分布・四分位数・外れ値基準',
+    tag: 'SLIDE 3/7 // 右裾長分布・四分位数・外れ値基準',
     title: '右裾長は「最頻＜中央＜平均」！外れ値基準は Q3 + 1.5×IQR',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -314,7 +314,7 @@ window.INFO_SLIDES['q4-02'] = [
     note: '平均値は外れ値に弱い！外れ値や偏りが大きいデータでは「中央値」が代表的な実感に近いよ。'
   },
   {
-    tag: 'SLIDE 4/6 // 箱ひげ図の読み方と「絶対に言えない4つ」',
+    tag: 'SLIDE 4/7 // 箱ひげ図の読み方と「絶対に言えない4つ」',
     title: '各区間は約25%（長い＝まばら）！平均・人数・山の数・個人は読めない',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -355,7 +355,7 @@ window.INFO_SLIDES['q4-02'] = [
     note: '▶ 箱ひげ・相関・回帰 3:52:18 ｜ 「中央値より上の点数が増えた」は言えても「全員の点数が上がった」は個人追跡なのでNG！'
   },
   {
-    tag: 'SLIDE 5/6 // 分散・標準偏差(SD)のデータ変換',
+    tag: 'SLIDE 5/7 // 分散・標準偏差(SD)のデータ変換',
     title: '全員 +a 点しても散らばり不変！k倍すると SDはk倍・分散はk²倍',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -388,7 +388,7 @@ window.INFO_SLIDES['q4-02'] = [
     note: '▶ 分散SD変換 4:03:55 ｜ 数学Ⅰ「データの分析」と完全共通の超おいしい得点源！'
   },
   {
-    tag: 'SLIDE 6/6 // 移動平均 ＆ グラフの視覚トリック',
+    tag: 'SLIDE 6/7 // 移動平均 ＆ グラフの視覚トリック',
     title: '移動平均はトレンドを見る道具！日次の上下とはズレる＆縦軸始点に注意',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -432,7 +432,7 @@ window.INFO_SLIDES['q4-02'] = [
  * ========================================================= */
 window.INFO_SLIDES['q4-03'] = [
   {
-    tag: 'SLIDE 1/6 // 散布図・共分散・相関係数 r',
+    tag: 'SLIDE 1/7 // 散布図・共分散・相関係数 r',
     title: '相関係数 r は「−1〜+1」で単位不変！直線関係の向きと強さ',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -477,7 +477,7 @@ window.INFO_SLIDES['q4-03'] = [
     note: '▶ 講義 4:06:18 / 相関係数 4:10:18 ｜ 「xをcmからmに変えたらrは1/100になる」はウソ（共分散は変わるがrは不変）！'
   },
   {
-    tag: 'SLIDE 2/6 // 相関係数 r の4大トラップ',
+    tag: 'SLIDE 2/7 // 相関係数 r の4大トラップ',
     title: 'U字型・傾き別物・外れ値に激弱・相関≠因果（疑似相関）',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -512,7 +512,7 @@ window.INFO_SLIDES['q4-03'] = [
     note: '数値の r だけ見て結論づけるのは危険！必ず「散布図を目で見て」曲線や外れ値がないか確認する！'
   },
   {
-    tag: 'SLIDE 3/6 // 回帰直線・残差・決定係数 r²・外挿',
+    tag: 'SLIDE 3/7 // 回帰直線・残差・決定係数 r²・外挿',
     title: '残差＝実測−予測（和は0）／ r=0.5 なら決定係数は r²=25%！',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -556,7 +556,7 @@ window.INFO_SLIDES['q4-03'] = [
     note: '▶ 残差 4:14:04 ｜ 「予測−実測」と引き算の向きを逆にするミスが激多！「実(じつ)−予(よ)」の順で固定しよう！'
   },
   {
-    tag: 'SLIDE 4/6 // 2026本試 桜開花日の残差補正（最難関！）',
+    tag: 'SLIDE 4/7 // 2026本試 桜開花日の残差補正（最難関！）',
     title: '直線より下でも「予測 ＜ 実測×2」なら改善！上だけ改善は罠',
     bigBadge: '2026本試 桜開花日・残差補正 正答率 33%（誤答28%が直線より上のみ改善）',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
@@ -600,7 +600,7 @@ window.INFO_SLIDES['q4-03'] = [
     note: '▶ 残差補正 4:17:34 ｜ 2026本試で上位層すら33%だった超良問！「実測4・予測6→誤差4から2に改善」を丸暗記！'
   },
   {
-    tag: 'SLIDE 5/6 // 全数調査 vs 標本調査（バイアス防止）',
+    tag: 'SLIDE 5/7 // 全数調査 vs 標本調査（バイアス防止）',
     title: '標本調査は「無作為抽出」が命！偏ったサンプルは母集団を歪める',
     compare: [
       { head: '全数調査（全員調べる）', body: '・正確だが時間・コストが莫大\n・破壊検査（電球の寿命等）には使えない\n例：国勢調査・学校の健康診断', tone: 'info' },
@@ -613,7 +613,7 @@ window.INFO_SLIDES['q4-03'] = [
     note: '「回答数1万人の偏ったアンケート」より「無作為抽出した1000人」のほうが統計的に圧倒的に信頼できる！'
   },
   {
-    tag: 'SLIDE 6/6 // 共通テスト情報Ⅰ 本番60分タイムアタック戦略',
+    tag: 'SLIDE 6/7 // 共通テスト情報Ⅰ 本番60分タイムアタック戦略',
     title: '配分は「10 / 13 / 20 / 14 / 見直し3分」！第3問に20分を残せ',
     svg: `<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
       <rect width="600" height="180" rx="12" fill="#071122"/>
@@ -657,3 +657,105 @@ window.INFO_SLIDES['q4-03'] = [
     note: '🎉 情報Ⅰ 全20章 高濃度SVGスライド完全制覇！四択＆弱点特訓タブで仕上げのアウトプットを回そう！'
   }
 ];
+
+/* ===== q4-01：本番ではこう問われる（追加スライド） ===== */
+window.INFO_SLIDES['q4-01'].push({
+  tag: 'SLIDE 6/6 // 本番ではこう問われる',
+  title: "【本番ではこう問われる】4つの尺度水準への仕分け",
+  svg: `<svg viewBox="0 0 600 306" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+      <rect width="600" height="306" rx="12" fill="#071122"/>
+      <rect x="14" y="10" width="572" height="68" rx="8" fill="#0f1d36" stroke="#38bdf8" stroke-width="1.5"/>
+      <text x="28" y="28" fill="#38bdf8" font-size="10" font-weight="bold">🎯 出題パターン</text>
+      <text x="28" y="47" fill="#f1f5f9" font-size="12" font-weight="bold">「気温(℃)」「身長(cm)」「出席番号」「満足度(1〜5)」を</text>
+      <text x="28" y="65" fill="#f1f5f9" font-size="12" font-weight="bold">名義・順序・間隔・比例の4尺度に分類せよ</text>
+      <rect x="14" y="88" width="572" height="40" rx="7" fill="#0f2942" stroke="#38bdf8" stroke-width="1.5"/>
+      <circle cx="34" cy="108" r="11" fill="#38bdf8"/>
+      <text x="34" y="113" fill="#071122" font-size="13" font-weight="bold" text-anchor="middle">1</text>
+      <text x="56" y="105" fill="#f1f5f9" font-size="11" font-weight="bold">①大小の順序がない → 名義尺度：出席番号</text>
+      <text x="56" y="120" fill="#94a3b8" font-size="10">　　（数字でも区別のラベルにすぎない）</text>
+      <rect x="14" y="134" width="572" height="40" rx="7" fill="#0f2942" stroke="#00e699" stroke-width="1.5"/>
+      <circle cx="34" cy="154" r="11" fill="#00e699"/>
+      <text x="34" y="159" fill="#071122" font-size="13" font-weight="bold" text-anchor="middle">2</text>
+      <text x="56" y="151" fill="#f1f5f9" font-size="11" font-weight="bold">②順序はあるが差が等間隔とは限らない → 順序尺度：満足度</text>
+      <text x="56" y="166" fill="#94a3b8" font-size="10">　　（5段階評価など）</text>
+      <rect x="14" y="180" width="572" height="40" rx="7" fill="#0f2942" stroke="#ffb020" stroke-width="1.5"/>
+      <circle cx="34" cy="200" r="11" fill="#ffb020"/>
+      <text x="34" y="205" fill="#071122" font-size="13" font-weight="bold" text-anchor="middle">3</text>
+      <text x="56" y="197" fill="#f1f5f9" font-size="11" font-weight="bold">③差に意味あり：気温(℃)は間隔、0が「無」を表す身長は比例</text>
+      <text x="56" y="212" fill="#94a3b8" font-size="10">　　（比が言えるのは比例尺度だけ）</text>
+      <rect x="14" y="228" width="572" height="32" rx="7" fill="#062e24" stroke="#00e699" stroke-width="1.5"/>
+      <text x="300" y="249" fill="#6ee7b7" font-size="12" font-weight="bold" text-anchor="middle">答え：出席番号＝名義／満足度＝順序／気温＝間隔／身長＝比例</text>
+      <rect x="14" y="266" width="572" height="30" rx="7" fill="#2d1020" stroke="#ff4d6d" stroke-width="1.5"/>
+      <text x="300" y="286" fill="#ff8da1" font-size="11" font-weight="bold" text-anchor="middle">罠：数字で書いてあれば量的データと思い込む（出席番号は質的）</text>
+    </svg>`,
+  points: ["迷ったら<b>3つのYes/No</b>：順序は？ 差に意味は？ 0は「無」？","<b>平均に意味があるか</b>が量的／質的の分かれ目","前処理：<b>欠損値の0埋めは平均を歪める</b>。外れ値は即削除せず原因を確認"],
+  note: "摂氏0℃は「温度が無い」ではない → 間隔尺度（比は言えない）！"
+});
+
+/* ===== q4-02：本番ではこう問われる（追加スライド） ===== */
+window.INFO_SLIDES['q4-02'].push({
+  tag: 'SLIDE 7/7 // 本番ではこう問われる',
+  title: "【本番ではこう問われる】分散・標準偏差と「全員+a／k倍」の変化",
+  svg: `<svg viewBox="0 0 600 306" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+      <rect width="600" height="306" rx="12" fill="#071122"/>
+      <rect x="14" y="10" width="572" height="68" rx="8" fill="#0f1d36" stroke="#38bdf8" stroke-width="1.5"/>
+      <text x="28" y="28" fill="#38bdf8" font-size="10" font-weight="bold">🎯 出題パターン</text>
+      <text x="28" y="47" fill="#f1f5f9" font-size="12" font-weight="bold">データ 2, 4, 6, 8, 10 の平均・分散・標準偏差は？</text>
+      <text x="28" y="65" fill="#f1f5f9" font-size="12" font-weight="bold">全員に3を加えたとき／全員を2倍したときは？</text>
+      <rect x="14" y="88" width="572" height="40" rx="7" fill="#0f2942" stroke="#38bdf8" stroke-width="1.5"/>
+      <circle cx="34" cy="108" r="11" fill="#38bdf8"/>
+      <text x="34" y="113" fill="#071122" font-size="13" font-weight="bold" text-anchor="middle">1</text>
+      <text x="56" y="105" fill="#f1f5f9" font-size="11" font-weight="bold">①平均＝30÷5＝6。偏差の2乗は 16,4,0,4,16 → 合計40</text>
+      <text x="56" y="120" fill="#94a3b8" font-size="10">　　（偏差＝値−平均）</text>
+      <rect x="14" y="134" width="572" height="40" rx="7" fill="#0f2942" stroke="#00e699" stroke-width="1.5"/>
+      <circle cx="34" cy="154" r="11" fill="#00e699"/>
+      <text x="34" y="159" fill="#071122" font-size="13" font-weight="bold" text-anchor="middle">2</text>
+      <text x="56" y="151" fill="#f1f5f9" font-size="11" font-weight="bold">②分散＝40÷5＝8、標準偏差＝√8≒2.8</text>
+      <text x="56" y="166" fill="#94a3b8" font-size="10">　　（分散＝偏差の2乗の平均）</text>
+      <rect x="14" y="180" width="572" height="40" rx="7" fill="#0f2942" stroke="#ffb020" stroke-width="1.5"/>
+      <circle cx="34" cy="200" r="11" fill="#ffb020"/>
+      <text x="34" y="205" fill="#071122" font-size="13" font-weight="bold" text-anchor="middle">3</text>
+      <text x="56" y="197" fill="#f1f5f9" font-size="11" font-weight="bold">③全員+3：分散・SDは不変 ／ 全員×2：SDは2倍(≒5.7)、分散は4倍(32)</text>
+      <text x="56" y="212" fill="#94a3b8" font-size="10">　　（平均は+3や×2がそのまま反映される）</text>
+      <rect x="14" y="228" width="572" height="32" rx="7" fill="#062e24" stroke="#00e699" stroke-width="1.5"/>
+      <text x="300" y="249" fill="#6ee7b7" font-size="12" font-weight="bold" text-anchor="middle">答え：平均6、分散8、標準偏差≒2.8</text>
+      <rect x="14" y="266" width="572" height="30" rx="7" fill="#2d1020" stroke="#ff4d6d" stroke-width="1.5"/>
+      <text x="300" y="286" fill="#ff8da1" font-size="11" font-weight="bold" text-anchor="middle">罠：「全員に同じ点数を足すと散らばりも増える」は誤り</text>
+    </svg>`,
+  points: ["<b>全員+aで分散・SDは不変</b>、k倍で<b>SDはk倍・分散はk²倍</b>","箱ひげ図の各区間は<b>約25%ずつ</b>。平均・人数・山の数は読めない","移動平均は<b>トレンド</b>を見る道具。日々の上下とは一致しない"],
+  note: "分散の定義（÷データ数 か ÷(データ数−1) か）は問題文の指定を優先！"
+});
+
+/* ===== q4-03：本番ではこう問われる（追加スライド） ===== */
+window.INFO_SLIDES['q4-03'].push({
+  tag: 'SLIDE 7/7 // 本番ではこう問われる',
+  title: "【本番ではこう問われる】相関係数 r の符号・強さ・r²",
+  svg: `<svg viewBox="0 0 600 306" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+      <rect width="600" height="306" rx="12" fill="#071122"/>
+      <rect x="14" y="10" width="572" height="68" rx="8" fill="#0f1d36" stroke="#38bdf8" stroke-width="1.5"/>
+      <text x="28" y="28" fill="#38bdf8" font-size="10" font-weight="bold">🎯 出題パターン</text>
+      <text x="28" y="47" fill="#f1f5f9" font-size="12" font-weight="bold">2変数の相関係数が r＝−0.8 のとき、</text>
+      <text x="28" y="65" fill="#f1f5f9" font-size="12" font-weight="bold">正しいといえる記述は？</text>
+      <rect x="14" y="88" width="572" height="40" rx="7" fill="#0f2942" stroke="#38bdf8" stroke-width="1.5"/>
+      <circle cx="34" cy="108" r="11" fill="#38bdf8"/>
+      <text x="34" y="113" fill="#071122" font-size="13" font-weight="bold" text-anchor="middle">1</text>
+      <text x="56" y="105" fill="#f1f5f9" font-size="11" font-weight="bold">①符号＝向き：マイナス → 一方が増えると他方は減る傾向</text>
+      <text x="56" y="120" fill="#94a3b8" font-size="10">　　（直線的な関係の向きだけを表す）</text>
+      <rect x="14" y="134" width="572" height="40" rx="7" fill="#0f2942" stroke="#00e699" stroke-width="1.5"/>
+      <circle cx="34" cy="154" r="11" fill="#00e699"/>
+      <text x="34" y="159" fill="#071122" font-size="13" font-weight="bold" text-anchor="middle">2</text>
+      <text x="56" y="151" fill="#f1f5f9" font-size="11" font-weight="bold">②絶対値＝強さ：0.8 は強い関係（0に近いほど弱い）</text>
+      <text x="56" y="166" fill="#94a3b8" font-size="10">　　（rは単位に依存しない −1〜＋1 の値）</text>
+      <rect x="14" y="180" width="572" height="40" rx="7" fill="#0f2942" stroke="#ffb020" stroke-width="1.5"/>
+      <circle cx="34" cy="200" r="11" fill="#ffb020"/>
+      <text x="34" y="205" fill="#071122" font-size="13" font-weight="bold" text-anchor="middle">3</text>
+      <text x="56" y="197" fill="#f1f5f9" font-size="11" font-weight="bold">③決定係数 r²＝0.64 → 回帰で約64%を説明</text>
+      <text x="56" y="212" fill="#94a3b8" font-size="10">　　（因果関係までは言えない）</text>
+      <rect x="14" y="228" width="572" height="32" rx="7" fill="#062e24" stroke="#00e699" stroke-width="1.5"/>
+      <text x="300" y="249" fill="#6ee7b7" font-size="12" font-weight="bold" text-anchor="middle">答え：強い負の相関。r²＝0.64。因果は不明</text>
+      <rect x="14" y="266" width="572" height="30" rx="7" fill="#2d1020" stroke="#ff4d6d" stroke-width="1.5"/>
+      <text x="300" y="286" fill="#ff8da1" font-size="11" font-weight="bold" text-anchor="middle">罠：r＝0.5 のとき r²＝0.5 と誤る（正しくは0.25）／相関＝因果</text>
+    </svg>`,
+  points: ["<b>r は「−1〜＋1」で単位不変</b>。曲線関係や外れ値には弱い","<b>残差＝実測−予測</b>（実測が直線より上ならプラス）","標本調査は<b>無作為抽出</b>が命。偏った標本は母集団を歪める"],
+  note: "rの値だけでは「因果」も「曲線関係」も判断できない。散布図も必ず見る！"
+});
