@@ -83,12 +83,11 @@
   - 起動時の checkChoices で、全文の章 ID が実在するかを確認する。
 
 
-## 10. v2：講義モード・ノート風デザイン・iPad対応（2026-12-18）
-- **デザイン**：既定は明るいノート風（罫線の背景・クリーム色の紙）。ダークは右上の🌙/☀️で切替。幅820px以上でホーム・知識・進捗は2カラム、900px以上は下タブが左のレールになる（iPad縦横対応）。
-- **講義タブ（🎓）**：スライド式。ホームの「苦手から学ぶ」「章タイルの🎓講義」、知識タブの「この章を講義で学ぶ」からも入れる。進み具合は localStorage `kyote_chem_lec_v1`（GAS同期なし）。苦手判定は `weakScore()`（間違い×2＋怪しい＋累計不正解×0.5 を問題数で割る）。
-- **スライドの作り方**：`window.CHEM_LEC['<章ID>'] = [スライド,...]`。手作りがない章は、`chapters` の sections から自動で作る（要点＋確認クイズ）。種類 `k`：
-  - `lead`（本文＋構造式ギャラリー `mols:[{smi,name,note}]`）、`chips`、`point`（`bullets`）、`flow`（`rows:[[node|{ar,sub}…]]`）、`fork`（`root`＋`forks:[{ar,name,smi}]`）、`table`（`head`,`rows`）、`compare`（`cols`）、`ladder`（`items`,`top`,`bottom`）、`layers`（抽出：`reagent`,`upper`,`lower`）、`micelle`、`quiz`（`ids:[factId]`）。
-  - 共通：`h`（見出し）、`note`（下の囲み。`**太字**`可）、`yt`（動画リンク）。node は `{name, smi?, sub?}`。
-  - `quiz` は既存 fact を四択で出し、結果は演習と同じ記録（SRS・間違い一覧）に入る。
-- **構造式**：スライドの `smi`（SMILES）を `chem_mols_gen.py`（RDKit）で2D座標にして `chem_mols.js` に出力する。`chem_org_lec.js` を変えたら `python3 chem_mols_gen.py` を実行して再生成する。描画は `chem_lecture.js` の `molSVG()`（骨格式。N・Oなどだけ文字）。
-- **ファイル**：`chem_lecture.js`（エンジン）、`chem_mols.js`（自動生成）、`chem_org_lec.js`（有機：5章・計38枚）。他の単元の図解スライドは未作成（自動の要点スライドで動く）。次は苦手な単元から `chem_<単元>_lec.js` を足す。
+## 10. 講義モード・ノート風デザイン・iPad対応・端末間同期（2026-12-18 改訂）
+- **デザイン**：既定は明るいノート風。ダークは右上の🌙/☀️。幅820px以上でホーム・知識・進捗は2カラム、スライドの中身も2カラム。900px以上は下タブが左のレール。
+- **講義タブ（🎓）**：スライド式。講義の章は「問題の章（chapters）」とは別に持てる：`window.CHEM_LECS[unit] = [{ id, part, title, rel, yt, slides }]`。`rel` は対応する問題の章 ID（苦手判定・「この章を演習」に使う）。手作りがない単元は chapters から自動で要点スライドを作る。
+  - 有機：`chem_org_lec.js`。のろうさぎ有機動画（brMyMjOvBqE）の **第1〜12章＋第21章まとめ** の目次に沿って13章・88枚。各スライドの `yt` は動画の該当小見出しの時刻。字幕は YouTube 側で取得できないため、内容は目次をもとに自作。高分子（第13〜17章）は未作成。
+  - 移動：一覧の番号ボタン（章へジャンプ）、プレイヤーの「☰ 目次」（全章・全スライドへジャンプ）、上の進捗バー、スワイプ・←→キー。章の最後から「次へ」で次の章へそのまま進む。
+- **スライドの形**：`{ h, yt, note, blocks:[…] }` または `{ k:'quiz', ids:[factId…] }`。ブロック `k`：`lead`（text＋`mols:[{smi,name,note}]`）、`point`（bullets）、`flow`（rows）、`fork`（root,forks）、`table`（head,rows）、`compare`（cols）、`ladder`、`layers`（抽出）、`micelle`、`chips`、`why`（なぜ？の囲み）、`trap`（共テのひっかけ：`items:[{ng,ok}]`）、`steps`（番号つき手順）、`calc`（計算の黒板）、`kv`（用語と説明）。`flow/fork/table/lead/compare` は横幅いっぱい、それ以外は iPad で2列に並ぶ。`**太字**` 可。
+- **構造式**：`chem_mols_gen.py`（RDKit）が `chem_*_lec.js` の `smi` を全部集めて `chem_mols.js` を作る。講義データを変えたら `python3 chem_mols_gen.py`。
+- **端末間同期（GAS）**：従来の `saveKnowledge`（subjectKey `chem_norausagi_v1`、3配列）に加え、同じ形で subjectKey `chem_norausagi_v1_meta` に「復習スケジュール（srs）・正答率（stats）・挑戦記録（touched）・quizWins・講義の進み（kyote_chem_lec_v1）」を送る。中身は JSON を encodeURIComponent して 8000 文字ごとに `番号|断片` にし、`progress.learnedIds` に入れる（GAS 側の変更不要）。読み込み時は合体：srs は「最後にさわった端末」を採用、stats・講義は大きい方。

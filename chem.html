@@ -350,6 +350,46 @@
     .ltab td:not(.t0)::before { content: attr(data-l) '　'; font-size: .74rem; font-weight: 800; color: var(--muted); }
     .ltab td.t0[data-l=""] { display: none; }
   }
+  /* ===== v3 講義：ブロック・目次・ジャンプ ===== */
+  .sbody { display: grid; gap: 12px; }
+  .blk { min-width: 0; }
+  .whyb, .trapb { border-radius: 14px; padding: 12px 14px; font-size: .98rem; line-height: 1.7; }
+  .whyb { background: color-mix(in srgb, #5b86b5 12%, var(--panel)); border: 1px solid color-mix(in srgb, #5b86b5 35%, var(--border)); }
+  .trapb { background: color-mix(in srgb, var(--bad) 7%, var(--panel)); border: 1px solid color-mix(in srgb, var(--bad) 30%, var(--border)); }
+  .bh { font-weight: 800; font-size: .82rem; margin-bottom: 4px; letter-spacing: .04em; }
+  .trow { padding: 7px 0; border-top: 1px dashed var(--border); }
+  .trow:first-of-type { border-top: 0; }
+  .tng { color: var(--muted); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--bad) 60%, transparent); }
+  .tok { font-weight: 700; margin-top: 2px; }
+  .tmk { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; font-size: .72rem; font-weight: 900; margin-right: 6px; color: #fff; text-decoration: none; vertical-align: 1px; }
+  .tng .tmk { background: var(--bad); }
+  .tok .tmk { background: var(--good); }
+  .stp { counter-reset: s; list-style: none; padding: 0; display: grid; gap: 8px; }
+  .stp li { counter-increment: s; position: relative; padding: 8px 10px 8px 44px; border-radius: 12px; background: var(--panel2); line-height: 1.6; }
+  .stp li::before { content: counter(s); position: absolute; left: 10px; top: 8px; width: 24px; height: 24px; border-radius: 50%; background: var(--unit); color: #fff; font-weight: 800; display: grid; place-items: center; font-size: .82rem; }
+  .calc { font-family: var(--mono); background: #1f2a24; color: #e6efe8; border-radius: 14px; padding: 12px 14px; font-size: .9rem; line-height: 1.8; overflow-x: auto; white-space: pre-wrap; }
+  .calc b { color: #ffd88a; }
+  .kv { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; }
+  .kv dt { font-weight: 800; color: var(--unit-ink); }
+  .kv dd { margin: 0; }
+  .tg.done { color: var(--good); border-color: var(--good); font-weight: 700; }
+  .jumpbar { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 2px; }
+  .jumpbar button { min-width: 44px; min-height: 40px; border-radius: 12px; border: 1px solid var(--border); background: var(--panel); font-weight: 800; color: var(--unit-ink); }
+  .ptop { flex-wrap: wrap; }
+  .chend { margin-top: 12px; }
+  .toc { position: fixed; inset: 0; z-index: 60; background: rgba(30,25,15,.45); display: flex; justify-content: flex-end; }
+  .tocin { width: min(440px, 92vw); height: 100%; overflow-y: auto; background: var(--panel); padding: 14px 14px 40px; box-shadow: -8px 0 30px rgba(0,0,0,.2); }
+  .toch { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; position: sticky; top: -14px; background: var(--panel); padding: 8px 0; z-index: 1; }
+  .toc details { border-top: 1px solid var(--border); margin: 0; }
+  .toc summary { min-height: 48px; font-weight: 700; color: var(--text); font-size: .95rem; gap: 8px; }
+  .tn { display: inline-grid; place-items: center; min-width: 26px; height: 26px; border-radius: 8px; background: var(--unit); color: #fff; font-size: .8rem; margin-right: 6px; }
+  .tocs { display: grid; gap: 4px; padding: 0 0 10px 34px; }
+  .tocs button { text-align: left; border: 0; background: transparent; padding: 7px 8px; border-radius: 10px; font-size: .88rem; color: var(--muted); }
+  .tocs button.on { background: color-mix(in srgb, var(--unit) 15%, var(--panel)); color: var(--text); font-weight: 800; }
+  @media (min-width: 820px) {
+    .sbody { grid-template-columns: 1fr 1fr; align-items: start; }
+    .blk.full { grid-column: 1 / -1; }
+  }
 </style>
 </head>
 <body>
@@ -536,6 +576,11 @@ async function syncProgress(isManual) {
       body: JSON.stringify({ action: 'saveKnowledge', subjectKey: SUBJECT_KEY,
         progress: { learnedIds: state.learnedIds, suspectIds: state.suspectIds, wrongQuizIds: state.wrongQuizIds } })
     });
+    await fetch(GAS_URL, {
+      method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'saveKnowledge', subjectKey: SUBJECT_KEY + '_meta',
+        progress: { learnedIds: metaPack(), suspectIds: [], wrongQuizIds: [] } })
+    });
     setSync('good', 'GAS OK');
     if (isManual) toast('同期しました');
   } catch (e) { setSync('bad', 'ERR'); if (isManual) toast('送信エラー（端末には保存済み）'); }
@@ -546,10 +591,12 @@ async function pullFromGAS() {
   if (!GAS_URL) return;
   try {
     const json = await (await fetch(GAS_URL)).json();
-    const r = json && json.knowledgeProgress && json.knowledgeProgress[SUBJECT_KEY];
+    const kp = (json && json.knowledgeProgress) || {};
+    const r = kp[SUBJECT_KEY], meta = kp[SUBJECT_KEY + '_meta'];
+    if (meta && meta.learnedIds) metaMerge(metaUnpack(meta.learnedIds));
     if (r && typeof r === 'object') {
       for (const k of ['learnedIds', 'suspectIds', 'wrongQuizIds']) if (Array.isArray(r[k])) state[k] = [...new Set(r[k].map(String))];
-      saveState(); render();
+      saveState(); if (view !== 'drill') render();
       setSync('good', 'GAS OK');
     } else setSync('good', 'GAS ON');
   } catch (e) { setSync('', 'LOCAL'); }
@@ -1135,7 +1182,7 @@ function renderStats() {
     </div>
     <div class="card">
       <h3>同期と設定</h3>
-      <p class="muted small">「覚えた・怪しい・間違えた」はスプレッドシートへ同期される。復習スケジュールと正答率はこの端末だけに保存。</p>
+      <p class="muted small">「覚えた・怪しい・間違えた」、復習スケジュール、正答率、講義の進み具合をスプレッドシート経由で端末間に同期する（起動時に読み込み、操作のたびに送信）。</p>
       <div class="grid2" style="margin-top:8px">
         <button class="btn" id="syncBtn">☁️ 同期</button>
         <button class="btn" id="themeBtn">${theme === 'dark' ? '☀️ ライト' : '🌙 ダーク'}</button>

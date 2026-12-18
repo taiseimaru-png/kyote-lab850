@@ -1,7 +1,9 @@
 import json,subprocess,sys
 from rdkit import Chem
 from rdkit.Chem import rdDepictor
-out=subprocess.check_output(['node','-e',"""global.window={};require('./chem_org_lec.js');const s=new Set();(function w(o){if(Array.isArray(o))o.forEach(w);else if(o&&typeof o==='object'){for(const[k,v]of Object.entries(o)){if(k==='smi')s.add(v);else w(v)}}})(window.CHEM_LEC);console.log(JSON.stringify([...s]))"""],cwd='.')
+import glob
+files=sorted(glob.glob('chem_*_lec.js'))
+out=subprocess.check_output(['node','-e',"global.window={};"+"".join("require('./%s');"%f for f in files)+"""const s=new Set();(function w(o){if(Array.isArray(o))o.forEach(w);else if(o&&typeof o==='object'){for(const[k,v]of Object.entries(o)){if(k==='smi')s.add(v);else w(v)}}})(window.CHEM_LECS);console.log(JSON.stringify([...s]))"""],cwd='.')
 smis=json.loads(out)
 data={}
 for smi in smis:
@@ -40,6 +42,6 @@ for smi in smis:
                     side=1 if ((atoms[k][1]-x1)*nx+(atoms[k][2]-y1)*ny)>0 else -1
         bonds.append([i,j,o,side])
     data[smi]={'a':atoms,'b':bonds}
-js="/* 自動生成：chem_org_lec.js の smi から RDKit で作った2D座標。手で編集しない（chem_mols_gen.py） */\nwindow.CHEM_MOLS = "+json.dumps(data,ensure_ascii=False,separators=(',',':'))+";\n"
+js="/* 自動生成：chem_*_lec.js の smi から RDKit で作った2D座標。手で編集しない（chem_mols_gen.py） */\nwindow.CHEM_MOLS = "+json.dumps(data,ensure_ascii=False,separators=(',',':'))+";\n"
 open('./chem_mols.js','w',encoding='utf-8').write(js)
 print(len(smis),'mols',len(js),'bytes')
