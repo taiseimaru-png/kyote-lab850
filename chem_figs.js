@@ -782,4 +782,63 @@
     return svg(430, 232, g + tx(215, 28, '陽イオン交換樹脂', 'ft', 'middle') + tx(60, 100, '水溶液中の', 'fm sm', 'middle') + tx(60, 114, '陽イオンが入り', 'fm sm', 'middle') +
       tx(215, 190, 'R−SO₃H ＋ Na⁺ → R−SO₃Na ＋ H⁺', 'ft sm c2', 'middle') + tx(215, 208, '樹脂が持っていた H⁺ と、溶液の陽イオンが入れ替わる', 'fm sm', 'middle') + tx(215, 224, '（陰イオン交換樹脂は OH⁻ と入れ替わる）', 'fm sm', 'middle'), 'イオン交換樹脂');
   };
+
+  /* ───────── 追加ラウンド2：図ゼロの講義を埋める ───────── */
+  // 同位体：陽子の数は同じ、中性子の数がちがう
+  F.isotope = () => {
+    const nuc = (cx, cy, p, n) => { const pts = scatter(cx - 14, cy - 14, 28, 28, p + n, 5.2, 4 + p * 3 + n); return pts.slice(0, p).map(q => dot(q[0], q[1], 5.2, 'lat la')).join('') + pts.slice(p).map(q => dot(q[0], q[1], 5.2, 'lat o50')).join(''); };
+    const one = (cx, p, n, name, sub) => `<circle cx="${cx}" cy="86" r="48" class="gl"/>` + dot(cx + 48 * Math.cos(0.9), 86 + 48 * Math.sin(0.9), 3.5, 'pt2') + nuc(cx, 86, p, n) + tx(cx, 28, name, 'ft', 'middle') + tx(cx, 156, '陽子 ' + p + '・中性子 ' + n, 'fm sm', 'middle') + tx(cx, 172, sub, 'ft sm c2', 'middle');
+    return svg(430, 214, one(75, 1, 0, '水素 ¹H', '質量数 1') + one(215, 1, 1, '重水素 ²H', '質量数 2') + one(355, 1, 2, '三重水素 ³H', '質量数 3') +
+      tx(215, 202, '陽子（赤）の数＝電子の数が同じ → 化学的性質はほぼ同じ。中性子（灰）だけがちがう', 'fm sm', 'middle'), '同位体');
+  };
+
+  // 周期表の傾向（模式）
+  F.trend = () => {
+    const cw = 17, X0 = 40, Y0 = 36; let g = '';
+    const has = (r, c) => r === 0 ? (c === 0 || c === 17) : r < 3 ? (c < 2 || c > 11) : true;
+    for (let r = 0; r < 7; r++) for (let c = 0; c < 18; c++) if (has(r, c)) g += rect(X0 + c * cw, Y0 + r * cw, cw - 1.5, cw - 1.5, (c >= 2 && c <= 11 && r > 2) ? 'pe' : 'pe3', 2);
+    g += arrow(X0 + 170, Y0 + 100, X0 + 292, Y0 - 4, 'fl2') + arrow(X0 + 136, Y0 - 4, X0 + 14, Y0 + 100, 'fl');
+    g += tx(X0 + 296, Y0 + 10, '大きい', 'ft sm c2') + tx(X0 + 296, Y0 + 26, '・イオン化エネルギー', 'fm sm') + tx(X0 + 296, Y0 + 42, '・電気陰性度', 'fm sm') + tx(X0 + 296, Y0 + 58, '（貴ガスを除く）', 'fm sm');
+    g += tx(X0 - 4, Y0 + 130, '大きい：原子半径', 'ft sm c1', 'start') + tx(X0 - 4, Y0 + 146, '（左下ほど電子殻が多く大きい）', 'fm sm', 'start');
+    return svg(430, 214, g + tx(X0 + 150, 24, '1族　　　　　　　　　　　　　　　　　18族', 'fm sm', 'middle'), '周期表の傾向');
+  };
+
+  // 洗気びん（順番が大事）
+  F.washbottle = o => {
+    const bot = (x, lab, sub) => `<path d="M${x - 40},60 L${x - 40},170 L${x + 40},170 L${x + 40},60" class="glass"/>` + rect(x - 38, 108, 76, 60, 'liq l3') + ln(x - 16, 36, x - 16, 150, 'tubeln') + ln(x + 16, 36, x + 16, 82, 'tubeln') +
+      balls([[x - 16, 144], [x - 8, 128], [x - 22, 118], [x - 10, 112]], 3, 'lat o50') + tx(x, 192, lab, 'ft sm', 'middle') + tx(x, 208, sub, 'fm sm', 'middle');
+    const a = o.a || ['水', 'HCl を溶かして除く'], b = o.b || ['濃硫酸', '水蒸気を除く'];
+    return svg(430, 232, ln(30, 36, 114, 36, 'tubeln') + bot(150, a[0], a[1]) + ln(166, 36, 244, 36, 'tubeln') + ln(244, 36, 244, 36, 'tubeln') + bot(280, b[0], b[1]) + ln(296, 36, 370, 36, 'tubeln') +
+      arrow(34, 26, 80, 26, 'fl2') + arrow(318, 26, 366, 26, 'fl2') + tx(22, 20, '気体', 'fm sm') + tx(370, 20, '乾いた気体', 'fm sm', 'end') +
+      tx(215, 226, o.note || '先に水（水蒸気が増える）→ 次に濃硫酸（乾かす）。逆にすると水蒸気が混ざる', 'ft sm c2', 'middle'), '洗気びんの順番');
+  };
+
+  // 硫黄の同素体と加熱
+  F.sulfur = () => {
+    const ring = (cx, cy, r, n) => { let g = ''; const pts = []; for (let i = 0; i < n; i++) { const a = i / n * 6.2832; pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); } pts.forEach((p, i) => { const q = pts[(i + 1) % n]; g += ln(p[0], p[1], q[0], q[1], 'fl'); }); return g + pts.map(p => dot(p[0], p[1], 5, 'lat la')).join(''); };
+    let g = ring(60, 90, 28, 8) + tx(60, 40, '斜方硫黄', 'ft', 'middle') + tx(60, 142, 'S₈ の環', 'fm sm', 'middle') + tx(60, 158, '常温で安定', 'fm sm', 'middle');
+    g += ring(180, 90, 28, 8) + tx(180, 40, '単斜硫黄', 'ft', 'middle') + tx(180, 142, 'S₈ の環', 'fm sm', 'middle') + tx(180, 158, '針状・95℃以上で安定', 'fm sm', 'middle');
+    const ch = []; for (let i = 0; i < 10; i++) ch.push([310 + i * 11 - 55 + 0, 90 + (i % 2 ? 9 : -9)]);
+    g += poly(ch, 'cv') + ch.map(p => dot(p[0], p[1], 4, 'lat la')).join('') + tx(310, 40, 'ゴム状硫黄', 'ft', 'middle') + tx(310, 142, '鎖状に切れてつながる', 'fm sm', 'middle') + tx(310, 158, '溶かして水に急冷', 'fm sm', 'middle');
+    g += arrow(100, 90, 140, 90, 'fl2') + arrow(222, 90, 246, 90, 'fl2') + tx(120, 80, '加熱', 'fm sm', 'middle');
+    return svg(430, 196, g + tx(215, 186, '3つとも硫黄だけでできた「同素体」。どれも燃えると SO₂（青い炎）', 'fm sm', 'middle'), '硫黄の同素体');
+  };
+
+  // 炭素の同素体
+  F.allotrope = () => {
+    const hex = (cx, cy, r, c) => `<polygon points="${[0, 1, 2, 3, 4, 5].map(i => n1(cx + r * Math.cos(i * 1.0472 + 0.5236)) + ',' + n1(cy + r * Math.sin(i * 1.0472 + 0.5236))).join(' ')}" class="${c || 'ring'}"/>`;
+    let g = '';
+    // ダイヤモンド：4本ずつ
+    const C = [95, 96]; g += [[0, -34], [-32, 20], [32, 20], [0, 6]].map(d => ln(C[0], C[1], C[0] + d[0], C[1] + d[1], 'fl')).join('');
+    [[0, -34], [-32, 20], [32, 20]].forEach(d => { [[-16, -14], [16, -14], [0, 22]].forEach(e => { g += ln(C[0] + d[0], C[1] + d[1], C[0] + d[0] + e[0] * 0.9, C[1] + d[1] + e[1] * 0.9, 'fl'); g += dot(C[0] + d[0] + e[0] * 0.9, C[1] + d[1] + e[1] * 0.9, 4, 'lat lb'); }); g += dot(C[0] + d[0], C[1] + d[1], 5, 'lat lb'); });
+    g += dot(C[0], C[1], 6, 'lat la');
+    // 黒鉛：2層
+    [[0, 0], [0, 48]].forEach(([dx, dy]) => { g += `<g transform="translate(${215 + dx},${66 + dy})">` + hex(-12, 0, 12) + hex(12, 0, 12) + hex(0, 21, 12) + hex(-24, 21, 12) + hex(24, 21, 12) + `</g>`; });
+    g += ln(203, 90, 203, 114, 'gl') + ln(227, 90, 227, 114, 'gl');
+    // フラーレン
+    g += `<circle cx="345" cy="96" r="46" class="ring"/>` + hex(345, 96, 14) + [0, 1, 2, 3, 4, 5].map(i => hex(345 + 28 * Math.cos(i * 1.0472), 96 + 28 * Math.sin(i * 1.0472), 11, 'ring')).join('');
+    return svg(430, 224, g + tx(95, 34, 'ダイヤモンド', 'ft', 'middle') + tx(215, 34, '黒鉛', 'ft', 'middle') + tx(345, 34, 'フラーレン C₆₀', 'ft', 'middle') +
+      tx(95, 168, '正四面体の立体網目', 'fm sm', 'middle') + tx(95, 184, '極めて硬い・絶縁', 'ft sm', 'middle') + tx(215, 168, '六角形の層が重なる', 'fm sm', 'middle') + tx(215, 184, '層がすべる・導電', 'ft sm', 'middle') + tx(345, 168, '60個の炭素が球状', 'fm sm', 'middle') + tx(345, 184, '分子結晶', 'ft sm', 'middle') +
+      tx(215, 214, '黒鉛は、炭素の4本の手のうち3本だけを結合に使い、余った電子が動く', 'fm sm', 'middle'), '炭素の同素体');
+  };
 })();
