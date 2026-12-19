@@ -356,4 +356,153 @@
     const C = [[16, 40, 0], [44, 44, 1], [72, 38, 0], [100, 50, 1], [28, 78, 1], [58, 84, 0], [88, 92, 1], [112, 80, 0]];
     return svg(430, 256, bk(20, 76, 110, A, 'Ag⁺ 水溶液', '濃度 c') + tx(112, 150, '＋', 'ft', 'middle') + bk(126, 76, 110, B, 'Cl⁻ 水溶液', '濃度 c') + tx(226, 150, '＝', 'ft', 'middle') + bk(240, 150, 110, C, '混ぜた後', '体積2倍 → 各 c/2'), '混合で濃度が半分');
   };
+
+  /* ───────── 理論：概念図（粒子のイメージ） ───────── */
+  // 重ならないように粒子を散らす（シード固定：毎回同じ絵になる）
+  const scatter = (x, y, w, h, n, r, seed) => {
+    let a = seed || 7; const rnd = () => (a = (a * 16807) % 2147483647) / 2147483647; const pts = [];
+    for (let t = 0; t < 4000 && pts.length < n; t++) {
+      const px = x + r + rnd() * (w - 2 * r), py = y + r + rnd() * (h - 2 * r);
+      if (pts.every(q => Math.hypot(q[0] - px, q[1] - py) > 2 * r + 3)) pts.push([px, py]);
+    }
+    return pts;
+  };
+  const balls = (pts, r, c) => pts.map(q => dot(q[0], q[1], r, c)).join('');
+  const cyl = (x, top, w, bot) => `<path d="M${x},${top - 12} L${x},${bot} L${x + w},${bot} L${x + w},${top - 12}" class="glass"/>` + rect(x + 2, top - 10, w - 4, 10, 'metal', 2) + ln(x + w / 2, top - 10, x + w / 2, top - 36, 'ax');
+
+  // ルシャトリエ：ピストンで圧縮 → 粒子数が減る向きへ
+  F.piston = () => {
+    const bot = 190, W = 118;
+    const one = (x, top, nb, ns, seed) => {
+      const area = [x + 4, top, W - 8, bot - top - 4];
+      const all = scatter(area[0], area[1], area[2], area[3], nb + ns, 8, seed);
+      return cyl(x, top, W, bot) + balls(all.slice(0, nb), 8, 'lat o50') + balls(all.slice(nb), 5, 'lat la');
+    };
+    return svg(430, 262,
+      one(8, 70, 2, 6, 11) + one(156, 120, 2, 6, 5) + one(304, 120, 4, 2, 3) +
+      arrow(215, 100, 215, 118, 'fl2') + arrow(363, 100, 363, 116, 'fl2') +
+      tx(67, 212, '① もとの平衡', 'ft', 'middle') + tx(215, 212, '② 圧縮した瞬間', 'ft', 'middle') + tx(363, 212, '③ 新しい平衡', 'ft', 'middle') +
+      tx(215, 228, '粒子の数は同じ。', 'fm sm', 'middle') + tx(215, 241, '体積が半分で「ぎゅうぎゅう」', 'fm sm', 'middle') +
+      tx(363, 228, '粒子の数が減る向きへ', 'fm sm', 'middle') + tx(363, 241, '2NO₂ → N₂O₄ が進む', 'fm sm', 'middle') +
+      balls([[26, 252]], 6, 'lat o50') + tx(36, 256, '＝ N₂O₄', 'fm sm') + balls([[110, 252]], 4.5, 'lat la') + tx(119, 256, '＝ NO₂', 'fm sm'), 'ピストンで圧縮したときの平衡移動');
+  };
+
+  // 緩衝液：酸も塩基も受けとめる
+  F.buffer = () => {
+    const pts = scatter(166, 120, 98, 74, 9, 6.5, 9);
+    return svg(430, 262,
+      `<path d="M150,80 L150,205 L280,205 L280,80" class="glass"/>` + rect(152, 110, 126, 93, 'water') +
+      balls(pts.slice(0, 5), 7, 'lat o50') + balls(pts.slice(5), 6, 'lat lb') + tx(215, 98, '緩衝液', 'ft', 'middle') + tx(215, 225, 'CH₃COOH と CH₃COO⁻ が両方たっぷり', 'fm sm', 'middle') +
+      arrow(80, 60, 150, 112, 'fl2') + balls([[70, 56]], 5, 'lat la') + tx(60, 40, '酸 H⁺ を足す', 'ft c2', 'middle') +
+      tx(75, 140, 'CH₃COO⁻ が', 'fm sm', 'middle') + tx(75, 153, 'H⁺ を受けとる', 'fm sm', 'middle') + tx(75, 170, 'H⁺＋CH₃COO⁻', 'ft sm c1', 'middle') + tx(75, 184, '→ CH₃COOH', 'ft sm c1', 'middle') +
+      arrow(350, 60, 280, 112, 'fl2') + tx(360, 40, '塩基 OH⁻ を足す', 'ft c2', 'middle') +
+      tx(355, 140, 'CH₃COOH が', 'fm sm', 'middle') + tx(355, 153, 'OH⁻ を受けとる', 'fm sm', 'middle') + tx(355, 170, 'OH⁻＋CH₃COOH', 'ft sm c1', 'middle') + tx(355, 184, '→ CH₃COO⁻＋H₂O', 'ft sm c1', 'middle') +
+      tx(215, 248, '足された H⁺ も OH⁻ も、すぐ別の形に変わって pH はほとんど動かない', 'fm sm', 'middle'), '緩衝液のはたらき');
+  };
+
+  // 浸透圧：水だけが膜を通って濃い側へ
+  F.osmosis = () => {
+    const panel = (x, yl, yr, title, arrows) => {
+      const L = 70, R = 190;
+      let g = `<path d="M${x},50 L${x},200 L${x + 190},200 L${x + 190},50" class="glass"/>`;
+      g += rect(x + 2, yl, 93, 198 - yl, 'water2') + rect(x + 98, yr, 90, 198 - yr, 'water');
+      g += rect(x + 93, 50, 4, 150, 'paperf') + balls(scatter(x + 100, yr + 4, 86, 196 - yr - 6, 7, 5.5, 4), 5.5, 'lat la');
+      if (arrows) g += arrow(x + 58, 150, x + 118, 150, 'fl2') + arrow(x + 120, 178, x + 60, 178, 'fl');
+      return g + tx(x + 95, 38, title, 'ft', 'middle');
+    };
+    return svg(430, 262,
+      panel(10, 105, 105, '① 混ぜた直後', true) + panel(232, 128, 85, '② 平衡', false) +
+      tx(60, 222, '純水', 'fm sm', 'middle') + tx(150, 222, '溶液', 'fm sm', 'middle') + tx(282, 222, '純水', 'fm sm', 'middle') + tx(372, 222, '溶液', 'fm sm', 'middle') +
+      tx(14, 146, '水が入る(多)', 'fm sm', 'start') + tx(14, 196, '出る(少)', 'fm sm', 'start') +
+      ln(404, 85, 404, 128, 'ax') + tx(396, 110, 'h', 'ft', 'end') + ln(226, 128, 420, 128, 'gl') + ln(226, 85, 420, 85, 'gl') +
+      tx(215, 244, '半透膜は水だけ通す。溶質は通れず、水が濃い側へ流れ込む', 'fm sm', 'middle') + tx(215, 257, '高くなった水柱の重さ ≒ 浸透圧 Π（Π ＝ cRT）', 'fm sm', 'middle'), '浸透圧');
+  };
+
+  // 電池と電気分解：同じ「酸化・還元」でも向きが逆
+  F.cellcmp = () => {
+    const unit = (x, title, left, right, dev, arL, arR) => {
+      let g = tx(x + 107, 16, title, 'ft', 'middle');
+      g += `<path d="M${x + 20},95 L${x + 20},205 L${x + 195},205 L${x + 195},95" class="glass"/>` + rect(x + 22, 120, 171, 83, 'liq l3');
+      g += rect(x + 50, 62, 12, 112, 'metal', 2) + rect(x + 153, 62, 12, 112, 'metal', 2);
+      g += poly([[x + 56, 62], [x + 56, 40], [x + 78, 40]], 'wire') + poly([[x + 159, 62], [x + 159, 40], [x + 137, 40]], 'wire');
+      g += rect(x + 78, 26, 59, 28, 'meter', 4) + tx(x + 107, 45, dev, 'ft sm', 'middle');
+      g += arrow(x + 56, arL[0], x + 56, arL[1], 'fl2') + arrow(x + 159, arR[0], x + 159, arR[1], 'fl2') + tx(x + 44, 56, 'e⁻', 'fm sm', 'end') + tx(x + 172, 56, 'e⁻', 'fm sm');
+      g += tx(x + 56, 192, left[0], 'ft c1', 'middle') + tx(x + 56, 222, left[1], 'fm sm', 'middle') + tx(x + 159, 192, right[0], 'ft c2', 'middle') + tx(x + 159, 222, right[1], 'fm sm', 'middle');
+      return g;
+    };
+    return svg(430, 276,
+      unit(0, '電池：自然に流れる', ['負極', '酸化'], ['正極', '還元'], '負荷', [60, 44], [44, 60]) +
+      unit(218, '電気分解：電気で起こす', ['陰極', '還元'], ['陽極', '酸化'], '電源', [44, 60], [60, 44]) +
+      tx(215, 250, '電子を出す側 ＝ 酸化される電極、電子を受ける側 ＝ 還元される電極', 'fm sm', 'middle') +
+      tx(215, 266, '電池は「負極＝酸化」、電気分解は「陽極＝酸化」（電源の＋につながる）', 'ft sm', 'middle'), '電池と電気分解の比較');
+  };
+
+  // 気体分子運動：温度と体積と圧力
+  F.gasbox = () => {
+    const box = (x, w, n, len, seed) => {
+      let g = rect(x, 40, w, 120, 'glass', 4); const pts = scatter(x + 4, 44, w - 8, 112, n, 6, seed);
+      pts.forEach((q, i) => { const a = (i * 2.4 + seed) % 6.28; const ex = Math.min(x + w - 4, Math.max(x + 4, q[0] + Math.cos(a) * len)), ey = Math.min(156, Math.max(44, q[1] + Math.sin(a) * len)); g += dot(q[0], q[1], 5, 'lat la') + arrow(q[0], q[1], ex, ey, 'fl'); });
+      return g;
+    };
+    return svg(430, 232,
+      box(8, 120, 6, 16, 3) + box(150, 120, 6, 30, 3) + box(300, 70, 6, 14, 3) +
+      tx(68, 28, '① 基準', 'ft', 'middle') + tx(210, 28, '② 温度を上げる', 'ft', 'middle') + tx(335, 28, '③ 体積を半分に', 'ft', 'middle') +
+      tx(68, 180, '壁に当たる回数と強さ', 'fm sm', 'middle') + tx(68, 194, '＝ 圧力', 'fm sm', 'middle') +
+      tx(210, 180, '速い → 強く頻繁に', 'fm sm', 'middle') + tx(210, 194, '圧力 ↑（V一定）', 'ft sm c2', 'middle') +
+      tx(365, 180, '密度2倍', 'fm sm', 'middle') + tx(365, 194, '圧力2倍(PV一定)', 'ft sm c2', 'middle') +
+      tx(215, 222, '矢印の長さ ＝ 速さ。PV ＝ nRT は「粒子が壁を叩く強さと回数」の式', 'fm sm', 'middle'), '気体分子運動');
+  };
+
+  // 活性化エネルギーを超える分子の割合（温度・触媒）
+  F.maxwell = () => {
+    const X0 = 50, Y0 = 195, f = (e, k) => Math.sqrt(e) * Math.exp(-e / k);
+    const pk = (k) => f(k / 2, k), sc = (k) => 120 / pk(1.0);
+    const pts = k => { const a = []; for (let i = 0; i <= 60; i++) { const e = i / 60 * 5.2; a.push([X0 + e / 5.2 * 290, Y0 - f(e, k) / Math.pow(k, 1.5) * 230]); } return a; };
+    const Ea = 2.4, xE = X0 + Ea / 5.2 * 290;
+    const area = (k, cl) => { const a = pts(k).filter(p => p[0] >= xE); return `<path d="M${n1(xE)},${Y0} L${a.map(p => n1(p[0]) + ',' + n1(p[1])).join(' L')} L${n1(a[a.length - 1][0])},${Y0} Z" class="${cl}"/>`; };
+    return svg(400, 262, axes(X0, Y0, 360, 16, '分子の運動エネルギー', '分子の数') +
+      area(1.5, 'bandB') + area(0.8, 'bandA') + pth(smooth(pts(0.8)), 'cv') + pth(smooth(pts(1.5)), 'cv2') +
+      ln(xE, Y0, xE, 60, 'diag') + tx(xE, Y0 + 36, '活性化エネルギー Ea', 'ft sm c2', 'middle') +
+      tx(118, 78, '低温', 'ft c1') + tx(225, 138, '高温', 'ft c2') + tx(xE + 8, 130, '反応できる分子', 'fm sm') + tx(xE + 8, 143, '(Ea より右)', 'fm sm') +
+      tx(200, 254, '温度↑：右の裾が一気に増える。触媒：Ea の線そのものが左へ動く', 'fm sm', 'middle'), '反応できる分子の割合');
+  };
+
+  // コロイド：同じ電荷で反発 → 電解質で凝析
+  F.colloid = () => {
+    const big = (x, y) => dot(x, y, 17, 'lat o50') + tx(x, y + 5, '−', 'ft', 'middle');
+    const A = [[50, 90], [130, 70], [70, 160], [150, 150]];
+    const B = [[290, 105], [326, 105], [308, 135], [344, 135]];
+    let g = A.map(q => big(q[0], q[1])).join('') + tx(100, 28, '① 分散している', 'ft', 'middle') + tx(100, 200, 'どれも − に帯電', 'fm sm', 'middle') + tx(100, 214, '→ 反発して沈まない', 'fm sm', 'middle');
+    g += arrow(190, 115, 230, 115, 'fl2') + tx(210, 100, '電解質', 'fm sm', 'middle');
+    g += B.map(q => big(q[0], q[1])).join('') + B.flatMap(q => [[q[0] - 22, q[1] - 14], [q[0] + 22, q[1] + 14]]).map(q => dot(q[0], q[1], 4, 'lat la')).join('');
+    g += tx(315, 28, '② 凝析（沈殿）', 'ft', 'middle') + tx(315, 200, '＋イオンが − を打ち消し', 'fm sm', 'middle') + tx(315, 214, '→ くっついて沈む', 'fm sm', 'middle');
+    g += tx(215, 242, '効くのは反対符号で価数の大きいイオン（− のコロイドなら Al³⁺ ＞ Ca²⁺ ＞ Na⁺）', 'fm sm', 'middle');
+    return svg(430, 256, g, 'コロイドの凝析');
+  };
+
+  // ヘンリーの法則
+  F.henry = () => {
+    const bk = (x, ng, nd, seed, lab) => {
+      let g = `<path d="M${x},40 L${x},190 L${x + 150},190 L${x + 150},40" class="glass"/>` + rect(x + 2, 120, 146, 68, 'water');
+      g += balls(scatter(x + 4, 46, 142, 70, ng, 5, seed), 5, 'lat o50') + balls(scatter(x + 4, 124, 142, 60, nd, 5, seed + 5), 5, 'lat o50');
+      return g + tx(x + 75, 30, lab, 'ft', 'middle') + tx(x + 75, 208, nd + ' 個溶けている', 'fm sm', 'middle');
+    };
+    return svg(430, 250, bk(20, 3, 2, 3, '気体の圧力 P') + bk(250, 6, 4, 3, '気体の圧力 2P') + arrow(185, 110, 238, 110, 'fl2') + tx(212, 98, '×2', 'ft', 'middle') +
+      tx(215, 236, '溶ける量 ∝ 圧力（物質量で。体積で比べると変わらない）。温度が高いと逆に溶けにくい', 'fm sm', 'middle'), 'ヘンリーの法則');
+  };
+
+  // 強酸と弱酸の電離のイメージ
+  F.ionize = () => {
+    const bk = (x, ni, nm, lab, sub, seed) => {
+      let g = `<path d="M${x},50 L${x},200 L${x + 170},200 L${x + 170},50" class="glass"/>` + rect(x + 2, 80, 166, 118, 'water');
+      const pts = scatter(x + 6, 84, 158, 110, ni * 2 + nm, 6.5, seed);
+      pts.slice(0, ni).forEach(q => { g += dot(q[0], q[1], 4.5, 'lat la'); });
+      pts.slice(ni, ni * 2).forEach(q => { g += dot(q[0], q[1], 6.5, 'lat lb'); });
+      pts.slice(ni * 2).forEach(q => { g += dot(q[0], q[1], 7, 'lat o50'); });
+      return g + tx(x + 85, 38, lab, 'ft', 'middle') + tx(x + 85, 218, sub, 'fm sm', 'middle');
+    };
+    return svg(430, 262, bk(20, 6, 0, '強酸（HCl）', '全部ばらばら（電離度 ≒ 1）', 5) + bk(240, 1, 5, '弱酸（CH₃COOH）', '分子のまま多い（電離度 小）', 7) +
+      balls([[40, 236]], 4.5, 'lat la') + tx(50, 240, '＝ H⁺', 'fm sm') + balls([[110, 236]], 6.5, 'lat lb') + tx(120, 240, '＝ 陰イオン', 'fm sm') + balls([[210, 236]], 7, 'lat o50') + tx(221, 240, '＝ 電離していない酸', 'fm sm') +
+      tx(215, 258, '同じ濃度でも [H⁺] が違う → pH が違う', 'ft sm', 'middle'), '強酸と弱酸の電離');
+  };
 })();
