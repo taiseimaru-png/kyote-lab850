@@ -868,4 +868,24 @@
       tx(px(0.5) - 8, py(8.8) - 8, '③中和点：塩基性', 'ft sm', 'end') +
       tx(200, 246, '② の帯が緩衝液の領域：塩基を足しても pH があまり動かない', 'fm sm', 'middle'), '弱酸の滴定曲線');
   };
+
+  // 分別沈殿：KI を加えていくときの4つの場面（先生の板書の再現）
+  F.fractional = () => {
+    const bk = (x, nA, nP, hA, hP, t1, t2, t3) => {
+      let g = `<path d="M${x},40 L${x},160 L${x + 86},160 L${x + 86},40" class="glass"/>` + rect(x + 2, 66, 82, 92, 'water');
+      if (hP) g += rect(x + 2, 158 - hA - hP, 82, hP, 'water', 0).replace('class="water"', 'style="fill:#e0b020;stroke:none"');
+      if (hA) g += rect(x + 2, 158 - hA, 82, hA, 'water', 0).replace('class="water"', 'style="fill:#efe08a;stroke:none"');
+      const pts = scatter(x + 6, 70, 74, 84 - hA - hP, nA + nP, 5, x + 3);
+      g += balls(pts.slice(0, nA), 4.5, 'lat la') + balls(pts.slice(nA), 6, 'lat lb');
+      return g + tx(x + 43, 184, t1, 'ft sm', 'middle') + tx(x + 43, 200, t2, 'fm sm', 'middle') + tx(x + 43, 215, t3, 'fm sm', 'middle');
+    };
+    return svg(430, 280,
+      bk(6, 4, 4, 0, 0, '① 混合液', 'Ag⁺ 0.10', 'Pb²⁺ 0.10') + bk(112, 4, 4, 4, 0, '② AgI が出始め', '[I⁻]＝2.1×10⁻¹³', '') +
+      bk(218, 1, 4, 12, 0, '③ さらに KI', 'AgI が増える', 'Ag⁺ は減る一方') + bk(324, 1, 3, 12, 4, '④ PbI₂ も出始め', '[I⁻]＝3.0×10⁻⁴', '[Ag⁺]＝7.0×10⁻¹¹') +
+      arrow(94, 100, 108, 100, 'fl2') + arrow(200, 100, 214, 100, 'fl2') + arrow(306, 100, 320, 100, 'fl2') +
+      tx(215, 20, 'KI を少しずつ加える（I⁻ が増えていく）', 'ft sm', 'middle') +
+      tx(215, 238, '先に AgI（淡黄）、あとで PbI₂（黄）が沈む', 'ft sm', 'middle') +
+      tx(215, 254, '「出始め」の瞬間の濃度は、もとの 0.10 のまま計算する', 'fm sm', 'middle') +
+      tx(215, 270, '小さい粒 ＝ Ag⁺、大きい粒 ＝ Pb²⁺。数値は先生の例題の値', 'fm sm', 'middle'), '分別沈殿の4場面');
+  };
 })();
