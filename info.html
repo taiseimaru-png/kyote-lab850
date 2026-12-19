@@ -596,6 +596,27 @@
     .slide-svg.zoom svg { min-width: 840px; }
     .svg-hint::before { content: "↔ 横にスライドで全体"; color: #67e8f9; }
   }
+
+  /* ===== UI v4 / PDCA3: 罠・補足・章ナビ・セクション見出しの統一 ===== */
+  @keyframes blockIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .lec-block, .supp-details, .lecture-hero { animation: blockIn 0.4s ease both; }
+  .lec-block { position: relative; overflow: hidden; }
+  .lec-block::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--accent), transparent 70%); }
+  .lec-block h3 { padding-bottom: 7px; border-bottom: 1px solid rgba(148,163,184,0.16); }
+  .trap-item {
+    position: relative; padding-left: 14px; font-size: 0.88rem; line-height: 1.7;
+    background: linear-gradient(90deg, rgba(255,77,109,0.17), rgba(255,77,109,0.06));
+    box-shadow: 0 0 0 1px rgba(255,77,109,0.08), 0 4px 14px rgba(0,0,0,0.25);
+  }
+  .trap-item::after { content: "⚠"; position: absolute; right: 10px; top: 6px; font-size: 1.1rem; opacity: 0.22; }
+  .supp-details { border-style: solid; border-color: rgba(148,163,184,0.25); }
+  .supp-details summary::after { content: "＋"; font-size: 1.1rem; color: var(--accent); font-weight: 900; }
+  .supp-details[open] summary::after { content: "−"; }
+  .ascii-box { background: linear-gradient(180deg, #020617, #04101f); box-shadow: inset 0 0 22px rgba(0,229,255,0.06); }
+  .k-card { transition: transform 0.15s, box-shadow 0.15s; }
+  .k-card:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(0,0,0,0.4), 0 0 18px var(--glow); }
+  @media (max-width: 640px) { .lec-block { padding: 12px; } .trap-item { font-size: 0.84rem; } }
+  @media (prefers-reduced-motion: reduce) { .lec-block, .supp-details, .lecture-hero { animation: none; } }
 </style>
 </head>
 <body>
