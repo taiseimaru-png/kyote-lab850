@@ -537,6 +537,43 @@
   body.font-lg .pt-text { font-size: 1.02rem; }
   body.font-lg .pt-chip { font-size: 1.12rem; }
   @media (prefers-reduced-motion: reduce) { .pt-card, .slide-svg svg { animation: none; } }
+
+  /* ===== UI v4 / PDCA1: 最上部クロームのコンパクト化とタップしやすさ ===== */
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+  button, .mode-btn, .unit-btn, .ch-pill, .toc-btn { -webkit-tap-highlight-color: transparent; }
+  button:active:not(:disabled), .mode-btn:active, .unit-btn:active, .ch-pill:active { transform: scale(0.97); }
+  .brand h1 { letter-spacing: 0.02em; }
+  .brand-tag { background: linear-gradient(90deg, rgba(0,229,255,0.16), rgba(192,132,252,0.14)); }
+  .hud-box { background: linear-gradient(180deg, rgba(13,24,42,0.96), rgba(8,15,28,0.96)); }
+  .bar-fill { background: linear-gradient(90deg, #00e5ff, #00e699, #c084fc); background-size: 200% 100%; }
+  .mode-btn.active { background: linear-gradient(135deg, #00e5ff, #00e699); }
+  .unit-btn.active { background: linear-gradient(180deg, rgba(20,36,60,0.98), rgba(12,22,40,0.98)); }
+  .ch-pills { mask-image: linear-gradient(90deg, #000 92%, transparent); -webkit-mask-image: linear-gradient(90deg, #000 92%, transparent); }
+  @media (max-width: 640px) {
+    header { position: static; flex-direction: column; align-items: stretch; gap: 6px; padding: 8px 10px; }
+    .brand-tag { display: none; }
+    .header-actions { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding-bottom: 2px; }
+    .header-actions::-webkit-scrollbar { display: none; }
+    .header-actions > * { flex: 0 0 auto; }
+    .container { margin-top: 8px; padding: 0 8px; }
+    .hud-strip { grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
+    .hud-box { padding: 8px 10px; }
+    .hud-box .mono-label { font-size: 0.62rem; }
+    .rank-name { font-size: 0.84rem; }
+    .resume-bar { padding: 7px 9px; margin-bottom: 8px; }
+    .resume-info { font-size: 0.74rem; gap: 5px; }
+    .mode-tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; position: sticky; top: 0; z-index: 90;
+      padding: 6px 2px; margin: 0 -2px 8px; background: rgba(2,6,15,0.94); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+    .mode-tabs::-webkit-scrollbar { display: none; }
+    .mode-btn { flex: 0 0 auto; padding: 9px 13px; font-size: 0.78rem; white-space: nowrap; min-height: 40px; }
+    .unit-bar { grid-template-columns: 1fr 1fr; gap: 6px; }
+    .unit-btn { padding: 7px 9px; }
+    .unit-sub { display: none; }
+    .card { padding: 11px; border-radius: 12px; }
+    .toc-sticky { top: 56px; }
+    .toc-sticky { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    .toc-sticky > * { flex: 0 0 auto; }
+  }
 </style>
 </head>
 <body>
