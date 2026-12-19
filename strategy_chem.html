@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>共通テスト化学 立ち回りノート 2027</title>
+<style>
+:root{--sans:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--ac:#c9772e;--tabh:62px}
+html[data-theme=light]{--bg:#f6f1e7;--panel:#fffdf8;--panel2:#f1eadc;--text:#2a2620;--muted:#6d6557;--border:#e2d8c4;--good:#2f8f66;--warn:#b07a1a;--bad:#bb4b3f}
+html[data-theme=dark]{--bg:#0e1116;--panel:#161b22;--panel2:#1c232d;--text:#e9edf2;--muted:#93a0b0;--border:#2a3340;--good:#3fb68b;--warn:#d9a441;--bad:#d9665b}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.7;font-size:16px;-webkit-text-size-adjust:100%;padding-bottom:calc(var(--tabh) + env(safe-area-inset-bottom) + 12px);overflow-wrap:anywhere}
+button{font:inherit;color:inherit;cursor:pointer}a{color:var(--ac)}
+.wrap{max-width:720px;margin:0 auto;padding:12px 14px}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--border)}
+header .in{max-width:720px;margin:0 auto;padding:8px 14px;display:flex;align-items:center;gap:8px}
+header h1{font-size:1.02rem;flex:1;line-height:1.3}
+.sm{font-size:.8rem;color:var(--muted)}
+.pill{font-family:var(--mono);font-size:.72rem;padding:2px 8px;border-radius:999px;border:1px solid var(--border);color:var(--muted);white-space:nowrap}
+.ib{min-height:40px;min-width:40px;border-radius:10px;border:1px solid var(--border);background:var(--panel);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem;padding:0 10px;color:var(--text)}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;background:var(--panel);border-top:1px solid var(--border);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs button{flex:1;background:none;border:0;min-height:var(--tabh);font-size:.72rem;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+nav.tabs button .ic{font-size:1.25rem;line-height:1}nav.tabs button.on{color:var(--ac);font-weight:700}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:12px}
+.card h2{font-size:1.05rem;margin-bottom:6px}.card h3{font-size:.95rem;margin:10px 0 4px}
+.lead{font-size:1.02rem;font-weight:700}
+.why{margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--panel2);border-left:3px solid var(--ac);font-size:.92rem}
+.warn{border-left-color:var(--warn)}
+ul.b{padding-left:1.2em}ul.b li{margin:3px 0}
+.seg{display:flex;gap:6px;margin-bottom:10px}.seg button{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--border);background:var(--panel);font-weight:700;color:var(--muted)}
+.seg button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{border:1px solid var(--border);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--panel2)}td:first-child{white-space:nowrap}
+.yt{display:inline-flex;align-items:center;gap:4px;font-family:var(--mono);font-size:.78rem;text-decoration:none;padding:3px 8px;border:1px solid var(--border);border-radius:8px;color:var(--muted);min-height:30px;margin:2px 4px 2px 0}
+.steps{counter-reset:s;list-style:none}.steps li{counter-increment:s;position:relative;padding:8px 10px 8px 44px;margin:6px 0;background:var(--panel2);border-radius:12px}
+.steps li::before{content:counter(s);position:absolute;left:10px;top:8px;width:26px;height:26px;border-radius:50%;background:var(--ac);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.85rem}
+label.f{display:block;font-size:.88rem;font-weight:700;margin-top:10px}
+input[type=number],select{font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--border);border-radius:10px;min-height:44px;padding:6px 10px;width:100%}
+.res{margin-top:12px;padding:12px;border-radius:12px;background:var(--panel2);border:1px solid var(--border)}
+.res .z{font-size:1.1rem;font-weight:800;color:var(--ac)}
+.tg{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--border);border-radius:12px;margin-top:6px;background:var(--panel)}
+.tg span{flex:1}.tg button{min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--border);background:var(--panel2);font-weight:800}
+.tg b{min-width:28px;text-align:center;font-family:var(--mono)}
+.bar{height:8px;background:var(--panel2);border-radius:999px;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--ac)}
+.hide{display:none}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--border);border-radius:12px;margin-top:6px;background:var(--panel)}
+.ck input{width:22px;height:22px;margin-top:3px;accent-color:var(--ac)}
+.src{font-size:.85rem;color:var(--muted)}
+.tl{display:flex;height:30px;border-radius:8px;overflow:hidden;margin:8px 0;border:1px solid var(--border)}
+.tl div{display:flex;align-items:center;justify-content:center;font-size:.72rem;color:#fff;white-space:nowrap;overflow:hidden}
+</style>
+</head>
+<body>
+<header><div class="in"><a class="ib" href="./index.html" title="共通テストlabへ">← lab</a><h1>🧪 共テ化学 立ち回りノート（2027版）</h1><button class="ib" onclick="toggleTheme()" aria-label="テーマ切替">◐</button></div></header>
+<div class="wrap">
+
+<section id="t-all" class="tab">
+<div class="card"><h2>いちばん大事な1行</h2><p class="lead">化学のNGは「得点戦略を知らずに解く」こと。何を取り、何を捨てるかを先に決める。</p>
+<div class="why">化学は「努力が報われづらい科目」と言われる。理由は、2次試験レベルの問題が混ざる一方で、無機・有機のように取りやすい所が確実に取れていないことが多いから、というのが動画の主張。</div>
+<a class="yt" target="_blank" rel="noopener" href="https://youtu.be/6LhUONnhIHc?t=50">▶ 0:50 NGの話</a></div>
+
+<div class="card"><h2>難易度は「難しい↔簡単」を繰り返す</h2>
+<table><tr><th>年度</th><th>動画での説明</th></tr>
+<tr><td>2025</td><td>平均50点切り。正答率30%以下の問題が各大問にあり、10%台も4〜5個。計算問題は約12問</td></tr>
+<tr><td>2026</td><td>易化。センター試験っぽい。考察問題が減り、計算は7問。正答率30%以下はゼロ（物理が難しかった）</td></tr>
+<tr><td>2027</td><td>講師の<b>予想</b>は「中間〜難化」。2026のような問題だけで練習しても差がつかない</td></tr></table>
+<div class="why warn">2027の難易度は予想であって確定情報ではない。「易しい年の問題ばかり解かない」ための材料として使う。</div>
+<a class="yt" target="_blank" rel="noopener" href="https://youtu.be/6LhUONnhIHc?t=128">▶ 2:08 年度ごとの難易度</a></div>
+
+<div class="card"><h2>化学は3つに分けて見る：知識・計算・グラフ</h2>
+<ul class="b"><li><b>知識</b>：2次に出ないが共テはよく出す「盲点」。コロイド、アモルファス、ガソリン・軽油・重油 など</li>
+<li><b>計算</b>：特に理論は2次試験レベル。<b>取る計算</b>と<b>捨てる計算</b>が分かれる</li>
+<li><b>グラフ</b>：典型的なものが多い。「自分で書ける」「書かれたグラフを説明できる」が目標</li></ul>
+<div class="why">「なんとなく難しかった」ではなく、知識・計算・グラフのどれで落としたかを毎回数える。診断タブで入力できる。</div>
+<a class="yt" target="_blank" rel="noopener" href="https://youtu.be/6LhUONnhIHc?t=231">▶ 3:51 三分割</a></div>
+
+<div class="card"><h2>無機・有機は「おいしい分野」</h2>
+<p>過去を見ても明らかに難しかった年はない。0〜1ミスで抑えたい。2次試験にも直結する。</p>
+<div class="why">理論は後から。理論の正答率は低め（旧動画：理論約40%、無機・有機は約50%で年によっては60%超）。点が取りやすい所を先に固める、という順番。</div>
+<a class="yt" target="_blank" rel="noopener" href="https://youtu.be/6LhUONnhIHc?t=335">▶ 5:35 無機有機</a> <a class="yt" target="_blank" rel="noopener" href="https://youtu.be/ILTAzxJv_Aw?t=346">▶ 旧版 5:46 大問別分析</a></div>
+</section>
+
+<section id="t-order" class="tab hide">
+<div class="card"><h2>解く順（2027版の動画）</h2>
+<ol class="steps">
+<li><b>第3問から始める</b>（講師は第1問から解かない）。総合問題は難しそうに見えても、読むと本質は難しくないことが多い</li>
+<li><b>無機・有機</b>を0〜1ミスで</li>
+<li>知識でパッと解けるものを進める</li>
+<li><b>理論の計算は最後</b>。正答率10〜20%の問題が各所に1問ずつ隠れているので、深追いしない</li></ol>
+<div class="why">理論は「頑張ろう」と先にやると、取りやすい所がおろそかになる。得意・取りやすい所を先に。</div>
+<a class="yt" target="_blank" rel="noopener" href="https://youtu.be/6LhUONnhIHc?t=309">▶ 5:09 解く順</a></div>
+
+<div class="card"><h2>旧版（2026年版）との違い</h2>
+<table><tr><th></th><th>2026版（旧）</th><th>2027版（新）</th></tr>
+<tr><td>始め方</td><td>知識問題でパッと解けるものから</td><td>第3問から</td></tr>
+<tr><td>その後</td><td>無機・有機 → 高分子・総合 → 最後に理論</td><td>無機・有機 → 知識 → 理論は最後</td></tr></table>
+<div class="why">どちらも「理論の計算は最後」で共通。細かい順番は年度版で少し違うので、模試で自分に合う方を試す。</div>
+<a class="yt" target="_blank" rel="noopener" href="https://youtu.be/ILTAzxJv_Aw?t=424">▶ 旧版 7:04 解く順</a></div>
+
+<div class="card"><h2>物理選択の人へ（旧版の話）</h2>
+<p>物理を55分／50分で終わらせて、化学に5〜10分回すのも戦略としてアリ、と講師は言っている。</p>
+<a class="yt" target="_blank" rel="noopener" href="https://youtu.be/ILTAzxJv_Aw?t=398">▶ 旧版 6:38</a></div>
+</section>
+
+<section id="t-goal" class="tab hide">
+<div class="seg" id="gseg"><button data-v="60" class="on">60%</button><button data-v="75">75%</button><button data-v="90">90%</button></div>
+<div id="g60"><div class="card"><h2>60%：典型を取りこぼさない</h2>
+<ul class="b"><li><b>最優先</b>：理論の典型問題（計算・知識）＋無機・有機で8割（1ミス狙い）</li>
+<li>教材の目安：センターの単元別、セミナー、エクセル、リードα など1冊を徹底。正答率60%以上の問題は「見たことがある典型」で解ける状態にする</li>
+<li>典型にも引っかけポイントがある。<b>理論は正答率60%以上の問題を絶対に解く</b></li></ul>
+<div class="why">いきなり過去問に行かず、まず足腰を鍛える。典型問題は「ストーリーを説明できる」まで（例：電池・電気分解は電子の移動。どの極に何を置くと気体・固体が出るか）。</div></div>
+<div class="card"><h2>知識は「図説」でイメージにする</h2>
+<p>キーワードの暗記ではなく<b>概念＝イメージ</b>。例：アモルファスは整列せず「バラバラ」（非晶質）。そのうえで<b>日常で何に使われるか</b>まで図説で確認する。</p>
+<ul class="b"><li>2025年はガソリン・軽油・重油・ナフサの順を答える問題が出た。図説に載っている</li>
+<li><b>インプット→アウトプット→説明できなければ図説に戻る</b>を繰り返す</li></ul>
+<a class="yt" target="_blank" rel="noopener" href="https://youtu.be/6LhUONnhIHc?t=541">▶ 9:01 図説</a> <a class="yt" target="_blank" rel="noopener" href="https://youtu.be/6LhUONnhIHc?t=464">▶ 7:44 60%</a></div></div>
+
+<div id="g75" class="hide"><div class="card"><h2>75%：センター単元別では足りない段階</h2>
+<p>共テ模試・予想問題（センター試験はあまり使わない）で、次の2つをやる。</p>
+<h3>① グラフ活用問題を5〜10セット</h3>
+<ul class="b"><li>同じテーマのグラフ問題をまとめて解く（例：飽和蒸気圧、滴定曲線、圧力–温度）</li>
+<li>「何をどの視点で見るか」を言葉で説明できるか。縦軸・横軸、2つのグラフの意味</li>
+<li>単元ごとの苦手パターンを見つける。<b>ミスは「苦手が分かってラッキー」</b></li></ul>
+<h3>② 計算の「2段階目」を意識する</h3>
+<ul class="b"><li>1段階目＝典型（例：中和滴定で酸と塩基の物質量を比べる、係数・価数）</li>
+<li>2段階目＝<b>逆滴定、取り出し（分取）、希釈（×1/10の忘れ）、単位変換、「×何か」の忘れ</b></li></ul>
+<div class="why">「ケアレスミス」ではなく、出題者が意図して引っかけている。ミスの型を知れば計算は7割まで取れる、というのが動画の主張。ミス記録タブで型を数えられる。</div>
+<a class="yt" target="_blank" rel="noopener" href="https://youtu.be/6LhUONnhIHc?t=645">▶ 10:45 75%</a> <a class="yt" target="_blank" rel="noopener" href="https://youtu.be/6LhUONnhIHc?t=670">▶ 11:10 グラフ</a> <a class="yt" target="_blank" rel="noopener" href="https://youtu.be/6LhUONnhIHc?t=722">▶ 12:02 計算2段階目</a></div></div>
+
+<div id="g90" class="hide"><div class="card"><h2>90%：「9割は狙うな」</h2>
+<ul class="b"><li>80〜85%取れているなら、共テ対策で9割を狙うより<b>2次対策</b>に時間を使う（他科目に回す）</li>
+<li>75〜80%までは独学でも再現性がある</li>
+<li>例外は<b>理論計算</b>。正答率30%以下の問題は難関大2次レベルなので、深掘りする価値がある</li></ul>
+<h3>理論計算の深掘り方</h3>
+<ul class="b"><li>なぜ出題者はここを難しくしたのか</li><li>どんなストーリーで計算させているか</li><li>状況設定の理解、初見ならグラフ考察、なぜ正答率が下がるか</li></ul>
+<div class="why">旧版：化学に「捨て問」という概念はない。正答率の低い問題は2次に出てもおかしくないので、間違えてよいから「なぜ」を考える。2次レベルの問題集（重要問題集など）に戻って演習する。</div>
+<a class="yt" target="_blank" rel="noopener" href="https://youtu.be/6LhUONnhIHc?t=800">▶ 13:20 90%</a> <a class="yt" target="_blank" rel="noopener" href="https://youtu.be/6LhUONnhIHc?t=851">▶ 14:11 理論計算</a> <a class="yt" target="_blank" rel="noopener" href="https://youtu.be/ILTAzxJv_Aw?t=811">▶ 旧版 13:31</a></div></div>
+</section>
+
+<section id="t-diag" class="tab hide">
+<div class="card"><h2>いまの立ち位置を診断</h2>
+<p class="sm">動画の考え方（無機有機を先に固める→弱い領域を潰す）を機械的に当てはめた目安。講師の判定ではありません。</p>
+<label class="f">直近の過去問・模試での「無機＋有機」のミス数</label><select id="d-mis"><option value="0">0〜1ミス</option><option value="2">2ミス</option><option value="3">3ミス以上</option></select>
+<label class="f">理論：正答率60%以上の典型問題は解けるか</label><select id="d-typ"><option value="2">ほぼ解ける</option><option value="1">半分くらい</option><option value="0">解けないことが多い</option></select>
+<label class="f">知識問題の得点率（%）</label><input type="number" id="d-k" min="0" max="100" inputmode="numeric">
+<label class="f">計算問題の得点率（%）</label><input type="number" id="d-c" min="0" max="100" inputmode="numeric">
+<label class="f">グラフ問題の得点率（%）</label><input type="number" id="d-g" min="0" max="100" inputmode="numeric">
+<div class="res" id="d-res"><span class="sm">数字を入れると結果が出ます（保存されます）</span></div></div>
+</section>
+
+<section id="t-miss" class="tab hide">
+<div class="card"><h2>ミスの型を数える</h2><p class="sm">間違えたら、原因に近いものを +1。いちばん多い型が次の対策。端末内に保存されます。</p><div id="m-list"></div>
+<div class="res" id="m-res"></div>
+<button class="ib" style="margin-top:10px" onclick="resetMiss()">記録をリセット</button></div>
+</section>
+
+<section id="t-src" class="tab hide">
+<div class="card"><h2>出典と注意</h2>
+<ul class="b"><li>2027版：<a target="_blank" rel="noopener" href="https://youtu.be/6LhUONnhIHc">【共通テスト化学】1ヶ月で90％を狙う勉強戦略【2027最新版】</a>（PASSLABO、2026-12-01公開、約15分）</li>
+<li>旧版：<a target="_blank" rel="noopener" href="https://youtu.be/ILTAzxJv_Aw">【2026最新版】</a>（約16分）。2025年のデータ・イベント告知を含むので参考扱い</li></ul>
+<div class="why warn">このページは動画の<b>自動字幕</b>を要約したものです。固有名詞や数字の聞き取り違いがありえます。大事な数字や手順は動画の時刻リンクで確認してください。「2027は難化」などは講師の予想です。ライブ・LINE・プログラムの宣伝部分は含めていません。</div>
+<p class="sm" style="margin-top:8px">タイムスタンプは字幕を取得した時刻に基づく目安で、数秒ずれることがあります。</p></div>
+</section>
+
+</div>
+<nav class="tabs"><button data-t="all" onclick="showTab('all')"><span class="ic">🗺️</span>全体像</button><button data-t="order" onclick="showTab('order')"><span class="ic">🔢</span>解く順</button><button data-t="goal" onclick="showTab('goal')"><span class="ic">🎯</span>目標別</button><button data-t="diag" onclick="showTab('diag')"><span class="ic">🩺</span>診断</button><button data-t="miss" onclick="showTab('miss')"><span class="ic">📝</span>ミス記録</button><button data-t="src" onclick="showTab('src')"><span class="ic">ℹ️</span>出典</button></nav>
+<script>
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function lsGet(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+(function(){let t='light';try{t=localStorage.getItem('kyote_theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}document.documentElement.dataset.theme=t})();
+function toggleTheme(){const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('kyote_theme',t)}catch(e){}}
+function showTab(id){$$('section.tab').forEach(s=>s.classList.toggle('hide',s.id!=='t-'+id));$$('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===id));window.scrollTo(0,0);try{history.replaceState(null,'','#'+id)}catch(e){}}
+function seg(root,fn){const bs=$$(root+' button');bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.classList.toggle('on',x===b));fn(b.dataset.v)})}
+window.addEventListener('DOMContentLoaded',()=>{const h=location.hash.slice(1);showTab($('#t-'+h)?h:$('nav.tabs button').dataset.t)});
+
+const KEY="kyote_strategy_chem_v1";
+
+seg('#gseg',v=>{['60','75','90'].forEach(x=>$('#g'+x).classList.toggle('hide',x!==v));lsSet(KEY+'_g',v)});
+(function(){const v=lsGet(KEY+'_g','60');const b=$('#gseg button[data-v="'+v+'"]');if(b)b.click()})();
+const D=lsGet(KEY+'_d',{});
+['mis','typ','k','c','g'].forEach(k=>{const e=$('#d-'+k);if(D[k]!==undefined)e.value=D[k];e.oninput=e.onchange=diag});
+function diag(){const v={};['mis','typ','k','c','g'].forEach(k=>v[k]=$('#d-'+k).value);lsSet(KEY+'_d',v);
+ const k=parseFloat(v.k),c=parseFloat(v.c),g=parseFloat(v.g),mis=+v.mis,typ=+v.typ;const out=$('#d-res');
+ if([k,c,g].some(x=>isNaN(x))){out.innerHTML='<span class="sm">知識・計算・グラフの得点率を3つとも入れてください</span>';return}
+ const avg=(k+c+g)/3;const arr=[['知識',k],['計算',c],['グラフ',g]].sort((a,b)=>a[1]-b[1]);const weak=arr[0][0];let zone,todo=[];
+ if(mis>=3||typ===0){zone='60%ゾーン：土台づくり';todo.push('無機・有機を8割（1〜2ミス）まで先に固める','理論は典型問題を1冊徹底（正答率60%以上は落とさない）','知識は図説でイメージ化 → インプット/アウトプットを反復');}
+ else if(avg<78){zone='75%ゾーン：弱い領域を潰す';todo.push('最も低いのは「'+weak+'」（'+arr[0][1]+'%）');
+  if(weak==='グラフ')todo.push('同じテーマのグラフ問題を5〜10セット。「何をどの視点で見るか」を説明する');
+  if(weak==='計算')todo.push('計算の2段階目（逆滴定・取り出し・希釈・単位・係数）のミスの型を数える');
+  if(weak==='知識')todo.push('図説で盲点分野（コロイド・アモルファス・石油など）をイメージ付きで確認');
+  todo.push('センターの単元別ではなく、共テ模試・予想問題で演習');}
+ else{zone='90%ゾーン：共テ対策より2次対策';todo.push('共テ対策で9割を狙うより、2次対策に時間を回す','共テの理論計算（正答率30%以下）は2次レベル。「なぜ難しいか」「どんなストーリーか」を深掘り','間違えてよい。原因（設定・読み違い・基礎公式）を分けて考える');}
+ out.innerHTML='<div class="z">'+zone+'</div><div class="sm">平均 '+avg.toFixed(0)+'%（知識'+k+' / 計算'+c+' / グラフ'+g+'）</div><ul class="b">'+todo.map(t=>'<li>'+t+'</li>').join('')+'</ul>'}
+diag();
+const MT=[['取り出し（分取）を見落とした','計算の2段階目：問題文の「取り出す」「一部」を探す'],['希釈（×1/10など）を忘れた','計算の2段階目：操作の前後で体積と濃度を書き出す'],['逆滴定・過剰の扱い','計算の2段階目：何がどれだけ余ったかを先に整理する'],['単位換算・価数・係数','計算の2段階目：式に単位を書く。価数と係数を先に書く'],['グラフの見る視点を誤った','グラフ活用問題を同テーマで5〜10セット。縦軸・横軸を言葉で説明'],['知識・用語がイメージできない','図説で見た目・用途まで確認 → 説明できなければ戻る'],['時間切れ・順番ミス','解く順を守る：第3問→無機有機→知識→理論計算は最後']];
+let M=lsGet(KEY+'_m',MT.map(()=>0));if(M.length!==MT.length)M=MT.map(()=>0);
+function drawMiss(){$('#m-list').innerHTML=MT.map((t,i)=>'<div class="tg"><span>'+t[0]+'</span><button onclick="mm('+i+',-1)">−</button><b>'+M[i]+'</b><button onclick="mm('+i+',1)">＋</button></div>').join('');
+ const tot=M.reduce((a,b)=>a+b,0);const mx=Math.max(...M);$('#m-res').innerHTML=tot?('<div class="z">いちばん多い型：'+MT[M.indexOf(mx)][0]+'（'+mx+'回）</div><p>'+MT[M.indexOf(mx)][1]+'</p><p class="sm">合計 '+tot+' 回</p>'):'<span class="sm">まだ記録がありません</span>'}
+function mm(i,d){M[i]=Math.max(0,M[i]+d);lsSet(KEY+'_m',M);drawMiss()}
+function resetMiss(){if(confirm('ミス記録を全部消しますか？')){M=MT.map(()=>0);lsSet(KEY+'_m',M);drawMiss()}}
+drawMiss();
+
+</script>
+</body></html>

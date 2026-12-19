@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>共通テスト数学 立ち回りノート</title>
+<style>
+:root{--sans:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--ac:#c9772e;--tabh:62px}
+html[data-theme=light]{--bg:#f6f1e7;--panel:#fffdf8;--panel2:#f1eadc;--text:#2a2620;--muted:#6d6557;--border:#e2d8c4;--good:#2f8f66;--warn:#b07a1a;--bad:#bb4b3f}
+html[data-theme=dark]{--bg:#0e1116;--panel:#161b22;--panel2:#1c232d;--text:#e9edf2;--muted:#93a0b0;--border:#2a3340;--good:#3fb68b;--warn:#d9a441;--bad:#d9665b}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.7;font-size:16px;-webkit-text-size-adjust:100%;padding-bottom:calc(var(--tabh) + env(safe-area-inset-bottom) + 12px);overflow-wrap:anywhere}
+button{font:inherit;color:inherit;cursor:pointer}a{color:var(--ac)}
+.wrap{max-width:720px;margin:0 auto;padding:12px 14px}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--border)}
+header .in{max-width:720px;margin:0 auto;padding:8px 14px;display:flex;align-items:center;gap:8px}
+header h1{font-size:1.02rem;flex:1;line-height:1.3}
+.sm{font-size:.8rem;color:var(--muted)}
+.pill{font-family:var(--mono);font-size:.72rem;padding:2px 8px;border-radius:999px;border:1px solid var(--border);color:var(--muted);white-space:nowrap}
+.ib{min-height:40px;min-width:40px;border-radius:10px;border:1px solid var(--border);background:var(--panel);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem;padding:0 10px;color:var(--text)}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;background:var(--panel);border-top:1px solid var(--border);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs button{flex:1;background:none;border:0;min-height:var(--tabh);font-size:.72rem;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+nav.tabs button .ic{font-size:1.25rem;line-height:1}nav.tabs button.on{color:var(--ac);font-weight:700}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:12px}
+.card h2{font-size:1.05rem;margin-bottom:6px}.card h3{font-size:.95rem;margin:10px 0 4px}
+.lead{font-size:1.02rem;font-weight:700}
+.why{margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--panel2);border-left:3px solid var(--ac);font-size:.92rem}
+.warn{border-left-color:var(--warn)}
+ul.b{padding-left:1.2em}ul.b li{margin:3px 0}
+.seg{display:flex;gap:6px;margin-bottom:10px}.seg button{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--border);background:var(--panel);font-weight:700;color:var(--muted)}
+.seg button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{border:1px solid var(--border);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--panel2)}td:first-child{white-space:nowrap}
+.yt{display:inline-flex;align-items:center;gap:4px;font-family:var(--mono);font-size:.78rem;text-decoration:none;padding:3px 8px;border:1px solid var(--border);border-radius:8px;color:var(--muted);min-height:30px;margin:2px 4px 2px 0}
+.steps{counter-reset:s;list-style:none}.steps li{counter-increment:s;position:relative;padding:8px 10px 8px 44px;margin:6px 0;background:var(--panel2);border-radius:12px}
+.steps li::before{content:counter(s);position:absolute;left:10px;top:8px;width:26px;height:26px;border-radius:50%;background:var(--ac);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.85rem}
+label.f{display:block;font-size:.88rem;font-weight:700;margin-top:10px}
+input[type=number],select{font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--border);border-radius:10px;min-height:44px;padding:6px 10px;width:100%}
+.res{margin-top:12px;padding:12px;border-radius:12px;background:var(--panel2);border:1px solid var(--border)}
+.res .z{font-size:1.1rem;font-weight:800;color:var(--ac)}
+.tg{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--border);border-radius:12px;margin-top:6px;background:var(--panel)}
+.tg span{flex:1}.tg button{min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--border);background:var(--panel2);font-weight:800}
+.tg b{min-width:28px;text-align:center;font-family:var(--mono)}
+.bar{height:8px;background:var(--panel2);border-radius:999px;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--ac)}
+.hide{display:none}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--border);border-radius:12px;margin-top:6px;background:var(--panel)}
+.ck input{width:22px;height:22px;margin-top:3px;accent-color:var(--ac)}
+.src{font-size:.85rem;color:var(--muted)}
+.tl{display:flex;height:30px;border-radius:8px;overflow:hidden;margin:8px 0;border:1px solid var(--border)}
+.tl div{display:flex;align-items:center;justify-content:center;font-size:.72rem;color:#fff;white-space:nowrap;overflow:hidden}
+</style>
+</head>
+<body>
+<header><div class="in"><a class="ib" href="./index.html" title="共通テストlabへ">← lab</a><h1>📐 共テ数学 立ち回りノート（2026版動画）</h1><button class="ib" onclick="toggleTheme()" aria-label="テーマ切替">◐</button></div></header>
+<div class="wrap">
+
+<section id="t-time" class="tab">
+<div class="card"><h2>最初のNG</h2><p class="lead">無思考で演習量だけ積まない。</p>
+<div class="why">伸びないのは、①基礎解法を瞬発的に判断できていない、②時短戦略・誘導の読み取りができていないのに、予想問題を量産するから。数学は時間が足りなくなりやすい科目なので、戦略が要る。</div>
+<a class="yt" target="_blank" rel="noopener" href="https://youtu.be/bMb-KYvWICc?t=55">▶ 0:55 NGの話</a></div>
+
+<div class="card"><h2>基本の考え方：沼を後回しにする</h2>
+<p>時間のかかる単元と、時間が抑えられる単元がある。沼にはまる問題を先に解くと、本来解けるはずの問題を落とす（普段8割の人が6割になる）。</p>
+<a class="yt" target="_blank" rel="noopener" href="https://youtu.be/bMb-KYvWICc?t=120">▶ 2:00 時間戦略</a></div>
+
+<div class="card"><h2>時間配分（動画の目安）</h2>
+<h3>数学II・B・C（70分）</h3>
+<div class="tl"><div style="flex:32;background:#c9772e">必答3題 30〜35分（理想32）</div><div style="flex:36;background:#6b7f9c">選択3題 各12分</div></div>
+<p class="sm">必答＝三角・指数対数・微積。ここは発想力がほぼ不要で、計算の工夫が勝負。数列とベクトルのどちらかは難化しがち。数列で日常文脈の問題が出たら後回し（2022年の例）。</p>
+<h3>数学I・A</h3>
+<ul class="b"><li>必須問題（数Iの前半戦）を<b>40分</b>で終わらせるのが絶対条件</li>
+<li>場合の数・確率を先に済ませ、<b>図形は最後に残り時間で</b></li>
+<li>どの模試・本番でも難易度は調整されている（1Aが難しい年は2次関数・データが簡単、など）</li></ul>
+<div class="why warn">I・Aの細かい分数は字幕が聞き取れず不明（確率の所要時間など）。確実なのは「必須（数I前半）を40分」「図形は最後」の2点です。動画の該当箇所で確認してください。</div>
+<a class="yt" target="_blank" rel="noopener" href="https://youtu.be/bMb-KYvWICc?t=234">▶ 3:54 数IAの時間</a> <a class="yt" target="_blank" rel="noopener" href="https://youtu.be/bMb-KYvWICc?t=297">▶ 4:57 数IIBC</a></div>
+</section>
+
+<section id="t-order" class="tab hide">
+<div class="card"><h2>勉強の優先順：関数 → その他 → 図形</h2>
+<table><tr><th>順</th><th>分野</th><th>理由</th></tr>
+<tr><td>1</td><td><b>関数</b>（微積・三角・指数対数・2次関数）</td><td>解法が多くない。グラフと特殊性が分かれば8〜9割で落ち着く。発想力はほぼ不要、計算が大変なので<b>計算の工夫</b>が要る</td></tr>
+<tr><td>2</td><td><b>その他</b>（数と式・データ・確率・数列）</td><td>どんな人でも安定する。時間をかけて安定するか、時短で安定するかの違い</td></tr>
+<tr><td>3</td><td><b>図形</b></td><td>正しく努力すれば解けるが発想力が要る。青チャート・基礎問題精講だけの独学では身につきづらく、5回に1回は沼にはまる</td></tr></table>
+<a class="yt" target="_blank" rel="noopener" href="https://youtu.be/bMb-KYvWICc?t=174">▶ 2:54 優先順</a></div>
+<div class="card"><h2>図形は最後に回す</h2><p>講師でも10〜15分かかる問題がある。図形を最後に回して、それ以外を40分で終わらせる。</p></div>
+</section>
+
+<section id="t-level" class="tab hide">
+<div class="card"><h2>直前1ヶ月で、まずこの2つだけ確認</h2>
+<ol class="steps"><li><b>制限時間内で60%取れるか</b></li><li><b>時間無制限（10〜20分足してよい・解説を見る前）で80%取れるか</b></li></ol>
+<div class="why">時間内65%でも、無制限で7割しか取れないなら、まだ基礎解法が足りない。最後の問題が難しいのは気にしなくてよい。</div>
+<a class="yt" target="_blank" rel="noopener" href="https://youtu.be/bMb-KYvWICc?t=359">▶ 5:59 確認2つ</a></div>
+<div class="seg" id="mseg"><button data-v="a" class="on">60%未満／無制限80%未満</button><button data-v="b">両方クリア</button><button data-v="c">90%狙い</button></div>
+<div id="ma"><div class="card"><h2>基礎解法が先（参考書ベース）</h2>
+<ul class="b"><li><b>いきなり過去問を回さない</b>。60%未満で70分の過去問を量産しても意味がない</li>
+<li><b>単元別演習</b>：基礎解法と、その<b>発動条件</b>を必ずチェック</li>
+<li>例題（青チャートなど）で、基礎解法を<b>瞬発的に</b>出せるか。12月中は時間をかけてよい</li>
+<li>意識するのは How の1つ前の <b>Why</b>：なぜその解法が出てくるか、どのキーワードからそう判断するか。<b>「解けるか」より「説明できるか」</b></li></ul>
+<div class="why">動画によれば、各単元20問の基礎解法・発動条件・時短テクニックを終えれば、関数・その他は8〜9割、図形は6〜7割になり、全体で80%に届くイメージ。</div>
+<a class="yt" target="_blank" rel="noopener" href="https://youtu.be/bMb-KYvWICc?t=452">▶ 7:32 参考書ベース</a> <a class="yt" target="_blank" rel="noopener" href="https://youtu.be/bMb-KYvWICc?t=557">▶ 9:17 Whyを説明</a></div></div>
+<div id="mb" class="hide"><div class="card"><h2>時短戦略と誘導の意図（過去問・予想問題）</h2>
+<ul class="b"><li>基礎解法は分かっている段階。やることは<b>時短戦略</b>と<b>誘導の意図の把握</b></li>
+<li>過去問・予想問題で慣れる。復習では「自分の解き方と解答の解き方で無駄はなかったか」「誘導の意図を読めたか」</li>
+<li>苦手単元は年度を<b>縦に</b>解く（例：数列を2025・2024・2023・予想問題の第1〜3回で）。原因が「解法を知らない」か「誘導が読めなかった」かを切り分ける</li></ul>
+<a class="yt" target="_blank" rel="noopener" href="https://youtu.be/bMb-KYvWICc?t=407">▶ 6:47 次にやること</a> <a class="yt" target="_blank" rel="noopener" href="https://youtu.be/bMb-KYvWICc?t=502">▶ 8:22 縦に解く</a></div></div>
+<div id="mc" class="hide"><div class="card"><h2>90%を狙う人の基準と「6-3-3の法則」</h2>
+<p>基準：<b>90%を目指す人は何があっても8割は切らない。8割を目指す人は何があっても6割は切らない。</b></p>
+<table><tr><th>各大問の時間</th><th>内容</th></tr><tr><td>6分</td><td>約60%（20点中12点分）を解き切る</td></tr><tr><td>＋3分</td><td>最後の問題以外の残り（〜80%）</td></tr><tr><td>残り3分</td><td>最後の問題。見込みがなければ後回し</td></tr></table>
+<div class="why">合計12分／大問。80%狙いなら 8分・4分・最後は飛ばす くらい。模試では大問ごとに実際にかかった時間を記録して比べる。</div>
+<div class="res"><label class="f">1大問に使える時間（分）</label><input type="number" id="x-m" min="1" max="60" value="12" inputmode="numeric"><div id="x-res" class="sm" style="margin-top:8px"></div></div>
+<a class="yt" target="_blank" rel="noopener" href="https://youtu.be/bMb-KYvWICc?t=653">▶ 10:53 6-3-3</a></div></div>
+</section>
+
+<section id="t-fast" class="tab hide">
+<div class="card"><h2>共テの「思考力」＝できるだけ計算しない</h2><p>数式より、グラフ・図形・概算に注目する。ヒントは太郎・花子の会話にある、と講師は言っている。</p><a class="yt" target="_blank" rel="noopener" href="https://youtu.be/bMb-KYvWICc?t=742">▶ 12:22 思考力とは</a></div>
+<div class="card"><h2>① グラフ</h2><p>微積・2次関数のグラフ。三角関数は<b>単位円</b>（「単位円を制した者が三角関数を制す」）。対称性・特殊性を、解法の瞬発ノックと同じように常に意識する。</p><a class="yt" target="_blank" rel="noopener" href="https://youtu.be/bMb-KYvWICc?t=797">▶ 13:17</a></div>
+<div class="card"><h2>② 図形：隠れた直角を探す</h2><p>例：辺が 3・4・5 の三角形ABC、BCの中点をDとしてADを求める。3:4:5なら直角 → 外接円ではBCが直径 → Dは中心 → AD は半径＝BCの半分＝5/2（2021年本試にも似た問題があった、と講師）。</p>
+<div class="why">円が出たら中心を結ぶ。接線・接弦定理、定義に戻る。努力でカバーできるが体系化されにくい。</div><a class="yt" target="_blank" rel="noopener" href="https://youtu.be/bMb-KYvWICc?t=834">▶ 13:54</a></div>
+<div class="card"><h2>③ 小さな誘導</h2><p>数学は現代文の要素もある。例：2025年度の数I・A冒頭の因数分解は「Bに注目して」と誘導されている → 次の問題で誘導がなくても、同じ発想（Aに注目）を使えるか。</p><a class="yt" target="_blank" rel="noopener" href="https://youtu.be/bMb-KYvWICc?t=899">▶ 14:59</a></div>
+<div class="card"><h2>④ データの概算</h2><p>相関係数・分散は選択肢（0〜9）から選ぶ形式が多い。ざっくり概算でよい。真面目に計算すると2〜3分、概算なら30秒。</p>
+<div class="why warn">2022年度のように、割り算を小数第2〜3位まで正確に求めさせる年もあった。「概算でよいか」は問題の指示で判断する。</div><a class="yt" target="_blank" rel="noopener" href="https://youtu.be/bMb-KYvWICc?t=939">▶ 15:39</a></div>
+</section>
+
+<section id="t-diag" class="tab hide">
+<div class="card"><h2>診断：直近の模試・過去問</h2><p class="sm">動画の確認2つを当てはめる目安です。</p>
+<label class="f">制限時間内の得点率（%）</label><input type="number" id="y-a" min="0" max="100" inputmode="numeric">
+<label class="f">時間無制限（+10〜20分）の得点率（%）</label><input type="number" id="y-b" min="0" max="100" inputmode="numeric">
+<div class="res" id="y-res"><span class="sm">数字を入れると結果が出ます（保存されます）</span></div></div>
+<div class="card"><h2>ミスの原因を数える</h2><div id="m-list"></div><div class="res" id="m-res"></div><button class="ib" style="margin-top:10px" onclick="resetMiss()">記録をリセット</button></div>
+</section>
+
+<section id="t-src" class="tab hide">
+<div class="card"><h2>出典と注意</h2>
+<ul class="b"><li><a target="_blank" rel="noopener" href="https://youtu.be/bMb-KYvWICc">【共通テスト数学】1ヶ月で90％を狙う勉強戦略【2026最新版】</a>（PASSLABO、約17分）</li></ul>
+<div class="why warn"><b>これは去年（2026年1月の共テ向け）の動画です。</b>2027最新版の数学動画は見つかりませんでした。「2026年度は難化予想」などの年度固有の話は読み替えてください。時間配分や優先順位の考え方は年が変わっても使えると判断して載せています。</div>
+<div class="why warn">動画の<b>自動字幕</b>を要約したものです。聞き取り違いがありえます。大事な数字は時刻リンクで動画を確認してください。ライブ・LINE・プログラムの宣伝部分は含めていません。</div></div>
+</section>
+
+</div>
+<nav class="tabs"><button data-t="time" onclick="showTab('time')"><span class="ic">⏱️</span>時間戦略</button><button data-t="order" onclick="showTab('order')"><span class="ic">🔢</span>優先順</button><button data-t="level" onclick="showTab('level')"><span class="ic">🎯</span>60/80/90</button><button data-t="fast" onclick="showTab('fast')"><span class="ic">⚡</span>時短4点</button><button data-t="diag" onclick="showTab('diag')"><span class="ic">🩺</span>診断</button><button data-t="src" onclick="showTab('src')"><span class="ic">ℹ️</span>出典</button></nav>
+<script>
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function lsGet(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+(function(){let t='light';try{t=localStorage.getItem('kyote_theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}document.documentElement.dataset.theme=t})();
+function toggleTheme(){const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('kyote_theme',t)}catch(e){}}
+function showTab(id){$$('section.tab').forEach(s=>s.classList.toggle('hide',s.id!=='t-'+id));$$('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===id));window.scrollTo(0,0);try{history.replaceState(null,'','#'+id)}catch(e){}}
+function seg(root,fn){const bs=$$(root+' button');bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.classList.toggle('on',x===b));fn(b.dataset.v)})}
+window.addEventListener('DOMContentLoaded',()=>{const h=location.hash.slice(1);showTab($('#t-'+h)?h:$('nav.tabs button').dataset.t)});
+
+const KEY="kyote_strategy_math_v1";
+
+seg('#mseg',v=>{['a','b','c'].forEach(x=>$('#m'+x).classList.toggle('hide',x!==v));lsSet(KEY+'_g',v)});
+(function(){const v=lsGet(KEY+'_g','a');const b=$('#mseg button[data-v="'+v+'"]');if(b)b.click()})();
+function six(){const m=Math.max(1,parseFloat($('#x-m').value)||12);const a=m*0.5,b=m*0.25;$('#x-res').textContent='目安：60%分 '+a.toFixed(1)+'分 → 80%分まで +'+b.toFixed(1)+'分 → 最後の問題 残り '+(m-a-b).toFixed(1)+'分（12分のとき 6・3・3）'}
+$('#x-m').oninput=six;six();
+const Y=lsGet(KEY+'_y',{});['a','b'].forEach(k=>{const e=$('#y-'+k);if(Y[k]!==undefined)e.value=Y[k];e.oninput=yd});
+function yd(){const a=parseFloat($('#y-a').value),b=parseFloat($('#y-b').value);lsSet(KEY+'_y',{a:$('#y-a').value,b:$('#y-b').value});const o=$('#y-res');if(isNaN(a)||isNaN(b)){o.innerHTML='<span class="sm">2つとも入れてください</span>';return}
+ let z,t;if(a<60||b<80){z='基礎解法が先（参考書ベース）';t=['単元別に、基礎解法と発動条件をチェック','例題で瞬発的に出せるか確認','Why（なぜその解法か）を説明できるか','いきなり過去問を量産しない'];}
+ else if(b-a>=15){z='解法は分かるが時間で損している';t=['時短戦略（グラフ・隠れた直角・小さな誘導・概算）','各大問の所要時間を記録し、6-3-3と比べる','沼にはまる問題（図形など）を後回しにする'];}
+ else{z='時短戦略と誘導の意図を磨く段階';t=['過去問・予想問題で慣れる','復習で「自分の解き方に無駄はなかったか」「誘導の意図を読めたか」','苦手単元は年度を縦に解く'];}
+ o.innerHTML='<div class="z">'+z+'</div><div class="sm">時間内 '+a+'% ／ 無制限 '+b+'%（差 '+(b-a)+'点）</div><ul class="b">'+t.map(x=>'<li>'+x+'</li>').join('')+'</ul>'}
+yd();
+const MT=[['解法そのものを知らなかった','単元別演習で基礎解法を入れる（Whyまで）'],['解法は知っていたが発動条件が分からなかった','解法とセットで「どんな時に使うか」を書き出す'],['誘導の意図を読めなかった','復習で誘導の意図を1行で書く。小さな誘導を意識'],['計算が重い・遅い','グラフ・図形・概算で計算を減らせないか考える'],['時間配分・順番のミス','図形は最後。6-3-3で大問ごとの時間を決める'],['沼にはまった','3分で見込みがなければ後回しにする']];
+let M=lsGet(KEY+'_m',MT.map(()=>0));if(M.length!==MT.length)M=MT.map(()=>0);
+function drawMiss(){$('#m-list').innerHTML=MT.map((t,i)=>'<div class="tg"><span>'+t[0]+'</span><button onclick="mm('+i+',-1)">−</button><b>'+M[i]+'</b><button onclick="mm('+i+',1)">＋</button></div>').join('');
+ const tot=M.reduce((a,b)=>a+b,0);const mx=Math.max(...M);$('#m-res').innerHTML=tot?('<div class="z">いちばん多い原因：'+MT[M.indexOf(mx)][0]+'（'+mx+'回）</div><p>'+MT[M.indexOf(mx)][1]+'</p><p class="sm">合計 '+tot+' 回</p>'):'<span class="sm">まだ記録がありません</span>'}
+function mm(i,d){M[i]=Math.max(0,M[i]+d);lsSet(KEY+'_m',M);drawMiss()}
+function resetMiss(){if(confirm('ミス記録を全部消しますか？')){M=MT.map(()=>0);lsSet(KEY+'_m',M);drawMiss()}}
+drawMiss();
+
+</script>
+</body></html>
