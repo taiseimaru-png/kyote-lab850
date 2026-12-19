@@ -505,4 +505,153 @@
       balls([[40, 236]], 4.5, 'lat la') + tx(50, 240, '＝ H⁺', 'fm sm') + balls([[110, 236]], 6.5, 'lat lb') + tx(120, 240, '＝ 陰イオン', 'fm sm') + balls([[210, 236]], 7, 'lat o50') + tx(221, 240, '＝ 電離していない酸', 'fm sm') +
       tx(215, 258, '同じ濃度でも [H⁺] が違う → pH が違う', 'ft sm', 'middle'), '強酸と弱酸の電離');
   };
+
+  /* ───────── 理論1・無機：概念図 ───────── */
+  const ring_e = (cx, cy, rs, counts, skip) => {
+    let g = '';
+    rs.forEach((r, i) => { g += `<circle cx="${n1(cx)}" cy="${n1(cy)}" r="${r}" class="gl"/>`; const n = counts[i]; for (let k = 0; k < n; k++) { const a = (k / (i === 2 && n < 8 ? 8 : n) ) * 6.2832 + 0.4; if (skip && skip[0] === i && skip[1] === k) continue; g += dot(cx + r * Math.cos(a), cy + r * Math.sin(a), 3, 'pt2'); } });
+    return g;
+  };
+  // Na と Cl：電子1個の受け渡し → イオン結合
+  F.ionform = () => {
+    const rs = [13, 25, 37];
+    let g = '';
+    g += ring_e(60, 62, rs, [2, 8, 1]) + tx(60, 66, '11+', 'ft sm', 'middle') + tx(60, 112, 'Na', 'ft', 'middle');
+    g += ring_e(190, 62, rs, [2, 8, 7]) + tx(190, 66, '17+', 'ft sm', 'middle') + tx(190, 112, 'Cl', 'ft', 'middle');
+    g += arrow(104, 62, 148, 62, 'fl2') + tx(126, 52, 'e⁻', 'ft sm c2', 'middle');
+    g += arrow(125, 120, 125, 140, 'fl');
+    g += ring_e(60, 188, rs, [2, 8, 0]) + tx(60, 192, '11+', 'ft sm', 'middle') + tx(60, 236, 'Na⁺', 'ft c1', 'middle') + tx(30, 150, '＋', 'ft c1', 'middle');
+    g += ring_e(190, 188, rs, [2, 8, 8]) + tx(190, 192, '17+', 'ft sm', 'middle') + tx(190, 236, 'Cl⁻', 'ft c1', 'middle') + tx(220, 150, '－', 'ft c1', 'middle');
+    g += arrow(103, 188, 148, 188, 'fl2') + tx(126, 178, '引き合う', 'fm sm', 'middle');
+    g += tx(260, 56, '電子の数が', 'ft sm') + tx(260, 72, '安定な配置（8個）に', 'ft sm') + tx(260, 88, 'なるように動く', 'ft sm');
+    g += tx(260, 130, 'Na：最外殻 1個 → 捨てる', 'fm sm') + tx(260, 146, 'Cl：最外殻 7個 → 1個もらう', 'fm sm');
+    g += tx(260, 188, 'Na⁺ は Ne 型、Cl⁻ は Ar 型', 'fm sm') + tx(260, 204, '＋と－の静電気力 ＝ イオン結合', 'ft sm c2');
+    return svg(430, 258, g, 'ナトリウムと塩素の電子の受け渡し');
+  };
+
+  // 水素結合
+  F.hbond = () => {
+    const w = (x, y, a1, a2) => {
+      const h = a => [x + 24 * Math.cos(a * Math.PI / 180), y + 24 * Math.sin(a * Math.PI / 180)];
+      const h1 = h(a1), h2 = h(a2);
+      return { g: ln(x, y, h1[0], h1[1], 'fl') + ln(x, y, h2[0], h2[1], 'fl') + dot(x, y, 12, 'lat la') + dot(h1[0], h1[1], 7, 'lat lb') + dot(h2[0], h2[1], 7, 'lat lb') + tx(x, y + 4, 'O', 'ph', 'middle'), h1, h2, o: [x, y] };
+    };
+    const A = w(50, 70, 40, 140), B = w(105, 112, -30, 75), C = w(160, 80, -35, 60), D = w(222, 48, 20, 100);
+    const hb = (p, q) => ln(p[0], p[1], q[0], q[1], 'diag');
+    return svg(430, 200, A.g + B.g + C.g + D.g + hb(A.h1, B.o) + hb(B.h1, C.o) + hb(C.h1, D.o) +
+      tx(272, 58, 'O は電子を強く引く（δ−）', 'fm sm') + tx(272, 76, 'H はやや＋（δ＋）', 'fm sm') + tx(272, 106, '点線 ＝ 水素結合', 'ft sm c2') + tx(272, 124, 'H が隣の O に引かれる', 'fm sm') +
+      tx(272, 148, '切るのに余分な熱が必要', 'fm sm') + tx(272, 164, '→ H₂O・HF・NH₃ は沸点が高い', 'ft sm') +
+      tx(30, 190, '（N・O・F に結合した H だけが、隣の N・O・F と水素結合する）', 'fm sm'), '水素結合');
+  };
+
+  // 結晶の4種類
+  F.crystal4 = () => {
+    const x0 = i => 8 + 107 * i;
+    let g = '';
+    { const x = x0(0); for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) g += dot(x + 20 + c * 30, 50 + r * 30, (r + c) % 2 ? 8 : 10.5, (r + c) % 2 ? 'lat la' : 'lat lb'); }
+    { const x = x0(1); for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) { if (c < 2) g += ln(x + 20 + c * 30, 50 + r * 30, x + 50 + c * 30, 50 + r * 30, 'fl'); if (r < 2) g += ln(x + 20 + c * 30, 50 + r * 30, x + 20 + c * 30, 80 + r * 30, 'fl'); } for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) g += dot(x + 20 + c * 30, 50 + r * 30, 6.5, 'lat lb'); }
+    { const x = x0(2); for (let r = 0; r < 3; r++) for (let c = 0; c < 2; c++) { const cx = x + 26 + c * 46, cy = 50 + r * 30; g += ln(cx - 6, cy, cx + 6, cy, 'fl') + dot(cx - 7, cy, 6, 'lat o50') + dot(cx + 7, cy, 6, 'lat o50'); } }
+    { const x = x0(3); const e = scatter(x + 8, 34, 84, 92, 14, 3, 5); g += balls(e, 2.6, 'pt'); for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) g += dot(x + 20 + c * 30, 50 + r * 30, 8.5, 'lat la') + tx(x + 20 + c * 30, 53 + r * 30, '＋', 'ph', 'middle'); }
+    const T = [['イオン結晶', 'NaCl', '硬いがもろい', '融けると電気を通す'], ['共有結合の結晶', 'ダイヤ・SiO₂', '非常に硬い', '融点が極めて高い'], ['分子結晶', 'I₂・ドライアイス', 'やわらかい', '融点が低い・昇華'], ['金属結晶', 'Cu・Fe', '電気をよく通す', '展性・延性']];
+    T.forEach((t, i) => { const cx = x0(i) + 50; g += tx(cx, 148, t[0], 'ft sm', 'middle') + tx(cx, 164, t[1], 'fm sm', 'middle') + tx(cx, 180, t[2], 'fm sm', 'middle') + tx(cx, 194, t[3], 'fm sm', 'middle'); });
+    return svg(430, 206, g, '結晶の4種類');
+  };
+
+  // 結合の極性と分子の極性
+  F.polarity = () => {
+    const at = (x, y, r, c, t) => dot(x, y, r, c) + tx(x, y + 4, t, 'ph', 'middle');
+    return svg(430, 200,
+      ln(65, 85, 135, 85, 'fl') + at(60, 85, 13, 'lat la', 'O') + at(140, 85, 10, 'lat lb', 'C') + ln(145, 85, 215, 85, 'fl') + at(220, 85, 13, 'lat la', 'O') +
+      arrow(135, 62, 100, 62, 'fl2') + arrow(145, 62, 180, 62, 'fl2') +
+      tx(140, 30, 'CO₂：直線', 'ft', 'middle') + tx(140, 120, '引く力が左右で打ち消し合う', 'fm sm', 'middle') + tx(140, 138, '→ 無極性分子', 'ft sm c1', 'middle') +
+      ln(330, 52, 296, 98, 'fl') + ln(330, 52, 364, 98, 'fl') + at(330, 52, 13, 'lat la', 'O') + at(293, 102, 9, 'lat lb', 'H') + at(367, 102, 9, 'lat lb', 'H') +
+      arrow(300, 90, 322, 62, 'fl2') + arrow(360, 90, 338, 62, 'fl2') + arrow(330, 128, 330, 88, 'fl') +
+      tx(330, 30, 'H₂O：折れ線', 'ft', 'middle') + tx(330, 150, '引く力が O 側に偏る', 'fm sm', 'middle') + tx(330, 168, '→ 極性分子', 'ft sm c2', 'middle') +
+      tx(215, 192, '結合に極性があっても、形が対称なら分子全体では打ち消される', 'fm sm', 'middle'), '分子の極性');
+  };
+
+  // 過不足のある反応
+  F.limiting = () => {
+    const h2 = (x, y) => dot(x - 4.5, y, 4.5, 'lat la') + dot(x + 4.5, y, 4.5, 'lat la');
+    const o2 = (x, y) => dot(x - 7, y, 7, 'lat lb') + dot(x + 7, y, 7, 'lat lb');
+    const h2o = (x, y) => dot(x, y, 7, 'lat lb') + dot(x - 8, y + 9, 4.5, 'lat la') + dot(x + 8, y + 9, 4.5, 'lat la');
+    let g = rect(10, 40, 180, 130, 'glass', 6) + rect(240, 40, 180, 130, 'glass', 6) + arrow(196, 105, 236, 105, 'fl2');
+    [[35, 66], [85, 66], [135, 66], [35, 100], [85, 100], [135, 100]].forEach(q => g += h2(q[0], q[1]));
+    [[45, 142], [100, 142]].forEach(q => g += o2(q[0], q[1]));
+    [[270, 66], [320, 66], [270, 100], [320, 100]].forEach(q => g += h2o(q[0], q[1]));
+    [[300, 148], [350, 148]].forEach(q => g += h2(q[0], q[1]));
+    return svg(430, 232, g + tx(100, 30, '反応前：H₂ 6個、O₂ 2個', 'ft sm', 'middle') + tx(330, 30, '反応後：H₂O 4個 ＋ H₂ 余り2個', 'ft sm', 'middle') +
+      tx(215, 192, '2H₂ ＋ O₂ → 2H₂O：O₂ 2個で H₂ は 4個しか使えない', 'fm sm', 'middle') + tx(215, 210, '先になくなる O₂ が基準。余った H₂ は反応しない', 'ft sm c2', 'middle') +
+      balls([[380, 100]], 0, 'pt') + '', '過不足のある反応');
+  };
+
+  // 滴定器具：共洗いが必要なもの・いらないもの
+  F.titrapp = () => {
+    const lab = (x, n, st, c) => tx(x, 200, n, 'ft sm', 'middle') + tx(x, 216, st, 'ft sm ' + c, 'middle');
+    let g = '';
+    g += ln(50, 20, 50, 62, 'tubeln') + `<ellipse cx="50" cy="90" rx="17" ry="26" class="glass"/>` + ln(50, 116, 50, 160, 'tubeln') + rect(36, 80, 28, 36, 'water2');
+    g += rect(148, 24, 14, 126, 'glass', 3) + rect(150, 60, 10, 88, 'water2') + rect(146, 150, 18, 8, 'metal', 2) + ln(155, 158, 155, 172, 'tubeln') + dot(155, 180, 2.5, 'pt');
+    g += `<path d="M252,70 L252,100 L224,160 L290,160 L262,100 L262,70" class="glass"/>` + `<path d="M232,140 L282,140 L290,160 L224,160 Z" class="water2"/>`;
+    g += rect(352, 36, 10, 46, 'glass', 2) + `<circle cx="357" cy="122" r="36" class="glass"/>` + `<path d="M326,128 A36,36 0 0 0 388,128 Z" class="water2"/>` + ln(346, 56, 368, 56, 'ax');
+    return svg(430, 226, g + lab(50, 'ホールピペット', '共洗い 必要', 'c2') + lab(155, 'ビュレット', '共洗い 必要', 'c2') + lab(257, 'コニカルビーカー', '水でぬれたままOK', 'c3') + lab(357, 'メスフラスコ', '水でぬれたままOK', 'c3') +
+      tx(215, 14, '中身の物質量が結果に直結するか？で決まる', 'fm sm', 'middle'), '滴定の器具');
+  };
+
+  // 酸化還元：電子の受け渡し
+  F.redoxe = () => {
+    const at = (x, y, r, c, t) => dot(x, y, r, c) + tx(x, y + 4, t, 'ph', 'middle');
+    return svg(430, 232,
+      at(60, 66, 17, 'lat la', 'Zn') + at(190, 66, 17, 'lat lb', 'Cu²⁺') + dot(100, 58, 3.5, 'pt2') + dot(112, 74, 3.5, 'pt2') + arrow(88, 66, 160, 66, 'fl2') + tx(124, 48, '電子 2個', 'ft sm c2', 'middle') +
+      arrow(60, 90, 60, 128, 'fl') + arrow(190, 90, 190, 128, 'fl') +
+      at(60, 156, 17, 'lat la', 'Zn²⁺') + at(190, 156, 17, 'lat lb', 'Cu') +
+      tx(60, 196, '酸化された', 'ft sm c1', 'middle') + tx(60, 212, '＝ 還元剤', 'fm sm', 'middle') + tx(190, 196, '還元された', 'ft sm c2', 'middle') + tx(190, 212, '＝ 酸化剤', 'fm sm', 'middle') +
+      tx(250, 56, '電子を失う ＝ 酸化', 'ft sm') + tx(250, 74, '電子を受け取る ＝ 還元', 'ft sm') + tx(250, 108, '出た電子の数と', 'fm sm') + tx(250, 124, '受け取る電子の数は', 'fm sm') + tx(250, 140, '必ず同じ', 'ft sm c2') + tx(250, 170, '酸化と還元は', 'fm sm') + tx(250, 186, '必ずセットで起こる', 'fm sm'), '酸化還元は電子の受け渡し');
+  };
+
+  // 鉄の腐食（水滴の下の電池）
+  F.corr = () => svg(430, 232,
+    rect(30, 140, 370, 24, 'metal', 3) + `<path d="M100,140 Q215,24 330,140 Z" class="water"/>` +
+    arrow(125, 50, 125, 112, 'fl') + arrow(305, 50, 305, 112, 'fl') + tx(125, 40, 'O₂', 'ft sm', 'middle') + tx(305, 40, 'O₂', 'ft sm', 'middle') +
+    tx(215, 108, '中央：酸素が届きにくい', 'fm sm', 'middle') + tx(215, 124, 'Fe → Fe²⁺ ＋ 2e⁻（酸化）', 'ft sm c1', 'middle') +
+    arrow(190, 156, 130, 156, 'fl2') + arrow(240, 156, 300, 156, 'fl2') + tx(215, 184, 'e⁻ が鉄の中を縁へ流れる', 'fm sm', 'middle') +
+    tx(115, 206, '縁：酸素が多い', 'fm sm', 'middle') + tx(115, 222, 'O₂＋2H₂O＋4e⁻→4OH⁻（還元）', 'ft sm c2', 'middle') + tx(318, 206, 'Fe²⁺ と OH⁻ が出会って', 'fm sm', 'middle') + tx(318, 222, 'さび（Fe₂O₃・nH₂O）になる', 'fm sm', 'middle'), '鉄の腐食');
+
+  // 検量線と連続変化法
+  F.calib = () => {
+    const X0 = 50, Y0 = 190;
+    return svg(400, 235, axes(X0, Y0, 360, 16, '濃度', '吸光度') + ln(X0, Y0, 330, 40, 'cv') +
+      [[0.2, 0.22], [0.4, 0.38], [0.6, 0.63], [0.8, 0.79]].map(p => dot(X0 + p[0] * 290 + 20, Y0 - p[1] * 150 - 3, 5, 'pt')).join('') +
+      ln(X0, 100, 235, 100, 'gl') + ln(235, 100, 235, Y0, 'gl') + dot(235, 100, 5, 'pt2') + tx(X0 - 4, 104, '測定値', 'fm sm', 'end') + tx(235, Y0 + 16, '未知の濃度', 'ft sm c2', 'middle') +
+      tx(200, 228, '原点を通る直線 ＝ 吸光度は濃度に比例。測定値から横へ → 下へ読む', 'fm sm', 'middle'), '検量線');
+  };
+  F.job = () => {
+    const X0 = 50, Y0 = 190;
+    return svg(400, 240, axes(X0, Y0, 360, 16, '混ぜる割合（A の体積 ／ 全体積）', '反応量（沈殿・発熱）') +
+      poly([[X0, Y0], [X0 + 145, 50]], 'cv') + poly([[X0 + 290, Y0], [X0 + 145, 50]], 'cv2') +
+      ln(X0 + 145, 50, X0 + 145, Y0, 'gl') + dot(X0 + 145, 50, 5, 'pt2') + tx(X0 + 150, Y0 - 8, 'ちょうど反応', 'ft sm c2', 'start') +
+      tx(X0 + 40, 100, 'B が余る', 'fm sm') + tx(X0 + 200, 100, 'A が余る', 'fm sm') + tx(X0 + 158, 44, '折れ曲がり点', 'ft sm', 'start') +
+      tx(200, 232, '折れ曲がりの位置の比 ＝ 反応する物質量の比（係数比）', 'fm sm', 'middle'), '連続変化法');
+  };
+
+  // アンモニアの噴水
+  F.fountain = () => svg(430, 252,
+    `<circle cx="200" cy="82" r="52" class="glass"/>` + balls(scatter(160, 52, 80, 60, 7, 5, 9), 5, 'lat o50') + ln(200, 134, 200, 214, 'tubeln') +
+    rect(188, 130, 24, 10, 'metal', 2) + `<path d="M120,190 L120,236 L280,236 L280,190" class="glass"/>` + rect(122, 205, 156, 29, 'water2') +
+    ln(200, 214, 200, 150, 'tubeln') + arrow(200, 205, 200, 150, 'fl2') + dot(200, 112, 3, 'pt2') + dot(190, 100, 3, 'pt2') + dot(210, 100, 3, 'pt2') +
+    rect(260, 40, 12, 30, 'glass', 2) + `<circle cx="266" cy="30" r="10" class="glass"/>` + ln(266, 70, 266, 90, 'tubeln') + ln(266, 90, 240, 100, 'tubeln') +
+    tx(290, 34, 'スポイトの水', 'fm sm') + tx(290, 50, 'を数滴', 'fm sm') + tx(30, 76, 'NH₃ で満たす', 'ft sm') + tx(30, 92, '（上方置換）', 'fm sm') +
+    tx(30, 214, 'フェノール', 'fm sm') + tx(30, 228, 'フタレイン水溶液', 'fm sm') + tx(286, 160, 'NH₃ が水に溶ける', 'ft sm c2') + tx(286, 176, '→ 中が減圧', 'fm sm') + tx(286, 192, '→ 水が噴き上がる', 'fm sm') +
+    tx(286, 214, '噴水は赤色（塩基性）', 'ft sm c2') + tx(286, 230, 'NH₃＋H₂O ⇌ NH₄⁺＋OH⁻', 'fm sm'), 'アンモニアの噴水実験');
+
+  // 試験管の色見本（o.items = [{t, s, c}]）
+  F.tubes = o => {
+    const it = o.items || [], n = it.length, step = 430 / n; let g = '';
+    it.forEach((q, i) => {
+      const x = step * (i + 0.5);
+      g += `<path d="M${n1(x - 13)},30 L${n1(x - 13)},118 Q${n1(x)},140 ${n1(x + 13)},118 L${n1(x + 13)},30" class="glass"/>` + `<path d="M${n1(x - 11)},62 L${n1(x - 11)},118 Q${n1(x)},137 ${n1(x + 11)},118 L${n1(x + 11)},62 Z" class="water2"/>`;
+      if (q.c) g += `<path d="M${n1(x - 11)},104 L${n1(x - 11)},118 Q${n1(x)},137 ${n1(x + 11)},118 L${n1(x + 11)},104 Q${n1(x)},96 ${n1(x - 11)},104 Z" style="fill:${q.c};stroke:var(--text);stroke-width:.8"/>`;
+      g += tx(x, 162, q.t, 'ft sm', 'middle') + tx(x, 178, q.s, 'fm sm', 'middle');
+    });
+    return svg(430, 192, g, o.label || '沈殿の色');
+  };
 })();
