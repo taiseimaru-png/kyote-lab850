@@ -276,4 +276,84 @@
     return svg(420, 190, hex(70, 80, 42, 0) + tx(125, 86, '⟷', 'ft', 'middle') + hex(180, 80, 42, 1) + tx(235, 86, '＝', 'ft', 'middle') + hex(320, 80, 42, undefined, true) +
       tx(125, 150, '二重結合の位置が違う2つの式', 'fm sm', 'middle') + tx(125, 166, '（実際にはどちらでもない）', 'fm sm', 'middle') + tx(320, 150, '6本の C−C が全部同じ長さ', 'fm sm', 'middle') + tx(320, 166, '（単結合と二重結合の中間）', 'fm sm', 'middle'), 'ベンゼンの共鳴');
   };
+
+  /* ───────── 理論：溶解平衡・溶解度積（概念図） ───────── */
+  // ビーカー内の溶解平衡。mode: sat（飽和・動的平衡）/ unsat（未飽和）/ over（過飽和→析出）/ common（共通イオン効果）
+  F.kspeq = o => {
+    o = o || {}; const m = o.mode || o.kind || 'sat';
+    const ions = {
+      sat: [[110, 140, 0], [170, 120, 1], [225, 150, 0], [150, 100, 1], [246, 118, 1], [200, 128, 0]],
+      unsat: [[120, 120, 0], [180, 100, 1], [240, 140, 0], [150, 150, 1]],
+      over: [[100, 105, 0], [135, 125, 1], [175, 100, 0], [205, 130, 1], [240, 108, 0], [248, 140, 1], [120, 150, 1], [160, 150, 0], [220, 95, 1], [190, 150, 0]],
+      common: [[105, 112, 0], [155, 105, 1], [215, 118, 0], [238, 140, 1], [130, 140, 1], [185, 130, 1], [250, 108, 1], [110, 90, 1], [200, 92, 1], [165, 148, 1]]
+    }[m] || [];
+    const solid = m !== 'unsat';
+    let g = rect(70, 56, 200, 176, 'glass', 8) + rect(72, 80, 196, 150, 'water') + tx(170, 74, '水溶液', 'fm', 'middle');
+    if (solid) {
+      for (let r = 0; r < 2; r++) for (let c = 0; c < 8; c++) g += dot(88 + c * 21, 218 - r * 21, 9, 'lat ' + ((r + c) % 2 ? 'lb' : 'la'));
+      g += tx(70, 250, '底の固体：AgCl', 'fm sm', 'start');
+    }
+    ions.forEach(([x, y, k]) => { g += dot(x, y - (solid ? 0 : 0), k ? 9 : 6.5, 'lat ' + (k ? 'lb' : 'la')); });
+    // 右側：溶解と析出の矢印（長さが速さのイメージ）
+    let side = '';
+    if (solid) {
+      const upL = m === 'sat' ? 34 : 24, dnL = m === 'sat' ? 34 : 42;
+      side += arrow(305, 228, 305, 228 - upL, 'fl2') + tx(305, 246, '溶解', 'ft c1', 'middle');
+      side += arrow(362, 196, 362, 196 + dnL, 'fl') + tx(362, 246, '析出', 'ft', 'middle');
+    }
+    const cap = { sat: ['溶解 ＝ 析出', '止まっていない動的平衡', '[Ag⁺][Cl⁻] ＝ Ksp'], unsat: ['固体なし', 'まだ溶ける余裕あり', '[Ag⁺][Cl⁻] ＜ Ksp'], over: ['イオンが多すぎ', '余った分が固体になる', '[Ag⁺][Cl⁻] ＞ Ksp'], common: ['Cl⁻ を足した', '析出が優勢 → 溶解度↓', '平衡は左へ'] }[m] || ['', '', ''];
+    side += tx(290, 62, cap[0], 'ft', 'start') + tx(290, 82, cap[1], 'fm sm', 'start') + tx(290, 100, cap[2], 'ft c1', 'start');
+    const leg = dot(300, 124, 6.5, 'lat la') + tx(312, 128, 'Ag⁺', 'fm', 'start') + dot(352, 124, 9, 'lat lb') + tx(364, 128, 'Cl⁻', 'fm', 'start');
+    return svg(430, 256, g + side + leg, '溶解平衡の模式図');
+  };
+
+  // Ksp が大きい／小さい（同じビーカー2つ）
+  F.kspsize = () => {
+    const bk = (x0, nIon, nSolid, lab) => {
+      let g = rect(x0, 50, 150, 150, 'glass', 8) + rect(x0 + 2, 74, 146, 124, 'water');
+      for (let r = 0; r < 2; r++) for (let c = 0; c < nSolid; c++) g += dot(x0 + 22 + c * 17, 188 - r * 17, 7.5, 'lat ' + ((r + c) % 2 ? 'lb' : 'la'));
+      const P = [[18, 100, 0], [48, 118, 1], [78, 98, 0], [108, 120, 1], [130, 100, 0], [30, 140, 1], [62, 148, 0], [95, 142, 1], [125, 150, 0], [45, 90, 1], [112, 92, 1], [75, 126, 0]];
+      for (let i = 0; i < nIon; i++) { const [dx, dy, k] = P[i]; g += dot(x0 + dx, dy, k ? 7.5 : 5.5, 'lat ' + (k ? 'lb' : 'la')); }
+      return g + tx(x0 + 75, 40, lab, 'ft', 'middle');
+    };
+    return svg(420, 240, bk(20, 12, 3, 'Ksp が大きい') + bk(250, 2, 8, 'Ksp が小さい') + tx(95, 222, 'よく溶ける・溶けたイオンが多い', 'fm sm', 'middle') + tx(325, 222, '溶けにくい・固体がほぼ残る', 'fm sm', 'middle'), 'Ksp の大小');
+  };
+
+  // [Ag⁺]–[Cl⁻] 平面。[Ag⁺][Cl⁻]＝Ksp の曲線。mode: base / common（共通イオン効果）/ two（AgBr と AgCl）
+  F.kspgraph = o => {
+    o = o || {}; const m = o.mode || o.kind || 'base';
+    const X0 = 56, Y0 = 200, W = 290, H = 170;
+    const px = u => X0 + u * W, py = v => Y0 - v * H;      // u,v は 0〜1 に正規化
+    const hyp = (k, c) => { const p = []; for (let i = 0; i <= 40; i++) { const u = 0.07 + i * 0.0233; const v = k / u; if (v <= 1.02) p.push([px(u), py(v)]); } return poly(p, c); };
+    const K1 = 0.16, K2 = 0.05;
+    let g = axes(X0, Y0, 360, 18, '[Cl⁻]', '[Ag⁺]');
+    if (m === 'two') {
+      g += hyp(K1, 'cv') + hyp(K2, 'cv2') + tx(352, py(K1 / 0.97) - 8, 'AgCl', 'ft c1', 'end') + tx(64, 193, 'AgBr（Ksp 小）', 'ft c2', 'start');
+      const u = 0.4; g += ln(px(u), Y0, px(u), 24, 'gl') + tx(px(u), 16, '[X⁻] 一定', 'fm sm', 'middle');
+      g += arrow(px(u), py(0.04), px(u), py(K2 / u) + 4, 'fl2') + dot(px(u), py(K2 / u), 6, 'pt2') + dot(px(u), py(K1 / u), 6, 'pt') + tx(px(u) + 10, py(K2 / u) - 6, '先に沈む', 'ft c2', 'start') + tx(px(u) + 10, py(K1 / u) - 6, '後で沈む', 'ft c1', 'start');
+    } else {
+      g += hyp(K1, 'cv') + tx(344, py(K1 / 0.97) + 4, 'Ksp', 'ft c1', 'end').replace('x="344"', 'x="352"');
+      g += tx(352, 34, '沈殿する側', 'ft', 'end') + tx(352, 52, '[Ag⁺][Cl⁻] ＞ Ksp', 'fm sm', 'end') + tx(64, 160, '溶けている側', 'ft', 'start') + tx(64, 178, '＜ Ksp', 'fm sm', 'start');
+      if (m === 'common') {
+        const u0 = 0.28, v0 = K1 / u0, u1 = 0.66, v1 = K1 / u1;
+        g += dot(px(u0), py(v0), 6, 'pt2') + arrow(px(u0) + 8, py(v0), px(u1) - 8, py(v0), 'fl') + tx((px(u0) + px(u1)) / 2, py(v0) - 8, 'Cl⁻ を足す', 'fm sm', 'middle') + dot(px(u1), py(v1), 6, 'pt2') + arrow(px(u1), py(v0) + 8, px(u1), py(v1) - 8, 'fl2') + tx(px(u1) + 8, (py(v0) + py(v1)) / 2, '[Ag⁺] が下がる', 'fm sm', 'start');
+      } else {
+        const u0 = 0.5, v0 = 0.78; g += dot(px(u0), py(v0), 6, 'pt2') + tx(px(u0) + 10, py(v0) + 4, '濃度の積が Ksp 超え', 'fm sm', 'start') + arrow(px(u0), py(v0) + 8, px(u0), py(K1 / u0) - 6, 'fl') + tx(px(u0) + 8, (py(v0) + py(K1 / u0)) / 2 + 8, '余りは固体に', 'fm sm', 'start');
+      }
+    }
+    return svg(380, 245, g, '溶解度積のグラフ');
+  };
+
+  // 同体積を混ぜると濃度は 1/2（先生のノートの「ビーカー＋ビーカー＝大きなビーカー」のイメージ）
+  F.kspmix = () => {
+    const bk = (x0, w, h, ions, lab, lab2) => {
+      let g = rect(x0, 200 - h, w, h, 'glass', 6) + rect(x0 + 2, 214 - h + 0, w - 4, h - 16, 'water');
+      ions.forEach(([dx, dy, k]) => { g += dot(x0 + dx, 200 - h + dy, k ? 6.5 : 5, 'lat ' + (k ? 'lb' : 'la')); });
+      return g + tx(x0 + w / 2, 226, lab, 'ft', 'middle') + tx(x0 + w / 2, 242, lab2, 'fm sm', 'middle');
+    };
+    const A = [[16, 40, 0], [40, 56, 0], [24, 74, 0], [48, 90, 0]];
+    const B = [[18, 44, 1], [44, 60, 1], [24, 78, 1], [50, 94, 1]];
+    const C = [[16, 40, 0], [44, 44, 1], [72, 38, 0], [100, 50, 1], [28, 78, 1], [58, 84, 0], [88, 92, 1], [112, 80, 0]];
+    return svg(430, 256, bk(20, 76, 110, A, 'Ag⁺ 水溶液', '濃度 c') + tx(112, 150, '＋', 'ft', 'middle') + bk(126, 76, 110, B, 'Cl⁻ 水溶液', '濃度 c') + tx(226, 150, '＝', 'ft', 'middle') + bk(240, 150, 110, C, '混ぜた後', '体積2倍 → 各 c/2'), '混合で濃度が半分');
+  };
 })();
