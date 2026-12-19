@@ -99,3 +99,10 @@
 - 図：heat（加熱曲線）・vapor（蒸気圧曲線）・titr（滴定曲線）・solub（溶解度曲線）・energy（活性化エネルギー）・hess（ヘス）・eq（平衡）・phscale・ptable・lattice（kind: sc/bcc/fcc/nacl/cscl/zns/fluorite/diamond）・fccface・bccdiag・gasgen（mode: solid/cold/heat）・collect・distill・filter・daniell・elec・haworth。
 - 実験装置と格子は模式図（寸法は正確ではない）。構造式は wedge/dash 対応（chem_mols_gen.py が結合の 5 番目に 1=くさび・2=破線 を出す。SMILES の @ / @@ で立体を指定）。
 - 無機の講義 `chem_inorg_lec.js` + `chem_inorg_lec2.js`：のろうさぎ無機（RYY97IS7R2M）の全21章を14講義86枚にまとめた。yt は概要欄の章時刻だけ。
+
+## 概念図（chem_figs.js）追加分 — 2026-12-19
+粒子・イメージ中心の図。講義の `{k:'fig', name, cap}` で呼ぶ。`tubes` だけは `items:[{t,s,c(沈殿色),l(液色)}]` を渡す。
+- 理論：kspeq kspsize kspgraph kspmix / piston buffer osmosis cellcmp gasbox maxwell colloid henry ionize
+- 理論1・無機：ionform hbond crystal4 polarity limiting titrapp redoxe corr calib job fountain tubes
+- 有機・高分子：cshape mirror polymerize polyregion polysac prostruct dna crosslink ionex
+図はすべて模式図（縮尺・個数は概念用）。

@@ -648,10 +648,138 @@
     const it = o.items || [], n = it.length, step = 430 / n; let g = '';
     it.forEach((q, i) => {
       const x = step * (i + 0.5);
-      g += `<path d="M${n1(x - 13)},30 L${n1(x - 13)},118 Q${n1(x)},140 ${n1(x + 13)},118 L${n1(x + 13)},30" class="glass"/>` + `<path d="M${n1(x - 11)},62 L${n1(x - 11)},118 Q${n1(x)},137 ${n1(x + 11)},118 L${n1(x + 11)},62 Z" class="water2"/>`;
+      g += `<path d="M${n1(x - 13)},30 L${n1(x - 13)},118 Q${n1(x)},140 ${n1(x + 13)},118 L${n1(x + 13)},30" class="glass"/>` + `<path d="M${n1(x - 11)},62 L${n1(x - 11)},118 Q${n1(x)},137 ${n1(x + 11)},118 L${n1(x + 11)},62 Z" ${q.l ? `style="fill:${q.l};stroke:none;fill-opacity:.85"` : 'class="water2"'}/>`;
       if (q.c) g += `<path d="M${n1(x - 11)},104 L${n1(x - 11)},118 Q${n1(x)},137 ${n1(x + 11)},118 L${n1(x + 11)},104 Q${n1(x)},96 ${n1(x - 11)},104 Z" style="fill:${q.c};stroke:var(--text);stroke-width:.8"/>`;
       g += tx(x, 162, q.t, 'ft sm', 'middle') + tx(x, 178, q.s, 'fm sm', 'middle');
     });
     return svg(430, 192, g, o.label || '沈殿の色');
+  };
+
+  /* ───────── 有機・高分子：概念図 ───────── */
+  const wedge = (x1, y1, x2, y2) => { const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy), nx = -dy / L * 4.5, ny = dx / L * 4.5; return `<polygon points="${n1(x1)},${n1(y1)} ${n1(x2 + nx)},${n1(y2 + ny)} ${n1(x2 - nx)},${n1(y2 - ny)}" class="fh"/>`; };
+  const dash = (x1, y1, x2, y2) => ln(x1, y1, x2, y2, 'fl', ' stroke-dasharray="3 3"');
+  const atom = (x, y, t, c) => dot(x, y, 9, c || 'lat lb') + tx(x, y + 4, t, 'ph', 'middle');
+
+  F.cshape = () => {
+    const H = (x, y) => atom(x, y, 'H', 'lat la');
+    const c1 = 72, c2 = 215, c3 = 358;
+    let g = ln(c1, 95, c1, 52, 'fl') + ln(c1, 95, c1 - 34, 120, 'fl') + wedge(c1, 95, c1 + 36, 124) + dash(c1, 95, c1 + 40, 68) + atom(c1, 95, 'C') + H(c1, 46) + H(c1 - 38, 123) + H(c1 + 40, 128) + H(c1 + 44, 64);
+    g += ln(c2 - 20, 92, c2 + 20, 92, 'fl') + ln(c2 - 20, 99, c2 + 20, 99, 'fl') + ln(c2 - 20, 95, c2 - 42, 74, 'fl') + ln(c2 - 20, 95, c2 - 42, 116, 'fl') + ln(c2 + 20, 95, c2 + 42, 74, 'fl') + ln(c2 + 20, 95, c2 + 42, 116, 'fl') + atom(c2 - 20, 95, 'C') + atom(c2 + 20, 95, 'C') + H(c2 - 46, 70) + H(c2 - 46, 120) + H(c2 + 46, 70) + H(c2 + 46, 120);
+    g += ln(c3 - 62, 95, c3 + 62, 95, 'fl') + ln(c3 - 22, 91, c3 + 22, 91, 'fl') + ln(c3 - 22, 99, c3 + 22, 99, 'fl') + H(c3 - 62, 95) + atom(c3 - 22, 95, 'C') + atom(c3 + 22, 95, 'C') + H(c3 + 62, 95);
+    return svg(430, 220, g + tx(c1, 24, 'メタン CH₄', 'ft', 'middle') + tx(c2, 24, 'エチレン C₂H₄', 'ft', 'middle') + tx(c3, 24, 'アセチレン C₂H₂', 'ft', 'middle') +
+      tx(c1, 160, '正四面体 109.5°', 'ft sm', 'middle') + tx(c1, 176, '単結合のC（sp³）', 'fm sm', 'middle') + tx(c2, 160, '平面 120°', 'ft sm', 'middle') + tx(c2, 176, '6原子が同一平面（sp²）', 'fm sm', 'middle') + tx(c3, 160, '直線 180°', 'ft sm', 'middle') + tx(c3, 176, '4原子が一直線（sp）', 'fm sm', 'middle') +
+      tx(215, 208, '三角形＝紙面の手前、点線＝紙面の奥に伸びる結合', 'fm sm', 'middle'), '分子の形');
+  };
+
+  F.mirror = () => {
+    const mol = (cx, sgn) => ln(cx, 100, cx, 56, 'fl') + ln(cx, 100, cx + sgn * -36, 100, 'fl') + wedge(cx, 100, cx + sgn * 32, 134) + dash(cx, 100, cx + sgn * 40, 76) + atom(cx, 100, 'C*', 'lat la') +
+      tx(cx, 46, 'COOH', 'ft sm', 'middle') + tx(cx + sgn * -52, 104, 'H', 'ft sm', 'middle') + tx(cx + sgn * 44, 150, 'OH', 'ft sm', 'middle') + tx(cx + sgn * 56, 76, 'CH₃', 'ft sm', 'middle');
+    return svg(430, 220, ln(215, 24, 215, 170, 'diag') + mol(120, 1) + mol(310, -1) + tx(215, 186, '鏡', 'ft sm c2', 'middle') +
+      tx(120, 14, '乳酸（ある形）', 'ft', 'middle') + tx(310, 14, '鏡に映した形', 'ft', 'middle') +
+      tx(215, 206, 'C* に結合する4つの基がすべて違う → 鏡像は重ならない（鏡像異性体）', 'fm sm', 'middle'), '鏡像異性体');
+  };
+
+  // 重合の3タイプ
+  F.polymerize = () => {
+    const link = (a, b, c) => ln(a[0], a[1], b[0], b[1], c || 'fl');
+    let g = '';
+    // 付加
+    for (let i = 0; i < 3; i++) { const y = 52 + i * 0; }
+    [[22, 50], [62, 50], [102, 50]].forEach(q => { g += ln(q[0], q[1] - 2, q[0] + 22, q[1] - 2, 'fl') + ln(q[0], q[1] + 2, q[0] + 22, q[1] + 2, 'fl') + dot(q[0], q[1], 6, 'lat lb') + dot(q[0] + 22, q[1], 6, 'lat lb'); });
+    g += arrow(150, 50, 190, 50, 'fl2'); for (let i = 0; i < 6; i++) g += (i ? ln(215 + (i - 1) * 24, 50, 215 + i * 24, 50, 'fl') : '') + dot(215 + i * 24, 50, 6, 'lat lb');
+    g += tx(10, 22, '付加重合', 'ft', 'start') + tx(150, 22, '二重結合が開いてつながる（何も出ない）', 'fm sm', 'start');
+    // 縮合
+    const row2 = 125;
+    [[22, 'la'], [50, 'lb'], [90, 'la'], [118, 'lb']].forEach(([x, c]) => g += dot(x, row2, 6, 'lat ' + c));
+    g += ln(22, row2, 50, row2, 'fl') + ln(90, row2, 118, row2, 'fl');
+    g += arrow(150, row2, 190, row2, 'fl2'); for (let i = 0; i < 6; i++) g += (i ? ln(215 + (i - 1) * 24, row2, 215 + i * 24, row2, 'fl') : '') + dot(215 + i * 24, row2, 6, 'lat ' + (i % 2 ? 'lb' : 'la'));
+    [[240, row2 + 26], [288, row2 + 26], [336, row2 + 26]].forEach(q => g += dot(q[0], q[1], 4, 'lat o50') + tx(q[0] + 8, q[1] + 4, 'H₂O', 'fm sm'));
+    g += tx(10, 97, '縮合重合', 'ft', 'start') + tx(150, 97, 'つながるとき小さな分子（H₂O など）がとれる', 'fm sm', 'start');
+    // 開環
+    const row3 = 220;
+    for (let i = 0; i < 6; i++) { const a = i / 6 * 6.2832; g += dot(52 + 22 * Math.cos(a), row3 + 22 * Math.sin(a), 5, 'lat lb'); }
+    g += arrow(100, row3, 190, row3, 'fl2'); for (let i = 0; i < 6; i++) g += (i ? ln(215 + (i - 1) * 24, row3, 215 + i * 24, row3, 'fl') : '') + dot(215 + i * 24, row3, 6, 'lat lb');
+    g += tx(10, 186, '開環重合', 'ft', 'start') + tx(150, 186, '環が開いてつながる（例：ナイロン6、ε-カプロラクタム）', 'fm sm', 'start');
+    return svg(430, 262, g, '重合の3タイプ');
+  };
+
+  // 高分子の結晶部分と非結晶部分
+  F.polyregion = () => {
+    let g = rect(20, 30, 90, 120, 'bandA') + rect(300, 30, 100, 120, 'bandA');
+    for (let i = 0; i < 7; i++) {
+      const y = 42 + i * 16, w = (i % 2 ? 7 : -7), pts = [[20, y], [110, y], [150, y + w], [190, y - w * 1.2], [230, y + w * 0.8], [270, y - w], [300, y], [400, y]];
+      g += pth(smooth(pts), 'cv' + (i % 3 === 0 ? '2' : ''));
+    }
+    return svg(430, 206, g + tx(65, 168, '結晶部分', 'ft sm', 'middle') + tx(65, 184, '規則正しく並ぶ', 'fm sm', 'middle') + tx(205, 168, '非結晶部分', 'ft sm', 'middle') + tx(205, 184, 'からまっている', 'fm sm', 'middle') + tx(350, 168, '結晶部分', 'ft sm', 'middle') + tx(350, 184, '規則正しく並ぶ', 'fm sm', 'middle') +
+      tx(215, 20, '1本の鎖が、結晶部分と非結晶部分をいったりきたりする', 'fm sm', 'middle') + tx(215, 202, '', 'fm'), '高分子の結晶部分と非結晶部分');
+  };
+
+  // デンプンとセルロース
+  F.polysac = () => {
+    let g = '';
+    const bead = (x, y) => dot(x, y, 5, 'lat lb');
+    // アミロース（らせん）
+    const cx1 = 72; for (let k = 0; k < 5; k++) { const y = 50 + k * 21; g += `<path d="M${cx1 - 26},${y} A26,8 0 0 1 ${cx1 + 26},${y}" class="gl"/>` + `<path d="M${cx1 - 26},${y} A26,8 0 0 0 ${cx1 + 26},${y}" class="cv"/>`; if (k < 4) g += ln(cx1 + 26, y, cx1 - 26, y + 21, 'cv'); for (let m = 0; m < 3; m++) g += bead(cx1 - 20 + m * 20, y + 7 + (m === 1 ? 1.5 : -0.5)); }
+    // アミロペクチン（枝分かれ）
+    const cx2 = 215; g += ln(cx2, 40, cx2, 134, 'cv'); for (let y = 40; y <= 134; y += 14) g += bead(cx2, y);
+    [[68, 1], [96, -1], [120, 1]].forEach(([y, d]) => { g += ln(cx2, y, cx2 + d * 44, y, 'cv2'); for (let k = 1; k <= 3; k++) g += bead(cx2 + d * k * 14, y); });
+    // セルロース（直鎖が束に）
+    const cx3 = 358; [-30, 0, 30].forEach(dx => { g += ln(cx3 + dx, 40, cx3 + dx, 134, 'cv3'); for (let y = 40; y <= 134; y += 14) g += bead(cx3 + dx, y); });
+    for (let y = 47; y <= 130; y += 28) g += ln(cx3 - 30, y, cx3 + 30, y, 'diag');
+    return svg(430, 232, g + tx(72, 22, 'アミロース', 'ft', 'middle') + tx(215, 22, 'アミロペクチン', 'ft', 'middle') + tx(358, 22, 'セルロース', 'ft', 'middle') +
+      tx(72, 162, 'α-1,4 結合・らせん', 'fm sm', 'middle') + tx(72, 178, 'ヨウ素デンプン反応：濃青', 'ft sm c1', 'middle') +
+      tx(215, 162, '＋ α-1,6 結合の枝', 'fm sm', 'middle') + tx(215, 178, 'ヨウ素：赤紫', 'ft sm c1', 'middle') +
+      tx(358, 162, 'β-1,4 結合・直線', 'fm sm', 'middle') + tx(358, 178, '束が水素結合で丈夫', 'ft sm c1', 'middle') +
+      tx(215, 216, '結合のつなぎ方（α と β）と、枝分かれの有無で、形も性質も変わる', 'fm sm', 'middle'), 'デンプンとセルロース');
+  };
+
+  // タンパク質の階層構造
+  F.prostruct = () => {
+    let g = '';
+    const xs = [55, 160, 270, 375];
+    // 一次
+    for (let i = 0; i < 6; i++) g += (i ? ln(30 + (i - 1) * 11, 90, 30 + i * 11, 90, 'fl') : '') + dot(30 + i * 11, 90, 4.5, 'lat ' + ['la', 'lb', 'o50'][i % 3]);
+    // 二次：らせん＋ひだ
+    const hl = []; for (let t = 0; t <= 9.4; t += 0.3) hl.push([135 + t * 4.5, 90 + 14 * Math.sin(t)]); g += pth(smooth(hl), 'cv');
+    // 三次
+    g += pth(smooth([[245, 70], [275, 62], [295, 80], [285, 105], [258, 112], [246, 92], [262, 82], [276, 96], [266, 100]]), 'cv2') + tx(262, 123, 'S–S', 'ft sm c2', 'middle');
+    // 四次
+    [[350, 78], [388, 78], [369, 108]].forEach(q => { g += `<circle cx="${q[0]}" cy="${q[1]}" r="17" class="lat o50"/>` + tx(q[0], q[1] + 4, '', 'ph', 'middle'); });
+    const T = [['一次構造', 'アミノ酸の順序', 'ペプチド結合'], ['二次構造', 'らせん・ひだ', '水素結合'], ['三次構造', '全体の折りたたみ', 'S–S 結合など'], ['四次構造', '複数の集まり', '（ヘモグロビン）']];
+    T.forEach((t, i) => { g += tx(xs[i] + (i === 0 ? 0 : 0), 28, t[0], 'ft', 'middle') + tx(xs[i], 156, t[1], 'fm sm', 'middle') + tx(xs[i], 172, t[2], 'ft sm c2', 'middle'); });
+    return svg(430, 196, g, 'タンパク質の階層構造');
+  };
+
+  // DNA 二重らせん（ハシゴ形）
+  F.dna = () => {
+    let g = ln(120, 20, 120, 190, 'cv') + ln(240, 20, 240, 190, 'cv2');
+    const rows = [['A', 'T', 2], ['G', 'C', 3], ['T', 'A', 2], ['C', 'G', 3]];
+    rows.forEach((r, i) => {
+      const y = 38 + i * 42; g += dot(120, y, 6, 'lat lb') + dot(240, y, 6, 'lat la') + ln(120, y, 140, y, 'fl') + ln(240, y, 220, y, 'fl') + tx(147, y + 5, r[0], 'ft', 'middle') + tx(213, y + 5, r[1], 'ft', 'middle');
+      for (let k = 0; k < r[2]; k++) g += ln(158, y - (r[2] - 1) * 3 + k * 6, 200, y - (r[2] - 1) * 3 + k * 6, 'diag');
+    });
+    return svg(430, 206, g + tx(120, 12, '糖－リン酸の鎖', 'fm sm', 'middle') + tx(240, 12, '糖－リン酸の鎖', 'fm sm', 'middle') +
+      tx(272, 60, '点線 ＝ 水素結合', 'ft sm c2') + tx(272, 84, 'A－T：2本', 'ft sm') + tx(272, 102, 'G－C：3本', 'ft sm') + tx(272, 130, '決まった相手とだけ組む', 'fm sm') + tx(272, 146, '（相補的）→ A＝T、G＝C の', 'fm sm') + tx(272, 162, '個数が等しくなる', 'fm sm'), 'DNA の塩基対');
+  };
+
+  // 架橋（加硫・熱硬化性）
+  F.crosslink = () => {
+    const chain = (x0, y, w) => { const p = []; for (let i = 0; i <= 8; i++) p.push([x0 + i * w / 8, y + (i % 2 ? 5 : -5)]); return pth(smooth(p), 'cv'); };
+    let g = '';
+    [50, 82, 114, 146].forEach(y => { g += chain(15, y, 170) + chain(245, y, 170); });
+    [[290, 50, 82], [335, 82, 114], [380, 114, 146], [315, 114, 146], [365, 50, 82]].forEach(([x, a, b]) => g += ln(x, a + 4, x, b - 4, 'fl2') + dot(x, (a + b) / 2, 5, 'pt2'));
+    return svg(430, 226, g + tx(100, 24, '鎖が独立（ゆるい）', 'ft', 'middle') + tx(330, 24, '鎖どうしが橋でつながる', 'ft', 'middle') + arrow(190, 98, 238, 98, 'fl2') +
+      tx(100, 186, '生ゴム／熱可塑性樹脂', 'fm sm', 'middle') + tx(100, 202, '鎖がすべる → 軟らかい・熱で溶ける', 'fm sm', 'middle') +
+      tx(330, 186, '加硫ゴム（S 原子の橋）', 'ft sm c2', 'middle') + tx(330, 202, '熱硬化性樹脂（網目構造）', 'ft sm c2', 'middle') + tx(330, 216, '鎖がすべれない → 弾性・硬い', 'fm sm', 'middle'), '架橋構造');
+  };
+
+  // イオン交換樹脂
+  F.ionex = () => {
+    let g = `<circle cx="215" cy="100" r="62" class="glass"/>`;
+    for (let i = 0; i < 8; i++) { const a = i / 8 * 6.2832 + .2; g += tx(215 + 44 * Math.cos(a), 104 + 44 * Math.sin(a), '−', 'ft c1', 'middle') + dot(215 + 58 * Math.cos(a) , 100 + 58 * Math.sin(a), 0, 'pt'); }
+    g += dot(60, 70, 8, 'lat lb') + tx(60, 74, 'Na⁺', 'ph', 'middle') + arrow(76, 78, 160, 98, 'fl2') + dot(370, 70, 5.5, 'lat la') + tx(386, 74, 'H⁺', 'fm sm') + arrow(250, 96, 358, 72, 'fl2');
+    g += tx(215, 104, '樹脂（−SO₃⁻）', 'fm sm', 'middle') + tx(215, 120, '（−SO₃⁻ H⁺）', 'fm sm', 'middle');
+    return svg(430, 232, g + tx(215, 28, '陽イオン交換樹脂', 'ft', 'middle') + tx(60, 100, '水溶液中の', 'fm sm', 'middle') + tx(60, 114, '陽イオンが入り', 'fm sm', 'middle') +
+      tx(215, 190, 'R−SO₃H ＋ Na⁺ → R−SO₃Na ＋ H⁺', 'ft sm c2', 'middle') + tx(215, 208, '樹脂が持っていた H⁺ と、溶液の陽イオンが入れ替わる', 'fm sm', 'middle') + tx(215, 224, '（陰イオン交換樹脂は OH⁻ と入れ替わる）', 'fm sm', 'middle'), 'イオン交換樹脂');
   };
 })();
