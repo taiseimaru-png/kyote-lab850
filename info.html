@@ -498,6 +498,8 @@
   @keyframes svgIn { from { opacity: 0; transform: translateY(8px) scale(.985); } to { opacity: 1; transform: none; } }
   @keyframes ptIn { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; } }
   .svg-hint { text-align: right; font-size: 0.66rem; color: var(--muted); font-family: var(--mono); margin-top: 3px; }
+  @media (min-width: 820px) { .slide-svg { max-width: 880px; } }
+  .slide-deck.is-full .slide-svg { max-width: min(1040px, 96vw); }
   .slide-svg.zoom { overflow-x: auto; max-width: none; }
   .slide-svg.zoom svg { min-width: 820px; }
   .pt-list { display: flex; flex-direction: column; gap: 9px; margin-top: 4px; }
