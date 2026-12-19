@@ -574,6 +574,28 @@
     .toc-sticky { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
     .toc-sticky > * { flex: 0 0 auto; }
   }
+
+  /* ===== UI v4 / PDCA2: スライドカードと図の見せ方 ===== */
+  .slide-svg svg {
+    background-color: #071122;
+    background-image: linear-gradient(rgba(56,189,248,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(56,189,248,0.07) 1px, transparent 1px);
+    background-size: 20px 20px;
+    border: 1px solid rgba(56,189,248,0.38);
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.5), 0 8px 26px rgba(0,0,0,0.45), inset 0 0 40px rgba(0,229,255,0.05);
+  }
+  .slide-title {
+    background: linear-gradient(90deg, #ffffff 40%, #67e8f9);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    letter-spacing: 0.01em;
+  }
+  .svg-hint { display: flex; justify-content: flex-end; gap: 10px; }
+  @media (max-width: 640px) {
+    .slide-svg { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; margin-left: -4px; margin-right: -4px; width: calc(100% + 8px); max-width: none; }
+    .slide-svg::-webkit-scrollbar { display: none; }
+    .slide-svg svg { min-width: 500px; }
+    .slide-svg.zoom svg { min-width: 840px; }
+    .svg-hint::before { content: "↔ 横にスライドで全体"; color: #67e8f9; }
+  }
 </style>
 </head>
 <body>
@@ -988,7 +1010,7 @@ let quizQueue = [], quizIdx = 0, quizCorrect = 0, quizCombo = 0, endlessTotal = 
 let audioCtx = null;
 
 /* スライド状態 */
-let curSlideChId = null, curSlideIdx = 0, slideTouchX = 0, slideTouchY = 0, lastSwipeAt = 0;
+let curSlideChId = null, curSlideIdx = 0, slideTouchX = 0, slideTouchY = 0, lastSwipeAt = 0, slideTouchBlocked = false;
 
 function loadLocalState() {
   try {
@@ -1873,10 +1895,13 @@ function renderSlideCard() {
   const st = document.getElementById('slide-stage');
   if (st) {
     st.ontouchstart = (e) => {
+      const sv = e.target.closest && e.target.closest('.slide-svg');
+      slideTouchBlocked = !!(sv && sv.scrollWidth > sv.clientWidth + 2);
       slideTouchX = e.changedTouches[0].clientX;
       slideTouchY = e.changedTouches[0].clientY;
     };
     st.ontouchend = (e) => {
+      if (slideTouchBlocked) return;
       const dx = e.changedTouches[0].clientX - slideTouchX;
       const dy = e.changedTouches[0].clientY - slideTouchY;
       if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
